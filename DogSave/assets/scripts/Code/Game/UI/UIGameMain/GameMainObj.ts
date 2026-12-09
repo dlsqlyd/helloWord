@@ -86,6 +86,10 @@ export class GameMainObj extends Component {
 
     start() {
         GameDataManager.instance.gameMainObj = this;
+        // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
+        // 而它依赖 `DogNode._dogfaceCache`。不预热的话，本局第一关的狗全靠异步那条纠正，
+        // 异步回来之前借拷贝出来悬浮就会留着上一只狗的颜色。fire-and-forget，不 await。
+        DogNode.PrewarmDogfaces();
         // 换关时清掉重排锁：上一关的重排动画可能正好跨过关（结算弹窗盖在盘面上），
         // 那个收尾回调虽然还会跑，但不能指望它 —— 它可能已经被 StopAll 干掉了。
         this._isShuffling = false;
@@ -266,15 +270,19 @@ export class GameMainObj extends Component {
             }
         }
 
-        for (let i = 0; i < this.UsingdDogs.length; i++)
-        {
-            let dog = this.UsingdDogs[i];
-            this.NoUsedDogs.unshift(dog);//添加到头部
-            dog.StopAnim();
-            dog._stopTween();
-            dog.node.active = false
-        }
+        // ⚠️ 走 `PutAnimEndDog` 而不是自己 `unshift`：这里原来直接往池子里塞，
+        // 既不去重、也不 `MarkRecycled()`。于是这些节点身上**还在飞的 tween 收尾**
+        // （`PlayEndHover` / `FlyToNear` / `_FlyToRoom` 的 `callback()`）稍后触发时
+        // 会再还一次 —— 同一个节点在池子里出现两条记录，之后被 pop 两次就会同时
+        // 借给两只狗，屏幕上就是「悬浮起来的狗颜色不对」。
+        // 先把表拷出来再清空：`PutAnimEndDog` 自己会从 `UsingdDogs` 里摘，
+        // 边遍历边摘会漏。
+        const inUse: DogNode[] = this.UsingdDogs.slice();
         this.UsingdDogs = [];
+        for (let i = 0; i < inUse.length; i++)
+        {
+            this.PutAnimEndDog(inUse[i]);
+        }
     }
 
     private async onClickEvent(button: Button){
@@ -1021,7 +1029,7 @@ export class GameMainObj extends Component {
         else animDog.HideHammer();
     }
 
-    PlayHoverUpByRoomId(roomId:number) 
+    async PlayHoverUpByRoomId(roomId:number) 
     {
         let roomNode = this.GetRoomNode(roomId);
         let dogColor = roomNode.sleepDogColor;
@@ -1035,16 +1043,17 @@ export class GameMainObj extends Component {
         let out:Vec3 = GameDataManager.instance.LocalToWorld(roomNode.dogIcon.node.parent, roomNode.dogIcon.node.position);
         let newpos:Vec3 = GameDataManager.instance.WorldToLocal(freeDog.node.parent, out);
         freeDog.node.position = newpos;
-        freeDog.CreateDog(roomNode.sleepDogColor, -1);
+        await freeDog.CreateDog(roomNode.sleepDogColor, -1);
         // 窝里这只如果抱着锤子，悬浮的拷贝也得抱上（见 CopyHammerOverlay）
         const roomHammer: number = GameDataManager.instance.GetHammerColorInRoom(roomId);
         if (roomHammer >= 0) freeDog.ShowHammer(roomHammer);
         else freeDog.HideHammer();
         freeDog.PlayHoverUp();
+        freeDog.DebugBorrowSnapshot('room' + roomId);
     }
 
     //悬浮椅子上的狗狗
-    PlayHoverUp(chairId:number) {
+    async PlayHoverUp(chairId:number) {
 
         let chairNode:ChairNode = this.GetChairNodeByChairId(chairId);
         let len = chairNode.sortDog.length;
@@ -1072,10 +1081,11 @@ export class GameMainObj extends Component {
                 let out:Vec3 = GameDataManager.instance.LocalToWorld(dogNode.node.parent, dogNode.node.position);
                 let newpos:Vec3 = GameDataManager.instance.WorldToLocal(freeDog.node.parent, out);
                 freeDog.node.position = newpos;
-                freeDog.CreateDog(dogNode.DogColor, -1);
+                await freeDog.CreateDog(dogNode.DogColor, -1);
                 // 抱锤子的狗被抬起来时，锤子也要跟到这只拷贝上
                 this.CopyHammerOverlay(freeDog, chairId, i, dogNode.DogColor);
                 freeDog.PlayHoverUp();
+                freeDog.DebugBorrowSnapshot('chair' + chairId + '/slot' + i);
             }
             else
                 break;
@@ -1439,7 +1449,24 @@ export class GameMainObj extends Component {
 
     GetUnusedAnimDog() : DogNode
     {
-        let freeDog:DogNode = this.NoUsedDogs.pop(); //从末尾拿出来
+        let freeDog:DogNode = null;
+        // ⚠️ 不能只 `pop()` 一次就完事：池子里可能混进**正在使用**的节点
+        // （重复归还 / 复位循环和在途回调撞车）。把这样的节点借出去，两只狗会共用
+        // 一个节点，后借的那只 `CreateDog` 会把前一只的颜色顶掉 —— 屏幕上就是
+        // 「悬浮起来的狗颜色不对」。这里一路 pop 到干净的一只为止。
+        while (this.NoUsedDogs.length > 0)
+        {
+            const cand:DogNode = this.NoUsedDogs.pop(); //从末尾拿出来
+            if (cand == null) continue;
+            if (this.UsingdDogs.indexOf(cand) >= 0)
+            {
+                console.error("[AnimDog] 池子里混进了正在使用的节点，已丢弃（避免两只狗共用一个节点）: "
+                              + cand.node.name);
+                continue;
+            }
+            freeDog = cand;
+            break;
+        }
         if (freeDog == null)
         {
             // 池子只有 12 只（uiGameMainView.prefab 的 NoUsedDogs 数组，12 个
@@ -1458,12 +1485,29 @@ export class GameMainObj extends Component {
     }
 
     PutAnimEndDog(dog:DogNode)
-    {      
-        this.NoUsedDogs.unshift(dog);//添加到头部
+    {
+        if (dog == null) return;
+        // ⚠️ **幂等**：同一只节点可能被还两次 —— 复位循环把它还了，它身上在途的
+        // tween / await 收尾回调（`PlayEndHover` / `FlyToNear` / `_FlyToRoom` 的
+        // `callback()`）又还一次。不去重的话 `NoUsedDogs` 里会出现同一个节点两条记录，
+        // 之后 `pop()` 两次就会把同一个节点同时借给两只狗，屏幕上就是
+        // 「悬浮起来的狗颜色不对」。`MarkRecycled()` 让在途回调在入口就退出，
+        // 这里再去重兜底 —— 两道防线。
+        const alreadyInPool: boolean = this.NoUsedDogs.indexOf(dog) >= 0;
+        if (alreadyInPool)
+        {
+            console.warn("[AnimDog] 重复归还，已忽略: " + dog.node.name);
+        }
+        else
+        {
+            this.NoUsedDogs.unshift(dog);//添加到头部
+        }
+        dog.MarkRecycled();
         dog.StopAnim();
         dog._stopTween();
         dog.node.active = false
-        for (let i = 0; i < this.UsingdDogs.length; i++)
+        // 倒着摘：同一只可能因为历史 bug 在 `UsingdDogs` 里出现不止一次
+        for (let i = this.UsingdDogs.length - 1; i >= 0; i--)
         {
             if (this.UsingdDogs[i] == dog)
             {
@@ -1471,7 +1515,6 @@ export class GameMainObj extends Component {
                 // 这里只该摘掉这一只。这张表目前没人读，所以一直没暴露，
                 // 但它记的是"正在飞的那些狗"，留着错的迟早会咬人。
                 this.UsingdDogs.splice(i, 1);
-                break;
             }
         }
         // if (this.UsingdDogs.length <= 0)

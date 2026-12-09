@@ -260,6 +260,26 @@ export class DogNode extends Component {
     private _spriteToken: number = 0;
 
     /**
+     * **回收代次**。`GameMainObj.PutAnimEndDog()` 把这只节点还回池子时 +1。
+     *
+     * 为什么 `_token` / `_idleToken` / `_spriteToken` 都不够：这三个都只管
+     * 「这只狗自己的动作 / 刷图」。而池子里的节点被还回去之后，它身上**还在飞的
+     * tween 回调**（`PlayEndHover` / `FlyToNear` / `_FlyToRoom` 的 `onComplete`）
+     * 仍然会在稍后触发，末尾那句 `callback()` 又会再调一次 `PutAnimEndDog(this)`。
+     * 一旦这中间节点已经被别人借走，`NoUsedDogs` 里就会出现**同一个节点两条记录**，
+     * 之后 `pop()` 两次就会把同一个节点同时借给两只狗 —— 屏幕上就是
+     * 「悬浮起来的那只狗颜色不对」。所以回收必须有一个自己的代次，
+     * 让在途回调在**入口**就安静退出。
+     */
+    private _recycleGen: number = 0;
+
+    /** 回收代次（只读）。tween 回调在起跑时抓一份，入口处比对。 */
+    public get RecycleGen(): number { return this._recycleGen; }
+
+    /** 节点被还回池子 —— 作废所有在途的 tween / await 收尾回调。 */
+    public MarkRecycled(): void { this._recycleGen++; }
+
+    /**
      * 在途的异步播放计数（`_playFrame` 还没 await 回来）。
      *
      * >0 时看门狗不许重启 —— 否则「加载 clip 期间」会被误判成"链路断了"，
@@ -762,37 +782,50 @@ export class DogNode extends Component {
      * 所以这里先**无条件同步**贴一张本色的静态狗脸兜住（缓存没有就交给
      * `RfreshDogSprite()` 的异步那一条），clip 只负责"下次从第 0 帧起播"。
      */
+    /**
+     * 把狗定格在中性表情 —— **只做"同步贴一张本色静态狗脸"这一件事**。
+     *
+     * ⚠️ 这里**故意不再有** `play(name) + setTime(0) + stop()`。那一串在引擎里
+     * 一个像素都不会写（`setTime`/`play`/`stop` 都不采样，只有 `update()` 采样，
+     * 见 animation-state.ts:472 / :515 / :523），却会**把状态注册进全局动画管理器**：
+     *
+     *   · `Animation.play()` → `CrossFade.crossFade(state, 0)` → `state.play()`
+     *     → `onPlay()` → `_onReplayOrResume()` → `AnimationManager.addAnimation()`；
+     *   · 而 `AnimationManager.update()`（animation-manager.ts:92-99）**只判
+     *     `isMotionless`，完全不判节点是否 active** ⇒ 失活节点上的 state 照样每帧采样、
+     *     照样每帧写 `spriteFrame`；
+     *   · 更糟的是 `CrossFade` 自己的 `play()`：若此刻它是 `_isPlaying && _isPaused`
+     *     （节点刚被 `onDisable` 暂停过），会走 `onResume()` 把 `_managedStates`
+     *     里的旧 state 全部 `resume()` → 重新 `addAnimation`。
+     *
+     * 而 `StopAnim()` 恰恰是在**节点已经失活之后**被调用的（`PlayEndHover` /
+     * `FlyToNear` / `_FlyToRoom` 都是先 `node.active = false` 再 `callback()`
+     * → `PutAnimEndDog()` → `StopAnim()`），所以这一串每次回收都会踩一遍。
+     *
+     * 真正让画面换色的只有下面这一句同步贴图；clip 只负责"下次从第 0 帧起播"。
+     */
     private _snapIdleFrame(): void {
-        // 先把本色静态脸贴上 —— 这一句才是真正"换色"的那一下。
         this._forceColorNow();
-
-        const key = FRAME_COLOR_KEY[this.DogColor];
-        if (key == null || this._frameAnim == null) return;
-        const name = key + '_idle';
-        const st = this._frameAnim.getState(name);
-        if (st == null) return;
-        // 这一色的 idle 已经挂在节点上了：摆到第 0 帧并停掉，下次起播从中性表情开始。
-        this._frameAnim.play(name);
-        st.setTime(0);
-        st.stop();
     }
 
-    /** 停掉这只狗身上**所有**序列帧动作（并定格在中性帧） */
+    /**
+     * 停掉这只狗身上**所有**序列帧动作（并定格在中性帧）。
+     *
+     * ⚠️ 必须先 `anim.stop()`（而不是只逐个 `state.stop()`）：
+     * `Animation.stop()` → `CrossFade.stop()` → `onStop()` → `clear()`，会把
+     * `_managedStates` / `_fadings` **清空**并把 CrossFade 的 `_isPlaying` 置 false。
+     * 只逐个停 state 的话，CrossFade 仍然记着那些 state、仍然 `_isPlaying = true`，
+     * 下一次 `onEnable()` → `_crossFade.resume()` 就可能把上一只狗的 clip 重新挂回
+     * 全局管理器 —— 池子里的节点借出去时，屏幕上就是上一只狗的颜色。
+     */
     private _stopFrameActions(): void {
         const anim = this._frameAnim;
         if (anim == null) return;
         this._curFrameAction = '';
         this._snapIdleFrame();
-        const key = FRAME_COLOR_KEY[this.DogColor];
-        if (key != null) {
-            for (let i = 0; i < FRAME_ACTIONS.length; i++) {
-                const st = anim.getState(key + '_' + FRAME_ACTIONS[i]);
-                if (st != null) st.stop();
-            }
-        }
-        // ⚠️ 还必须把**别的颜色**也停掉：槽位是复用的，洗牌 / 换关时这只狗的
-        // DogColor 已经改成新色，但上一色的 clip 还挂在同一个 Animation 上、
-        // 状态可能还在跑 —— 不停的话它会继续每帧写 spriteFrame，把新色盖回去。
+        // ① 整体停：清空 CrossFade 的托管表，杜绝 onEnable 复活旧 state。
+        anim.stop();
+        // ② 兜底：CrossFade 没托管到的 state（理论上没有）也逐个停掉。
         const clips = anim.clips;
         for (let i = 0; i < clips.length; i++) {
             const c = clips[i];
@@ -856,7 +889,61 @@ export class DogNode extends Component {
     private _forceColorNow(): void {
         if (this.dogIcon == null) return;
         const cached = this._syncDogface(this.DogColor);
-        if (cached != null) this.dogIcon.spriteFrame = cached;
+        if (cached != null) {
+            this.dogIcon.spriteFrame = cached;
+            return;
+        }
+        // ⚠️ 静默失败是这里最贵的地方：借池子里的拷贝出来悬浮时，如果这一句拿不到
+        // 贴图，屏幕上就还是上一只狗的颜色，而异步那条要等读盘回来才纠正。
+        // 留一条日志，好在真机上区分"缓存没命中"和"clip 没停干净"这两类问题。
+        console.warn('[DogNode] 同步换色失败（静态狗脸不在缓存里），画面会短暂保持上一色: color='
+                     + this.DogColor + ' icon=' + DogNode.DogfaceIcon(this.DogColor));
+    }
+
+    /**
+     * 借用诊断：从池子里借出拷贝时打一条快照。
+     *
+     * 目的只有一个 —— 把"屏幕上到底是哪张图"变成**可以贴进聊天窗口的证据**。
+     * 之前几轮都在靠静态分析猜（"应该是同步换色了"），而真机上仍然复现；
+     * 与其继续猜，不如让日志直接回答三件事：
+     *   ① `dogIcon.spriteFrame` 此刻是哪张图（`sf.name`）；
+     *   ② 这只节点上**还有哪些序列帧 state 活着**（`isPlaying` / `isPaused`）——
+     *      引擎的 `AnimationManager` 不判节点是否 active，失活节点上的 state 照样采样，
+     *      所以"还活着的 state 属于哪个颜色"是判断串色最直接的证据；
+     *   ③ 静态脸缓存有没有命中（`_syncDogface` 拿不拿得到）。
+     *
+     * 借用是低频操作（一次点击最多 6 只），所以这里**无条件**打一行，不做静默。
+     */
+    public DebugBorrowSnapshot(where: string): void
+    {
+        const sf: any = this.dogIcon != null ? this.dogIcon.spriteFrame : null;
+        const live: string[] = [];
+        const anim = this._frameAnim;
+        if (anim != null)
+        {
+            const clips = anim.clips;
+            for (let i = 0; i < clips.length; i++)
+            {
+                const c = clips[i];
+                if (c == null) continue;
+                const st: any = anim.getState(c.name);
+                if (st == null) continue;
+                const playing: boolean = st.isPlaying === true;
+                const paused: boolean = st.isPaused === true;
+                if (playing || paused)
+                    live.push(c.name + (playing ? '[playing]' : '') + (paused ? '[paused]' : ''));
+            }
+        }
+        console.log('[DogNode][借用诊断] ' + where
+            + ' node=' + this.node.name
+            + ' color=' + this.DogColor + '(' + DogNode.DogfaceIcon(this.DogColor) + ')'
+            + ' sprite=' + (sf == null ? '<null>' : String(sf.name != null ? sf.name : sf))
+            + ' syncFace=' + (this._syncDogface(this.DogColor) != null ? 'hit' : 'MISS')
+            + ' active=' + this.node.activeInHierarchy
+            + ' dogChildActive=' + (this.dogIcon != null && this.dogIcon.node != null
+                                    ? this.dogIcon.node.activeInHierarchy : false)
+            + ' curAction=' + (this._curFrameAction === '' ? '-' : this._curFrameAction)
+            + ' liveStates=' + (live.length > 0 ? live.join(',') : 'none'));
     }
 
     /**
@@ -948,9 +1035,22 @@ export class DogNode extends Component {
             newpos = GameDataManager.instance.WorldToLocal(this.node.parent, out);
         }
         this.DogState = DogState.Idle;
+        // ⚠️ 这 0.1s 里**必须**把这条拷贝上的待机随机链掐掉。
+        // 上面把 `DogState` 置回了 Idle，而 `PlayHover()` 早就把 `_oneShot` 清成了 ''，
+        // `_canIdle()` 于是返回 true ⇒ 看门狗 `update()` 会在回落途中给它起一轮新的
+        // 随机动作，`_playFrame` 的 clip 读盘也就跟着发出去了。节点马上就回池子，
+        // 这条链除了"给池子添一条在途的 clip 加载"之外没有任何意义，
+        // 而在途加载回来时节点可能已经被别人借走、换了颜色。
+        this._idleToken++;
+        this._stopFrameActions();
+        // ⚠️ 起跑时抓一份回收代次：这 0.1s 里节点可能已经被别的路径还回池子
+        // （关卡复位 / 另一条重入路径），那样这个 onComplete 就**不该**再跑 ——
+        // 它末尾的 `callback()` 会把已经借给别人的节点再还一次。
+        const recycleGen: number = this._recycleGen;
         tween(this.node)
         .to(0.1, { position: newpos }, {
             onComplete: (target?: object) => {
+                if (recycleGen !== this._recycleGen) return;
                 if (originDog != null && originDog.node != null)
                 {
                     originDog.node.active = true;
@@ -959,9 +1059,15 @@ export class DogNode extends Component {
                     // 不接这一步，狗回到椅子上就只剩 idle 循环、再也不眨眼 / 叫 / 摇爪。
                     originDog.PlayBreathe();
                 }
-                this.node.active = false;
                 this.AnimDog = null;
+                // ⚠️ **顺序不能反**：先 `callback()`（→ `PutAnimEndDog` → `StopAnim()`），
+                // 再把自己隐藏。`StopAnim()` 里要停序列帧 state，而 `AnimationManager`
+                // 根本不判节点是否 active（animation-manager.ts:92-99）—— 在失活节点上
+                // 停/播 state 会留下一堆"失活却仍在全局管理器里采样"的状态，
+                // 下次从池子里借出来时它们会把上一只狗的颜色写回 spriteFrame。
+                // `PutAnimEndDog` 自己会在 `StopAnim()` 之后把节点隐藏，所以下面那句是幂等的。
                 callback();
+                this.node.active = false;
             }
         }).start();
     }
@@ -981,17 +1087,27 @@ export class DogNode extends Component {
         let dis = Vec3.distance(out, newpos);
         let time = dis / 4000;
         console.log("time : " + time);
+        const recycleGen: number = this._recycleGen;
         tween(this.node)
         .call(() => this.PlayTrail(dirX, dirY))
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: async (target?: object) => {
                 console.log('完成FlyToNear', target);
+                // 飞行途中被回收 ⇒ 整个收尾都不做（`callback()` 里那句
+                // `PutAnimEndDog(this)` 会把已经在用的节点再还一次）。
+                if (recycleGen !== this._recycleGen) return;
                 this.AnimDog = null;
                 await targetDog.CreateDog(this.DogColor , -1);
+                // ⚠️ `CreateDog` 内部没有 await，这个 await 只跨一个微任务，
+                // 期间被回收的概率极低；真撞上也要**照常收尾** ——
+                // `callback()` 里还要解 `isCanClick` 的锁，`PutAnimEndDog`
+                // 现在是幂等的，重复归还会被挡住。
                 targetDog.node.active = true;
-                this.node.active = false;
+                // ⚠️ 同 `PlayEndHover`：先 `callback()`（→ `PutAnimEndDog` → `StopAnim()`）
+                // 再隐藏自己，别在失活节点上停 / 播序列帧 state。
                 callback();
+                this.node.active = false;
             }
         }).start();
     }
@@ -1010,17 +1126,21 @@ export class DogNode extends Component {
         // 但那样要依赖"call 一定在第一帧 to 之前执行"这个实现细节，不如现在就取。
         const dirX = newpos.x - this.node.position.x;
         const dirY = newpos.y - this.node.position.y;
+        const recycleGen: number = this._recycleGen;
         tween(this.node)
         .call(() => this.PlayTrail(dirX, dirY))
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
                 console.log('完成FlyToNear', target);
-                this.node.active = false;
+                if (recycleGen !== this._recycleGen) return;
                 this.AnimDog = null;
                 roomNode.CreateWithColor(this.DogColor);
                 roomNode.dogIcon.node.active = true;
+                // ⚠️ 同 `PlayEndHover`：先 `callback()`（→ `PutAnimEndDog` → `StopAnim()`）
+                // 再隐藏自己，别在失活节点上停 / 播序列帧 state。
                 callback();
+                this.node.active = false;
             }
         }).start();
     }
@@ -1197,11 +1317,62 @@ export class DogNode extends Component {
         }
     }
 
-    /** 同步取本色静态狗脸（只命中缓存，不读盘）；没有就返回 null */
+    /**
+     * DogNode **自己**的静态狗脸缓存。
+     *
+     * 为什么不能只靠 `ImageLoaderManager.loadSpriteSync()`：那是它 LRU 缓存的一次查询，
+     * 命中与否取决于 refCount / `cleanup()` / `clear()` 这些**外部**状态。池子里的拷贝
+     * 借出来那一刻必须**同步**换色（`_forceColorNow`），一旦这里返回 null，
+     * `_forceColorNow()` 就会**静默什么都不做**，屏幕上留着的还是上一只狗的颜色 ——
+     * 只能干等异步那条回来。所以这里自己再存一份，只要这局里见过这个颜色就必定命中。
+     */
+    private static _dogfaceCache: Map<number, SpriteFrame> = new Map<number, SpriteFrame>();
+
+    /** 换关 / 回主界面时清掉（配合 `ReleaseFrameClips`） */
+    public static ReleaseDogfaces(): void {
+        DogNode._dogfaceCache.clear();
+    }
+
+    /**
+     * 预热静态狗脸缓存。
+     *
+     * 为什么需要：`_forceColorNow()` 要求**同步**拿到本色狗脸，而
+     * `ImageLoaderManager.loadSpriteSync()` 在资源还没读进内存时返回 null。
+     * 实测（`temp/logs/project.log`）一局的第一关里 `CreateDog` 会打出**几百条**
+     * 「同步换色失败」—— 那几百条全是"静态狗脸不在缓存里"，也就是说那一关的狗
+     * 全靠异步那一条纠正。在异步回来之前从池子里借拷贝出来悬浮，`_forceColorNow()`
+     * 就会落空，屏幕上留的是上一只狗的颜色。
+     *
+     * 这个方法把 8 张静态狗脸一次性读进 `_dogfaceCache`，之后本局内
+     * `_forceColorNow()` 命中率就是 100%。**fire-and-forget**，不 await ——
+     * 调它的地方（`GameMainObj.start()`）是同步的 Cocos 生命周期函数。
+     */
+    public static PrewarmDogfaces(): void {
+        const colors: number[] = [
+            DogColor.Orange, DogColor.Pink, DogColor.Blue, DogColor.Green,
+            DogColor.Purple, DogColor.Yellow, DogColor.Mint, DogColor.Grey,
+        ];
+        for (let i = 0; i < colors.length; i++) {
+            const c: number = colors[i];
+            if (DogNode._dogfaceCache.get(c) != null) continue;
+            const path = "ui/uigamemain/atlas/" + DogNode.DogfaceIcon(c);
+            ImageLoaderManager.instance.loadSpriteAsync(path)
+                .then((sf: SpriteFrame) => {
+                    if (sf != null) DogNode._dogfaceCache.set(c, sf);
+                })
+                .catch(() => { /* 预热失败不影响游戏，只是回到异步刷图那条路 */ });
+        }
+    }
+
+    /** 同步取本色静态狗脸（缓存优先，其次 ImageLoaderManager 的同步缓存）；没有就返回 null */
     private _syncDogface(color: DogColor): SpriteFrame
     {
+        const own = DogNode._dogfaceCache.get(color);
+        if (own != null) return own;
         if (ImageLoaderManager.instance == null) return null;
-        return ImageLoaderManager.instance.loadSpriteSync("ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color));
+        const sf = ImageLoaderManager.instance.loadSpriteSync("ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color));
+        if (sf != null) DogNode._dogfaceCache.set(color, sf);
+        return sf;
     }
 
     /**
@@ -1233,6 +1404,8 @@ export class DogNode extends Component {
     private _applyDogface(sf: SpriteFrame): void
     {
         if (sf == null || this.dogIcon == null) return;
+        // 异步拿到的贴图也要存进自己的缓存 —— 下一次从池子里借出来才能同步换色。
+        DogNode._dogfaceCache.set(this.DogColor, sf);
         if (this._frameClipIsDriving()) return;
         this.dogIcon.spriteFrame = sf;
     }
