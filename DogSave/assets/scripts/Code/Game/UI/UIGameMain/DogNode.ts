@@ -749,19 +749,29 @@ export class DogNode extends Component {
      * 把狗定格在 idle 第 0 帧（中性表情）。
      * 停序列帧之前必须调 —— 否则停在 blink 的闭眼帧 / bark 的张嘴帧上，
      * 接下来飞行或进冰晶的整段时间都是那副怪表情。
+     *
+     * ⚠️ **不能指望 clip 自己把第 0 帧画出来**：引擎里
+     *   · `AnimationState.play()`（animation-state.ts:515 onPlay）只 `setTime` + 注册；
+     *   · `setTime()`（:472）只改时间，**不采样**；
+     *   · `stop()`（:523 onStop）只注销，**不采样**；
+     *   · 真正写 `spriteFrame` 的只有 `update()`（:482 → `_process` → `sample`）。
+     * 所以「play + setTime(0) + stop」在引擎里**一个像素都不会写** ——
+     * 池子里的拷贝借出来时，屏幕上留着的还是**上一只狗**的最后一帧。
+     * 这就是"悬浮起来的狗没按颜色刷新"的根因。
+     *
+     * 所以这里先**无条件同步**贴一张本色的静态狗脸兜住（缓存没有就交给
+     * `RfreshDogSprite()` 的异步那一条），clip 只负责"下次从第 0 帧起播"。
      */
     private _snapIdleFrame(): void {
+        // 先把本色静态脸贴上 —— 这一句才是真正"换色"的那一下。
+        this._forceColorNow();
+
         const key = FRAME_COLOR_KEY[this.DogColor];
         if (key == null || this._frameAnim == null) return;
         const name = key + '_idle';
         const st = this._frameAnim.getState(name);
-        if (st == null) {
-            // 这一色的 idle 还没加载过（槽位刚换色，节点上只挂着上一色的 clip）。
-            // ⚠️ 不能就这么 return —— 上一色的最后一帧会留在屏幕上，看起来就是
-            //    "这只狗换了个颜色"。有缓存就同步补一张本色的静态狗脸兜住。
-            this._applyDogface(this._syncDogface(this.DogColor));
-            return;
-        }
+        if (st == null) return;
+        // 这一色的 idle 已经挂在节点上了：摆到第 0 帧并停掉，下次起播从中性表情开始。
         this._frameAnim.play(name);
         st.setTime(0);
         st.stop();
@@ -824,9 +834,29 @@ export class DogNode extends Component {
         this._idleToken++;                       // 起浮期间不抽待机动作
         this.DogState = DogState.InSelect;
         this._oneShot = SHOT_HOVER_UP;
+        // ⚠️ 抬起来的这只**多半是从池子里借出来的拷贝**，屏幕上还留着上一只狗的最后一帧。
+        //    这里必须先把上一只狗的序列帧全部收掉，再**同步**贴一张本色的静态狗脸 ——
+        //    绝不能"等本色 clip 读盘回来再说"（首次读盘要几秒，那几秒就是错的颜色）。
+        //    `CreateDog` 里那一次不保险：狗脸没进同步缓存时它走异步，而异步回来时
+        //    DogState 已经被这一句改成 InSelect 了。
+        this._stopFrameActions();
+        this._forceColorNow();
         // 把表情收到中性 idle：如果正停在 blink 的闭眼帧，整段悬浮都会闭着眼
         void this.PlayFrameAction('idle', true);
         this._playOnly(CLIP_HOVER_UP);
+    }
+
+    /**
+     * 不管有没有 clip 在播，**同步**把本色的静态狗脸贴上（缓存没有就什么都不做，
+     * 交给 `RfreshDogSprite()` 的异步那一条）。
+     *
+     * 只在"这一帧就必须换色、一帧都不能等"的地方用（借池子里的拷贝出来悬浮）。
+     * 正常待机路径不要用 —— clip 正在播时硬贴一张定格图会闪一下。
+     */
+    private _forceColorNow(): void {
+        if (this.dogIcon == null) return;
+        const cached = this._syncDogface(this.DogColor);
+        if (cached != null) this.dogIcon.spriteFrame = cached;
     }
 
     /**
@@ -1174,13 +1204,24 @@ export class DogNode extends Component {
         return ImageLoaderManager.instance.loadSpriteSync("ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color));
     }
 
-    /** 当前是不是有**本色**的序列帧正在驱动 `dog` 的 spriteFrame */
+    /**
+     * 当前是不是有**本色**的序列帧**真的在播** `dog` 的 spriteFrame。
+     *
+     * ⚠️ 必须看 `isPlaying`，不能只看"state 存不存在"：停掉的 state 照样能 `getState()` 到。
+     * 只判存在的话，一次**合法**的静态刷图会被静默丢掉 —— 池子里的拷贝借出来那一刻
+     * 就会留着上一只狗的最后一帧（用户报的"悬浮起来的狗没按颜色刷新"）。
+     *
+     * `isPlaying` 不在公开声明里（见 `_curFrameAction` 的注释），但运行时是
+     * `Playable` 的 getter，所以这里强转一下再读。
+     */
     private _frameClipIsDriving(): boolean
     {
         if (this._curFrameAction === '' || this._frameAnim == null) return false;
         const key = FRAME_COLOR_KEY[this.DogColor];
         if (key == null) return false;
-        return this._frameAnim.getState(key + '_' + this._curFrameAction) != null;
+        const st = this._frameAnim.getState(key + '_' + this._curFrameAction);
+        if (st == null) return false;
+        return (st as any).isPlaying === true;
     }
 
     /**
@@ -1200,7 +1241,6 @@ export class DogNode extends Component {
     {
         const token = ++this._spriteToken;
         const color = this.DogColor;
-        const state = this.DogState;
         const path = "ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color);
 
         // ① 先同步刷一次。本色的狗脸在开局那轮 CreateDog 里就进缓存了，
@@ -1213,11 +1253,17 @@ export class DogNode extends Component {
             return;
         }
 
-        // ② 没缓存才走异步。回来时必须确认"还是同一代、还是同一个颜色/状态"，
+        // ② 没缓存才走异步。回来时必须确认"还是同一代、还是同一个颜色"，
         //    否则就是上面 `_spriteToken` 注释里那个"粉狗变黄狗"。
+        //
+        // ⚠️ **不能**再拿 `DogState` 做判据：贴图完全由 `color` 决定（`path` 里没有状态），
+        //    拿状态去比只会误杀。悬浮这条路上 `CreateDog` 先把状态置成 Idle、
+        //    紧接着 `PlayHoverUp` 又改成 InSelect —— 异步回来时状态必然对不上，
+        //    于是**每一次**从池子里借出来的悬浮拷贝都拿不到本色的静态脸，
+        //    只能干等序列帧 clip 读盘（首次要几秒），期间屏幕上就是上一只狗的颜色。
         const sprite = await ImageLoaderManager.instance.loadSpriteAsync(path);
         if (token !== this._spriteToken) return;
-        if (this.DogColor !== color || this.DogState !== state) return;
+        if (this.DogColor !== color) return;
         this._applyDogface(sprite);
     }
 

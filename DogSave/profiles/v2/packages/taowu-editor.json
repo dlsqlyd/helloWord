@@ -1,0 +1,34 @@
+{
+  "__version__": "1.0.0",
+  "builder": {
+    "options": {
+      "google-play": {
+        "enableObfuscate": true,
+        "generateManifest": true,
+        "version": "1796821299129",
+        "channel": "default"
+      },
+      "android": {
+        "enableObfuscate": true,
+        "generateManifest": true,
+        "version": "1796821681596",
+        "channel": "default"
+      }
+    },
+    "taskOptionsMap": {
+      "1796821588215": {
+        "enableObfuscate": true,
+        "generateManifest": true,
+        "version": "1796821299129",
+        "channel": "default"
+      },
+      "1796821812561": {
+        "enableObfuscate": true,
+        "generateManifest": true,
+        "version": "1796821681596",
+        "channel": "default"
+      }
+    },
+    "__version__": "1.3.9"
+  }
+}
