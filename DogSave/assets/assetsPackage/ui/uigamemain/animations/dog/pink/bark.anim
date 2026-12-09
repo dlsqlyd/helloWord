@@ -1,0 +1,152 @@
+[
+  {
+    "__type__": "cc.AnimationClip",
+    "_name": "pink_bark",
+    "_objFlags": 0,
+    "__editorExtras__": {
+      "embeddedPlayerGroups": []
+    },
+    "_native": "",
+    "sample": 12,
+    "speed": 1,
+    "wrapMode": 1,
+    "_duration": 1.333333,
+    "_hash": 0,
+    "_tracks": [
+      {
+        "__id__": 5
+      }
+    ],
+    "_exoticAnimation": null,
+    "_events": [],
+    "_embeddedPlayers": [],
+    "_additiveSettings": {
+      "__id__": 6
+    },
+    "_auxiliaryCurveEntries": []
+  },
+  {
+    "__type__": "cc.animation.TrackPath",
+    "_paths": [
+      {
+        "__type__": "cc.animation.ComponentPath",
+        "component": "cc.Sprite"
+      },
+      "spriteFrame"
+    ]
+  },
+  {
+    "__type__": "cc.animation.TrackBinding",
+    "path": {
+      "__id__": 1
+    },
+    "proxy": null
+  },
+  {
+    "__type__": "cc.ObjectCurve",
+    "_times": [
+      0.0,
+      0.083333,
+      0.166667,
+      0.25,
+      0.333333,
+      0.416667,
+      0.5,
+      0.583333,
+      0.666667,
+      0.75,
+      0.833333,
+      0.916667,
+      1.0,
+      1.083333,
+      1.166667,
+      1.25
+    ],
+    "_values": [
+      {
+        "__uuid__": "98ea058f-42e6-50ce-bf7d-c7420ccd618c@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "357f5ce0-9086-503d-b3bf-c827791f7d20@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "2f240759-650f-5293-9380-ce1b318c0178@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "667e7dac-a4b8-508a-acf8-6ca5a2c7c759@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "de2f1773-6aaa-5dd1-ae13-0eac31ddf4ce@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "2f2ee2de-1285-5036-9246-c19343d4e0c0@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "777cc289-9e60-56f9-b6ef-55c8a4e08ac2@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "7adc776a-45ea-5d2a-a994-4ba73292bbc9@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "eaa42610-fac3-56f0-bd99-d584c093072a@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "5c24fb77-02ac-5367-a9de-dbb598ff60c6@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "92468838-4c23-5890-a1b1-22153da1f896@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "d1d0d50b-acbb-5068-8e04-f82e7942f515@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "dd786be9-72a8-559e-801b-3514b35108d7@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "c7dec86b-f5ac-56f3-b269-6b7cd9b761b0@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "3298d086-747f-5da7-bd02-10ef142b86df@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "36ee9286-0dcd-56d1-98f8-732fa595fe7e@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      }
+    ]
+  },
+  {
+    "__type__": "cc.animation.Channel",
+    "_curve": {
+      "__id__": 3
+    }
+  },
+  {
+    "__type__": "cc.animation.ObjectTrack",
+    "_binding": {
+      "__id__": 2
+    },
+    "_channel": {
+      "__id__": 4
+    }
+  },
+  {
+    "__type__": "cc.AnimationClipAdditiveSettings",
+    "enabled": false,
+    "refClip": null
+  }
+]

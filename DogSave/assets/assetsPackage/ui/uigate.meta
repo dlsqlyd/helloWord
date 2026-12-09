@@ -15,6 +15,17 @@
         "type": "url",
         "patchOption": {
           "patchType": "glob",
+          "value": "db://assets/assetsPackage/ui/uigate/atlas/**/*"
+        },
+        "assets": [
+          ""
+        ]
+      },
+      {
+        "range": "include",
+        "type": "url",
+        "patchOption": {
+          "patchType": "glob",
           "value": "db://assets/assetsPackage/ui/uigate/**/*"
         },
         "assets": [

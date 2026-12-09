@@ -44,6 +44,9 @@ export class RoomNode extends Component {
     
     public AnimDog:DogNode; //拷贝出来的动画狗狗
 
+    /** 异步刷图的代次 —— 晚到的旧颜色不能盖掉新颜色（见 RfreshDogSprite） */
+    private _spriteToken: number = 0;
+
     start() {
         this.sleepDogColor = DogColor.None;
         this.touchNode.on(Node.EventType.TOUCH_END, (event) => {
@@ -107,11 +110,15 @@ export class RoomNode extends Component {
 
     public async RfreshDogSprite()
     {
+        // 异步刷图 + 反复换色 ⇒ 必须校验代次：晚到的旧颜色不能盖掉新颜色
+        //（同 DogNode._spriteToken 的注释）。狗窝只有 3 个，但换色同样频繁。
+        const token = ++this._spriteToken;
+        const color = this.sleepDogColor;
         let imgPath:string = "ui/uigamemain/atlas/";   
         let icon:string = "battle_alpha"; 
         if (this.roomState == RoomState.Free)
         {
-            switch(this.sleepDogColor)
+            switch(color)
             {
                 case DogColor.Orange:
                     icon = "dogface_orange";
@@ -143,6 +150,8 @@ export class RoomNode extends Component {
             } 
         }
         var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);      
+        if (token !== this._spriteToken) return;
+        if (this.sleepDogColor !== color) return;
         this.dogIcon.spriteFrame = sprite;
     }
 

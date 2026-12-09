@@ -42,6 +42,17 @@ export class DoorNode extends Component {
 
     public doorIndex:number;
 
+    /**
+     * 异步刷图的代次（狗脸 / 车门各一个）。
+     *
+     * 门是**换色最频繁**的地方：狗飞进来的那一刻 `waitDogColor` 还是旧色，
+     * 1 秒后又 `CreateWithColor(新色)`。两次 `RfreshDogSprite()` 都是异步的，
+     * 旧色那次要是晚回来，门上就会停着上一只狗的颜色 —— 看起来就像
+     * "粉狗飞进去了，门上却是个黄狗"。
+     */
+    private _dogSpriteToken: number = 0;
+    private _doorSpriteToken: number = 0;
+
     start() {
         // 「看广告解锁门」的点击入口。
         //
@@ -104,38 +115,41 @@ export class DoorNode extends Component {
 
     public async RfreshDogSprite()
     {
+        const token = ++this._dogSpriteToken;
+        const color = this.waitDogColor;
+        const state = this.doorState;
         this.RfreshDoorSprite();
         let imgPath:string = "ui/uigamemain/atlas/";   
         let icon:string = "battle_alpha"; 
         this.openCarIcon.node.active = true;
         this.closeCarIcon.node.active = false;
-        if (this.doorState == DoorState.Idle || this.doorState == DoorState.Open)
+        if (state == DoorState.Idle || state == DoorState.Open)
         {
-            switch(this.waitDogColor)
+            switch(color)
             {
                 case DogColor.Orange:
-                    icon = this.doorState == DoorState.Open ? "dogface_orange" : "dogface_orange";
+                    icon = "dogface_orange";
                     break;
                 case DogColor.Pink:
-                    icon = this.doorState == DoorState.Open ? "dogface_pink" : "dogface_pink";
+                    icon = "dogface_pink";
                     break;
                 case DogColor.Blue:
-                    icon = this.doorState == DoorState.Open ? "dogface_blue" : "dogface_blue";
+                    icon = "dogface_blue";
                     break;
                 case DogColor.Green:
-                    icon = this.doorState == DoorState.Open ? "dogface_green" : "dogface_green";
+                    icon = "dogface_green";
                     break;
                 case DogColor.Purple:
-                    icon = this.doorState == DoorState.Open ? "dogface_purple" : "dogface_purple";
+                    icon = "dogface_purple";
                     break;
                 case DogColor.Yellow:
-                    icon = this.doorState == DoorState.Open ? "dogface_yellow" : "dogface_yellow";
+                    icon = "dogface_yellow";
                     break;
                 case DogColor.Mint:
-                    icon = this.doorState == DoorState.Open ? "dogface_mint" : "dogface_mint";
+                    icon = "dogface_mint";
                     break;
                 case DogColor.Grey:
-                    icon = this.doorState == DoorState.Open ? "dogface_grey" : "dogface_grey";
+                    icon = "dogface_grey";
                     break;
                 case DogColor.None:
                     icon = "battle_alpha";  
@@ -143,16 +157,21 @@ export class DoorNode extends Component {
             } 
         }
         var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);      
+        if (token !== this._dogSpriteToken) return;
+        if (this.waitDogColor !== color || this.doorState !== state) return;
         this.dogIcon.spriteFrame = sprite;
     }
 
     public async RfreshDoorSprite()
     {
+        const token = ++this._doorSpriteToken;
+        const color = this.waitDogColor;
+        const state = this.doorState;
         let imgPath:string = "ui/uigamemain/atlas/";   
         let icon:string = "doghouse-pure-grey-empty"; 
-        if (this.doorState == DoorState.Idle || this.doorState == DoorState.Open)
+        if (state == DoorState.Idle || state == DoorState.Open)
         {
-            switch(this.waitDogColor)
+            switch(color)
             {
                 case DogColor.Orange:
                     icon = "doghouse-orange-empty";
@@ -184,6 +203,8 @@ export class DoorNode extends Component {
             } 
         }
         var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);      
+        if (token !== this._doorSpriteToken) return;
+        if (this.waitDogColor !== color || this.doorState !== state) return;
         this.openCarIcon.spriteFrame = sprite;
     }
 

@@ -704,6 +704,9 @@
       },
       {
         "__id__": 35
+      },
+      {
+        "__id__": 45
       }
     ],
     "_prefab": {
@@ -1210,5 +1213,26 @@
     "fileId": "57+hJa4sxDCpzE6HeEDsg5",
     "instance": null,
     "targetOverrides": null
+  },
+  {
+    "__type__": "cc.Animation",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 20
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 46
+    },
+    "playOnLoad": false,
+    "_clips": [],
+    "_defaultClip": null,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "8f8af5bdfab4ea5437fb36"
   }
 ]

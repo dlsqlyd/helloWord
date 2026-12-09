@@ -1234,6 +1234,19 @@ export class GameMainObj extends Component {
             }
         }
 
+        // 一批狗是**先后落地**的（每只按自己的距离飞）。原先每落一只就 `isCanClick = true`，
+        // 于是第 1 只落地后玩家就能继续点 —— 而目标椅剩下的槽位在**视图**里还是空的
+        // （`DogColor` 要等各自落地那一下才写成新色），数据却已经填好了。
+        // 这时再走一步：`FlyToSameColorChair` 的 `toColor` 读视图、`ChangeChairDogColor`
+        // 读数据，两边算出来的颜色可能不同 ⇒ 飞过去的那批狗和模型对不上（串色）。
+        // 统一改成"整批落地才放开输入"。
+        let flying: number = 0;
+        let landed: number = 0;
+        const onLanded = () => {
+            landed++;
+            if (landed >= flying) GameDataManager.instance.isCanClick = true;
+        };
+
         for (let i = 0; i < sendNode.length; i++)
         {
             let animDog:DogNode = sendNode[i].AnimDog;
@@ -1245,14 +1258,18 @@ export class GameMainObj extends Component {
                 sendNode[i].AnimDog = null;
                 if (i < reciveNode.length)
                 {
+                    flying++;
                     animDog.FlyToNear(reciveNode[i], ()=>{
                         this.PutAnimEndDog(animDog);
                         sendNode[i].DogColor = DogColor.None;
                         sendNode[i].DogState = DogState.None;
-                        GameDataManager.instance.isCanClick = true;
                         // 落地的这只狗刚被 CreateDog 清过覆盖层（见 DogNode.CreateDog）——
                         // 它要是抱锤子的那只，锤子得马上补回来，否则会空手到下次重画
                         this.RefreshCrystalOverlays();
+                        // ⚠️ 先放开输入，再回调：`callback` 是 `CheckDogFlyToCar`，
+                        // 它可能马上发起下一批飞行并把 `isCanClick` 置回 false。
+                        // 反过来写的话，这一句会在飞行途中把输入又打开。
+                        onLanded();
                         if (i == 0)
                         {
                             callback();
@@ -1266,6 +1283,8 @@ export class GameMainObj extends Component {
                 }
             }
         }
+        // 一只都没飞（数据说能搬、视图里却没有 AnimDog）⇒ 别把输入锁死
+        if (flying === 0) GameDataManager.instance.isCanClick = true;
     }
 
     IsHaveFlyAllDog() : boolean

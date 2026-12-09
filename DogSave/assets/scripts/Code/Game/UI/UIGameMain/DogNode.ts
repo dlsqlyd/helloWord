@@ -1,5 +1,6 @@
-import { _decorator, Animation, AnimationState, Button, Component, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, Vec2, Vec3, tween } from 'cc';
+import { _decorator, Animation, AnimationClip, AnimationState, Button, Component, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, Vec2, Vec3, director, tween } from 'cc';
 import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager';
+import { ResourceManager } from '../../../Module/Resource/ResourceManager';
 import { GameDataManager } from '../../GameDataManager';
 import { DoorNode } from './DoorNode';
 import { RoomNode } from './RoomNode';
@@ -27,6 +28,64 @@ const CLIP_HOVER = 'hover';
 const ALL_CLIPS = [CLIP_BREATHE, CLIP_BORN, CLIP_HOVER_UP, CLIP_HOVER];
 
 const BREATHE_DURATION = 2.4;
+
+// ---------------------------------------------------------------------------
+// 待机随机动作（替代原来的 breathe clip）
+//
+// 原来的呼吸是「整只狗一起 scale 1.0 → 1.06」，60 只狗同屏就是整块面板在同步脉动，
+// 很假。现在换成序列帧里的随机小动作：大多数时候在 idle 循环，偶尔眨个眼 / 笑一下 /
+// 叫一声 / 挥个爪，每只狗各走各的。
+//
+// **hop 不参与**：它是"整只跳起来"，待机里随机冒出来会显得莫名其妙，
+// 而且和悬浮 / 落下的位移观感撞车。
+// ---------------------------------------------------------------------------
+const IDLE_ACTIONS: string[] = ['idle', 'blink', 'smile', 'bark', 'wave'];
+
+/** 和 `IDLE_ACTIONS` 一一对应。idle 60%，其余四个各 10%，和必须 = IDLE_WEIGHT_TOTAL */
+const IDLE_ACTION_WEIGHTS: number[] = [60, 10, 10, 10, 10];
+const IDLE_WEIGHT_TOTAL = 100;
+
+/** 两次抽动作之间的间隔（秒）。这段时间 idle 一直在循环播。 */
+const IDLE_GAP_MIN = 2.5;
+const IDLE_GAP_MAX = 5.5;
+
+/**
+ * 看门狗的宽限时间（秒）。
+ *
+ * 「下一次抽签最晚什么时候必须发生」用 `_idleNextAt` 记（见 `_keepIdleAlive`）。
+ * 看门狗（`update()`）发现已经过了这个点还没人接着干，就把整条随机链重新起一遍。
+ * 宽限给 1s：正常的 gap（2.5~5.5s）一定在这之前排上，不会误判。
+ */
+const IDLE_WATCHDOG_GRACE = 1.0;
+
+/** 异步播放（clip 要现加载）期间，最多允许多久没人接手就重启 */
+const IDLE_ASYNC_ALIVE = 8.0;
+
+/**
+ * 在途异步请求的**硬超时**（秒）。
+ *
+ * `_idlePending > 0` 期间看门狗本来是不许重起的（否则会白顶掉 token）。
+ * 但如果那次 `loadAsync` 永远不返回（bundle 读盘挂死 / Promise 悬空），
+ * 计数就永远降不回 0 ⇒ 看门狗被**永久**封死，这只狗从此一动不动。
+ * 所以给一个上限：超过它就当"卡住了"，允许强行重起。
+ */
+const IDLE_PENDING_TIMEOUT = 15.0;
+
+/**
+ * 单个序列帧 clip 的加载超时（秒）。必须**小于** `IDLE_PENDING_TIMEOUT`。
+ *
+ * 光靠看门狗的硬超时救不了"读盘挂死"：重起的链会再次 `await` `_frameLoading` 里
+ * **同一个悬空 Promise**（并发去重表把它缓存住了），一帧都推不动。
+ * 所以在加载层就判失败：超时 ⇒ 当成没加载到 ⇒ 退回 breathe clip 并照常排下一次抽签，
+ * 同时把 key 从去重表里摘掉，下一轮才会真的重新发请求。
+ */
+const FRAME_LOAD_TIMEOUT = 12.0;
+
+/**
+ * 序列帧 clip 的目录（相对 bundle `ui_uigamemain`，见 `ResourceManager.getBundleAndAssetName`：
+ * 前两段拼成 bundle 名，剩下的才是 bundle 内的路径）。
+ */
+const FRAME_CLIP_DIR = 'ui/uigamemain/animations/dog';
 
 // 狗狗音效的资源路径（相对 audio_sound 资源包，见 Module/Resource/SoundManager）。
 //
@@ -75,6 +134,24 @@ export enum DogColor {
     Grey = 8,// 8	灰色	
 }
 
+/**
+ * 序列帧 clip 的颜色前缀 —— 必须和 `doganim_src/build_dog_frame_anims.py` 的 COLORS
+ * 以及 `dogAtlas/<color>/` 的目录名完全一致（clip 名形如 `blue_idle`）。
+ */
+const FRAME_COLOR_KEY: { [c: number]: string } = {
+    [DogColor.Orange]: 'orange',
+    [DogColor.Pink]: 'pink',
+    [DogColor.Blue]: 'blue',
+    [DogColor.Green]: 'green',
+    [DogColor.Purple]: 'purple',
+    [DogColor.Yellow]: 'yellow',
+    [DogColor.Mint]: 'mint',
+    [DogColor.Grey]: 'grey',
+};
+
+/** 序列帧的 6 个动作，和 `dogAtlas/<color>/` 下的子目录同名 */
+export const FRAME_ACTIONS: string[] = ['idle', 'blink', 'smile', 'bark', 'wave', 'hop'];
+
 @ccclass('DogNode')
 export class DogNode extends Component {
       
@@ -107,6 +184,21 @@ export class DogNode extends Component {
 
     @property(Animation)
     private _anim: Animation = null;
+
+    /**
+     * 序列帧专用的 Animation —— 挂在 **`dog` 子节点**上（不是本节点）。
+     *
+     * 为什么单独一个组件、而不是复用根节点那个：
+     *   根节点那个跑的是 born / hover_up / hover（写 `dog` 的 scale / position），
+     *   序列帧写的是 `dog` 自己的 `spriteFrame`。分开放，两套 clip 的轨道路径互不干扰
+     *   （序列帧的轨道是自节点 `["spriteFrame"]`，根节点那套是子节点 `["dog", ...]`），
+     *   也不用在同一个 `_clips` 里混 52 个 clip。
+     *
+     * 这个组件在 `DogNode.prefab` 的 `dog` 节点上是**空**的（`_clips: []`）——
+     * 48 个 clip 一旦挂上去，加载预制体就会连带把 1008 张帧图全读进内存。
+     * 现在由 `LoadFrameClip()` 按「颜色 + 动作」单个加载，再 `addClip()` 挂上来。
+     */
+    private _frameAnim: Animation = null;
 
     /**
      * 拖尾光条 / 火星 / 星星（DogNode.prefab 上的 TrailStreak / TrailSpark / TrailStar）。
@@ -143,6 +235,52 @@ export class DogNode extends Component {
      */
     private _token: number = 0;
 
+    /**
+     * 待机随机动作的令牌。`StopAnim()` / 冻结 / 出生 都会 `++` 它，
+     * 让已经排上的 `scheduleOnce` 安静退出 —— 否则狗被回收、换关之后
+     * 还会突然眨一下眼 / 叫一声。
+     */
+    private _idleToken: number = 0;
+
+    /**
+     * 当前正在播的序列帧动作（'' = 没在播）。
+     * 自己记而不是读 `AnimationState.isPlaying` —— 那个 getter 不在公开声明里。
+     */
+    private _curFrameAction: string = '';
+
+    /**
+     * 异步刷脸的**代次**。每次换色 / 重新刷图都 +1。
+     *
+     * 为什么必须有：`RfreshDogSprite()` 是 `await loadSpriteAsync()` 之后再写
+     * `spriteFrame` 的，而槽位 / 池子里的节点是**反复复用**的。上一只狗是黄色、
+     * 这一只换成粉色时，黄色的那次异步加载如果晚一步回来，就会把粉色的贴图盖回去 ——
+     * 画面上就是「粉狗飞过去，落地变成黄狗」。这类"晚到的旧结果覆盖新状态"只能靠
+     * 代次判定挡住，不能靠"加载很快、应该不会撞"。
+     */
+    private _spriteToken: number = 0;
+
+    /**
+     * 在途的异步播放计数（`_playFrame` 还没 await 回来）。
+     *
+     * >0 时看门狗不许重启 —— 否则「加载 clip 期间」会被误判成"链路断了"，
+     * 白白把 token 顶掉、当前动作被作废。
+     */
+    private _idlePending: number = 0;
+
+    /** `_idlePending` 从 0 变 1 的时刻（`director.getTotalTime()` 秒），用于卡死判定 */
+    private _idlePendingSince: number = 0;
+
+    /**
+     * 「最晚到这一刻，必须有人在管这条随机链」的时间戳（`director.getTotalTime()` 秒）。
+     *
+     * 这条链有好几个**会断**的出口，靠"每个出口都记得接上"是守不住的：
+     *   · `PlayEndHover` / `FlyToNear` 之后原狗被重新显示，但没人重启循环；
+     *   · `CreateDog(color, -1)`（接收飞来的狗）时 `PlayBorn` 因 delay<0 直接 return；
+     *   · clip 加载失败 / 冻结 / 有一次性动作占轨道时，回调选择"安静退出"。
+     * 所以改成**自愈**：每排一次抽签就把这个点往后推，看门狗超时没人接手就重起。
+     */
+    private _idleNextAt: number = 0;
+
     onLoad() {
         this._anim = this.getComponent(Animation);
         if (this._anim) {
@@ -150,14 +288,68 @@ export class DogNode extends Component {
         } else {
             console.warn('[DogNode] 预制件上没有 cc.Animation 组件，动画不会播放');
         }
+
+        // 序列帧的 Animation 在 `dog` 子节点上。预制体里已经放了一个空的；
+        // 万一被谁删了（或老预制体），这里补一个，保证待机动作不会静默失效。
+        const dogNode = this.dogIcon != null ? this.dogIcon.node : null;
+        if (dogNode != null) {
+            this._frameAnim = dogNode.getComponent(Animation);
+            if (this._frameAnim == null) this._frameAnim = dogNode.addComponent(Animation);
+            if (this._frameAnim != null) {
+                this._frameAnim.playOnLoad = false;
+                this._frameAnim.on(Animation.EventType.FINISHED, this.OnFrameAnimFinished, this);
+            }
+        }
     }
 
     onDestroy() {
         if (this._anim) {
             this._anim.off(Animation.EventType.FINISHED, this.OnAnimFinished, this);
         }
+        if (this._frameAnim) {
+            this._frameAnim.off(Animation.EventType.FINISHED, this.OnFrameAnimFinished, this);
+        }
         this._token++;  // 作废所有在途回调
+        this._idleToken++;
         this._stopTween();
+    }
+
+    /**
+     * 待机随机链的**看门狗** —— 保证「随机动作一直播，播完这轮接下一轮，永不停」。
+     *
+     * 为什么需要它：这条链有好几个会断的出口（见 `_idleNextAt` 的注释 ——
+     * `PlayEndHover` / `FlyToNear` 之后原狗被放回来却没人重启循环、
+     * `CreateDog(color, -1)` 接收飞来的狗时 `PlayBorn` 直接 return、
+     * clip 加载失败 / 冻结 / 一次性动作占轨道时回调选择安静退出）。
+     * 逐个出口补 `PlayBreathe()` 是守不住的 —— 漏一条就有狗从此僵住。
+     *
+     * 所以这里兜底：狗处于 Idle、没冻住、没有一次性动作占轨道，
+     * 却已经过了「最晚接手时间」还没人在管 ⇒ 整条链重起。
+     *
+     * 两个前提让这个兜底不会误伤：
+     *   · 引擎只在节点 active 时调 `update` ⇒ 被隐藏的狗（悬浮期间的原狗、
+     *     池子里的 AnimDog 拷贝）天然不会触发；
+     *   · `_idlePending > 0`（有 clip 正在异步加载）时不重起，否则会白顶掉 token。
+     */
+    update(dt: number) {
+        const now = director.getTotalTime();
+        // 有 clip 正在异步加载时先等等；但**不能无限等** —— 加载卡死（Promise 悬空）
+        // 的话计数永远降不回 0，看门狗就被永久封死了。超过硬超时按"卡住"处理。
+        if (this._idlePending > 0 && now < this._idlePendingSince + IDLE_PENDING_TIMEOUT) return;
+        if (!this._canIdle()) return;
+        if (now < this._idleNextAt) return;
+        this._startIdleCycle();
+    }
+
+    /** 记一次"有异步在途"。从 0→1 时打时间戳，卡死判定靠它。 */
+    private _pushIdlePending(): void {
+        if (this._idlePending === 0) this._idlePendingSince = director.getTotalTime();
+        this._idlePending++;
+    }
+
+    /** 配对的出栈。`>0` 才减 —— 被硬超时强行重起后，旧的悬空 Promise 回来时不能减成负数。 */
+    private _popIdlePending(): void {
+        if (this._idlePending > 0) this._idlePending--;
     }
 
     /** 子节点 dog —— 所有 clip 的轨道目标就是它 */
@@ -237,30 +429,379 @@ export class DogNode extends Component {
         }
     }
 
+    /**
+     * 待机入口（名字沿用 "Breathe"，调用点很多，见 `RefreshDogState` / `PlayDrop` /
+     * `OnAnimFinished` / `PlayShuffleSwap` / `_setFrozen`）。
+     *
+     * 现在**不再播 breathe clip**，改成序列帧的随机小动作：
+     *   · 抽到 idle（60%）→ 循环播 idle，隔 2.5~5.5s 再抽；
+     *   · 抽到 blink / smile / bark / wave（各 10%）→ 播一遍，播完回 idle 再抽。
+     * hop 不参与随机（它是整只跳起来，待机里出现很怪）。
+     *
+     * 没有序列帧资源时（颜色未定、或资源还没导进来）自动退回老的 breathe clip。
+     */
     public PlayBreathe() {
         if (!this._anim) return;
-        // 冻住的狗不呼吸。解冻时由 `_setFrozen` 立刻把呼吸接回来 ——
+        // 冻住的狗不动。解冻时由 `_setFrozen` 立刻把待机接回来 ——
         // 所以这里直接返回是安全的，不会出现"解冻后整只狗僵着"。
         // 顺手 `_freezePose()` 一次：出生 / 下落这类一次性动作刚播完时也会走到这儿，
         // 那一下要把姿态收回原位，否则冰里的狗会停在动作的最后一帧。
         if (this._frozen) { this._freezePose(); return; }
         this._oneShot = '';
-        this._playOnly(CLIP_BREATHE);
-        const st = this._anim.getState(CLIP_BREATHE);
-        if (st) {
-            // play() 内部会 setTime(0)，所以相位必须在 play 之后设。
-            // 满盘 10 椅 x 6 只 = 60 个 DogNode，同相呼吸会变成整块面板在脉动。
-            st.setTime(Math.random() * BREATHE_DURATION);
+        this._startIdleCycle();
+    }
+
+    /** 起一轮待机随机动作；重复调用等价于重来（旧令牌立刻作废） */
+    private _startIdleCycle(): void {
+        const token = ++this._idleToken;
+        // 起链的这一下就先续命：clip 是现加载的，第一次读盘可能要好几秒，
+        // 这期间看门狗不能判成"断了"。
+        this._keepIdleAlive(IDLE_ASYNC_ALIVE);
+        this._runIdleCycle(token);
+    }
+
+    /**
+     * 把「最晚什么时候必须有人接手」往后推 `seconds` 秒。
+     * 所有会接手 / 会等的地方都要调一次，看门狗靠它判断链路是否还活着。
+     */
+    private _keepIdleAlive(seconds: number): void {
+        this._idleNextAt = director.getTotalTime() + seconds;
+    }
+
+    /** 当前是否允许跑待机随机链（看门狗和各个出口共用这一套判据） */
+    private _canIdle(): boolean {
+        if (!this._anim || !this._frameAnim) return false;
+        // ⚠️ 失活时不能算"可以播"：`Animation.onDisable` 只 `_crossFade.pause()`
+        //（animation-component.ts:180），此时 `play()` 仍会把 state 挂上但不调度
+        //（cross-fade.ts:114 `if (!this.isMotionless) this._scheduleThis()`），
+        // 恢复后才 `onResume`。所以失活期间一律当作"没播起来"，让调用方稍后重试。
+        if (!this.node.activeInHierarchy) return false;
+        if (this.DogState !== DogState.Idle) return false;
+        if (this._frozen) return false;
+        if (this._oneShot !== '') return false;   // 出生 / 悬浮 / 下落占着轨道
+        return true;
+    }
+
+    /**
+     * 先把 idle 落下来，再排下一次抽签。
+     *
+     * 这里必须 await —— 序列帧 clip 是**按颜色 + 动作现加载**的，第一次跑要走一次
+     * bundle 读盘（idle 一色 36 帧，几 MB）。加载失败（资源没打进包 / 颜色是 None）
+     * 就退回老的 breathe clip，**但随机链不能断** —— 照样排下一次，过几秒再试。
+     */
+    private async _runIdleCycle(token: number): Promise<void> {
+        this._pushIdlePending();
+        let ok = false;
+        try {
+            ok = await this._playFrame('idle', false, token);
+        } finally {
+            this._popIdlePending();
+        }
+        if (token !== this._idleToken) return;      // 等加载期间被接管了
+        if (!ok) {
+            this._playOnly(CLIP_BREATHE);
+            const st = this._anim != null ? this._anim.getState(CLIP_BREATHE) : null;
+            if (st) st.setTime(Math.random() * BREATHE_DURATION);
+            // ⚠️ 原来这里直接 return ⇒ 序列帧没加载出来时，整条随机链就**永久**断了，
+            // 狗从此一动不动。现在照常排下一次（隔 2.5~5.5s 再试一次加载）。
+            this._scheduleIdlePick(token);
+            return;
+        }
+        this._scheduleIdlePick(token);
+    }
+
+    /**
+     * 隔 2.5~5.5s 抽下一个动作。
+     * 令牌过期 / 冻住 / 正在播一次性动作 都直接放弃 —— 放弃也没关系，
+     * 看门狗（`update()`）会在超时后把整条链重新起一遍。
+     */
+    private _scheduleIdlePick(token: number): void {
+        const gap = IDLE_GAP_MIN + Math.random() * (IDLE_GAP_MAX - IDLE_GAP_MIN);
+        this._keepIdleAlive(gap + IDLE_WATCHDOG_GRACE);
+        this.scheduleOnce(() => {
+            if (token !== this._idleToken) return;   // 被 StopAnim / 冻结 / 出生接管了
+            if (!this._canIdle()) return;
+            this._pickIdleAction(token);
+        }, gap);
+    }
+
+    private async _pickIdleAction(token: number): Promise<void> {
+        const action = DogNode.RollIdleAction();
+        this._pushIdlePending();
+        try {
+            if (action === 'idle') {
+                // 已经在循环 idle 就别重播 —— play() 会把时间拉回第 0 帧，看起来顿一下
+                await this._playFrame('idle', false, token);
+                if (token !== this._idleToken) return;
+                this._scheduleIdlePick(token);       // 加载失败也继续排，下一轮再试
+                return;
+            }
+            // 一次性动作，播完由 OnFrameAnimFinished 接回 idle 并重排下一次
+            const ok = await this._playFrame(action, true, token);
+            if (token !== this._idleToken) return;
+            if (!ok) this._scheduleIdlePick(token);  // 没播起来（加载失败）就别断链
+        } finally {
+            this._popIdlePending();
+        }
+    }
+
+    /** 按权重抽一个待机动作。idle 60%，blink / smile / bark / wave 各 10%。 */
+    private static RollIdleAction(): string {
+        let r = Math.random() * IDLE_WEIGHT_TOTAL;
+        for (let i = 0; i < IDLE_ACTIONS.length; i++) {
+            r -= IDLE_ACTION_WEIGHTS[i];
+            if (r < 0) return IDLE_ACTIONS[i];
+        }
+        return IDLE_ACTIONS[0];
+    }
+
+    /** clip 名是不是"当前颜色的一次性待机动作"（blink / smile / bark / wave） */
+    private _isIdleFrameShot(clipName: string): boolean {
+        const key = FRAME_COLOR_KEY[this.DogColor];
+        if (key == null || !clipName) return false;
+        if (clipName.indexOf(key + '_') !== 0) return false;
+        const action = clipName.substring(key.length + 1);
+        return action !== 'idle' && FRAME_ACTIONS.indexOf(action) >= 0;
+    }
+
+    /**
+     * 播一段**序列帧**动画（`dogAtlas/<color>/<action>/` 那套，12fps）。
+     *
+     * clip 名是 `<color>_<action>`，由 `doganim_src/build_dog_frame_anims.py` 生成，
+     * **不挂在预制体上** —— 每个 clip 都引用一整套帧图（idle 36 张、wave 28 张…），
+     * 48 个全挂上去就是 1008 张、约 98MB 显存，而且 8 种颜色里一关最多用 4~5 种。
+     * 所以按「颜色 + 动作」现加载：加载 clip 时引擎会顺着依赖把这一套帧图一起拉进来，
+     * 一个 clip 只带自己那 10~36 张。
+     *
+     * @param action      六个动作之一：idle / blink / smile / bark / wave / hop
+     * @param restartIdle idle 已经在循环时是否重播。待机循环里继续 idle 要传 false，
+     *                    否则每次抽到 idle 都会把相位拉回第 0 帧，看起来顿一下。
+     * @returns 加载失败 / 颜色未定 / 期间被接管 ⇒ false
+     */
+    public PlayFrameAction(action: string, restartIdle: boolean = true): Promise<boolean> {
+        return this._playFrame(action, restartIdle, this._idleToken);
+    }
+
+    private async _playFrame(action: string, restartIdle: boolean, token: number): Promise<boolean> {
+        const key = FRAME_COLOR_KEY[this.DogColor];
+        if (key == null) return false;
+
+        const clip = await DogNode.LoadFrameClip(key, action).catch((e: any) => {
+            // 读盘 / bundle 异常不能冒泡到调用方（这里全是 fire-and-forget）
+            console.warn('[DogNode] 序列帧加载异常: ' + key + '_' + action, e);
+            return null as AnimationClip;
+        });
+        // await 期间可能：换关了 / 被冻住 / 换了颜色 / 节点销毁 —— 全部安静退出
+        if (clip == null) return false;
+        if (token !== this._idleToken) return false;
+        if (FRAME_COLOR_KEY[this.DogColor] !== key) return false;
+
+        const anim = this._frameAnim;
+        if (anim == null || !anim.isValid) return false;
+        // 失活期间 `play()` 挂得上但不推进（见 `_canIdle` 的说明）。
+        // 这里必须返回 false —— 否则调用方会以为"已经在播 idle"，
+        // 而 `_curFrameAction` 又让后面每一次 idle 抽签都走早退分支，狗就永久僵住。
+        if (!this.node.activeInHierarchy) return false;
+
+        const name = clip.name;
+        let st = anim.getState(name);
+        if (st == null) st = anim.addClip(clip, name);
+        if (st == null) return false;
+
+        if (action === 'idle' && !restartIdle && this._curFrameAction === 'idle') return true;
+
+        for (let i = 0; i < FRAME_ACTIONS.length; i++) {
+            const other = FRAME_ACTIONS[i];
+            if (other === action) continue;
+            const s = anim.getState(key + '_' + other);
+            if (s != null) s.stop();
+        }
+        // 序列帧接管表情之后，老的呼吸 clip 必须停 —— 它在**根节点**的 Animation 上，
+        // 写的是 `dog/scale`，不停的话会变成"一边眨眼一边胀缩"。
+        const breathe = this._anim != null ? this._anim.getState(CLIP_BREATHE) : null;
+        if (breathe != null) breathe.stop();
+
+        anim.play(name);
+        this._curFrameAction = action;
+        if (action === 'idle') {
+            // 60 只狗同相待机 = 整块面板一起眨眼，随机相位打散
+            st.setTime(Math.random() * Math.max(st.duration, 0.01));
+        }
+        // 一次性动作（blink / smile / bark / wave）播完才由 OnFrameAnimFinished 接手，
+        // 这段时间必须续命，否则看门狗会在动作播到一半时把整条链重起一遍。
+        this._keepIdleAlive(Math.max(st.duration, 0.1) + IDLE_WATCHDOG_GRACE);
+        return true;
+    }
+
+    /** 序列帧的一次性动作播完 ⇒ 回 idle，再隔一会儿抽下一次 */
+    private OnFrameAnimFinished(type: Animation.EventType, state: AnimationState) {
+        if (!state || !state.clip) return;
+        if (!this._isIdleFrameShot(state.clip.name)) return;
+        if (!this._canIdle()) return;
+        const token = this._idleToken;
+        this._pushIdlePending();
+        this._playFrame('idle', false, token)
+            .then(() => {
+                if (token !== this._idleToken) return;
+                // 加载失败也照排下一次 —— 随机链不能断（失败时 `_playFrame` 里
+                // 没有把 idle 播起来，看门狗会在超时后整体重起）。
+                this._scheduleIdlePick(token);
+            })
+            .catch(() => { /* 异常不该冒泡到引擎的事件分发里 */ })
+            .then(() => { this._popIdlePending(); });
+    }
+
+    /**
+     * 已加载的序列帧 clip（key = `<color>_<action>`）。
+     *
+     * 全局共享：8 色 × 6 动作最多 48 个 clip，一关真正会用到的是「本关出现的颜色 ×
+     * 被随机抽到的动作」，通常 5~15 个。60 个 DogNode 共用同一份，不会每只狗各加载一次。
+     */
+    private static _frameClips: Map<string, AnimationClip> = new Map<string, AnimationClip>();
+    /** 正在加载的（同 key 并发只发一次请求） */
+    private static _frameLoading: Map<string, Promise<AnimationClip>> = new Map<string, Promise<AnimationClip>>();
+
+    public static async LoadFrameClip(colorKey: string, action: string): Promise<AnimationClip> {
+        const key = colorKey + '_' + action;
+        const hit = DogNode._frameClips.get(key);
+        if (hit != null && hit.isValid) return hit;
+
+        const pending = DogNode._frameLoading.get(key);
+        if (pending != null) return pending;
+
+        if (ResourceManager.instance == null) return null;
+        const path = FRAME_CLIP_DIR + '/' + colorKey + '/' + action;
+        const raw = ResourceManager.instance.loadAsync<AnimationClip>(AnimationClip, path);
+        // ⚠️ 必须包超时：去重表 `_frameLoading` 会把这个 Promise 缓存住，
+        // 它一旦悬空（bundle 读盘挂死），之后每一次重起都只是在 await 同一个死 Promise，
+        // 看门狗怎么重起都推不动 —— 狗会永久僵在某一帧上。
+        const task = DogNode._withLoadTimeout(raw, key, path);
+        DogNode._frameLoading.set(key, task);
+        try {
+            const clip = await task;
+            if (clip == null) {
+                console.warn('[DogNode] 序列帧 clip 加载失败: ' + path);
+                return null;
+            }
+            DogNode._frameClips.set(key, clip);
+            return clip;
+        } finally {
+            DogNode._frameLoading.delete(key);
+        }
+    }
+
+    /**
+     * 给一次 `loadAsync` 套上超时。超时 / 抛错都**resolve 成 null**（不当成 reject），
+     * 让调用方走"加载失败"的既有分支，而不是让整条 Promise 链悬着。
+     *
+     * 超时时必须**主动把 key 从 `_frameLoading` 摘掉** —— 否则下一轮抽签会再次
+     * 命中去重表、拿回同一个死 Promise，永远发不出新请求。
+     */
+    private static _withLoadTimeout(
+        raw: Promise<AnimationClip>, key: string, path: string): Promise<AnimationClip> {
+        return new Promise<AnimationClip>((resolve) => {
+            let settled = false;
+            const done = (v: AnimationClip) => {
+                if (settled) return;
+                settled = true;
+                resolve(v);
+            };
+            const timer: any = setTimeout(() => {
+                if (settled) return;
+                console.warn('[DogNode] 序列帧 clip 加载超时（' + FRAME_LOAD_TIMEOUT + 's）: ' + path);
+                DogNode._frameLoading.delete(key);
+                done(null);
+            }, FRAME_LOAD_TIMEOUT * 1000);
+
+            raw.then((clip: AnimationClip) => {
+                clearTimeout(timer);
+                if (settled) {
+                    // 超时之后才回来：clip 已经读进内存了，登记进缓存，
+                    // `ReleaseFrameClips()` 才收得掉它（否则漏一份引用）。
+                    if (clip != null) DogNode._frameClips.set(key, clip);
+                    return;
+                }
+                done(clip);
+            }).catch((e: any) => {
+                clearTimeout(timer);
+                console.warn('[DogNode] 序列帧 clip 加载异常: ' + path, e);
+                DogNode._frameLoading.delete(key);
+                done(null);
+            });
+        });
+    }
+
+    /**
+     * 释放所有已加载的序列帧 clip。
+     * ⚠️ 只能在**没有任何狗在播序列帧**的时候调（回主界面 / 切场景），
+     * 否则正在播的那只狗会引用到已经 decRef 掉的 clip。
+     */
+    public static ReleaseFrameClips(): void {
+        if (ResourceManager.instance != null) {
+            DogNode._frameClips.forEach((clip: AnimationClip) => {
+                if (clip != null) ResourceManager.instance.releaseAsset(clip);
+            });
+        }
+        DogNode._frameClips.clear();
+    }
+
+    /**
+     * 把狗定格在 idle 第 0 帧（中性表情）。
+     * 停序列帧之前必须调 —— 否则停在 blink 的闭眼帧 / bark 的张嘴帧上，
+     * 接下来飞行或进冰晶的整段时间都是那副怪表情。
+     */
+    private _snapIdleFrame(): void {
+        const key = FRAME_COLOR_KEY[this.DogColor];
+        if (key == null || this._frameAnim == null) return;
+        const name = key + '_idle';
+        const st = this._frameAnim.getState(name);
+        if (st == null) {
+            // 这一色的 idle 还没加载过（槽位刚换色，节点上只挂着上一色的 clip）。
+            // ⚠️ 不能就这么 return —— 上一色的最后一帧会留在屏幕上，看起来就是
+            //    "这只狗换了个颜色"。有缓存就同步补一张本色的静态狗脸兜住。
+            this._applyDogface(this._syncDogface(this.DogColor));
+            return;
+        }
+        this._frameAnim.play(name);
+        st.setTime(0);
+        st.stop();
+    }
+
+    /** 停掉这只狗身上**所有**序列帧动作（并定格在中性帧） */
+    private _stopFrameActions(): void {
+        const anim = this._frameAnim;
+        if (anim == null) return;
+        this._curFrameAction = '';
+        this._snapIdleFrame();
+        const key = FRAME_COLOR_KEY[this.DogColor];
+        if (key != null) {
+            for (let i = 0; i < FRAME_ACTIONS.length; i++) {
+                const st = anim.getState(key + '_' + FRAME_ACTIONS[i]);
+                if (st != null) st.stop();
+            }
+        }
+        // ⚠️ 还必须把**别的颜色**也停掉：槽位是复用的，洗牌 / 换关时这只狗的
+        // DogColor 已经改成新色，但上一色的 clip 还挂在同一个 Animation 上、
+        // 状态可能还在跑 —— 不停的话它会继续每帧写 spriteFrame，把新色盖回去。
+        const clips = anim.clips;
+        for (let i = 0; i < clips.length; i++) {
+            const c = clips[i];
+            if (c == null) continue;
+            const st = anim.getState(c.name);
+            if (st != null) st.stop();
         }
     }
 
     /** delay: 秒，用于让一列狗自下而上依次弹出 */
-    public PlayBorn(delay: number = 0) {
-        if (delay < 0)
+    public PlayBorn(delay: number = 0) {        if (delay < 0)
             return;
         if (!this._anim) return;
-        this.dogIcon.node.active = false;
         this._cancelOneShot();
+        // 出生期间不要抽待机动作；序列帧也要停在中性帧上，免得长出来第一眼就是闭眼。
+        // 顺序在隐藏之前 —— 节点 inactive 时 Animation.play 不生效，定格会落空。
+        this._idleToken++;
+        this._stopFrameActions();
+        this.dogIcon.node.active = false;
         this._oneShot = SHOT_BORN;
         const token = this._token;
         if (delay > 0) {
@@ -280,8 +821,11 @@ export class DogNode extends Component {
     public PlayHoverUp() {
         if (!this._anim) return;
         this._cancelOneShot();
+        this._idleToken++;                       // 起浮期间不抽待机动作
         this.DogState = DogState.InSelect;
         this._oneShot = SHOT_HOVER_UP;
+        // 把表情收到中性 idle：如果正停在 blink 的闭眼帧，整段悬浮都会闭着眼
+        void this.PlayFrameAction('idle', true);
         this._playOnly(CLIP_HOVER_UP);
     }
 
@@ -293,6 +837,8 @@ export class DogNode extends Component {
         if (!this._anim) return;
         this._oneShot = '';
         this._playOnly(CLIP_HOVER);
+        // 浮着的时候表情继续随机（idle / 眨眼 / 叫），只有位置归 hover clip 管
+        this._startIdleCycle();
     }
 
     // ------------------------------------------------------------------
@@ -360,14 +906,29 @@ export class DogNode extends Component {
     //结束悬浮 回到椅子上
     public PlayEndHover(callback: () => void)
     {
-        let out:Vec3 = GameDataManager.instance.LocalToWorld(this.AnimDog.node.parent, this.AnimDog.node.position);
-        let newpos:Vec3 = GameDataManager.instance.WorldToLocal(this.node.parent, out);
+        // `this` 是**悬浮的拷贝**，`this.AnimDog` 才是它代表的那只原狗（椅子上 / 狗窝里）。
+        // 原狗在起浮时被 `node.active = false` 藏了起来，这里要把它放回去。
+        // ⚠️ 先把引用抓到局部变量：`RoomNode.dogNode` 在预制体里**没有绑定**（是 null），
+        //    原来直接 `this.AnimDog.node` 会在狗窝这条路径上空指针。
+        const originDog: DogNode = this.AnimDog;
+        let newpos: Vec3 = this.node.position.clone();
+        if (originDog != null && originDog.node != null)
+        {
+            let out:Vec3 = GameDataManager.instance.LocalToWorld(originDog.node.parent, originDog.node.position);
+            newpos = GameDataManager.instance.WorldToLocal(this.node.parent, out);
+        }
         this.DogState = DogState.Idle;
         tween(this.node)
         .to(0.1, { position: newpos }, {
             onComplete: (target?: object) => {
-                console.log('完成PlayEndHover', target);
-                this.AnimDog.node.active = true;
+                if (originDog != null && originDog.node != null)
+                {
+                    originDog.node.active = true;
+                    // ⚠️ 必须显式把待机随机动作接回去 —— 原狗被隐藏期间它身上的
+                    // `scheduleOnce` 是暂停的，而且"谁把它放回来"这件事本来就没写。
+                    // 不接这一步，狗回到椅子上就只剩 idle 循环、再也不眨眼 / 叫 / 摇爪。
+                    originDog.PlayBreathe();
+                }
                 this.node.active = false;
                 this.AnimDog = null;
                 callback();
@@ -536,6 +1097,9 @@ export class DogNode extends Component {
 
     public StopAnim() {
         this._cancelOneShot();
+        // 待机随机动作也要一起收：作废待抽的回调 + 把表情定格在中性帧
+        this._idleToken++;
+        this._stopFrameActions();
         this.StopTrail();
         if (!this._anim) return;
         this._anim.stop();
@@ -551,6 +1115,9 @@ export class DogNode extends Component {
     public async CreateDog(color: DogColor, bornDelay: number = 0)
     {
         this.DogColor = color;
+        // 换色第一件事：把在途的异步刷图作废（见 _spriteToken）。
+        // 槽位是复用的，上一色的加载可能还在路上。
+        this._spriteToken++;
         // 槽位是被复用的：上一关的水晶 / 锤子不能跟过来（覆盖层由 GameDataManager
         // 在铺完盘之后重新套，见 GameMainObj.ApplyCrystalPairs）
         this.ClearOverlays();
@@ -559,8 +1126,19 @@ export class DogNode extends Component {
             // 先置状态再刷贴图 —— RfreshDogSprite 会据此选伤感脸
             this.node.active = true;
             this.DogState = DogState.Idle;
+            // ⚠️ 顺序不能反：先停上一色的序列帧（它每帧都在写 spriteFrame），
+            // 再刷本色贴图。反过来的话，停帧那一下会把刚画好的本色帧盖回上一色的帧。
+            this._stopFrameActions();
             this.RfreshDogSprite();
             this.PlayBorn(bornDelay);
+            // bornDelay < 0 = "不要播出生动画"（接收飞来的狗 / 悬浮用的拷贝）。
+            // 这条路径下 PlayBorn 第一行就 return ⇒ **没有任何人起待机随机链**，
+            // 而槽位是复用的：上一只狗的序列帧 clip 还挂在这个 Animation 上、
+            // 状态可能还在跑。显式清场 + 起链（看门狗只是兜底，不能指望它等几秒）。
+            if (bornDelay < 0)
+            {
+                this.PlayBreathe();
+            }
         }
         else
         {
@@ -572,42 +1150,75 @@ export class DogNode extends Component {
         }
     }
 
+    /** DogColor -> 图集里的静态狗脸文件名。序列帧没加载出来时用它兜底。 */
+    private static DogfaceIcon(color: DogColor): string
+    {
+        switch (color)
+        {
+            case DogColor.Orange: return "dogface_orange";
+            case DogColor.Pink: return "dogface_pink";
+            case DogColor.Blue: return "dogface_blue";
+            case DogColor.Green: return "dogface_green";
+            case DogColor.Purple: return "dogface_purple";
+            case DogColor.Yellow: return "dogface_yellow";
+            case DogColor.Mint: return "dogface_mint";
+            case DogColor.Grey: return "dogface_grey";
+            default: return "battle_alpha";
+        }
+    }
+
+    /** 同步取本色静态狗脸（只命中缓存，不读盘）；没有就返回 null */
+    private _syncDogface(color: DogColor): SpriteFrame
+    {
+        if (ImageLoaderManager.instance == null) return null;
+        return ImageLoaderManager.instance.loadSpriteSync("ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color));
+    }
+
+    /** 当前是不是有**本色**的序列帧正在驱动 `dog` 的 spriteFrame */
+    private _frameClipIsDriving(): boolean
+    {
+        if (this._curFrameAction === '' || this._frameAnim == null) return false;
+        const key = FRAME_COLOR_KEY[this.DogColor];
+        if (key == null) return false;
+        return this._frameAnim.getState(key + '_' + this._curFrameAction) != null;
+    }
+
+    /**
+     * 把一张静态狗脸贴到 `dog` 上。
+     *
+     * 序列帧正在播时**不贴**：那一帧的画面归 clip 管，贴上去会先闪一下定格图、
+     * 紧接着又被下一帧 clip 顶掉（看起来就是狗抖了一下）。
+     */
+    private _applyDogface(sf: SpriteFrame): void
+    {
+        if (sf == null || this.dogIcon == null) return;
+        if (this._frameClipIsDriving()) return;
+        this.dogIcon.spriteFrame = sf;
+    }
+
     public async RfreshDogSprite()
     {
-        let imgPath:string = "ui/uigamemain/atlas/";   
-        let icon:string = "battle_alpha";  
-        switch(this.DogColor)
+        const token = ++this._spriteToken;
+        const color = this.DogColor;
+        const state = this.DogState;
+        const path = "ui/uigamemain/atlas/" + DogNode.DogfaceIcon(color);
+
+        // ① 先同步刷一次。本色的狗脸在开局那轮 CreateDog 里就进缓存了，
+        //    命中率接近 100%。同步刷是"换色不闪上一色"的关键 —— 异步那一下
+        //    至少要等一个微任务，在 60fps 里就是一帧，而这一帧玩家正好盯着狗看。
+        const cached = this._syncDogface(color);
+        if (cached != null)
         {
-            case DogColor.Orange:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_orange" : "dogface_orange";
-                break;
-            case DogColor.Pink:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_pink" : "dogface_pink";
-                break;
-            case DogColor.Blue:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_blue" : "dogface_blue";
-                break;
-            case DogColor.Green:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_green" : "dogface_green";
-                break;
-            case DogColor.Purple:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_purple" : "dogface_purple";
-                break;
-            case DogColor.Yellow:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_yellow" : "dogface_yellow";
-                break;
-            case DogColor.Mint:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_mint" : "dogface_mint";
-                break;
-            case DogColor.Grey:
-                icon = this.DogState == DogState.FlyToDoor ? "dogface_grey" : "dogface_grey";
-                break;
-            case DogColor.None:
-                icon = "battle_alpha";  
-                break
-        } 
-        var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);      
-        this.dogIcon.spriteFrame = sprite;
+            this._applyDogface(cached);
+            return;
+        }
+
+        // ② 没缓存才走异步。回来时必须确认"还是同一代、还是同一个颜色/状态"，
+        //    否则就是上面 `_spriteToken` 注释里那个"粉狗变黄狗"。
+        const sprite = await ImageLoaderManager.instance.loadSpriteAsync(path);
+        if (token !== this._spriteToken) return;
+        if (this.DogColor !== color || this.DogState !== state) return;
+        this._applyDogface(sprite);
     }
 
     // ------------------------------------------------------------------
@@ -678,6 +1289,9 @@ export class DogNode extends Component {
     private _freezePose(): void
     {
         if (!this._anim) return;
+        // 待机随机动作停掉（冰里的狗不该还在眨眼），并定格在中性帧
+        this._idleToken++;
+        this._stopFrameActions();
         const st = this._anim.getState(CLIP_BREATHE);
         if (st != null) st.stop();
         // 一次性动作（出生 / 悬浮 / 下落）正在播时不要打断它，只停呼吸循环；
