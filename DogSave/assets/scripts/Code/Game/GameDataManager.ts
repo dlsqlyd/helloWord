@@ -146,7 +146,7 @@ export enum ItemID {
  * 一旦提前 return（1~2 色关卡、或本关随机到 0 对），炸弹就根本没被抽过，
  * 于是"概率改成 1 也不是每关都出"。现在改成开局独立调一次，与冰晶/锤子无关。
  */
-const BOMB_CHANCE: number = 1.0;
+const BOMB_CHANCE: number = 0.25;
 
 /** 从第几关开始投炸弹。原来写死 11；设成 1 表示从第 1 关就可能出现。 */
 const BOMB_MIN_LEVEL: number = 1;
@@ -910,6 +910,20 @@ export class GameDataManager implements IManager {
         return true;
     }
 
+    /** 这根椅子上的炸弹在哪个槽位（-1 = 没有）。必须在 ConsumeBombAt 之前调，清完标记就找不到。 */
+    public GetBombSlot(chairId: number): number
+    {
+        let cfg: LevelConfig = this.curLevelConfig;
+        if (cfg == null || chairId < 0 || chairId >= cfg.chairs.length) return -1;
+        let ch: LevelChairData = cfg.chairs[chairId];
+        if (ch == null || ch.flags == null) return -1;
+        for (let j = 0; j < ch.flags.length; j++)
+        {
+            if (ch.flags[j] == SlotFlag.Bomb) return j;
+        }
+        return -1;
+    }
+
     /**
      * 消除一根椅子时摘掉它身上的炸弹标记。
      * 返回 true 表示这根椅子上确实有炸弹狗被消除，界面侧要接爆炸 + 喷花。
@@ -1540,9 +1554,10 @@ export class GameDataManager implements IManager {
                         if (pair != null) this.gameMainObj.PlayHammerBreakFromChair(i, hammerSlot);
                     }
                     // 同色消除里有炸弹狗 ⇒ 爆炸帧动画 + 喷花（必须在清 flags 之前摘标记）
+                    const bombSlot: number = this.GetBombSlot(i);
                     if (this.ConsumeBombAt(i))
                     {
-                        this.gameMainObj.PlayBombExplode(i);
+                        this.gameMainObj.PlayBombExplode(i, bombSlot);
                     }
                     for (let k = 0; k < chairData.dogs.length; k++)
                     {

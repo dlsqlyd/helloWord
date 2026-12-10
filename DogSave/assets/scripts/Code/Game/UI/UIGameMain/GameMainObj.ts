@@ -1390,14 +1390,30 @@ export class GameMainObj extends Component {
         if (n != null && n.isValid) n.active = false;
     }
 
-    /** 炸弹狗被消除：在被消除的椅子处播 6 帧爆炸 + 结算界面那套喷花。 */
-    public PlayBombExplode(chairId: number): void
+    /**
+     * 炸弹狗被消除：在**炸弹实际所在的位置**播 6 帧爆炸 + 喷花。
+     * 炸点要跟炸弹走、不是跟椅子走：炸弹挂在狗狗身上（bomb 子节点偏 (14,-26)*0.6），
+     * 椅子中心比炸弹高、也比它靠左，用椅子坐标炸出来会明显"炸偏半个狗身"。
+     */
+    public PlayBombExplode(chairId: number, slot: number = -1): void
     {
         const chair: ChairNode = this.GetChairNodeByChairId(chairId);
         if (chair == null) return;
         const ut: UITransform = this.node.getComponent(UITransform);
         if (ut == null) return;
-        const p: Vec3 = chair.node.worldPosition;
+        // 炸点优先级：炸弹子节点 > 背炸弹的那只狗 > 椅子中心（兜底）
+        let p: Vec3 = chair.node.worldPosition;
+        const dog: DogNode = (slot >= 0 && chair.sortDog != null && slot < chair.sortDog.length)
+            ? chair.sortDog[slot] : null;
+        if (dog != null && dog.node != null && dog.node.isValid && dog.node.active)
+        {
+            p = dog.node.worldPosition;
+            const icon: Sprite = dog.bombIcon;
+            if (icon != null && icon.node != null && icon.node.isValid && icon.node.active)
+            {
+                p = icon.node.worldPosition;
+            }
+        }
         const local: Vec3 = ut.convertToNodeSpaceAR(new Vec3(p.x, p.y, p.z));
         // 晚一点点起爆：FlyToCar 里那批狗是 0.3s 才起飞的，原来第 0 帧就炸，
         // 狗还端端正正站在椅子上、身上挂着炸弹，观感是"炸弹凭空炸了一下"。
@@ -1431,12 +1447,17 @@ export class GameMainObj extends Component {
         SoundManager.instance.playSound('audio/sound/bomb_explode');
         SoundManager.instance.playSound('audio/sound/confetti');
         // 三路喷花直接复用结算界面的粒子节点（见 patch_prefabs.py）
-        const ps: ParticleSystem2D[] = n.getComponentsInChildren(ParticleSystem2D);
-        for (let i = 0; i < ps.length; i++)
-        {
-            if (ps[i] == null || !ps[i].isValid) continue;
-            ps[i].resetSystem();
-        }
+        // 延后一帧再 reset：n.active 刚刚才置 true，同一帧里粒子的 onEnable 还没跑完，
+        // resetSystem 会失效、只零星发几颗（"只看见 1-2 片"的直接原因之一）。
+        this.scheduleOnce(() => {
+            if (n == null || !n.isValid || !n.active) return;
+            const ps: ParticleSystem2D[] = n.getComponentsInChildren(ParticleSystem2D);
+            for (let i = 0; i < ps.length; i++)
+            {
+                if (ps[i] == null || !ps[i].isValid) continue;
+                ps[i].resetSystem();
+            }
+        }, 0.034);
         // 只停发射、不马上关节点：纸屑要飞完整个抛物线（life 1.15+0.32）才落干净。
         // 原来的 0.6s 直接把节点 active=false，喷花刚起飞就被掐掉，看起来"没有喷花"。
         //
@@ -1451,7 +1472,7 @@ export class GameMainObj extends Component {
             {
                 if (list[i] != null && list[i].isValid) list[i].stopSystem();
             }
-        }, 0.22);
+        }, 0.36);
         this.scheduleOnce(() => {
             if (token !== this._bombFxToken) return;
             if (n == null || !n.isValid) return;

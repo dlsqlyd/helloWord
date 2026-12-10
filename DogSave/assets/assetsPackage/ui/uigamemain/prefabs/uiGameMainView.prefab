@@ -10823,8 +10823,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
+      "x": -56,
+      "y": -24,
       "z": 0
     },
     "_lrot": {
@@ -10900,20 +10900,20 @@
       "b": 255,
       "a": 255
     },
-    "duration": -1,
-    "emissionRate": 6.6,
-    "life": 3.45,
-    "lifeVar": 0.45,
-    "angle": 270,
-    "angleVar": 8,
-    "startSize": 30,
-    "startSizeVar": 8,
+    "duration": 0.3,
+    "emissionRate": 95,
+    "life": 1.15,
+    "lifeVar": 0.28,
+    "angle": 88,
+    "angleVar": 58,
+    "startSize": 34,
+    "startSizeVar": 12,
     "endSize": -1,
     "endSizeVar": 0,
     "startSpin": 0,
     "startSpinVar": 360,
     "endSpin": 0,
-    "endSpinVar": 360,
+    "endSpinVar": 720,
     "sourcePos": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -10921,17 +10921,17 @@
     },
     "posVar": {
       "__type__": "cc.Vec2",
-      "x": 700,
-      "y": 60
+      "x": 34,
+      "y": 12
     },
     "emitterMode": 0,
     "gravity": {
       "__type__": "cc.Vec2",
       "x": 0,
-      "y": -8
+      "y": -720
     },
-    "speed": 145,
-    "speedVar": 38,
+    "speed": 330,
+    "speedVar": 150,
     "tangentialAccel": 0,
     "tangentialAccelVar": 0,
     "radialAccel": 0,
@@ -10950,36 +10950,36 @@
     "_custom": true,
     "_file": null,
     "_spriteFrame": {
-      "__uuid__": "6f28fb0a-6b91-5215-8f30-b82394b4895a@f9941",
+      "__uuid__": "b3916988-5d3b-4143-a2a4-6b3f7a83fb4d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_totalParticles": 30,
+    "_totalParticles": 130,
     "_startColor": {
       "__type__": "cc.Color",
-      "r": 252,
-      "g": 78,
-      "b": 110,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_startColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_endColor": {
       "__type__": "cc.Color",
-      "r": 252,
-      "g": 78,
-      "b": 110,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_endColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_positionType": 0,
@@ -11026,7 +11026,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": -24,
       "z": 0
     },
     "_lrot": {
@@ -11102,20 +11102,20 @@
       "b": 255,
       "a": 255
     },
-    "duration": -1,
-    "emissionRate": 4.9,
-    "life": 3.45,
-    "lifeVar": 0.45,
-    "angle": 270,
-    "angleVar": 8,
-    "startSize": 30,
-    "startSizeVar": 8,
+    "duration": 0.3,
+    "emissionRate": 90,
+    "life": 1.15,
+    "lifeVar": 0.28,
+    "angle": 88,
+    "angleVar": 58,
+    "startSize": 34,
+    "startSizeVar": 12,
     "endSize": -1,
     "endSizeVar": 0,
     "startSpin": 0,
     "startSpinVar": 360,
     "endSpin": 0,
-    "endSpinVar": 360,
+    "endSpinVar": 720,
     "sourcePos": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -11123,17 +11123,17 @@
     },
     "posVar": {
       "__type__": "cc.Vec2",
-      "x": 700,
-      "y": 60
+      "x": 34,
+      "y": 12
     },
     "emitterMode": 0,
     "gravity": {
       "__type__": "cc.Vec2",
       "x": 0,
-      "y": -8
+      "y": -720
     },
-    "speed": 145,
-    "speedVar": 38,
+    "speed": 330,
+    "speedVar": 150,
     "tangentialAccel": 0,
     "tangentialAccelVar": 0,
     "radialAccel": 0,
@@ -11152,36 +11152,36 @@
     "_custom": true,
     "_file": null,
     "_spriteFrame": {
-      "__uuid__": "6f28fb0a-6b91-5215-8f30-b82394b4895a@f9941",
+      "__uuid__": "b3916988-5d3b-4143-a2a4-6b3f7a83fb4d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_totalParticles": 23,
+    "_totalParticles": 130,
     "_startColor": {
       "__type__": "cc.Color",
-      "r": 252,
-      "g": 183,
-      "b": 6,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_startColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_endColor": {
       "__type__": "cc.Color",
-      "r": 252,
-      "g": 183,
-      "b": 6,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_endColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_positionType": 0,
@@ -11227,8 +11227,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
+      "x": 56,
+      "y": -24,
       "z": 0
     },
     "_lrot": {
@@ -11304,20 +11304,20 @@
       "b": 255,
       "a": 255
     },
-    "duration": -1,
-    "emissionRate": 2.9,
-    "life": 3.45,
-    "lifeVar": 0.45,
-    "angle": 270,
-    "angleVar": 8,
-    "startSize": 30,
-    "startSizeVar": 8,
+    "duration": 0.3,
+    "emissionRate": 85,
+    "life": 1.15,
+    "lifeVar": 0.28,
+    "angle": 88,
+    "angleVar": 58,
+    "startSize": 34,
+    "startSizeVar": 12,
     "endSize": -1,
     "endSizeVar": 0,
     "startSpin": 0,
     "startSpinVar": 360,
     "endSpin": 0,
-    "endSpinVar": 360,
+    "endSpinVar": 720,
     "sourcePos": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -11325,17 +11325,17 @@
     },
     "posVar": {
       "__type__": "cc.Vec2",
-      "x": 700,
-      "y": 60
+      "x": 34,
+      "y": 12
     },
     "emitterMode": 0,
     "gravity": {
       "__type__": "cc.Vec2",
       "x": 0,
-      "y": -8
+      "y": -720
     },
-    "speed": 145,
-    "speedVar": 38,
+    "speed": 330,
+    "speedVar": 150,
     "tangentialAccel": 0,
     "tangentialAccelVar": 0,
     "radialAccel": 0,
@@ -11354,36 +11354,36 @@
     "_custom": true,
     "_file": null,
     "_spriteFrame": {
-      "__uuid__": "6f28fb0a-6b91-5215-8f30-b82394b4895a@f9941",
+      "__uuid__": "b3916988-5d3b-4143-a2a4-6b3f7a83fb4d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_totalParticles": 15,
+    "_totalParticles": 130,
     "_startColor": {
       "__type__": "cc.Color",
-      "r": 50,
-      "g": 142,
-      "b": 236,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_startColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_endColor": {
       "__type__": "cc.Color",
-      "r": 50,
-      "g": 142,
-      "b": 236,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_endColorVar": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 205,
+      "g": 205,
+      "b": 205,
       "a": 0
     },
     "_positionType": 0,

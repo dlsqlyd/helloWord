@@ -7,10 +7,10 @@
       "embeddedPlayerGroups": []
     },
     "_native": "",
-    "sample": 8,
+    "sample": 12,
     "speed": 1,
     "wrapMode": 2,
-    "_duration": 0.625,
+    "_duration": 0.75,
     "_hash": 0,
     "_tracks": [
       {
@@ -46,10 +46,15 @@
     "__type__": "cc.ObjectCurve",
     "_times": [
       0.0,
-      0.125,
+      0.083333,
+      0.166667,
       0.25,
-      0.375,
-      0.5
+      0.333333,
+      0.416667,
+      0.5,
+      0.583333,
+      0.666667,
+      0.75
     ],
     "_values": [
       {
@@ -70,6 +75,26 @@
       },
       {
         "__uuid__": "5e338a80-2779-573e-afb8-5e421a81d022@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "d551bc8b-b9e3-42d8-be91-efe20aa68180@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "6936d4c2-0a71-43ad-8243-5d4fa50ebea4@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "1e93d94f-e657-4f5e-9135-58ba21ecc774@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "5cd6ff9c-f5b1-4e19-8150-68712f8bbea8@f9941",
+        "__expectedType__": "cc.SpriteFrame"
+      },
+      {
+        "__uuid__": "b19ce65b-715e-488a-b0c8-9c21f250982a@f9941",
         "__expectedType__": "cc.SpriteFrame"
       }
     ]
