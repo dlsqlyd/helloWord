@@ -1700,14 +1700,27 @@ export class DogNode extends Component {
     public ShowBomb(): void
     {
         if (this.bombIcon == null || this.bombIcon.node == null) return;
-        this.bombIcon.node.active = true;
-        if (this.bombAnim != null)
+        const node: Node = this.bombIcon.node;
+        // 已经在挂着且动画正在跑 ⇒ 直接返回。
+        //
+        // 这一句是"火苗不循环"的根因修法：`RefreshCrystalOverlays()` 在搬狗、破冰、
+        // 换关都会走一遍，每次都对同一只狗调 ShowBomb。原来无条件 stop()+play()，
+        // 等于每次都把动画拽回第 0 帧 —— 火苗就永远停在起始那一帧，看着像静止图。
+        if (node.active && this.bombAnim != null)
         {
-            // 必须 `stop()` + `play()`：只调 `st.play()` 的话 state 不在 CrossFade 的
-            // 托管表里，组件不会每帧 update 它，炸弹会定格在第 0 帧不动（见 `_playFrame`）。
-            this.bombAnim.stop();
-            this.bombAnim.play('bomb');
+            const running: AnimationState = this.bombAnim.getState('bomb');
+            if (running != null && running.isPlaying) return;
         }
+        node.active = true;
+        if (this.bombAnim == null) return;
+        // 必须 `stop()` + `play()`：只调 `st.play()` 的话 state 不在 CrossFade 的
+        // 托管表里，组件不会每帧 update 它，炸弹会定格在第 0 帧不动（见 `_playFrame`）。
+        this.bombAnim.stop();
+        const st: AnimationState = this.bombAnim.getState('bomb');
+        if (st != null) st.wrapMode = AnimationClip.WrapMode.Loop;
+        this.bombAnim.play('bomb');
+        const st2: AnimationState = this.bombAnim.getState('bomb');
+        if (st2 != null) st2.wrapMode = AnimationClip.WrapMode.Loop;
     }
 
     public HideBomb(): void

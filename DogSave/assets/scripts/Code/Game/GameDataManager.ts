@@ -137,6 +137,20 @@ export enum ItemID {
     GoldenHammerItem = 3,
 }
 
+// ---------------------------------------------------------------- 炸弹投放参数
+/**
+ * 炸弹出现概率（0~1）。1 = 每关必出，0.3 = 原来的 30%。
+ *
+ * ⚠️ 改这里就够，不要再动 `GenerateBomb()` 里的判断 —— 之前的写法把概率写死在
+ * 函数体内，而且整个调用还挂在 `GenerateCrystalPairs()` 的尾巴上，冰晶那一侧
+ * 一旦提前 return（1~2 色关卡、或本关随机到 0 对），炸弹就根本没被抽过，
+ * 于是"概率改成 1 也不是每关都出"。现在改成开局独立调一次，与冰晶/锤子无关。
+ */
+const BOMB_CHANCE: number = 1.0;
+
+/** 从第几关开始投炸弹。原来写死 11；设成 1 表示从第 1 关就可能出现。 */
+const BOMB_MIN_LEVEL: number = 1;
+
 export class GameDataManager implements IManager {
     private static _instance: GameDataManager;
     private datas: LevelDatas;
@@ -852,22 +866,27 @@ export class GameDataManager implements IManager {
             pair.holderColor = it.hcol;
             this.crystalPairs.push(pair);
         }
-        // 炸弹必须在冰晶/锤子落完标记之后再抽：只挑 Still Normal 的槽位，
-        // 天然避开"抱锤子的"和"被冰冻的"那只狗。
-        this.GenerateBomb();
+        // ⚠️ 炸弹**不在这里抽**：本函数上面有多处提前 return（1~2 色关卡、
+        //    本关随机到 0 对），挂在尾巴上的话，炸弹会跟着一起被跳过 ——
+        //    表现就是"概率设成 1 也不是每关都出"。现在由
+        //    `GameMainObj.ApplyCrystalPairs()` 在铺完盘后独立调 `GenerateBomb()`。
         return plan.length;
     }
 
     /**
-     * 第 11 关起，每关 20% 概率让一只普通狗抱炸弹。
+     * 第 `BOMB_MIN_LEVEL` 关起，按 `BOMB_CHANCE` 的概率让一只普通狗抱炸弹。
      *
      * 只落在 `SlotFlag.Normal` 的槽位上 —— 所以抱锤子的狗、被冰晶冻住的狗
      * 都不会同时抱炸弹。标记走的是同一套 `flags`，搬椅子/进狗窝会自动跟着走。
+     *
+     * ⚠️ 这个函数**必须独立调用**（由 `GameMainObj.ApplyCrystalPairs` 在铺完盘之后调），
+     *    不能再挂在 `GenerateCrystalPairs()` 末尾：那边有多处提前 return，
+     *    会把"这一关要不要出炸弹"的决定一起吞掉。
      */
     public GenerateBomb(): boolean
     {
-        if (this.curFightLevelId < 11) return false;
-        if (Math.random() >= 0.3) return false;
+        if (this.curFightLevelId < BOMB_MIN_LEVEL) return false;
+        if (Math.random() >= BOMB_CHANCE) return false;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return false;
         let cand: Array<{c: number, s: number}> = [];
@@ -878,6 +897,8 @@ export class GameDataManager implements IManager {
             for (let j = 0; j < ch.dogs.length; j++)
             {
                 if (ch.dogs[j] <= 0) continue;
+                // 已经有炸弹了就不再放第二只
+                if (this.GetSlotFlag(i, j) == SlotFlag.Bomb) return false;
                 if (this.GetSlotFlag(i, j) != SlotFlag.Normal) continue;
                 cand.push({c: i, s: j});
             }
@@ -885,6 +906,7 @@ export class GameDataManager implements IManager {
         if (cand.length <= 0) return false;
         let got = cand[Math.floor(Math.random() * cand.length)];
         this.SetSlotFlag(got.c, got.s, SlotFlag.Bomb);
+        console.log(`[Bomb] 第${this.curFightLevelId}关：炸弹放在椅${got.c} 槽${got.s}`);
         return true;
     }
 

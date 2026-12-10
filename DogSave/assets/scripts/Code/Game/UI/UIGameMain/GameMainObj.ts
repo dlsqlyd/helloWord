@@ -734,6 +734,14 @@ export class GameMainObj extends Component {
                 .join(' ');
             console.log(`[Crystal] 第${gdm.curFightLevelId}关生成 ${n} 对：${desc}`);
         }
+        // 炸弹必须在这里独立抽一次：不能挂在 GenerateCrystalPairs 尾巴上，
+        // 那边有多处提前 return（1~2 色关卡 / 本关 0 对），会把炸弹一起吞掉。
+        // 只挑 SlotFlag.Normal，天然避开冰晶与锤子狗。
+        //
+        // ⚠️ 必须排在 RefreshCrystalOverlays **之前**：铺盘时 RefreshAllSlot 已经把
+        //    六只狗画好了，函数末尾这一次刷新才会把 `flag == Bomb -> dog.ShowBomb()`
+        //    真正执行到。先刷后抽的话，数据上有炸弹、画面上却看不到。
+        gdm.GenerateBomb();
         this.RefreshCrystalOverlays();
     }
 
@@ -1340,6 +1348,9 @@ export class GameMainObj extends Component {
      */
     private PlayPraise(worldPos: Vec3): void
     {
+        // 飘字不是每次都出：竞品也不是每消一椅都飘，连着消的时候尤其会跳。
+        // 20% 概率整段跳过（连人声一起跳），剩下的 80% 正常播。
+        if (Math.random() < 0.2) return;
         const n: Node = this.node.getChildByName('PraiseFx');
         if (n == null) return;
         const anim: Animation = n.getComponent(Animation);
