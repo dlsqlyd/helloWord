@@ -1,4 +1,4 @@
-import { _decorator, Animation, AnimationClip, AnimationState, Button, Component, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, Vec2, Vec3, director, tween } from 'cc';
+import { _decorator, Animation, AnimationClip, AnimationState, Button, Component, game, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, Vec2, Vec3, tween } from 'cc';
 import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager';
 import { ResourceManager } from '../../../Module/Resource/ResourceManager';
 import { GameDataManager } from '../../GameDataManager';
@@ -113,6 +113,22 @@ const SHOT_BORN = 'born';
 const SHOT_HOVER_UP = 'hover_up';
 const SHOT_DROP = 'drop';
 
+/**
+ * `_oneShot` 的**超时宽限**（秒）。
+ *
+ * `_oneShot` 原来只靠 `Animation` 的 FINISHED 事件清（`OnAnimFinished`）。这条链在
+ * 池子复用的节点上会**永久卡住**：`anim.play(name)` 对"已经在 CrossFade 托管表里的
+ * state"不会重播 ⇒ 第二次 `PlayBorn()` 之后 born 不再跑 ⇒ 也就没有 FINISHED ⇒
+ * `_oneShot` 永远停在 'born'。
+ *
+ * 后果不是"出生动作播不出来"这么局部 —— `_canIdle()` 里有 `_oneShot !== ''` 这一条，
+ * 于是**每一次待机抽签都被丢弃**：idle 因为 `PlayBreathe()` 不看 `_canIdle` 还在循环，
+ * 但 blink / smile / bark / wave 一次都抽不出去。用户看到的就是"这三个动作从来没播过"。
+ *
+ * 所以占用标记必须带自己的时间上限：`_markOneShot()` 记 deadline，`update()` 过期就清。
+ */
+const ONESHOT_GRACE = 0.4;
+
 // 枚举定义
 export enum DogState {
     None, //空白
@@ -188,6 +204,9 @@ export class DogNode extends Component {
     @property(Animation)
     public bombAnim: Animation = null;
 
+    /** 炸弹动画是否正处于「已挂出且在播」的状态，ShowBomb 用它做幂等判断 */
+    private _bombShowing: boolean = false;
+
     public DogState = DogState.None;
     public DogColor = DogColor.None;
     public SlotIdx:number;
@@ -232,6 +251,15 @@ export class DogNode extends Component {
 
     /** 当前占着轨道的一次性动作（born / hover_up / drop），'' 表示轨道空闲 */
     private _oneShot: string = '';
+
+    /**
+     * `_oneShot` 的到期时刻（0 = 没有占用）。
+     *
+     * 占用不能被 FINISHED 事件独家把持 —— 事件一旦丢失（state 没重播、节点失活、
+     * 切关重建），`_oneShot` 就永久非空、`_canIdle()` 永久 false，待机随机动作全废。
+     * 见 `ONESHOT_GRACE`。`update()` 在过期时强行把占用还回来。
+     */
+    private _oneShotDeadline: number = 0;
 
     /**
      * 是否被冰晶冻住。冻住期间**不呼吸**（冰里还在喘气很怪），姿态也锁死在原位。
@@ -319,11 +347,28 @@ export class DogNode extends Component {
      */
     private _idlePending: number = 0;
 
-    /** `_idlePending` 从 0 变 1 的时刻（`director.getTotalTime()` 秒），用于卡死判定 */
+    /** `_idlePending` 从 0 变 1 的时刻（秒，见 `_nowSec`），用于卡死判定 */
     private _idlePendingSince: number = 0;
 
     /**
-     * 「最晚到这一刻，必须有人在管这条随机链」的时间戳（`director.getTotalTime()` 秒）。
+     * 统一时间源：**秒**。
+     *
+     * ⚠️ 这里踩过一个致命的坑，务必别再改回去：
+     * `director.getTotalTime()` 在 3.8 里是 `game.totalTime` 的别名，单位是**毫秒**
+     * （engine/cocos/game/director.ts:648 → game.ts:438「以毫秒为单位」）。
+     * 早期代码把它当秒用，于是所有秒级超时全缩成了毫秒级：
+     *   · `_keepIdleAlive(8)` 只把 deadline 推后 8 **毫秒** ⇒ 每帧都判定"链断了"；
+     *   · 看门狗于是每帧 `_startIdleCycle()` ⇒ `++_idleToken` 每秒几十次；
+     *   · `_scheduleIdlePick` 排的 `scheduleOnce(gap≈3.5s)` 回调到点时
+     *     `token !== _idleToken` 必然成立 ⇒ **回调被全部丢弃，抽签一次都没真正执行**。
+     * 表现就是用户反复报的：idle 一直在循环，blink / smile / bark / wave 永远不出现。
+     */
+    private _nowSec(): number {
+        return game.totalTime * 0.001;
+    }
+
+    /**
+     * 「最晚到这一刻，必须有人在管这条随机链」的时间戳（秒，见 `_nowSec`）。
      *
      * 这条链有好几个**会断**的出口，靠"每个出口都记得接上"是守不住的：
      *   · `PlayEndHover` / `FlyToNear` 之后原狗被重新显示，但没人重启循环；
@@ -384,10 +429,28 @@ export class DogNode extends Component {
      *   · `_idlePending > 0`（有 clip 正在异步加载）时不重起，否则会白顶掉 token。
      */
     update(dt: number) {
-        const now = director.getTotalTime();
+        const now = this._nowSec();
+
+        // ① 先处理"占用超时" —— 必须在所有 `_canIdle()` 判断之前。
+        //    `_oneShot` 一旦因为 FINISHED 丢失而永久非空，`_canIdle()` 就恒 false，
+        //    整条待机随机链会静默停摆（表现：只有 idle 在循环，blink / smile /
+        //    bark / wave 永远不出现）。这里到点强行还回轨道，并把下一次抽签提前到现在。
+        if (this._oneShot !== '' && this._oneShotDeadline > 0 && now > this._oneShotDeadline) {
+            this._oneShot = '';
+            this._oneShotDeadline = 0;
+            this._idleNextAt = 0;
+        }
+
         // 有 clip 正在异步加载时先等等；但**不能无限等** —— 加载卡死（Promise 悬空）
         // 的话计数永远降不回 0，看门狗就被永久封死了。超过硬超时按"卡住"处理。
-        if (this._idlePending > 0 && now < this._idlePendingSince + IDLE_PENDING_TIMEOUT) return;
+        if (this._idlePending > 0) {
+            if (now < this._idlePendingSince + IDLE_PENDING_TIMEOUT) return;
+            // ⚠️ 必须**清零**再继续：只"放行"不清零的话，从这里往下每帧都会走到
+            // `_startIdleCycle()`（8s 一次），而且 `_idlePending` 永远不会回 0，
+            // 后续每一次带 await 的起播都会被这个陈旧的计数挡住 —— 表现就是
+            // "idle 时有时无、狗在原地抽动"。
+            this._idlePending = 0;
+        }
         // 一次性动作该播完却没收到 FINISHED ⇒ 手动接回 idle，别让随机链停在 blink/smile 上。
         if (this._frameShotDeadline > 0 && now > this._frameShotDeadline) {
             this._frameShotDeadline = 0;
@@ -403,7 +466,7 @@ export class DogNode extends Component {
 
     /** 记一次"有异步在途"。从 0→1 时打时间戳，卡死判定靠它。 */
     private _pushIdlePending(): void {
-        if (this._idlePending === 0) this._idlePendingSince = director.getTotalTime();
+        if (this._idlePending === 0) this._idlePendingSince = this._nowSec();
         this._idlePending++;
     }
 
@@ -464,13 +527,26 @@ export class DogNode extends Component {
     private _finishOneShot(token: number): boolean {
         if (token !== this._token) return false;
         this._oneShot = '';
+        this._oneShotDeadline = 0;
         return true;
     }
 
     private _cancelOneShot() {
         this._token++;
         this._oneShot = '';
+        this._oneShotDeadline = 0;
         this._stopTween();
+    }
+
+    /**
+     * 标记"轨道被占用 seconds 秒"。到点由 `update()` 自动还回来。
+     *
+     * `_oneShot` 一律走这里赋值 —— 只写字符串不写 deadline 的话，FINISHED 一丢
+     * 就是永久占用（`_canIdle()` 恒 false，待机动作全不播）。
+     */
+    private _markOneShot(kind: string, seconds: number): void {
+        this._oneShot = kind;
+        this._oneShotDeadline = this._nowSec() + Math.max(seconds, 0) + ONESHOT_GRACE;
     }
 
     /** born / hover_up 播完之后的接力 —— 见文件头注释 */
@@ -508,6 +584,7 @@ export class DogNode extends Component {
         // 那一下要把姿态收回原位，否则冰里的狗会停在动作的最后一帧。
         if (this._frozen) { this._freezePose(); return; }
         this._oneShot = '';
+        this._oneShotDeadline = 0;
         this._startIdleCycle();
     }
 
@@ -525,12 +602,14 @@ export class DogNode extends Component {
      * 所有会接手 / 会等的地方都要调一次，看门狗靠它判断链路是否还活着。
      */
     private _keepIdleAlive(seconds: number): void {
-        this._idleNextAt = director.getTotalTime() + seconds;
+        this._idleNextAt = this._nowSec() + seconds;
     }
 
     /** 当前是否允许跑待机随机链（看门狗和各个出口共用这一套判据） */
     private _canIdle(): boolean {
+        // 序列帧由 `dog` 子节点上的 `_frameAnim` 播放，两个组件缺一不可
         if (!this._anim || !this._frameAnim) return false;
+        if (!this.dogIcon || !this.dogIcon.isValid) return false;
         // ⚠️ 失活时不能算"可以播"：`Animation.onDisable` 只 `_crossFade.pause()`
         //（animation-component.ts:180），此时 `play()` 仍会把 state 挂上但不调度
         //（cross-fade.ts:114 `if (!this.isMotionless) this._scheduleThis()`），
@@ -572,17 +651,34 @@ export class DogNode extends Component {
 
     /**
      * 隔 2.5~5.5s 抽下一个动作。
-     * 令牌过期 / 冻住 / 正在播一次性动作 都直接放弃 —— 放弃也没关系，
-     * 看门狗（`update()`）会在超时后把整条链重新起一遍。
+     *
+     * ⚠️ 回调里**不要**再用 `if (!this._canIdle()) return;` 直接放弃 —— 那一下是
+     * **静默丢签**：这一次抽签被吞掉，谁也不知道，只能等看门狗（8s）再重起整条链。
+     * 一只狗在一局里被吞几十次，四个 10% 的动作就真的轮不到（用户报的就是这个）。
+     * 现在改成"条件没放开就短间隔重试"，直到条件允许，签一定抽得掉。
      */
     private _scheduleIdlePick(token: number): void {
         const gap = IDLE_GAP_MIN + Math.random() * (IDLE_GAP_MAX - IDLE_GAP_MIN);
         this._keepIdleAlive(gap + IDLE_WATCHDOG_GRACE);
         this.scheduleOnce(() => {
             if (token !== this._idleToken) return;   // 被 StopAnim / 冻结 / 出生接管了
-            if (!this._canIdle()) return;
-            this._pickIdleAction(token);
+            this._idleRetry(token, 0);
         }, gap);
+    }
+
+    /**
+     * 抽签前的等待：软条件（选中 / 悬浮 / 冻结 / 一次性动作占轨道）没放开就每 0.3s 再看一次。
+     *
+     * 上限 40 次（≈12s）：超过就放弃这一次，交回看门狗 —— 避免狗被点了悬浮之后
+     * 还挂着一串重试定时器。放弃时**不丢整条链**，`_idleNextAt` 会让看门狗接手。
+     */
+    private _idleRetry(token: number, count: number): void {
+        if (token !== this._idleToken) return;
+        if (this._canIdle()) { this._pickIdleAction(token); return; }
+        if (count >= 40) return;
+        // 重试期间也要续命：否则看门狗会以为链断了，把 token 顶掉
+        this._keepIdleAlive(IDLE_WATCHDOG_GRACE + 0.5);
+        this.scheduleOnce(() => { this._idleRetry(token, count + 1); }, 0.3);
     }
 
     private async _pickIdleAction(token: number): Promise<void> {
@@ -605,25 +701,17 @@ export class DogNode extends Component {
         }
     }
 
-    /** 按权重抽一个待机动作。idle 60%，blink / smile / bark / wave 各 10%。
-     *
-     * ⚠️ 待机链**不用**这个函数（用 `_rollIdleAction`）—— 纯随机抽签在 60 只狗上
-     * 无法保证那几个 10% 的动作真的出现，用户实测就是"一次都没播过"。
-     * 这里保留给需要"单次按权重取一个"的外部调用。 */
-    private static RollIdleAction(): string {
-        let r = Math.random() * IDLE_WEIGHT_TOTAL;
-        for (let i = 0; i < IDLE_ACTIONS.length; i++) {
-            r -= IDLE_ACTION_WEIGHTS[i];
-            if (r < 0) return IDLE_ACTIONS[i];
-        }
-        return IDLE_ACTIONS[0];
-    }
-
     /**
-     * 从「袋子」里取下一个待机动作（洗牌轮转，见 `_idleBag`）。
+     * 从「袋子」里取下一个待机动作（洗牌轮转，见 `_idleBag`）——
+     * **这是待机链唯一在用的抽签入口**（`_pickIdleAction` 调它）。
      *
-     * 比例仍是 idle 60%、其余各 10%，但一个袋子抽完必然把四种一次性动作都过一遍，
-     * 不会出现"某只狗一直只眨眼"的情况。
+     * 比例是 idle 60%、blink / smile / bark / wave 各 10%，但一个袋子抽完
+     * 必然把这四种一次性动作都过一遍，不会出现"某只狗一直只眨眼"的情况。
+     *
+     * 早先这里还有一个 `private static RollIdleAction()`（纯独立随机、按权重单抽），
+     * 从来没被任何代码调用 —— 注释写着"按权重抽一个待机动作"，看起来像入口，
+     * 排查时极容易被当成"smile / bark / wave 不播"的现场。已删除，避免再误导。
+     * 纯随机单抽在 60 只狗上无法保证 10% 的动作真的出现，这也是当初换袋子的原因。
      */
     private _rollIdleAction(): string {
         if (this._idleBag.length === 0) {
@@ -669,9 +757,35 @@ export class DogNode extends Component {
         return this._playFrame(action, restartIdle, this._idleToken);
     }
 
+    /**
+     * 失败时留一条（每个 color_action_reason 只打一次）日志。
+     *
+     * 这条日志是给"smile / bark / wave 到底哪一步没走通"用的：以前所有失败都
+     * `return false` 静默退出，表现和"根本没播"完全一样，只能靠猜。
+     */
+    private _failFrame(key: string, action: string, reason: string): false {
+        if (action !== 'idle') {
+            const id = key + '_' + action + ':' + reason;
+            if (!DogNode._frameFailReported.has(id)) {
+                DogNode._frameFailReported.add(id);
+                console.warn('[DogNode] 序列帧没播起来: ' + key + '_' + action
+                             + ' reason=' + reason + ' (同一原因只报一次)');
+            }
+        }
+        return false;
+    }
+
     private async _playFrame(action: string, restartIdle: boolean, token: number): Promise<boolean> {
         const key = FRAME_COLOR_KEY[this.DogColor];
         if (key == null) return false;
+
+        const anim = this._frameAnim;
+        if (anim == null || !anim.isValid) return this._failFrame(key, action, 'no-frame-anim');
+
+        // idle 已经在循环了：直接返回，**不要重播** —— 重播会把播放头拉回第 0 帧，
+        // 60 只狗每次抽到 idle 都顿一下。
+        if (action === 'idle' && !restartIdle && this._curFrameAction === 'idle'
+            && anim.getState(key + '_idle') != null) return true;
 
         const clip = await DogNode.LoadFrameClip(key, action).catch((e: any) => {
             // 读盘 / bundle 异常不能冒泡到调用方（这里全是 fire-and-forget）
@@ -679,50 +793,52 @@ export class DogNode extends Component {
             return null as AnimationClip;
         });
         // await 期间可能：换关了 / 被冻住 / 换了颜色 / 节点销毁 —— 全部安静退出
-        if (clip == null) return false;
-        if (token !== this._idleToken) return false;
-        if (FRAME_COLOR_KEY[this.DogColor] !== key) return false;
+        if (clip == null) return this._failFrame(key, action, 'clip-load');
+        if (token !== this._idleToken) return this._failFrame(key, action, 'token');
+        if (FRAME_COLOR_KEY[this.DogColor] !== key) return this._failFrame(key, action, 'color-changed');
 
-        const anim = this._frameAnim;
-        if (anim == null || !anim.isValid) return false;
-        // 失活期间 `play()` 挂得上但不推进（见 `_canIdle` 的说明）。
+        const anim2 = this._frameAnim;
+        if (anim2 == null || !anim2.isValid) return this._failFrame(key, action, 'no-frame-anim2');
+        // 失活期间 play() 挂得上但不推进（见 `_canIdle` 的说明）。
         // 这里必须返回 false —— 否则调用方会以为"已经在播 idle"，
         // 而 `_curFrameAction` 又让后面每一次 idle 抽签都走早退分支，狗就永久僵住。
-        if (!this.node.activeInHierarchy) return false;
+        if (!this.node.activeInHierarchy) return this._failFrame(key, action, 'inactive');
 
         const name = clip.name;
-        let st = anim.getState(name);
-        if (st == null) st = anim.addClip(clip, name);
-        if (st == null) return false;
+        if (action === 'idle' && !restartIdle && this._curFrameAction === 'idle'
+            && anim2.getState(name) != null) return true;
 
-        if (action === 'idle' && !restartIdle && this._curFrameAction === 'idle') return true;
+        // ── 关于「smile / bark / wave 从来不播」的真正根因 ──
+        //
+        // 不在播放器这一层，而在 `_canIdle()` 的 `_oneShot !== ''`：`_oneShot` 原来只靠
+        // born / hover_up 的 FINISHED 清，事件一丢（state 没重播、节点失活、池子复用）
+        // 它就永久非空 ⇒ 每一次 `_scheduleIdlePick` 的回调都在 `_canIdle()` 上被丢弃 ⇒
+        // 除了 `PlayBreathe()` 直接起的 idle 循环，四个一次性动作一次都抽不出去。
+        // 修法见 `ONESHOT_GRACE` / `_markOneShot()` / `update()` 的超时回收，
+        // 以及 `_idleRetry()`（条件没放开就重试，绝不静默丢签）。
+        //
+        // 这里仍然**重建 state**，是为了让每次起播都从"干净状态"开始：
+        // 引擎的 `play(name)` 走 `crossFade(name, 0)`，duration 为 0 时会 `clear()`
+        // 清表再 `state.play()`，复用旧 state 理论上也能重播，但旧 state 的
+        // `time / speed / wrapMode` 得逐个复位，漏一处就是静默定格、且很难查。
+        // 新建一个 state 这些都不存在，代价只有一次对象分配。
+        //
+        // ⚠️ 重建之前必须 `anim2.stop()`：它清空 CrossFade 托管表并停掉所有 state。
+        // 只 `removeState(name)` 的话，旧 state 可能还留在表里被每帧 update，
+        // 新旧两条 state 同时往 `dog.spriteFrame` 上写 —— 画面上就是"狗一直在抖"。
+        anim2.stop();
+        if (anim2.getState(name) != null) anim2.removeState(name);
+        const st = anim2.createState(clip, name);
+        if (st == null) return this._failFrame(key, action, 'no-state');
+        st.wrapMode = action === 'idle' ? AnimationClip.WrapMode.Loop : AnimationClip.WrapMode.Normal;
+        st.speed = 1;
 
-        // ⚠️ 这段顺序是修「smile / bark / wave 从来不播」的关键，改之前先看引擎实现：
-        //
-        //   Animation.play(name) → crossFade(name, 0) → CrossFade.crossFade(state, 0)
-        //   cross-fade.ts:97-106 —— 只有「这个 state 还不在托管表 `_managedStates` 里」
-        //   才会 `state.play()`；已经在表里的 state 直接跳过，只入队一条 fading。
-        //
-        // 这套「按颜色 + 动作现加载、第一次挂上、之后复用同一个 state」的写法正好踩坑：
-        // blink / smile / bark / wave（wrapMode = Normal）播完一遍后 state 还留在托管表里，
-        // 第二次 `anim.play(name)` 只排了个淡入、**不会重新播放** ⇒ 画面上一个字都没动，
-        // 用户看到的就是"这几个动作从来没播过"（只有 Loop 的 idle 一直在转）。
-        //
-        // 正确做法：先 `anim.stop()`（cross-fade.ts:119 `clear()` 清空托管表并 stop 所有
-        // state），再 `anim.play(name)` —— 这次必然走 `if (!target)` 分支，由引擎自己
-        // `state.play()`：播放头归零，并且重新被 CrossFade 托管（能被组件每帧 update 推动）。
-        //
-        // 不能偷懒只调 `st.play()`：state 不进托管表就没人 update 它，动画会定格在第 0 帧。
+        // 呼吸（写 dog 的 scale）和序列帧不冲突，但同一个节点上同时有两条 clip
+        // 在跑很容易让 `_curFrameAction` 的判断失真 —— 起播序列帧就把它停掉。
         const breathe = this._anim != null ? this._anim.getState(CLIP_BREATHE) : null;
         if (breathe != null) breathe.stop();
 
-        anim.stop();
-        st.time = 0;
-        st.speed = 1;
-        st.wrapMode = action === 'idle'
-            ? AnimationClip.WrapMode.Loop
-            : AnimationClip.WrapMode.Normal;
-        anim.play(name);
+        anim2.play(name);
 
         this._curFrameAction = action;
         if (action === 'idle') {
@@ -730,13 +846,11 @@ export class DogNode extends Component {
             st.setTime(Math.random() * Math.max(st.duration, 0.01));
             this._frameShotDeadline = 0;
         } else {
-            // 一次性动作的"最晚该播完的时间"。wrapMode = Normal 的 state 播完会自己
-            // 停，但如果 FINISHED 因为失活 / 被打断没派发出来，随机链就会卡在这个动作上。
-            // `update()` 里那个 deadline 分支就靠它兜底接回 idle。
-            this._frameShotDeadline = director.getTotalTime() + Math.max(st.duration, 0.1) + 0.35;
+            // 一次性动作的"最晚该播完的时间"。播完会派发 FINISHED 由
+            // `OnFrameAnimFinished` 接回 idle；万一被吞掉，`update()` 靠这个 deadline 兜底。
+            this._frameShotDeadline = this._nowSec() + Math.max(st.duration, 0.1) + 0.35;
         }
-        // 一次性动作（blink / smile / bark / wave）播完才由 OnFrameAnimFinished 接手，
-        // 这段时间必须续命，否则看门狗会在动作播到一半时把整条链重起一遍。
+        // 播放期间必须续命，否则看门狗会在动作播到一半时把整条链重起一遍。
         this._keepIdleAlive(Math.max(st.duration, 0.1) + IDLE_WATCHDOG_GRACE);
         return true;
     }
@@ -768,6 +882,8 @@ export class DogNode extends Component {
     private static _frameClips: Map<string, AnimationClip> = new Map<string, AnimationClip>();
     /** 正在加载的（同 key 并发只发一次请求） */
     private static _frameLoading: Map<string, Promise<AnimationClip>> = new Map<string, Promise<AnimationClip>>();
+    /** 已经报过"序列帧没播起来"的 key+原因，同一个只报一次，避免刷屏 */
+    private static _frameFailReported: Set<string> = new Set<string>();
 
     public static async LoadFrameClip(colorKey: string, action: string): Promise<AnimationClip> {
         const key = colorKey + '_' + action;
@@ -907,11 +1023,15 @@ export class DogNode extends Component {
      * 全局管理器 —— 池子里的节点借出去时，屏幕上就是上一只狗的颜色。
      */
     private _stopFrameActions(): void {
-        const anim = this._frameAnim;
-        if (anim == null) return;
+        // ⚠️ 状态先清，且**不要**挂在 `_frameAnim == null` 的早退上：
+        // 组件被删 / 老预制体没挂时，`_curFrameAction` 和 deadline 也得归零，
+        // 否则看门狗会一直认为"有个动作占着轨道"，随机链再也起不来。
         this._curFrameAction = '';
         this._frameShotDeadline = 0;
         this._snapIdleFrame();
+
+        const anim = this._frameAnim;
+        if (anim == null || !anim.isValid) return;
         // ① 整体停：清空 CrossFade 的托管表，杜绝 onEnable 复活旧 state。
         anim.stop();
         // ② 兜底：CrossFade 没托管到的 state（理论上没有）也逐个停掉。
@@ -935,7 +1055,8 @@ export class DogNode extends Component {
         this._idleToken++;
         this._stopFrameActions();
         this.dogIcon.node.active = false;
-        this._oneShot = SHOT_BORN;
+        // delay 期间也算占用（错峰出生的狗还没开始播，不能让待机链抽签）
+        this._markOneShot(SHOT_BORN, delay + 0.6);
         const token = this._token;
         if (delay > 0) {
             this.scheduleOnce(() => {
@@ -968,7 +1089,7 @@ export class DogNode extends Component {
         this._cancelOneShot();
         this._idleToken++;                       // 起浮期间不抽待机动作
         this.DogState = DogState.InSelect;
-        this._oneShot = SHOT_HOVER_UP;
+        this._markOneShot(SHOT_HOVER_UP, 0.25);
         // ⚠️ 抬起来的这只**多半是从池子里借出来的拷贝**，屏幕上还留着上一只狗的最后一帧。
         //    这里必须先把上一只狗的序列帧全部收掉，再**同步**贴一张本色的静态狗脸 ——
         //    绝不能"等本色 clip 读盘回来再说"（首次读盘要几秒，那几秒就是错的颜色）。
@@ -1057,6 +1178,7 @@ export class DogNode extends Component {
     public PlayHover() {
         if (!this._anim) return;
         this._oneShot = '';
+        this._oneShotDeadline = 0;
         this._playOnly(CLIP_HOVER);
         // 浮着的时候表情继续随机（idle / 眨眼 / 叫），只有位置归 hover clip 管
         this._startIdleCycle();
@@ -1328,7 +1450,7 @@ export class DogNode extends Component {
             return;
         }
         this._cancelOneShot();
-        this._oneShot = SHOT_DROP;
+        this._markOneShot(SHOT_DROP, DROP_DURATION);
         const token = this._token;
         tween(dog)
             .to(DROP_DURATION, {
@@ -1696,35 +1818,88 @@ export class DogNode extends Component {
         if (this.hammerIcon != null && this.hammerIcon.node != null) this.hammerIcon.node.active = false;
     }
 
-    /** 抱上炸弹：开 5 帧循环动画（clip 已挂在 prefab 的 bomb 子节点 Animation 上） */
+    /** 抱上炸弹：开循环帧动画（clip 已挂在 prefab 的 bomb 子节点 Animation 上） */
     public ShowBomb(): void
     {
         if (this.bombIcon == null || this.bombIcon.node == null) return;
         const node: Node = this.bombIcon.node;
-        // 已经在挂着且动画正在跑 ⇒ 直接返回。
-        //
-        // 这一句是"火苗不循环"的根因修法：`RefreshCrystalOverlays()` 在搬狗、破冰、
-        // 换关都会走一遍，每次都对同一只狗调 ShowBomb。原来无条件 stop()+play()，
-        // 等于每次都把动画拽回第 0 帧 —— 火苗就永远停在起始那一帧，看着像静止图。
-        if (node.active && this.bombAnim != null)
+        // 兜底取组件：bombAnim 是 @property 绑定，万一某个实例化路径上丢了绑定，
+        // 就会走到「图标显示、动画不动」——第二次才出现炸弹时最容易被踩到。
+        // bomb 节点本身就是 bombIcon.node，直接 getComponent 一定拿得到。
+        if (this.bombAnim == null)
         {
-            const running: AnimationState = this.bombAnim.getState('bomb');
-            if (running != null && running.isPlaying) return;
+            this.bombAnim = node.getComponent(Animation);
+        }
+        // 幂等判断：标记说「该是挂着的」+ 引擎说「确实还在跑」，缺一个就重播。
+        //
+        // `RefreshCrystalOverlays()` 在搬狗、破冰、换关都会走一遍，每次都调 ShowBomb，
+        // 所以这里必须幂等，否则每刷一次就把动画拽回第 0 帧（火苗看着像静止图）。
+        // 但也不能只认一边：
+        //   · 只看 _bombShowing —— 节点被复用/重建、动画其实已经死了，会被误判成正常；
+        //   · 只看 state.isPlaying —— 节点 active=false 之后它可能还留着 true，
+        //     于是第二次出现的炸弹永远不会重播。
+        // 两边都带上，两种误判都躲开。
+        if (node.active && this._bombShowing && this.bombAnim != null)
+        {
+            const cur: AnimationState = this.bombAnim.getState('bomb');
+            if (cur != null && cur.isPlaying) return;
         }
         node.active = true;
         if (this.bombAnim == null) return;
+        // 组件若在某个路径上被 disable 过，play 是不生效的（不报错，就是不播）
+        if (!this.bombAnim.enabled) this.bombAnim.enabled = true;
         // 必须 `stop()` + `play()`：只调 `st.play()` 的话 state 不在 CrossFade 的
         // 托管表里，组件不会每帧 update 它，炸弹会定格在第 0 帧不动（见 `_playFrame`）。
         this.bombAnim.stop();
         const st: AnimationState = this.bombAnim.getState('bomb');
-        if (st != null) st.wrapMode = AnimationClip.WrapMode.Loop;
+        if (st != null)
+        {
+            st.wrapMode = AnimationClip.WrapMode.Loop;
+            st.time = 0;
+            st.speed = 1;
+        }
         this.bombAnim.play('bomb');
         const st2: AnimationState = this.bombAnim.getState('bomb');
-        if (st2 != null) st2.wrapMode = AnimationClip.WrapMode.Loop;
+        if (st2 != null)
+        {
+            st2.wrapMode = AnimationClip.WrapMode.Loop;
+        }
+        // 再兜一层：节点刚从 inactive 转 active 的同一帧，组件的 onEnable 可能还没把
+        // CrossFade 准备好，play 会悄悄不生效。下一帧自检一次，没在跑就补一次。
+        this._bombShowing = true;
+        this.unschedule(this.RetryBombAnim);
+        this.scheduleOnce(this.RetryBombAnim, 0);
+    }
+
+    private RetryBombAnim(): void
+    {
+        if (this.bombAnim == null || this.bombIcon == null || this.bombIcon.node == null) return;
+        if (!this.bombIcon.node.active) return;
+        const st: AnimationState = this.bombAnim.getState('bomb');
+        if (st == null || !st.isPlaying)
+        {
+            this.bombAnim.stop();
+            this.bombAnim.play('bomb');
+            let s2: AnimationState = this.bombAnim.getState('bomb');
+            // clip 名字对不上就退回「clips[0]」：bomb 节点上只挂了这一条 clip
+            if (s2 == null)
+            {
+                const clips: AnimationClip[] = this.bombAnim.clips;
+                if (clips != null && clips.length > 0 && clips[0] != null)
+                {
+                    this.bombAnim.play(clips[0].name);
+                    s2 = this.bombAnim.getState(clips[0].name);
+                }
+            }
+            if (s2 != null) s2.wrapMode = AnimationClip.WrapMode.Loop;
+            this._bombShowing = true;
+        }
     }
 
     public HideBomb(): void
     {
+        this._bombShowing = false;
+        this.unschedule(this.RetryBombAnim);
         if (this.bombAnim != null) this.bombAnim.stop();
         if (this.bombIcon != null && this.bombIcon.node != null) this.bombIcon.node.active = false;
     }

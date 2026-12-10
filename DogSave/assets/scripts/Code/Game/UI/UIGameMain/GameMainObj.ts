@@ -1378,7 +1378,7 @@ export class GameMainObj extends Component {
         anim.off(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
         anim.on(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
         anim.play(pick);
-        // 视频里四句飘字各带一条人声；音效是从同一段视频音轨切出来的
+        // 飘字人声：与飘字动画同名（wow / nice / perfect / well_done），短促欢呼，约 0.5s
         SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
     }
 
