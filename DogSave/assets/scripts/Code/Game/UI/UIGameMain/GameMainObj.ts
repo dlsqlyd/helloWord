@@ -17,6 +17,9 @@ const { ccclass, property } = _decorator;
 @ccclass('GameMainObj')
 export class GameMainObj extends Component {
       
+    /** 爆炸特效的场次号：连锁爆炸时用来作废上一发挂着的收尾回调。 */
+    private _bombFxToken: number = 0;
+
     @property(Label)
     public levelText: Label;
 
@@ -1381,20 +1384,38 @@ export class GameMainObj extends Component {
     {
         const chair: ChairNode = this.GetChairNodeByChairId(chairId);
         if (chair == null) return;
+        const ut: UITransform = this.node.getComponent(UITransform);
+        if (ut == null) return;
+        const p: Vec3 = chair.node.worldPosition;
+        const local: Vec3 = ut.convertToNodeSpaceAR(new Vec3(p.x, p.y, p.z));
+        // 晚一点点起爆：FlyToCar 里那批狗是 0.3s 才起飞的，原来第 0 帧就炸，
+        // 狗还端端正正站在椅子上、身上挂着炸弹，观感是"炸弹凭空炸了一下"。
+        // 推到 0.34s（狗刚离手）起爆，炸点正好接在狗狗刚离开的那一瞬。
+        this.scheduleOnce(() => {
+            if (this.node == null || !this.node.isValid) return;
+            this.DoBombExplode(local);
+        }, 0.34);
+    }
+
+    private DoBombExplode(local: Vec3): void
+    {
         const n: Node = this.node.getChildByName('BombBoomFx');
         if (n == null) return;
         const anim: Animation = n.getComponent(Animation);
         if (anim == null) return;
-        const ut: UITransform = this.node.getComponent(UITransform);
-        if (ut != null)
-        {
-            const p: Vec3 = chair.node.worldPosition;
-            n.setPosition(ut.convertToNodeSpaceAR(new Vec3(p.x, p.y, p.z)));
-        }
+        n.setPosition(local);
         // `anim.stop()` 会把 CrossFade 的托管表清空，紧接着的 `play` 才会真正重新起播
         // （见 PlayPraise 里的说明：表里已有的 state 不会被再次 play）。
         anim.stop();
         n.active = true;
+        // 炸开的入场：从炸点大小迅速撑开再回落，接住"炸弹原地消失"那一帧，
+        // 否则小星芒会凭空出现在椅子上、和炸弹的离场断开成两段。
+        Tween.stopAllByTarget(n);
+        n.setScale(0.55, 0.55, 1);
+        tween(n)
+            .to(0.07, { scale: new Vec3(1.16, 1.16, 1) }, { easing: 'quadOut' })
+            .to(0.11, { scale: new Vec3(1, 1, 1) }, { easing: 'quadIn' })
+            .start();
         anim.play('boom');
         SoundManager.instance.playSound('audio/sound/bomb_explode');
         SoundManager.instance.playSound('audio/sound/confetti');
@@ -1405,15 +1426,26 @@ export class GameMainObj extends Component {
             if (ps[i] == null || !ps[i].isValid) continue;
             ps[i].resetSystem();
         }
+        // 只停发射、不马上关节点：纸屑要飞完整个抛物线（life 1.15+0.32）才落干净。
+        // 原来的 0.6s 直接把节点 active=false，喷花刚起飞就被掐掉，看起来"没有喷花"。
+        //
+        // 两次爆炸可能挨着来（连锁消除），回调必须带 token：否则上一发的 1.75s
+        // 会把这一发刚喷出来的纸屑连节点一起关掉。
+        const token: number = ++this._bombFxToken;
         this.scheduleOnce(() => {
+            if (token !== this._bombFxToken) return;
             if (n == null || !n.isValid) return;
             const list: ParticleSystem2D[] = n.getComponentsInChildren(ParticleSystem2D);
             for (let i = 0; i < list.length; i++)
             {
                 if (list[i] != null && list[i].isValid) list[i].stopSystem();
             }
+        }, 0.22);
+        this.scheduleOnce(() => {
+            if (token !== this._bombFxToken) return;
+            if (n == null || !n.isValid) return;
             n.active = false;
-        }, 0.6);
+        }, 1.75);
     }
 
     //飞入到指定颜色的汽车

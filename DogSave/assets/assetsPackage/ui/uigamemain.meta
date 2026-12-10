@@ -36,6 +36,17 @@
         "type": "url",
         "patchOption": {
           "patchType": "glob",
+          "value": "assets/assetsPackage/ui/uigamemain/fx/**/*"
+        },
+        "assets": [
+          ""
+        ]
+      },
+      {
+        "range": "include",
+        "type": "url",
+        "patchOption": {
+          "patchType": "glob",
           "value": "db://assets/assetsPackage/ui/uigamemain/**/*"
         },
         "assets": [
