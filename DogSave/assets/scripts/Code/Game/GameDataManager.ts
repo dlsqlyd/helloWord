@@ -70,6 +70,11 @@ export enum SlotFlag
     Crystal = 1,
     /** 抱着锤子：锤子颜色 = 与它配对的那只冰晶狗的颜色 */
     Hammer = 2,
+    /**
+     * 抱着炸弹（第 11 关起，每关 20% 概率，只落在普通槽位上）。
+     * 和 Hammer 一样跟着狗搬椅子；被消除时由 CheckDogFlyToCar 摘掉并触发爆炸。
+     */
+    Bomb = 3,
 }
 
 /** 一对「冰晶狗 + 抱锤子的狗」。颜色在两对之间保证互不相同。 */
@@ -174,6 +179,9 @@ export class GameDataManager implements IManager {
 
     /** 本关的配对。每关开局由 `GenerateCrystalPairs()` 重算 */
     public crystalPairs: CrystalPair[] = [];
+
+    /** 炸弹狗进了哪号狗窝（1 基，0 = 不在窝里）。跟 hammerInRoom 同一套搬运动画语义。 */
+    public bombInRoom: number = 0;
 
     /**
      * 抱着锤子的狗被停进狗窝时，锤子跟着进窝。
@@ -689,6 +697,7 @@ export class GameDataManager implements IManager {
     {
         this.crystalPairs = [];
         this.hammerInRoom.clear();
+        this.bombInRoom = 0;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return;
         for (let i = 0; i < cfg.chairs.length; i++)
@@ -843,7 +852,60 @@ export class GameDataManager implements IManager {
             pair.holderColor = it.hcol;
             this.crystalPairs.push(pair);
         }
+        // 炸弹必须在冰晶/锤子落完标记之后再抽：只挑 Still Normal 的槽位，
+        // 天然避开"抱锤子的"和"被冰冻的"那只狗。
+        this.GenerateBomb();
         return plan.length;
+    }
+
+    /**
+     * 第 11 关起，每关 20% 概率让一只普通狗抱炸弹。
+     *
+     * 只落在 `SlotFlag.Normal` 的槽位上 —— 所以抱锤子的狗、被冰晶冻住的狗
+     * 都不会同时抱炸弹。标记走的是同一套 `flags`，搬椅子/进狗窝会自动跟着走。
+     */
+    public GenerateBomb(): boolean
+    {
+        if (this.curFightLevelId < 11) return false;
+        if (Math.random() >= 0.2) return false;
+        let cfg: LevelConfig = this.curLevelConfig;
+        if (cfg == null) return false;
+        let cand: Array<{c: number, s: number}> = [];
+        for (let i = 0; i < cfg.chairs.length; i++)
+        {
+            let ch: LevelChairData = cfg.chairs[i];
+            if (ch == null || ch.dogs == null) continue;
+            for (let j = 0; j < ch.dogs.length; j++)
+            {
+                if (ch.dogs[j] <= 0) continue;
+                if (this.GetSlotFlag(i, j) != SlotFlag.Normal) continue;
+                cand.push({c: i, s: j});
+            }
+        }
+        if (cand.length <= 0) return false;
+        let got = cand[Math.floor(Math.random() * cand.length)];
+        this.SetSlotFlag(got.c, got.s, SlotFlag.Bomb);
+        return true;
+    }
+
+    /**
+     * 消除一根椅子时摘掉它身上的炸弹标记。
+     * 返回 true 表示这根椅子上确实有炸弹狗被消除，界面侧要接爆炸 + 喷花。
+     */
+    public ConsumeBombAt(chairId: number): boolean
+    {
+        let cfg: LevelConfig = this.curLevelConfig;
+        if (cfg == null || chairId < 0 || chairId >= cfg.chairs.length) return false;
+        let ch: LevelChairData = cfg.chairs[chairId];
+        if (ch == null || ch.flags == null) return false;
+        let found: boolean = false;
+        for (let j = 0; j < ch.flags.length; j++)
+        {
+            if (ch.flags[j] != SlotFlag.Bomb) continue;
+            ch.flags[j] = SlotFlag.Normal;
+            found = true;
+        }
+        return found;
     }
 
     /** 按"抱锤子那只狗的颜色"找还没被敲碎的那一对 */
@@ -1255,6 +1317,12 @@ export class GameDataManager implements IManager {
                         this.SetSlotFlag(chairId, i, SlotFlag.Hammer);
                         this.hammerInRoom.delete(this.curSelectRoomIdx);
                     }
+                    // 炸弹狗从窝里搬回椅子：标记跟着狗一起回来
+                    if (this.bombInRoom == this.curSelectRoomIdx)
+                    {
+                        this.SetSlotFlag(chairId, i, SlotFlag.Bomb);
+                        this.bombInRoom = 0;
+                    }
                     roomNode.CreateWithColor(DogColor.None);
                     this.gameMainObj.FlyToSameColorChairFromRoomId(this.curSelectRoomIdx, chairId);
                     this.curSelectRoomIdx = -1;
@@ -1377,6 +1445,8 @@ export class GameDataManager implements IManager {
                         this.SetSlotFlag(fromChairId, topSlot, SlotFlag.Normal);
                         if (movedFlag == SlotFlag.Hammer)
                             this.hammerInRoom.set(roomId, movedColor);
+                        if (movedFlag == SlotFlag.Bomb)
+                            this.bombInRoom = roomId;
                     }
                     this.curSelectChairIdx = -1;
                 }
@@ -1446,6 +1516,11 @@ export class GameDataManager implements IManager {
                     {
                         const pair: CrystalPair = this.GetUnbrokenPairByHolderColor(hammerColor);
                         if (pair != null) this.gameMainObj.PlayHammerBreakFromChair(i, hammerSlot);
+                    }
+                    // 同色消除里有炸弹狗 ⇒ 爆炸帧动画 + 喷花（必须在清 flags 之前摘标记）
+                    if (this.ConsumeBombAt(i))
+                    {
+                        this.gameMainObj.PlayBombExplode(i);
                     }
                     for (let k = 0; k < chairData.dogs.length; k++)
                     {

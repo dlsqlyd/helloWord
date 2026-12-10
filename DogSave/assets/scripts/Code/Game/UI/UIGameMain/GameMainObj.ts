@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, find, Label, Node, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3 } from 'cc';
+import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3 } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -763,6 +763,10 @@ export class GameMainObj extends Component {
                     else dog.HideHammer();
                 }
                 else dog.HideHammer();
+
+                // 炸弹：普通槽位上挂 5 帧循环动画；搬椅子/进窝由 flags 带着走
+                if (hasDog && flag == SlotFlag.Bomb) dog.ShowBomb();
+                else dog.HideBomb();
             }
         }
 
@@ -1025,14 +1029,22 @@ export class GameMainObj extends Component {
     {
         const gdm: GameDataManager = GameDataManager.instance;
         if (animDog == null || gdm == null) return;
-        if (gdm.GetSlotFlag(chairId, slot) != SlotFlag.Hammer)
+        const flag: SlotFlag = gdm.GetSlotFlag(chairId, slot);
+        // ⚠️ 锤子和炸弹必须**各自独立**判一次。
+        //    原来这里是「不是锤子就 HideHammer + return」，后面那句 ShowBomb / HideBomb
+        //    对抱炸弹的狗**永远走不到** —— 悬浮起来的那只是池子里的拷贝，光着手，
+        //    落到别的椅子上炸弹才又冒出来，中间断一截。
+        if (flag == SlotFlag.Hammer)
         {
-            animDog.HideHammer();
-            return;
+            const pair: CrystalPair = gdm.GetUnbrokenPairByHolderColor(color);
+            if (pair != null) animDog.ShowHammer(pair.crystalColor);
+            else animDog.HideHammer();
         }
-        const pair: CrystalPair = gdm.GetUnbrokenPairByHolderColor(color);
-        if (pair != null) animDog.ShowHammer(pair.crystalColor);
         else animDog.HideHammer();
+
+        // 炸弹同样要复制：悬浮起来的那只是池子里的节点拷贝
+        if (flag == SlotFlag.Bomb) animDog.ShowBomb();
+        else animDog.HideBomb();
     }
 
     async PlayHoverUpByRoomId(roomId:number) 
@@ -1054,6 +1066,8 @@ export class GameMainObj extends Component {
         const roomHammer: number = GameDataManager.instance.GetHammerColorInRoom(roomId);
         if (roomHammer >= 0) freeDog.ShowHammer(roomHammer);
         else freeDog.HideHammer();
+        if (GameDataManager.instance.bombInRoom == roomId) freeDog.ShowBomb();
+        else freeDog.HideBomb();
         freeDog.PlayHoverUp();
         freeDog.DebugBorrowSnapshot('room' + roomId);
     }
@@ -1317,6 +1331,78 @@ export class GameMainObj extends Component {
         return true;
     }
 
+    /**
+     * 同色消除时头顶飘字：wow / nice / perfect / well done 四选一。
+     * `PraiseFx` 是 uiGameMainView.prefab 里的独立节点，自带 4 个 .anim clip。
+     */
+    private PlayPraise(worldPos: Vec3): void
+    {
+        const n: Node = this.node.getChildByName('PraiseFx');
+        if (n == null) return;
+        const anim: Animation = n.getComponent(Animation);
+        if (anim == null) return;
+        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_well_done'];
+        for (let i = 0; i < names.length; i++)
+        {
+            const st = anim.getState(names[i]);
+            if (st != null) st.stop();
+        }
+        const ut: UITransform = this.node.getComponent(UITransform);
+        if (ut != null)
+            n.setPosition(ut.convertToNodeSpaceAR(new Vec3(worldPos.x, worldPos.y + 130, worldPos.z)));
+        n.active = true;
+        const pick: string = names[Math.floor(Math.random() * names.length)];
+        // ⚠️ 必须先 `anim.stop()` 再 `anim.play(pick)`。
+        // 引擎的 CrossFade.crossFade()（cross-fade.ts:97-106）对「已经在托管表里的
+        // state」不会调 state.play()，只排队一次淡入 —— 上面虽然逐个 stop 了 state，
+        // 但它们仍在 CrossFade 的托管表里，第二次播同一句就完全不动。
+        // `anim.stop()` 会 `clear()` 清空托管表，之后 play 才能重新起播。
+        anim.stop();
+        anim.play(pick);
+        // 视频里四句飘字各带一条人声；音效是从同一段视频音轨切出来的
+        SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
+    }
+
+    /** 炸弹狗被消除：在被消除的椅子处播 6 帧爆炸 + 结算界面那套喷花。 */
+    public PlayBombExplode(chairId: number): void
+    {
+        const chair: ChairNode = this.GetChairNodeByChairId(chairId);
+        if (chair == null) return;
+        const n: Node = this.node.getChildByName('BombBoomFx');
+        if (n == null) return;
+        const anim: Animation = n.getComponent(Animation);
+        if (anim == null) return;
+        const ut: UITransform = this.node.getComponent(UITransform);
+        if (ut != null)
+        {
+            const p: Vec3 = chair.node.worldPosition;
+            n.setPosition(ut.convertToNodeSpaceAR(new Vec3(p.x, p.y, p.z)));
+        }
+        // `anim.stop()` 会把 CrossFade 的托管表清空，紧接着的 `play` 才会真正重新起播
+        // （见 PlayPraise 里的说明：表里已有的 state 不会被再次 play）。
+        anim.stop();
+        n.active = true;
+        anim.play('boom');
+        SoundManager.instance.playSound('audio/sound/bomb_explode');
+        SoundManager.instance.playSound('audio/sound/confetti');
+        // 三路喷花直接复用结算界面的粒子节点（见 patch_prefabs.py）
+        const ps: ParticleSystem2D[] = n.getComponentsInChildren(ParticleSystem2D);
+        for (let i = 0; i < ps.length; i++)
+        {
+            if (ps[i] == null || !ps[i].isValid) continue;
+            ps[i].resetSystem();
+        }
+        this.scheduleOnce(() => {
+            if (n == null || !n.isValid) return;
+            const list: ParticleSystem2D[] = n.getComponentsInChildren(ParticleSystem2D);
+            for (let i = 0; i < list.length; i++)
+            {
+                if (list[i] != null && list[i].isValid) list[i].stopSystem();
+            }
+            n.active = false;
+        }, 0.6);
+    }
+
     //飞入到指定颜色的汽车
     FlyToCar(color:DogColor, chairId:number, callback: () => void) : Boolean
     {
@@ -1343,17 +1429,30 @@ export class GameMainObj extends Component {
         // 原先写成 `==` 是空语句，门一直停在旧状态（表情不会变开心、车门也不开）。
         toDoor.doorState = DoorState.Open;
         toDoor.RfreshDogSprite();
-        let chairNode:ChairNode = this.GetChairNodeByChairId(chairId);   
+        let chairNode:ChairNode = this.GetChairNodeByChairId(chairId);
+        // 视频里的"停一下"：先在椅子上方播飘字，六只狗统一播 smile，
+        // 0.3s 之后（下面那个 scheduleOnce）才真正起飞。
+        this.PlayPraise(chairNode.node.worldPosition);
         for (let i = chairNode.sortDog.length - 1; i >= 0; i--)
         {
             chairNode.sortDog[i].DogState = DogState.FlyToDoor;
             chairNode.sortDog[i].RfreshDogSprite();
-            chairNode.sortDog[i].PlayHoverUp();
+            // ⚠️ smile 必须**从 PlayHoverUp 里面起**，不能在外面先 `PlayFrameAction('smile')`
+            //    再 `PlayHoverUp()` —— 那两句连着写必然失效（PlayHoverUp 会同步顶掉
+            //    `_idleToken` 并 `_stopFrameActions()`，在途的 smile 加载回来直接 return false）。
+            //    见 DogNode.PlayHoverUp 的注释。
+            chairNode.sortDog[i].PlayHoverUp('smile');
+            // ⚠️ PlayHoverUp 会把状态覆盖成 InSelect，这里按原意改回 FlyToDoor ——
+            //    否则 hover_up 播完会误接 hover 循环（`_canIdle()` 两种状态都返回 false，
+            //    但 InSelect 会让「飞行中」的狗被当成"被选中"的那只）。
+            chairNode.sortDog[i].DogState = DogState.FlyToDoor;
         }
         this.scheduleOnce(() => {
             for (let i = chairNode.sortDog.length - 1; i >= 0; i--)
             {
-                chairNode.sortDog[i].FlyToCarDoor(i*0.1, toDoor);
+                // keepFrameAction=true：smile 是一段 1.67s 的序列帧，只播 0.3s 就被
+                // StopAnim() 掐掉的话，整段起飞都是面无表情 —— 起飞后让它笑着飞完。
+                chairNode.sortDog[i].FlyToCarDoor(i*0.1, toDoor, true);
             }
             chairNode.touchNode.active = false;
         }, 0.3);

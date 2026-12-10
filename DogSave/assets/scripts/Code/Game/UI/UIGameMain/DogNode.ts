@@ -176,7 +176,18 @@ export class DogNode extends Component {
      */
     @property(Sprite)
     public hammerIcon: Sprite = null;
-    
+
+    /**
+     * 炸弹覆盖层（`bomb` 子节点，也是一个 5 帧 Animation）。
+     * 第 11 关起按 20% 概率挂在一只普通狗身上，跟狗搬椅子 / 进窝。
+     */
+    @property(Sprite)
+    public bombIcon: Sprite = null;
+
+    /** 炸弹帧动画组件（挂在 bomb 子节点上） */
+    @property(Animation)
+    public bombAnim: Animation = null;
+
     public DogState = DogState.None;
     public DogColor = DogColor.None;
     public SlotIdx:number;
@@ -247,6 +258,27 @@ export class DogNode extends Component {
      * 自己记而不是读 `AnimationState.isPlaying` —— 那个 getter 不在公开声明里。
      */
     private _curFrameAction: string = '';
+
+    /**
+     * 一次性序列帧动作「最晚该播完」的时刻（0 = 没有在等）。
+     *
+     * wrapMode = Normal 的 state 播完会自己停并派发 FINISHED，`OnFrameAnimFinished`
+     * 就在那里把 idle 接回来。但这套 chain 跑在 60 只狗 + 反复失活/复用的节点上，
+     * FINISHED 有可能被吞掉（节点失活、state 被 `stop()`、切关时组件重建）。
+     * 吞掉之后 `_curFrameAction` 会一直停在 blink / smile / bark / wave 上，
+     * 随机链就再也不会往前走了。`update()` 用这个 deadline 兜底（见 `_reviveIdleIfShotStuck`）。
+     */
+    private _frameShotDeadline: number = 0;
+
+    /**
+     * 待机动作的「袋子」。
+     *
+     * 直接按 60/10/10/10/10 做独立随机，看上去权重是对的，但每只是**独立**抽签，
+     * 一局下来完全可能出现某只狗几千次都没抽到 smile 的情况（用户就是这么发现的）。
+     * 改成洗牌轮转：一个袋子装 6 张 idle + blink / smile / bark / wave 各 1 张，
+     * 抽空再洗 —— 比例仍然是 60/10/10/10/10，但保证每 10 次里四种动作必定各来一次。
+     */
+    private _idleBag: string[] = [];
 
     /**
      * 异步刷脸的**代次**。每次换色 / 重新刷图都 +1。
@@ -356,6 +388,14 @@ export class DogNode extends Component {
         // 有 clip 正在异步加载时先等等；但**不能无限等** —— 加载卡死（Promise 悬空）
         // 的话计数永远降不回 0，看门狗就被永久封死了。超过硬超时按"卡住"处理。
         if (this._idlePending > 0 && now < this._idlePendingSince + IDLE_PENDING_TIMEOUT) return;
+        // 一次性动作该播完却没收到 FINISHED ⇒ 手动接回 idle，别让随机链停在 blink/smile 上。
+        if (this._frameShotDeadline > 0 && now > this._frameShotDeadline) {
+            this._frameShotDeadline = 0;
+            if (this._curFrameAction !== 'idle' && this._canIdle()) {
+                this._startIdleCycle();
+                return;
+            }
+        }
         if (!this._canIdle()) return;
         if (now < this._idleNextAt) return;
         this._startIdleCycle();
@@ -546,7 +586,7 @@ export class DogNode extends Component {
     }
 
     private async _pickIdleAction(token: number): Promise<void> {
-        const action = DogNode.RollIdleAction();
+        const action = this._rollIdleAction();
         this._pushIdlePending();
         try {
             if (action === 'idle') {
@@ -565,7 +605,11 @@ export class DogNode extends Component {
         }
     }
 
-    /** 按权重抽一个待机动作。idle 60%，blink / smile / bark / wave 各 10%。 */
+    /** 按权重抽一个待机动作。idle 60%，blink / smile / bark / wave 各 10%。
+     *
+     * ⚠️ 待机链**不用**这个函数（用 `_rollIdleAction`）—— 纯随机抽签在 60 只狗上
+     * 无法保证那几个 10% 的动作真的出现，用户实测就是"一次都没播过"。
+     * 这里保留给需要"单次按权重取一个"的外部调用。 */
     private static RollIdleAction(): string {
         let r = Math.random() * IDLE_WEIGHT_TOTAL;
         for (let i = 0; i < IDLE_ACTIONS.length; i++) {
@@ -573,6 +617,29 @@ export class DogNode extends Component {
             if (r < 0) return IDLE_ACTIONS[i];
         }
         return IDLE_ACTIONS[0];
+    }
+
+    /**
+     * 从「袋子」里取下一个待机动作（洗牌轮转，见 `_idleBag`）。
+     *
+     * 比例仍是 idle 60%、其余各 10%，但一个袋子抽完必然把四种一次性动作都过一遍，
+     * 不会出现"某只狗一直只眨眼"的情况。
+     */
+    private _rollIdleAction(): string {
+        if (this._idleBag.length === 0) {
+            const bag: string[] = [];
+            for (let i = 0; i < IDLE_ACTIONS.length; i++) {
+                const n = Math.max(1, Math.round(IDLE_ACTION_WEIGHTS[i] / 10));
+                for (let k = 0; k < n; k++) bag.push(IDLE_ACTIONS[i]);
+            }
+            // Fisher-Yates
+            for (let i = bag.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+            }
+            this._idleBag = bag;
+        }
+        return this._idleBag.pop();
     }
 
     /** clip 名是不是"当前颜色的一次性待机动作"（blink / smile / bark / wave） */
@@ -630,22 +697,43 @@ export class DogNode extends Component {
 
         if (action === 'idle' && !restartIdle && this._curFrameAction === 'idle') return true;
 
-        for (let i = 0; i < FRAME_ACTIONS.length; i++) {
-            const other = FRAME_ACTIONS[i];
-            if (other === action) continue;
-            const s = anim.getState(key + '_' + other);
-            if (s != null) s.stop();
-        }
-        // 序列帧接管表情之后，老的呼吸 clip 必须停 —— 它在**根节点**的 Animation 上，
-        // 写的是 `dog/scale`，不停的话会变成"一边眨眼一边胀缩"。
+        // ⚠️ 这段顺序是修「smile / bark / wave 从来不播」的关键，改之前先看引擎实现：
+        //
+        //   Animation.play(name) → crossFade(name, 0) → CrossFade.crossFade(state, 0)
+        //   cross-fade.ts:97-106 —— 只有「这个 state 还不在托管表 `_managedStates` 里」
+        //   才会 `state.play()`；已经在表里的 state 直接跳过，只入队一条 fading。
+        //
+        // 这套「按颜色 + 动作现加载、第一次挂上、之后复用同一个 state」的写法正好踩坑：
+        // blink / smile / bark / wave（wrapMode = Normal）播完一遍后 state 还留在托管表里，
+        // 第二次 `anim.play(name)` 只排了个淡入、**不会重新播放** ⇒ 画面上一个字都没动，
+        // 用户看到的就是"这几个动作从来没播过"（只有 Loop 的 idle 一直在转）。
+        //
+        // 正确做法：先 `anim.stop()`（cross-fade.ts:119 `clear()` 清空托管表并 stop 所有
+        // state），再 `anim.play(name)` —— 这次必然走 `if (!target)` 分支，由引擎自己
+        // `state.play()`：播放头归零，并且重新被 CrossFade 托管（能被组件每帧 update 推动）。
+        //
+        // 不能偷懒只调 `st.play()`：state 不进托管表就没人 update 它，动画会定格在第 0 帧。
         const breathe = this._anim != null ? this._anim.getState(CLIP_BREATHE) : null;
         if (breathe != null) breathe.stop();
 
+        anim.stop();
+        st.time = 0;
+        st.speed = 1;
+        st.wrapMode = action === 'idle'
+            ? AnimationClip.WrapMode.Loop
+            : AnimationClip.WrapMode.Normal;
         anim.play(name);
+
         this._curFrameAction = action;
         if (action === 'idle') {
             // 60 只狗同相待机 = 整块面板一起眨眼，随机相位打散
             st.setTime(Math.random() * Math.max(st.duration, 0.01));
+            this._frameShotDeadline = 0;
+        } else {
+            // 一次性动作的"最晚该播完的时间"。wrapMode = Normal 的 state 播完会自己
+            // 停，但如果 FINISHED 因为失活 / 被打断没派发出来，随机链就会卡在这个动作上。
+            // `update()` 里那个 deadline 分支就靠它兜底接回 idle。
+            this._frameShotDeadline = director.getTotalTime() + Math.max(st.duration, 0.1) + 0.35;
         }
         // 一次性动作（blink / smile / bark / wave）播完才由 OnFrameAnimFinished 接手，
         // 这段时间必须续命，否则看门狗会在动作播到一半时把整条链重起一遍。
@@ -822,6 +910,7 @@ export class DogNode extends Component {
         const anim = this._frameAnim;
         if (anim == null) return;
         this._curFrameAction = '';
+        this._frameShotDeadline = 0;
         this._snapIdleFrame();
         // ① 整体停：清空 CrossFade 的托管表，杜绝 onEnable 复活旧 state。
         anim.stop();
@@ -861,8 +950,20 @@ export class DogNode extends Component {
         }
     }
 
-    /** 选中：从静止位起浮，播完自动接 hover（见 OnAnimFinished） */
-    public PlayHoverUp() {
+    /**
+     * 选中：从静止位起浮，播完自动接 hover（见 OnAnimFinished）。
+     *
+     * @param frameAction 起浮期间播哪个序列帧动作，默认 'idle'（中性脸）。
+     *
+     * ⚠️ `frameAction` 必须走**这一个**入口，不能在外面先 `PlayFrameAction('smile')`
+     * 再调 `PlayHoverUp()` —— 那两句连着写是**必然失效**的：
+     *   · `PlayFrameAction` 是 async，起跑时抓的是**当时**的 `_idleToken`；
+     *   · `PlayHoverUp()` 紧接着同步 `_idleToken++` + `_stopFrameActions()`，
+     *     于是 smile 那次 await 回来时 `token !== this._idleToken` 直接 return false，
+     *     动作一个像素都不会写；再往后 `PlayFrameAction('idle')` 还把轨道占了。
+     *   表现就是"让它笑一下再飞"，实际整段飞出去都是中性脸。
+     */
+    public PlayHoverUp(frameAction: string = 'idle') {
         if (!this._anim) return;
         this._cancelOneShot();
         this._idleToken++;                       // 起浮期间不抽待机动作
@@ -875,8 +976,10 @@ export class DogNode extends Component {
         //    DogState 已经被这一句改成 InSelect 了。
         this._stopFrameActions();
         this._forceColorNow();
-        // 把表情收到中性 idle：如果正停在 blink 的闭眼帧，整段悬浮都会闭着眼
-        void this.PlayFrameAction('idle', true);
+        // 把表情收到指定动作（默认中性 idle：正停在 blink 的闭眼帧时，整段悬浮都会闭着眼）。
+        // ⚠️ 必须放在 `_idleToken++` / `_stopFrameActions()` **之后** ——
+        // `PlayFrameAction` 抓的是**此刻**的 `_idleToken`，写反了就又变成"必然失效"。
+        void this.PlayFrameAction(frameAction, true);
         this._playOnly(CLIP_HOVER_UP);
     }
 
@@ -1151,9 +1254,19 @@ export class DogNode extends Component {
     // 返回值：这只狗**从被调用的那一刻算起**，还要多少秒才落地（delay + 飞行时间）。
     // 调用方（GameMainObj.FlyToCar）拿它算"什么时候才能把整根椅子关掉" —— 原先
     // 那里写死 1s，比最后一只狗真正落地的时间短，狗会在半空中被父节点一起关掉。
-    public FlyToCarDoor(delay: number, targetDoor:DoorNode) : number
+    /**
+     * @param keepFrameAction 飞行期间是否**保留**脸上的序列帧表情（消除时统一 smile）。
+     *                        false = 老行为（`StopAnim()`，表情定格回中性脸）。
+     *
+     * ⚠️ `keepFrameAction = true` 时**必须在节点失活前**把序列帧 state 停干净：
+     *    引擎的 `AnimationManager` 不判节点是否 active（animation-manager.ts:92-99），
+     *    失活节点上的 state 照样在全局管理器里采样 —— 槽位被下一关复用成别的颜色时，
+     *    那条残留的 state 会把上一只狗的帧写回 spriteFrame（就是"粉色飞过去变黄色"那类串色）。
+     */
+    public FlyToCarDoor(delay: number, targetDoor:DoorNode, keepFrameAction: boolean = false) : number
     {
-        this.StopAnim();
+        if (keepFrameAction) this.StopRootAnim();
+        else this.StopAnim();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDoor.node.parent, targetDoor.node.position);
         let newpos:Vec3 = GameDataManager.instance.WorldToLocal(this.node.parent, out);
         newpos.x -= 240;
@@ -1170,6 +1283,8 @@ export class DogNode extends Component {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
                 console.log('完成FlyToNear', target);
+                // 落地即隐藏 —— 隐藏**之前**把表情收干净（见 keepFrameAction 的说明）。
+                if (keepFrameAction) { this._idleToken++; this._stopFrameActions(); }
                 this.node.active = false;
                 this.AnimDog = null;
                 targetDoor.PlayHitEff();
@@ -1251,6 +1366,25 @@ export class DogNode extends Component {
         // 待机随机动作也要一起收：作废待抽的回调 + 把表情定格在中性帧
         this._idleToken++;
         this._stopFrameActions();
+        this.StopTrail();
+        if (!this._anim) return;
+        this._anim.stop();
+        for (const n of ALL_CLIPS) {
+            const st = this._anim.getState(n);
+            if (st) st.stop();
+        }
+    }
+
+    /**
+     * 只收**根节点**那套 clip（born / breathe / hover_up / hover）+ 拖尾，
+     * **不动** `dog` 子节点上的序列帧表情。
+     *
+     * 用在"狗要飞走了，但脸上那个一次性动作必须播完"的地方（消除时统一 smile）。
+     * `StopAnim()` 会把序列帧一起停掉并定格回中性脸 —— 对飞向车门的狗来说
+     * 就是"刚笑起来就变回面无表情"，那 0.3s 之后的表情全白做了。
+     */
+    public StopRootAnim() {
+        this._cancelOneShot();
         this.StopTrail();
         if (!this._anim) return;
         this._anim.stop();
@@ -1562,7 +1696,27 @@ export class DogNode extends Component {
         if (this.hammerIcon != null && this.hammerIcon.node != null) this.hammerIcon.node.active = false;
     }
 
-    /** 换关 / 槽位被复用 / 破冰之后，把两个覆盖层一起收掉 */
+    /** 抱上炸弹：开 5 帧循环动画（clip 已挂在 prefab 的 bomb 子节点 Animation 上） */
+    public ShowBomb(): void
+    {
+        if (this.bombIcon == null || this.bombIcon.node == null) return;
+        this.bombIcon.node.active = true;
+        if (this.bombAnim != null)
+        {
+            // 必须 `stop()` + `play()`：只调 `st.play()` 的话 state 不在 CrossFade 的
+            // 托管表里，组件不会每帧 update 它，炸弹会定格在第 0 帧不动（见 `_playFrame`）。
+            this.bombAnim.stop();
+            this.bombAnim.play('bomb');
+        }
+    }
+
+    public HideBomb(): void
+    {
+        if (this.bombAnim != null) this.bombAnim.stop();
+        if (this.bombIcon != null && this.bombIcon.node != null) this.bombIcon.node.active = false;
+    }
+
+    /** 换关 / 槽位被复用 / 破冰之后，把三个覆盖层一起收掉 */
     public ClearOverlays(): void
     {
         if (this.crystalIcon != null && this.crystalIcon.node != null)
@@ -1570,6 +1724,7 @@ export class DogNode extends Component {
         // 静默解冻：换关时这只狗马上就要 PlayBorn，不该先起一次呼吸再被顶掉
         this._setFrozen(false, false);
         this.HideHammer();
+        this.HideBomb();
     }
 
 
