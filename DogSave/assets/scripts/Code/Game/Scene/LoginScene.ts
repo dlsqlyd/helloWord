@@ -5,6 +5,7 @@ import { UILoadingView } from "../UI/UILoading/UILoadingView";
 import { UIMainView } from "../UI/UIMain/UIMainView";
 import { UIGameMainView } from "../UI/UIGameMain/UIGameMainView";
 import { UIGateView } from "../UI/UIGate/UIGateView";
+import { DogNode } from "../UI/UIGameMain/DogNode";
 
 export class LoginScene implements IScene
 {
@@ -71,7 +72,14 @@ export class LoginScene implements IScene
      * @param float 
      * @param progressEnd 
      */
-    public async onPrepare(progressStart: number,progressEnd: number): Promise<void>{}
+    public async onPrepare(progressStart: number,progressEnd: number): Promise<void>{
+        // ⚠️ 静态狗脸必须在这里预热完。`DogNode._forceColorNow()` 要求**同步**拿到本色狗脸，
+        //    而它依赖 `DogNode._dogfaceCache`；在 `GameMainObj.start()` 里再预热已经来不及
+        //    —— 铺盘面和预热在同一个同步 tick，实测第一关会打出几十条「同步换色失败」。
+        //    `onPrepare` 是场景管理器**会 await** 的预加载钩子，在这里 await 掉，
+        //    进游戏时缓存就是满的。
+        await DogNode.PrewarmDogfaces();
+    }
 
     /**
      * 场景加载完毕

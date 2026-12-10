@@ -833,6 +833,7 @@ export class DogNode extends Component {
             const st = anim.getState(c.name);
             if (st != null) st.stop();
         }
+        anim.clips = [];
     }
 
     /** delay: 秒，用于让一列狗自下而上依次弹出 */
@@ -1338,30 +1339,43 @@ export class DogNode extends Component {
      *
      * 为什么需要：`_forceColorNow()` 要求**同步**拿到本色狗脸，而
      * `ImageLoaderManager.loadSpriteSync()` 在资源还没读进内存时返回 null。
-     * 实测（`temp/logs/project.log`）一局的第一关里 `CreateDog` 会打出**几百条**
-     * 「同步换色失败」—— 那几百条全是"静态狗脸不在缓存里"，也就是说那一关的狗
+     * 实测（web 构建 + CDP）一局的第一关里 `CreateDog` 会打出**几十条**
+     * 「同步换色失败」—— 那几十条全是"静态狗脸不在缓存里"，也就是说那一关的狗
      * 全靠异步那一条纠正。在异步回来之前从池子里借拷贝出来悬浮，`_forceColorNow()`
      * 就会落空，屏幕上留的是上一只狗的颜色。
      *
-     * 这个方法把 8 张静态狗脸一次性读进 `_dogfaceCache`，之后本局内
-     * `_forceColorNow()` 命中率就是 100%。**fire-and-forget**，不 await ——
-     * 调它的地方（`GameMainObj.start()`）是同步的 Cocos 生命周期函数。
+     * ⚠️ **光在 `GameMainObj.start()` 里调是不够的**：铺盘面和这个预热在**同一个同步
+     * tick**，预热必然来不及。所以真正的入口是 `LoginScene.onPrepare()`（场景管理器的
+     * 预加载钩子，被 await 之后才开界面）—— 在那里 `await` 这个方法，进游戏时缓存已满。
+     * `start()` 里那一次保留成兜底（换关 / 缓存被清过之后）。
+     *
+     * @returns 8 张脸全部尝试完（**永不 reject**，单张失败只是回到异步刷图那条路）
      */
-    public static PrewarmDogfaces(): void {
+    public static PrewarmDogfaces(): Promise<void> {
         const colors: number[] = [
+            // ⚠️ `DogColor.None` 也要预热：空槽位走 `CreateDog(None)` → `StopAnim()`
+            // → `_stopFrameActions()` → `_forceColorNow()`，那张图是 `battle_alpha`。
+            // 不预热的话它会照样打「同步换色失败」—— 槽位本来就是隐藏的，不影响画面，
+            // 但会把这句告警刷成几十条，把真正的换色问题淹掉。
+            DogColor.None,
             DogColor.Orange, DogColor.Pink, DogColor.Blue, DogColor.Green,
             DogColor.Purple, DogColor.Yellow, DogColor.Mint, DogColor.Grey,
         ];
+        if (ImageLoaderManager.instance == null) return Promise.resolve();
+        const jobs: Promise<void>[] = [];
         for (let i = 0; i < colors.length; i++) {
             const c: number = colors[i];
             if (DogNode._dogfaceCache.get(c) != null) continue;
             const path = "ui/uigamemain/atlas/" + DogNode.DogfaceIcon(c);
-            ImageLoaderManager.instance.loadSpriteAsync(path)
-                .then((sf: SpriteFrame) => {
-                    if (sf != null) DogNode._dogfaceCache.set(c, sf);
-                })
-                .catch(() => { /* 预热失败不影响游戏，只是回到异步刷图那条路 */ });
+            jobs.push(
+                ImageLoaderManager.instance.loadSpriteAsync(path)
+                    .then((sf: SpriteFrame) => {
+                        if (sf != null) DogNode._dogfaceCache.set(c, sf);
+                    })
+                    .catch(() => { /* 预热失败不影响游戏，只是回到异步刷图那条路 */ })
+            );
         }
+        return Promise.all(jobs).then(() => { /* 全部 settle 完就返回 */ });
     }
 
     /** 同步取本色静态狗脸（缓存优先，其次 ImageLoaderManager 的同步缓存）；没有就返回 null */

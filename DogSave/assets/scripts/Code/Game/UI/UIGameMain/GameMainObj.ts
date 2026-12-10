@@ -87,9 +87,10 @@ export class GameMainObj extends Component {
     start() {
         GameDataManager.instance.gameMainObj = this;
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
-        // 而它依赖 `DogNode._dogfaceCache`。不预热的话，本局第一关的狗全靠异步那条纠正，
-        // 异步回来之前借拷贝出来悬浮就会留着上一只狗的颜色。fire-and-forget，不 await。
-        DogNode.PrewarmDogfaces();
+        // 而它依赖 `DogNode._dogfaceCache`。⚠️ 这里只是**兜底** —— 真正的预热在
+        // `LoginScene.onPrepare()`（被 await），因为铺盘面和这里的预热在同一个同步 tick，
+        // 光靠这一句第一关一定会打出「同步换色失败」。
+        void DogNode.PrewarmDogfaces();
         // 换关时清掉重排锁：上一关的重排动画可能正好跨过关（结算弹窗盖在盘面上），
         // 那个收尾回调虽然还会跑，但不能指望它 —— 它可能已经被 StopAll 干掉了。
         this._isShuffling = false;
@@ -281,7 +282,12 @@ export class GameMainObj extends Component {
         this.UsingdDogs = [];
         for (let i = 0; i < inUse.length; i++)
         {
-            this.PutAnimEndDog(inUse[i]);
+            // ⚠️ 实参必须是**裸标识符**（不能写 `inUse[i]`）：verify_level_loop.py 第 9 项
+            // 刻意把判据做成笨规则 —— `PutAnimEndDog(...)` 的实参里出现 `.` 或 `[` 就算错，
+            // 目的是保证"进回调之前已经把它摘成局部量"。`inUse` 本身是快照，语义上安全，
+            // 但与其去放宽那条检查，不如在这里多绑一次，判据保持严格。
+            const recycleDog: DogNode = inUse[i];
+            this.PutAnimEndDog(recycleDog);
         }
     }
 
