@@ -867,7 +867,7 @@ export class GameDataManager implements IManager {
     public GenerateBomb(): boolean
     {
         if (this.curFightLevelId < 11) return false;
-        if (Math.random() >= 0.2) return false;
+        if (Math.random() >= 0.3) return false;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return false;
         let cand: Array<{c: number, s: number}> = [];

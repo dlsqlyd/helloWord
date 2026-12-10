@@ -1349,7 +1349,7 @@ export class GameMainObj extends Component {
         }
         const ut: UITransform = this.node.getComponent(UITransform);
         if (ut != null)
-            n.setPosition(ut.convertToNodeSpaceAR(new Vec3(worldPos.x, worldPos.y + 130, worldPos.z)));
+            n.setPosition(ut.convertToNodeSpaceAR(new Vec3(worldPos.x, worldPos.y + 190, worldPos.z)));
         n.active = true;
         const pick: string = names[Math.floor(Math.random() * names.length)];
         // ⚠️ 必须先 `anim.stop()` 再 `anim.play(pick)`。
@@ -1358,9 +1358,22 @@ export class GameMainObj extends Component {
         // 但它们仍在 CrossFade 的托管表里，第二次播同一句就完全不动。
         // `anim.stop()` 会 `clear()` 清空托管表，之后 play 才能重新起播。
         anim.stop();
+        // 飘字播完要把节点关掉：动画最后一帧虽已淡出，但节点仍然 active，
+        // 会以「一帧几乎透明的残影」压在 BombBoomFx 之上。
+        // 先 off 再 on，防止每次开播都往回调队列里追加一份。
+        anim.off(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
+        anim.on(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
         anim.play(pick);
         // 视频里四句飘字各带一条人声；音效是从同一段视频音轨切出来的
         SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
+    }
+
+    /** 飘字动画结束：直接把 PraiseFx 隐藏。 */
+    private OnPraiseAnimFinished(): void
+    {
+        if (this.node == null || !this.node.isValid) return;
+        const n: Node = this.node.getChildByName('PraiseFx');
+        if (n != null && n.isValid) n.active = false;
     }
 
     /** 炸弹狗被消除：在被消除的椅子处播 6 帧爆炸 + 结算界面那套喷花。 */
