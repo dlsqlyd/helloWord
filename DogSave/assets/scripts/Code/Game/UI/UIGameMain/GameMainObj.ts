@@ -1351,11 +1351,15 @@ export class GameMainObj extends Component {
         // 飘字不是每次都出：竞品也不是每消一椅都飘，连着消的时候尤其会跳。
         // 20% 概率整段跳过（连人声一起跳），剩下的 80% 正常播。
         if (Math.random() < 0.2) return;
+        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_well_done'];
+        const pick: string = names[Math.floor(Math.random() * names.length)];
+        // 人声先播，且不放在「特效节点存在」的检查之后：
+        // 节点/动画任何一处缺失都不该让音效一起哑掉。
+        SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
         const n: Node = this.node.getChildByName('PraiseFx');
         if (n == null) return;
         const anim: Animation = n.getComponent(Animation);
         if (anim == null) return;
-        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_well_done'];
         for (let i = 0; i < names.length; i++)
         {
             const st = anim.getState(names[i]);
@@ -1365,7 +1369,6 @@ export class GameMainObj extends Component {
         if (ut != null)
             n.setPosition(ut.convertToNodeSpaceAR(new Vec3(worldPos.x, worldPos.y + 190, worldPos.z)));
         n.active = true;
-        const pick: string = names[Math.floor(Math.random() * names.length)];
         // ⚠️ 必须先 `anim.stop()` 再 `anim.play(pick)`。
         // 引擎的 CrossFade.crossFade()（cross-fade.ts:97-106）对「已经在托管表里的
         // state」不会调 state.play()，只排队一次淡入 —— 上面虽然逐个 stop 了 state，
@@ -1378,8 +1381,7 @@ export class GameMainObj extends Component {
         anim.off(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
         anim.on(Animation.EventType.FINISHED, this.OnPraiseAnimFinished, this);
         anim.play(pick);
-        // 飘字人声：与飘字动画同名（wow / nice / perfect / well_done），短促欢呼，约 0.5s
-        SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
+        // 飘字人声已在函数开头播过（见上），这里只管动画。
     }
 
     /** 飘字动画结束：直接把 PraiseFx 隐藏。 */
@@ -1426,6 +1428,9 @@ export class GameMainObj extends Component {
 
     private DoBombExplode(local: Vec3): void
     {
+        // 音效先播：不依赖 BombBoomFx 节点/动画是否存在
+        SoundManager.instance.playSound('audio/sound/bomb_explode');
+        SoundManager.instance.playSound('audio/sound/confetti');
         const n: Node = this.node.getChildByName('BombBoomFx');
         if (n == null) return;
         const anim: Animation = n.getComponent(Animation);
@@ -1444,8 +1449,6 @@ export class GameMainObj extends Component {
             .to(0.11, { scale: new Vec3(1, 1, 1) }, { easing: 'quadIn' })
             .start();
         anim.play('boom');
-        SoundManager.instance.playSound('audio/sound/bomb_explode');
-        SoundManager.instance.playSound('audio/sound/confetti');
         // 三路喷花直接复用结算界面的粒子节点（见 patch_prefabs.py）
         // 延后一帧再 reset：n.active 刚刚才置 true，同一帧里粒子的 onEnable 还没跑完，
         // resetSystem 会失效、只零星发几颗（"只看见 1-2 片"的直接原因之一）。
