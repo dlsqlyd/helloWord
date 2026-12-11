@@ -6,6 +6,7 @@ import { DogColor, DogNode, DogState, DOG_SFX_HAPPY } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
 import { RoomNode, RoomState } from './RoomNode';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
+import { AdsManager } from '../../Ads/AdsManager';
 import { load } from '../../../../../../extensions/taowu-editor/source/main';
 import { UIManager } from '../../../Module/UI/UIManager';
 import { UIGameResultView } from './UIGameResultView';
@@ -110,6 +111,13 @@ export class GameMainObj extends Component {
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Puzzle) : "拼图挑战";
 
         this.refreshTips();
+
+        // 首次进入游戏：banner 常驻 + 弹一次插屏。
+        // 每次 start() 都会 schedule，但 AdsManager 里只认进程内第一次，重复调用只补 banner。
+        // 延 0.6s 是为了让铺盘动画先跑完，广告别盖在"空椅子"上。
+        this.scheduleOnce(() => {
+            if (AdsManager.instance != null) AdsManager.instance.OnGameEnter();
+        }, 0.6);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
         for (let i = 0; i < this.chairNodes.length; i++)
         {
@@ -328,6 +336,24 @@ export class GameMainObj extends Component {
      * 数量够不够用。不够就弹「道具不足」并返回 false ——
      * 调用方拿到 false 直接 return，别再往下走。
      */
+    /**
+     * 道具数量为 0 时的统一出口：看一次激励广告，**看完**才补发 1 个，然后重入原按钮流程。
+     *
+     * 重入（而不是把后续逻辑塞进回调）是有意的：广告播的那几十秒里盘面可能已经结束、
+     * 狗可能已经飞走，`onXxxClickEvent` 开头那串状态检查需要原样再跑一遍。
+     * 重入时数量已经是 1，会走普通路径，不会二次弹广告。
+     */
+    private GrantItemByAd(id: ItemID, adId: string, retry: () => void): void
+    {
+        AdsManager.instance.showRewardAds(adId, () => {
+            const gdm: GameDataManager = GameDataManager.instance;
+            if (gdm == null) return;
+            gdm.AddItemNum(id, 1);
+            this.RefreshItemCount();
+            retry();
+        });
+    }
+
     private CheckItem(id: ItemID): boolean
     {
         const gdm: GameDataManager = GameDataManager.instance;
@@ -380,7 +406,11 @@ export class GameMainObj extends Component {
         // 道具数量在这里判、**扣减放在 DoShuffleBoard 里**：
         // 洗牌有可能"洗完没变化"（盘面不足 2 格 / 全是同色）而直接 return，
         // 那种情况下不该白扣一个。
-        if (!this.CheckItem(ItemID.RefreshLevelItem)) return;
+        if (gdm.GetItemNum(ItemID.RefreshLevelItem) <= 0)
+        {
+            this.GrantItemByAd(ItemID.RefreshLevelItem, "item_shuffle", () => this.onResetClickEvent(null));
+            return;
+        }
 
         if (gdm.curSelectChairIdx >= 0 || gdm.curSelectRoomIdx > 0)
         {
@@ -461,7 +491,11 @@ export class GameMainObj extends Component {
 
         const gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null || gdm.levelState != LevelState.Playing) return;
-        if (!this.CheckItem(ItemID.AddTimeItem)) return;
+        if (gdm.GetItemNum(ItemID.AddTimeItem) <= 0)
+        {
+            this.GrantItemByAd(ItemID.AddTimeItem, "item_addtime", () => this.onAddTimeClickEvent(null));
+            return;
+        }
 
         gdm.curTime += GameMainObj.ADD_TIME_SECONDS;
         this.RefreshTimeText();
@@ -497,7 +531,11 @@ export class GameMainObj extends Component {
         const fromWorld: Vec3 = this.GetHolderWorld(spot);
         if (fromWorld == null) return;
 
-        if (!this.CheckItem(ItemID.GoldenHammerItem)) return;
+        if (gdm.GetItemNum(ItemID.GoldenHammerItem) <= 0)
+        {
+            this.GrantItemByAd(ItemID.GoldenHammerItem, "item_hammer", () => this.onGoldenHammerClickEvent(null));
+            return;
+        }
         this.ConsumeItem(ItemID.GoldenHammerItem);
 
         // 先摘标记 + 收掉覆盖层，再让临时节点从原地飞出去。

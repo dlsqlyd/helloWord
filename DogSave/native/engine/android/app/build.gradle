@@ -109,6 +109,9 @@ dependencies {
     // Google Play 应用内评价（第 4 关过关后弹「引导评价」用，见 InAppReviewLauncher.java）
     // 文档要求 Play Core >= 1.8.0，这里用 review 的独立构件，不用整个 play-core
     implementation 'com.google.android.play:review:2.0.1'
+    // AdMob（开屏 / 插屏 / 激励 / Banner 四种格式，见 AdMobBridge.java）
+    // 23.x 要求 compileSdk 34+、minSdk 21+，本工程是 34 / 21，正好满足
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
     if (Boolean.parseBoolean(PROP_ENABLE_INPUTSDK)) {
         implementation 'com.google.android.libraries.play.games:inputmapping:1.1.0-beta'
         implementation "org.jetbrains.kotlin:kotlin-stdlib:1.4.10"

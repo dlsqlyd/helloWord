@@ -1,6 +1,8 @@
 import { _decorator, Button, Component, Label, Node } from 'cc';
 import { DogNode, DogColor, DogState } from './DogNode';
 import { GameDataManager, LevelState, LevelChairData } from '../../GameDataManager';
+import { SoundManager } from '../../../Module/Resource/SoundManager';
+import { AdsManager } from '../../Ads/AdsManager';
 const { ccclass, property } = _decorator;
 
 // 同一根椅子上相邻两只狗的出生间隔（秒），让整列自下而上依次弹出
@@ -85,11 +87,25 @@ export class ChairNode extends Component {
         //    `RefreshAllSlot()` 一律置 Idle）。所以这个按钮目前不会出现在屏幕上。
         //    还是把入口接上：将来谁调了 `ShowAdsBtn()`，流程立刻是通的，
         //    不用再回来补这一刀。`start()` 一辈子只跑一次，仍按惯例先 off 再 on。
-        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsUnlock, this);
-        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsUnlock, this);
+        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsClick, this);
+        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsClick, this);
     }
 
     /** 广告看完之后解锁这根椅子（见 start() 里关于"现状不会触发"的说明） */
+    /**
+     * 广告位按钮的实际点击入口。
+     *
+     * 原来 `adsBtn` 直接绑在 `onAdsUnlock` 上 —— 点了就解锁，广告是个摆设。
+     * 现在先播激励，**看完**才走 `onAdsUnlock` 里那套解锁逻辑。
+     * 没看完 / 没货 ⇒ showRewardAds 不回调，什么都不会发生（不给白嫖）。
+     */
+    private onAdsClick()
+    {
+        if (SoundManager.instance != null)
+            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        AdsManager.instance.showRewardAds("unlock_chair", () => this.onAdsUnlock());
+    }
+
     private onAdsUnlock()
     {
         if (GameDataManager.instance == null) return;

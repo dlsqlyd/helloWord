@@ -3,6 +3,7 @@ import { Log } from '../../../Mono/Module/Log/Log';
 import { TimeInfo } from '../../../Mono/Module/Timer/TimeInfo';
 import { UIToast } from '../UI/UICommon/UIToast';
 import { AdsBridgeDev } from './AdsBridgeDev';
+import { AdsBridgeAdMob } from './AdsBridgeAdMob';
 import { AdsBridgeNative } from './AdsBridgeNative';
 import { AdsBridgeWechat } from './AdsBridgeWechat';
 import { AdsErrorKind, AdsStatus, IAdsBridge, IAdsShowObserver } from './IAdsBridge';
@@ -163,6 +164,25 @@ export class AdsManager implements IManager
     private readonly _logTag: string = "ad";
 
     // ═══════════════════════════════════════════════════════════════════
+    //  非激励格式的会话状态（AdMob）
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** 插屏两次点击之间的最小间隔 */
+    public static readonly INTERSTITIAL_CD_MS: number = 3 * 60 * 1000;
+
+    /** 从第几关开始，每关结束弹插屏 */
+    public static readonly INTERSTITIAL_FROM_LEVEL: number = 5;
+
+    /** 当前是否有全屏广告（激励 / 插屏 / 开屏）正在展示。插屏靠它避开激励 */
+    private _fullScreen: boolean = false;
+
+    /** 上一次**真正播出来的**插屏时间（毫秒）。没播出来的不算，不然白白吃 3 分钟 CD */
+    private _lastInterstitialAt: number = 0;
+
+    /** "首次进入游戏"的插屏只弹一次 */
+    private _enterInterstitialShown: boolean = false;
+
+    // ═══════════════════════════════════════════════════════════════════
     //  IManager
     // ═══════════════════════════════════════════════════════════════════
 
@@ -183,6 +203,9 @@ export class AdsManager implements IManager
         // 原码把预加载单独暴露成 `InitLoadRewardAds()`，由登录/入口流程调。
         // DogSave 里没有那个调用点，所以在 init 里直接预加载一次。
         this.preloadAll();
+
+        // AdMob：banner 进游戏就加载。之后由原生侧常驻，只在全屏广告期间临时隐藏。
+        this.showBanner();
     }
 
     public destroy(): void
@@ -204,10 +227,20 @@ export class AdsManager implements IManager
         const wechat = new AdsBridgeWechat();
         if (wechat.available) return wechat;
 
+        // AdMob 是 Android 的主渠道。它不在（iOS / 编辑器）时继续往下退。
+        const admob = new AdsBridgeAdMob();
+        if (admob.available) return admob;
+
         const native = new AdsBridgeNative();
         if (native.available) return native;
 
         return new AdsBridgeDev();
+    }
+
+    /** 当前 bridge 是不是 AdMob（不是的话，插屏 / banner / 开屏这些能力就不存在） */
+    private _adMobBridge(): AdsBridgeAdMob
+    {
+        return (this._bridge instanceof AdsBridgeAdMob) ? this._bridge : null;
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -379,6 +412,8 @@ export class AdsManager implements IManager
         this._showing.set(unitId, observer);
         this._showStartAt.set(unitId, TimeInfo.instance.clientNow());
 
+        // 全屏广告开始 ⇒ 标记住，插屏/开屏期间就不会再插一个进来
+        this._fullScreen = true;
         this._bridge.show(unitId, buttonId, observer);
         return true;
     }
@@ -413,9 +448,117 @@ export class AdsManager implements IManager
         this.hideWaiting?.();
         this._showing.delete(unitId);
         this._showStartAt.delete(unitId);
+        this._fullScreen = false;
 
         // 立刻补货，下一次点按钮就能播（原码同）
         this._load(unitId);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  AdMob：插屏 / 开屏 / Banner
+    //  （策略都在这一层，业务侧只调 OnGameEnter / OnLevelEnd / showBanner）
+    // ═══════════════════════════════════════════════════════════════════
+
+    /** 是否有全屏广告正在展示（激励 / 插屏 / 开屏） */
+    public get isFullScreenShowing(): boolean
+    {
+        return this._fullScreen;
+    }
+
+    /**
+     * 「首次进入游戏」：banner 常驻 + 弹一次插屏。
+     * 由主游戏界面进来时调一次；重复调用只认第一次。
+     */
+    public OnGameEnter(): void
+    {
+        this.showBanner();
+
+        if (this._enterInterstitialShown) return;
+        this._enterInterstitialShown = true;
+        this.showInterstitialNow("进入游戏");
+    }
+
+    /**
+     * 「每关结束」：第 `INTERSTITIAL_FROM_LEVEL` 关及以后，按 3 分钟 CD 弹插屏。
+     *
+     * CD 依据是**上一次真的播出来的时间**，不是上一次尝试的时间 ——
+     * 没货 / 跳过的时候不该白白吃掉 3 分钟。
+     */
+    public OnLevelEnd(levelId: number): void
+    {
+        if (levelId < AdsManager.INTERSTITIAL_FROM_LEVEL)
+        {
+            return;
+        }
+
+        const now = TimeInfo.instance.clientNow();
+        const gap = now - this._lastInterstitialAt;
+        if (this._lastInterstitialAt > 0 && gap < AdsManager.INTERSTITIAL_CD_MS)
+        {
+            Log.debug(`[Ads] 插屏 CD 中（还差 ${Math.ceil((AdsManager.INTERSTITIAL_CD_MS - gap) / 1000)}s），本次不弹`);
+            return;
+        }
+
+        this.showInterstitialNow("第" + levelId + "关结束");
+    }
+
+    /**
+     * 立刻尝试弹一次插屏。
+     * @returns 是否真的发起了展示（没货 / 正在播别的全屏广告 / 关了广告 → false）
+     */
+    public showInterstitialNow(reason: string): boolean
+    {
+        const b = this._adMobBridge();
+        if (b == null) return false;
+        if (!this.isOpenAds) return false;
+        if (this.hasAdFreePrivilege()) return false;
+
+        // 全屏互斥：激励/开屏正在播的时候绝不能再叠一个插屏（合规红线）
+        if (this._fullScreen)
+        {
+            Log.debug(`[Ads] 已有全屏广告在播，跳过插屏（${reason}）`);
+            return false;
+        }
+
+        this._fullScreen = true;
+        b.showInterstitial((showed: boolean) => {
+            this._fullScreen = false;
+            if (showed)
+            {
+                // 只有真的播出来了才吃 CD
+                this._lastInterstitialAt = TimeInfo.instance.clientNow();
+                Log.debug(`[Ads] 插屏已展示（${reason}），开始 ${AdsManager.INTERSTITIAL_CD_MS / 60000} 分钟 CD`);
+            }
+            else
+            {
+                Log.debug(`[Ads] 插屏没播出来（${reason}）`);
+            }
+        });
+        return true;
+    }
+
+    /** 展示开屏（一般由原生 onResume 自动处理，这里是手动入口） */
+    public showAppOpen(): void
+    {
+        const b = this._adMobBridge();
+        if (b == null || this._fullScreen) return;
+        this._fullScreen = true;
+        b.showAppOpen((showed: boolean) => {
+            this._fullScreen = false;
+            Log.debug("[Ads] 开屏结束 showed=" + showed);
+        });
+    }
+
+    /** 让 banner 常驻（全屏广告期间原生会自己临时藏） */
+    public showBanner(): void
+    {
+        this._adMobBridge()?.showBanner();
+    }
+
+    /** 彻底关掉 banner（不是全屏广告期间的临时隐藏） */
+    public hideBanner(): void
+    {
+        this._adMobBridge()?.hideBanner();
     }
 
     // ═══════════════════════════════════════════════════════════════════

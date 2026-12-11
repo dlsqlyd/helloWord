@@ -13,6 +13,7 @@ import { UIGameMainView } from "./UIGameMainView";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
+import { AdsManager } from "../../Ads/AdsManager";
 
 // ---------------------------------------------------------------------------
 // 结算界面的弹出动画
@@ -316,10 +317,15 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         this.onResultButton(true); 
     }
+    /**
+     * 「重玩」：要过一次激励广告。
+     * 广告**看完**才收弹窗、重开本关（没看完 / 没货 ⇒ `showRewardAds` 不回调，按钮等于没生效，
+     * 这是 AdsManager 里刻意保留的「宁可不出、不可白给」行为）。
+     */
     private onClickReplay() { 
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        this.onResultButton(false); 
+        AdsManager.instance.showRewardAds("result_replay", () => this.onResultButton(false));
     }
 
     /**
@@ -348,10 +354,11 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
      }
 
+    /** 「复活」：同样要过一次激励广告，看完才补时继续本关 */
     private onClickRevive() { 
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        this.onRevive(); 
+        AdsManager.instance.showRewardAds("result_revive", () => this.onRevive());
     }
 
     // -----------------------------------------------------------------------

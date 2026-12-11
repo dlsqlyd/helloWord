@@ -3,6 +3,7 @@ import { DogColor, DogNode } from './DogNode';
 import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager';
 import { GameDataManager, LevelState } from '../../GameDataManager';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
+import { AdsManager } from '../../Ads/AdsManager';
 const { ccclass, property } = _decorator;
 
 export enum RoomState {
@@ -61,8 +62,8 @@ export class RoomNode extends Component {
         // 全工程原先没有任何地方给 adsBtn 挂监听，"看广告解锁"整条流程是空的。
         // 接真广告 SDK 时把 onAdsUnlock() 挪进"广告成功"的回调即可。
         // `start()` 一辈子只跑一次，仍按惯例先 off 再 on。
-        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsUnlock, this);
-        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsUnlock, this);
+        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsClick, this);
+        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsClick, this);
     }
 
     /**
@@ -72,6 +73,20 @@ export class RoomNode extends Component {
      * **里面有没有狗**，不是"在等什么色"），所以只把 state 改成 Free 就够了 ——
      * 之后 `touchNode` 那条 TOUCH_END 判据就会放行、能收狗了。
      */
+    /**
+     * 广告位按钮的实际点击入口。
+     *
+     * 原来 `adsBtn` 直接绑在 `onAdsUnlock` 上 —— 点了就解锁，广告是个摆设。
+     * 现在先播激励，**看完**才走 `onAdsUnlock` 里那套解锁逻辑。
+     * 没看完 / 没货 ⇒ showRewardAds 不回调，什么都不会发生（不给白嫖）。
+     */
+    private onAdsClick()
+    {
+        if (SoundManager.instance != null)
+            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        AdsManager.instance.showRewardAds("unlock_room", () => this.onAdsUnlock());
+    }
+
     private onAdsUnlock()
     {
         if (SoundManager.instance != null) 

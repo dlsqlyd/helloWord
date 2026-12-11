@@ -4,6 +4,7 @@ import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager'
 import { GameDataManager, LevelState } from '../../GameDataManager';
 import { close } from '../../../../../../extensions/taowu-editor/source/panel';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
+import { AdsManager } from '../../Ads/AdsManager';
 const { ccclass, property } = _decorator;
 
 export enum DoorState {
@@ -64,8 +65,8 @@ export class DoorNode extends Component {
         // 现在直接解锁，好处是流程在没接 SDK 的情况下也能跑通、能被人工验收。
         //
         // `start()` 一辈子只跑一次，但仍按工程惯例先 off 再 on（幂等，将来被手动调也不怕）。
-        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsUnlock, this);
-        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsUnlock, this);
+        this.adsBtn.node.off(Button.EventType.CLICK, this.onAdsClick, this);
+        this.adsBtn.node.on(Button.EventType.CLICK, this.onAdsClick, this);
         this.RfreshDoorSprite();
     }
 
@@ -75,6 +76,20 @@ export class DoorNode extends Component {
      * 取色用的是和开局 Idle 门**同一个**函数（`GetRandomDoorColor`）——
      * 不另发明一套规则，否则"解锁出来的门"和"开局的门"行为会不一致。
      */
+    /**
+     * 广告位按钮的实际点击入口。
+     *
+     * 原来 `adsBtn` 直接绑在 `onAdsUnlock` 上 —— 点了就解锁，广告是个摆设。
+     * 现在先播激励，**看完**才走 `onAdsUnlock` 里那套解锁逻辑。
+     * 没看完 / 没货 ⇒ showRewardAds 不回调，什么都不会发生（不给白嫖）。
+     */
+    private onAdsClick()
+    {
+        if (SoundManager.instance != null)
+            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        AdsManager.instance.showRewardAds("unlock_door", () => this.onAdsUnlock());
+    }
+
     private onAdsUnlock()
     {
          if (SoundManager.instance != null) 

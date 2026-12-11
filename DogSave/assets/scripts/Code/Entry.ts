@@ -22,6 +22,7 @@ import { UIUpdateView } from "./Game/UI/UIUpdate/UIUpdateView"
 import { UILayerNames } from "./Module/UI/UILayerNames"
 import { Define } from "../Mono/Define"
 import { GameDataManager } from "./Game/GameDataManager";
+import { AdsManager } from "./Game/Ads/AdsManager";
 
 @ccclass('Entry')
 export class Entry 
@@ -85,6 +86,9 @@ export class Entry
         ManagerProvider.registerManager(CameraManager);
         ManagerProvider.registerManager(SceneManager);
         ManagerProvider.registerManager(SoundManager);
+        // 广告：registerManager 内部会调 AdsManager.init() ⇒ 选 bridge、SDK 起来、banner 先挂上。
+        // 放在 SoundManager 之后、进主界面之前，保证"首次进入游戏就有 banner"。
+        ManagerProvider.registerManager(AdsManager);
         ManagerProvider.registerManager(GameDataManager);
         await SceneManager.instance.switchScene(LoginScene);
         await Entry.startBgm();

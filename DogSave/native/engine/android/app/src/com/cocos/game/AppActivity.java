@@ -53,6 +53,9 @@ public class AppActivity extends CocosActivity {
         // DO OTHER INITIALIZATION BELOW
         sInstance = this;
         SDKWrapper.shared().init(this);
+        // 注册 AdMob 的 JS 通道（见 AdMobBridge.java）。只注册，不初始化 SDK ——
+        // 广告位 id 由 JS 侧 init 时传进来，改 id 不用重新编 Java。
+        AdMobBridge.attach(this);
 
     }
 
@@ -60,11 +63,14 @@ public class AppActivity extends CocosActivity {
     protected void onResume() {
         super.onResume();
         SDKWrapper.shared().onResume();
+        // 从后台切回前台 → 有机会展示开屏广告
+        AdMobBridge.onResume();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        AdMobBridge.onPause();
         SDKWrapper.shared().onPause();
     }
 

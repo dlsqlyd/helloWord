@@ -14,6 +14,7 @@ import { SoundManager } from '../Module/Resource/SoundManager';
 import { UIManager } from '../Module/UI/UIManager';
 import { ResultPara, UIGameResultView } from './UI/UIGameMain/UIGameResultView';
 import { RatePopup } from './UI/UIGameMain/RatePopup';
+import { AdsManager } from './Ads/AdsManager';
 import { PuzzleProgress } from './UI/UIPuzzle/PuzzleProgress';
 import { CalendarMath, DailyMarkResult, DayState } from './UI/UICalendar/CalendarMath';
 import { I18NKey } from '../Module/Const/I18NKey';
@@ -221,11 +222,30 @@ export class GameDataManager implements IManager {
 
     public async init() {
         GameDataManager._instance = this;
-        this.SetItemNum(ItemID.RefreshLevelItem, 1);
-        this.SetItemNum(ItemID.AddTimeItem, 1);
-        this.SetItemNum(ItemID.GoldenHammerItem, 1);
+
+        // ── 新手见面礼：只在**第一次启动**时给各 1 个 ──
+        //
+        // 为什么必须打标记：`itemdict` 是纯内存 Map，重开游戏就是空的。
+        // 原来这里是无条件 SetItemNum(1)，等于**每次都白送 3 个**；
+        // 而现在道具用完了要走激励广告（GameMainObj.GrantItemByAd），
+        // 每次启动都补满 ⇒ 看广告永远不需要出现，等于把收益口子关死了。
+        //
+        // 标记写死版本后缀（_v1），以后要重新发一轮见面礼时换个 key 就行，
+        // 不会和老的存档标记冲突。
+        if (CacheManager.instance.getInt(GameDataManager.KEY_FIRST_GIFT, 0) === 0)
+        {
+            this.SetItemNum(ItemID.RefreshLevelItem, 1);
+            this.SetItemNum(ItemID.AddTimeItem, 1);
+            this.SetItemNum(ItemID.GoldenHammerItem, 1);
+            CacheManager.instance.setInt(GameDataManager.KEY_FIRST_GIFT, 1);
+            Log.info("[GameDataManager] 已发放首次启动的新手道具（重排/加时/金锤 各 1）");
+        }
+
         // Messager.Instance.AddListener<int, int>(0, MessageId.OnKeyInput, OnKeyInput);
     }
+
+    /** 新手见面礼是否已发放过的本地标记 key */
+    private static readonly KEY_FIRST_GIFT: string = "Dogsave_FirstItemGift_v1";
 
     public GetItemNum(itemid:number):number
     {
@@ -1336,6 +1356,13 @@ export class GameDataManager implements IManager {
             ? I18NManager.instance.t(isWin ? I18NKey.Result_Title_Win : I18NKey.Result_Title_Fail)
             : (isWin ? "恭喜过关" : "挑战失败");
         const resultView = await UIManager.instance.openBox<UIGameResultView, ResultPara>(UIGameResultView, UIGameResultView.PrefabPath, para);
+
+        // 每关结束的插屏广告：从第 5 关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
+        // 放在结算界面打开之后 —— 先让玩家看到结算，广告关掉后回到的也是结算界面。
+        if (AdsManager.instance != null)
+        {
+            AdsManager.instance.OnLevelEnd(this.curFightLevelId);
+        }
 
         // 第 4 关过关：结算界面刚摆好，紧接着把「引导评价」叠在它上面（不 await ——
         // 里面要异步读三张图，await 会把结算流程卡住）。
