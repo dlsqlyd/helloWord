@@ -5,195 +5,19 @@
   },
   "common": {
     "name": "DogSave",
-    "useSplashScreen": false
+    "useSplashScreen": false,
+    "outputName": "google-play"
   },
   "BuildTaskManager": {
     "taskMap": {
-      "1796821588215": {
-        "type": "build",
-        "id": "1796821588215",
-        "progress": 1,
-        "state": "failure",
-        "stage": "build",
-        "message": "2026-12-9 21:06:52 build task failed! Error: execute-task buildScriptCommand failed with code -1!\n    at ChildProcess.<anonymous> (/Applications/Cocos/Creator/3.8.7/CocosCreator.app/Contents/Resources/app.asar/builtin/builder/dist/worker/worker-pools/sub-process-manager.ccc:1:2253)\n    at ChildProcess.emit (node:events:519:28)\n    at emit (node:internal/child_process:951:14)\n    at processTicksAndRejections (node:internal/process/task_queues:83:21)",
-        "detailMessage": "构建项目脚本 start..., progress: 27%\r",
-        "options": {
-          "name": "DogSave",
-          "server": "",
-          "engineModulesConfigKey": "defaultConfig",
-          "platform": "google-play",
-          "buildPath": "project://build",
-          "debug": false,
-          "buildMode": "normal",
-          "mangleProperties": false,
-          "md5Cache": false,
-          "skipCompressTexture": false,
-          "sourceMaps": false,
-          "overwriteProjectSettings": {
-            "macroConfig": {
-              "cleanupImageCache": "inherit-project-setting"
-            },
-            "includeModules": {
-              "physics": "inherit-project-setting",
-              "physics-2d": "inherit-project-setting",
-              "gfx-webgl2": "off"
-            }
-          },
-          "nativeCodeBundleMode": "wasm",
-          "polyfills": {
-            "asyncFunctions": false
-          },
-          "experimentalEraseModules": false,
-          "startSceneAssetBundle": false,
-          "bundleConfigs": [],
-          "inlineEnum": true,
-          "useBuiltinServer": false,
-          "md5CacheOptions": {
-            "excludes": [],
-            "includes": [],
-            "replaceOnly": [],
-            "handleTemplateMd5Link": true
-          },
-          "mainBundleIsRemote": false,
-          "mainBundleCompressionType": "merge_dep",
-          "useSplashScreen": false,
-          "bundleCommonChunk": false,
-          "packAutoAtlas": true,
-          "startScene": "9ea28805-dc27-4325-b00b-521f029a25db",
-          "outputName": "google-play",
-          "taskName": "google-play",
-          "scenes": [
-            {
-              "url": "db://assets/assetsPackage/scenes/initScene/init.scene",
-              "uuid": "9ea28805-dc27-4325-b00b-521f029a25db"
-            },
-            {
-              "url": "db://assets/assetsPackage/scenes/loadingScene/loading.scene",
-              "uuid": "15382222-dc2d-431c-8bb1-a16675e69955",
-              "bundle": "db://assets/assetsPackage/scenes/loadingScene"
-            },
-            {
-              "url": "db://assets/assetsPackage/scenes/loginScene/login.scene",
-              "uuid": "3a2125e8-4cad-410c-81b5-cf38ad6495b2",
-              "bundle": "db://assets/assetsPackage/scenes/loginScene"
-            }
-          ],
-          "wasmCompressionMode": false,
-          "binGroupConfig": {
-            "threshold": 16,
-            "enable": false
-          },
-          "packages": {},
-          "__version__": "1.3.9",
-          "__version": "1.3.9",
-          "__builderUiBuildAllBatchTime": 1796821588210,
-          "__builderUiTaskNavigation": "mxg503qx-otgw7tckk5i:5",
-          "taskId": "1796821588215",
-          "__builderUiTaskTime": 1796821588216,
-          "logDest": "project://temp/builder/log/google-play12-9-2026 21-06.log"
-        },
-        "time": "12-9-2026 21:06:28",
-        "dirty": false
-      },
-      "1796821588216": {
-        "type": "build",
-        "id": "1796821588216",
-        "progress": 1,
-        "state": "failure",
-        "stage": "build",
-        "message": "The build task was interrupted",
-        "detailMessage": "// ---- build task 打包脚本 ----\r",
-        "options": {
-          "name": "DogSave2",
-          "server": "",
-          "engineModulesConfigKey": "defaultConfig",
-          "platform": "openpaas",
-          "buildPath": "project://build",
-          "debug": false,
-          "buildMode": "normal",
-          "mangleProperties": false,
-          "md5Cache": false,
-          "skipCompressTexture": false,
-          "sourceMaps": false,
-          "overwriteProjectSettings": {
-            "macroConfig": {
-              "cleanupImageCache": "inherit-project-setting"
-            },
-            "includeModules": {
-              "physics": "inherit-project-setting",
-              "physics-2d": "inherit-project-setting",
-              "gfx-webgl2": "off"
-            }
-          },
-          "nativeCodeBundleMode": "asmjs",
-          "polyfills": {
-            "asyncFunctions": false
-          },
-          "experimentalEraseModules": false,
-          "startSceneAssetBundle": false,
-          "bundleConfigs": [],
-          "inlineEnum": true,
-          "useBuiltinServer": false,
-          "md5CacheOptions": {
-            "excludes": [],
-            "includes": [],
-            "replaceOnly": [],
-            "handleTemplateMd5Link": true
-          },
-          "mainBundleIsRemote": false,
-          "mainBundleCompressionType": "merge_dep",
-          "useSplashScreen": true,
-          "bundleCommonChunk": false,
-          "packAutoAtlas": true,
-          "startScene": "9ea28805-dc27-4325-b00b-521f029a25db",
-          "outputName": "openpaas",
-          "taskName": "openpaas",
-          "scenes": [
-            {
-              "url": "db://assets/assetsPackage/scenes/initScene/init.scene",
-              "uuid": "9ea28805-dc27-4325-b00b-521f029a25db"
-            },
-            {
-              "url": "db://assets/assetsPackage/scenes/loadingScene/loading.scene",
-              "uuid": "15382222-dc2d-431c-8bb1-a16675e69955",
-              "bundle": "db://assets/assetsPackage/scenes/loadingScene"
-            },
-            {
-              "url": "db://assets/assetsPackage/scenes/loginScene/login.scene",
-              "uuid": "3a2125e8-4cad-410c-81b5-cf38ad6495b2",
-              "bundle": "db://assets/assetsPackage/scenes/loginScene"
-            }
-          ],
-          "wasmCompressionMode": false,
-          "binGroupConfig": {
-            "threshold": 16,
-            "enable": false
-          },
-          "packages": {},
-          "__version__": "1.3.9",
-          "__version": "1.3.9",
-          "__builderUiAutoLinkedBuild": true,
-          "__builderUiBuildAllBatchTime": 1796821588210,
-          "buildStageGroup": {
-            "debug": []
-          },
-          "builderUiPublishAfterBuild": false,
-          "__builderUiTaskNavigation": "mxg503qx-otgw7tckk5i:5",
-          "taskId": "1796821588216",
-          "__builderUiTaskTime": 1796821588216,
-          "logDest": "project://temp/builder/log/openpaas12-9-2026 21-06.log"
-        },
-        "time": "12-9-2026 21:06:53",
-        "dirty": false
-      },
       "1796821812561": {
         "type": "build",
         "id": "1796821812561",
         "progress": 1,
         "state": "success",
         "stage": "make",
-        "message": "2026-12-10 11:38:25 make package /Users/liyudong/Documents/ydli/proj/private/helloworld/DogSave/build/android success!",
-        "detailMessage": "[runCmd ./gradlew] \r> Task :DogSave:assembleRelease\r\rBUILD SUCCESSFUL in 13s\r102 actionable tasks: 8 executed, 94 up-to-date\r\r\r",
+        "message": "2026-12-11 14:49:13 make package /Users/liyudong/Documents/ydli/proj/private/helloworld/DogSave/build/android success!",
+        "detailMessage": "runtime-bridge:(onAfterMake) in 101 ms ✓, progress: 63%\r",
         "options": {
           "name": "DogSave",
           "server": "",
@@ -263,12 +87,98 @@
           "packages": {},
           "__version__": "1.3.9",
           "__version": "1.3.9",
-          "__builderUiTaskNavigation": "mxh0aiej-rwyx2vklvtr:3",
-          "__builderUiTaskTime": 1796873846788,
+          "__builderUiTaskNavigation": "mximj1c1-36zhumm5y8j:5",
+          "__builderUiTaskTime": 1796971679613,
           "logDest": "project://temp/builder/log/android12-9-2026 21-10.log",
           "taskId": "1796821812561"
         },
-        "time": "12-10-2026 11:37:26",
+        "time": "12-11-2026 14:47:59",
+        "dirty": false
+      },
+      "1796972362877": {
+        "type": "build",
+        "id": "1796972362877",
+        "progress": 1,
+        "state": "failure",
+        "stage": "make",
+        "message": "2026-12-11 15:03:28 Run build stage[make] in package /Users/liyudong/Documents/ydli/proj/private/helloworld/DogSave/build/google-play-001 failed!",
+        "detailMessage": "",
+        "options": {
+          "name": "DogSave",
+          "server": "",
+          "engineModulesConfigKey": "defaultConfig",
+          "platform": "google-play",
+          "buildPath": "project://build",
+          "debug": false,
+          "buildMode": "normal",
+          "mangleProperties": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "overwriteProjectSettings": {
+            "macroConfig": {
+              "cleanupImageCache": "inherit-project-setting"
+            },
+            "includeModules": {
+              "physics": "inherit-project-setting",
+              "physics-2d": "inherit-project-setting",
+              "gfx-webgl2": "off"
+            }
+          },
+          "nativeCodeBundleMode": "wasm",
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "experimentalEraseModules": false,
+          "startSceneAssetBundle": false,
+          "bundleConfigs": [],
+          "inlineEnum": true,
+          "useBuiltinServer": false,
+          "md5CacheOptions": {
+            "excludes": [],
+            "includes": [],
+            "replaceOnly": [],
+            "handleTemplateMd5Link": true
+          },
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "merge_dep",
+          "useSplashScreen": false,
+          "bundleCommonChunk": false,
+          "packAutoAtlas": true,
+          "startScene": "9ea28805-dc27-4325-b00b-521f029a25db",
+          "outputName": "google-play-001",
+          "taskName": "google-play-001",
+          "scenes": [
+            {
+              "url": "db://assets/assetsPackage/scenes/initScene/init.scene",
+              "uuid": "9ea28805-dc27-4325-b00b-521f029a25db"
+            },
+            {
+              "url": "db://assets/assetsPackage/scenes/loadingScene/loading.scene",
+              "uuid": "15382222-dc2d-431c-8bb1-a16675e69955",
+              "bundle": "db://assets/assetsPackage/scenes/loadingScene"
+            },
+            {
+              "url": "db://assets/assetsPackage/scenes/loginScene/login.scene",
+              "uuid": "3a2125e8-4cad-410c-81b5-cf38ad6495b2",
+              "bundle": "db://assets/assetsPackage/scenes/loginScene"
+            }
+          ],
+          "wasmCompressionMode": false,
+          "binGroupConfig": {
+            "threshold": 16,
+            "enable": false
+          },
+          "packages": {},
+          "__version__": "1.3.9",
+          "__version": "1.3.9",
+          "__builderUiBuildAllBatchTime": 1796972362872,
+          "__builderUiTaskNavigation": "mximw661-hcgkn19bdj:6",
+          "taskId": "1796972362877",
+          "__builderUiTaskTime": 1796972362885,
+          "logDest": "project://temp/builder/log/google-play12-11-2026 14-59.log"
+        },
+        "time": "12-11-2026 14:59:23",
         "dirty": false
       }
     }

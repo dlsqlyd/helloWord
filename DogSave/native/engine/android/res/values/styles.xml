@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        应用主题。原来 AppActivity 直接用 @android:style/Theme.NoTitleBar.Fullscreen，
+        那样在 Android 12+ 上系统会用"默认启动画面"（应用图标 + 主题底色）画一帧，
+        看起来就是一个甩不掉的启动屏。
+
+        这里接管成自己的主题：启动窗口背景固定纯黑，图标在 v31 里换成透明图，
+        系统那一帧就退化成"一帧黑"，视觉上等于没有启动屏。
+    -->
+    <style name="GameTheme" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/splash_bg</item>
+    </style>
+</resources>

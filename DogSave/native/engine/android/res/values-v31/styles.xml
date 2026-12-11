@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Android 12(API 31)+ 的系统启动画面。targetSdk 33 会被强制触发，应用关不掉，
+        只能改它长什么样：
+          · windowSplashScreenBackground      → 纯黑，和游戏首帧同色
+          · windowSplashScreenAnimatedIcon    → 1×1 全透明 png，等于不放图
+          · windowSplashScreenIconBackgroundColor → 也用黑，避免图标位置透出一块浅色
+          · windowSplashScreenAnimationDuration  → 0，不播进入/退出动画
+        结果就是"点开 → 一帧黑 → 游戏"，没有 logo、没有白闪。
+    -->
+    <style name="GameTheme" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>
