@@ -995,6 +995,10 @@ export class GameMainObj extends Component {
     /** 冰晶碎裂：弹一下 + 淡出，然后按数据重画（这时冰晶格已经恢复成普通格） */
     private PlayCrystalBreak(dog: DogNode): void
     {
+        // 锤子砸中的那一下：金属敲击接水晶碎裂。
+        // 放在函数最前面、不依赖 crystalIcon 节点是否存在，避免视觉异常时音效一起丢。
+        SoundManager.instance.playSound('audio/sound/crystal_break');
+
         // 砸中的这一帧就解冻：玩家要看到"冰一碎，狗立刻又开始喘气"。
         // 不能等 0.24s 淡出结束后的 RefreshCrystalOverlays —— 那样会晚半拍。
         if (dog != null) dog.Unfreeze();
@@ -1351,7 +1355,7 @@ export class GameMainObj extends Component {
         // 飘字不是每次都出：竞品也不是每消一椅都飘，连着消的时候尤其会跳。
         // 20% 概率整段跳过（连人声一起跳），剩下的 80% 正常播。
         if (Math.random() < 0.2) return;
-        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_well_done'];
+        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_good', 'praise_well_done'];
         const pick: string = names[Math.floor(Math.random() * names.length)];
         // 人声先播，且不放在「特效节点存在」的检查之后：
         // 节点/动画任何一处缺失都不该让音效一起哑掉。

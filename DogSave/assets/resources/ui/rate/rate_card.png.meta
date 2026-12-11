@@ -1,0 +1,87 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "9ebae813-246d-4e3b-9c3f-6f07061a68d7",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "9ebae813-246d-4e3b-9c3f-6f07061a68d7@6c48a",
+      "displayName": "rate_card",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "9ebae813-246d-4e3b-9c3f-6f07061a68d7",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "9ebae813-246d-4e3b-9c3f-6f07061a68d7@f9941",
+      "displayName": "rate_card",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 720,
+        "height": 861,
+        "rawWidth": 720,
+        "rawHeight": 861,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": false,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "raw": null,
+          "indexes": null,
+          "uv": null,
+          "nuv": null,
+          "minPos": null,
+          "maxPos": null
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "9ebae813-246d-4e3b-9c3f-6f07061a68d7"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "hasAlpha": true,
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "9ebae813-246d-4e3b-9c3f-6f07061a68d7@f9941",
+    "flipVertical": false
+  }
+}

@@ -137,4 +137,11 @@ export enum I18NKey
 
     /** 主界面道具按钮：数量为 0 还去点 */
     Game_Toast_NoItem = 99,
+
+    /** 引导评价弹窗（第 4 关过关后叠在结算界面上） */
+    Rate_Title = 100,
+    Rate_Desc = 101,
+    /** 五星按钮，只有星星没有字，两边语言一样 */
+    Rate_Btn_Star5 = 102,
+    Rate_Btn_Star14 = 103,
 }

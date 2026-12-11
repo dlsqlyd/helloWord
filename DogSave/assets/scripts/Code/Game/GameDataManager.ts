@@ -13,6 +13,7 @@ import { DogColor, DOG_SFX_SAD } from './UI/UIGameMain/DogNode';
 import { SoundManager } from '../Module/Resource/SoundManager';
 import { UIManager } from '../Module/UI/UIManager';
 import { ResultPara, UIGameResultView } from './UI/UIGameMain/UIGameResultView';
+import { RatePopup } from './UI/UIGameMain/RatePopup';
 import { PuzzleProgress } from './UI/UIPuzzle/PuzzleProgress';
 import { CalendarMath, DailyMarkResult, DayState } from './UI/UICalendar/CalendarMath';
 import { I18NKey } from '../Module/Const/I18NKey';
@@ -149,7 +150,7 @@ export enum ItemID {
 const BOMB_CHANCE: number = 0.25;
 
 /** 从第几关开始投炸弹。原来写死 11；设成 1 表示从第 1 关就可能出现。 */
-const BOMB_MIN_LEVEL: number = 1;
+const BOMB_MIN_LEVEL: number = 30;
 
 export class GameDataManager implements IManager {
     private static _instance: GameDataManager;
@@ -189,7 +190,7 @@ export class GameDataManager implements IManager {
 
     // ---------------------------------------------------------------- 冰晶玩法
     /** 从第几关开始出现冰晶 / 锤子（想调整玩法登场节奏改这里） */
-    public static readonly CRYSTAL_START_LEVEL: number = 5;
+    public static readonly CRYSTAL_START_LEVEL: number = 20;
 
     /** 本关的配对。每关开局由 `GenerateCrystalPairs()` 重算 */
     public crystalPairs: CrystalPair[] = [];
@@ -1293,6 +1294,9 @@ export class GameDataManager implements IManager {
     /** 复活一次补多少秒。纯平衡参数，随时可调（正式值等策划定） */
     public static readonly REVIVE_EXTRA_SECONDS: number = 30;
 
+    /** 打完第几关弹出「引导评价」。改这一行就能换关，不用翻 ShowResult */
+    public static readonly RATE_POPUP_LEVEL: number = 4;
+
     /**
      * 复活：把**同一盘棋继续下去**，只补时间，不重铺。
      *
@@ -1331,7 +1335,21 @@ export class GameDataManager implements IManager {
         para.title = I18NManager.instance != null
             ? I18NManager.instance.t(isWin ? I18NKey.Result_Title_Win : I18NKey.Result_Title_Fail)
             : (isWin ? "恭喜过关" : "挑战失败");
-        await UIManager.instance.openBox<UIGameResultView, ResultPara>(UIGameResultView, UIGameResultView.PrefabPath, para);
+        const resultView = await UIManager.instance.openBox<UIGameResultView, ResultPara>(UIGameResultView, UIGameResultView.PrefabPath, para);
+
+        // 第 4 关过关：结算界面刚摆好，紧接着把「引导评价」叠在它上面（不 await ——
+        // 里面要异步读三张图，await 会把结算流程卡住）。
+        // 关卡号取 curFightLevelId：点「下一关」之前它一直是这一关的号（+1 发生在 OnResultButton 里）。
+        // 延 0.25s 再弹：结算底板自己有一条「放大过冲 → 回落」的入场动画，两条同时起步会打架，
+        // 错开一拍看起来才是"结算弹出来、评价跟着推上来"。
+        if (isWin && this.curFightLevelId === GameDataManager.RATE_POPUP_LEVEL && resultView != null)
+        {
+            const resultNode = resultView.node;
+            if (this.gameMainObj != null)
+                this.gameMainObj.scheduleOnce(() => { RatePopup.show(resultNode); }, 0.25);
+            else
+                RatePopup.show(resultNode);
+        }
     }
 
     public SetSelectChairId(chairId:number)

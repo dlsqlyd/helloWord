@@ -13,8 +13,6 @@ import { UILoopGridView } from "../../../Module/UIComponent/UILoopGridView";
 import { UILoopListView2 } from "../../../Module/UIComponent/UILoopListView2";
 import { UIText } from "../../../Module/UIComponent/UIText";
 import { MenuPara, UIMenu } from "../UICommon/UIMenu";
-import { CellItem } from "./CellItem";
-import { DateItem } from "./DateItem";
 
 
 
