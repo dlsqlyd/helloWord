@@ -1,4 +1,4 @@
-import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3 } from 'cc';
+import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, view } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -90,6 +90,21 @@ export class GameMainObj extends Component {
 
     start() {
         GameDataManager.instance.gameMainObj = this;
+
+        // 瘦长屏（高/宽 > 2.1）适配：顶部栏整体上移 100。
+        // 20:9（2.222）、21:9（2.333）这类机器，物理顶部比设计稿多出一截被刘海/挖孔/状态栏吃掉，
+        // 返回键和关卡牌会被顶到边上去，所以按屏比往上让位。
+        // ⚠️ 用 getFrameSize() 取**物理像素**算比例：fitHeight 下 getVisibleSize() 返回的是
+        //    设计尺寸，宽高比已经被适配策略改写过，拿它判断会漏掉瘦屏。
+        // ⚠️ start() 一个组件只跑一次，位置不会来回叠加；UI 复用时这里的改动会保留。
+        const frame = view.getFrameSize();
+        if (frame.width > 0 && frame.height / frame.width > 2.1) {
+            const topNode = find("bg/TopNode", this.node);
+            if (topNode != null) {
+                const p = topNode.position;
+                topNode.setPosition(p.x, p.y + 100, p.z);
+            }
+        }
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
         // 而它依赖 `DogNode._dogfaceCache`。⚠️ 这里只是**兜底** —— 真正的预热在
         // `LoginScene.onPrepare()`（被 await），因为铺盘面和这里的预热在同一个同步 tick，
