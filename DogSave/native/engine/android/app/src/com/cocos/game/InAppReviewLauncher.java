@@ -6,8 +6,10 @@ import android.util.Log;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
-import com.google.android.play.core.tasks.OnCompleteListener;
-import com.google.android.play.core.tasks.Task;
+// play-review 2.x 起，Task/OnCompleteListener 已从 play-core 挪到 GMS。
+// 写老路径（com.google.android.play.core.tasks.*）会直接「程序包不存在」编不过。
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
 /**
  * Google Play 应用内评价（In-App Review）的桥接。

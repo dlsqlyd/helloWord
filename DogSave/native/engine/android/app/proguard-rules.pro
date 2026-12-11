@@ -52,3 +52,15 @@
 -dontwarn android.hardware.lights.LightsRequest
 -dontwarn android.net.ssl.SSLSockets
 -dontwarn android.os.VibratorManager
+# ── Google AdMob / Play Review（play-services-ads 23.x + play-review 2.x）──
+# 这两套 SDK 内部会引用一些"可选"系统类/可选依赖，R8 在 minSdk 21 下判定为
+# Missing class 并直接 fail（不是 warn）。缺的那几个类只在 API 33+ 才存在，
+# 低版本设备根本不会执行到那条分支，告诉 R8 别管就行。
+-dontwarn com.google.android.gms.**
+-dontwarn com.google.android.play.**
+-dontwarn android.media.LoudnessCodecController
+-dontwarn com.google.ads.**
+
+# AdMob 的广告对象大量走反射 / 序列化，连着 gms 一起整包 retain
+-keep class com.google.android.gms.** { *; }
+-keep class com.google.android.play.** { *; }

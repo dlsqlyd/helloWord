@@ -122,7 +122,7 @@ export class RatePopup
     {
         RatePopup.setLabel(RatePopup.child(root, "card/title"), I18NKey.Rate_Title, "感谢评价我们");
         RatePopup.setLabel(RatePopup.child(root, "card/desc"), I18NKey.Rate_Desc, "如果玩得开心，给个五星鼓励吧～");
-        RatePopup.setLabel(RatePopup.child(root, "card/btn_5star/txt"), I18NKey.Rate_Btn_Star5, "★★★★★  5 星");
+        RatePopup.setLabel(RatePopup.child(root, "card/btn_5star/txt"), I18NKey.Rate_Btn_Star5, "5 星");
         RatePopup.setLabel(RatePopup.child(root, "card/btn_low/txt"), I18NKey.Rate_Btn_Star14, "1-4 星");
     }
 

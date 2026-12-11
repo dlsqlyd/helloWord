@@ -223,14 +223,18 @@ export class GameDataManager implements IManager {
     public async init() {
         GameDataManager._instance = this;
 
-        // ── 新手见面礼：只在**第一次启动**时给各 1 个 ──
+        // ① 先把上一次退出时的道具数量读回来。
+        //    没有这一步的话 `itemdict` 每次启动都是空的（纯内存 Map），
+        //    玩家攒的道具重启就没了，只能一直看广告。
+        this.LoadItemsFromCache();
+
+        // ② 新手见面礼：只在**第一次启动**时给各 1 个。
         //
-        // 为什么必须打标记：`itemdict` 是纯内存 Map，重开游戏就是空的。
-        // 原来这里是无条件 SetItemNum(1)，等于**每次都白送 3 个**；
-        // 而现在道具用完了要走激励广告（GameMainObj.GrantItemByAd），
-        // 每次启动都补满 ⇒ 看广告永远不需要出现，等于把收益口子关死了。
+        // 为什么还要打标记：数量已经持久化了，光靠"读到 0 就补"不行 ——
+        // 玩家把三个道具用完（都是 0）再重启，会被当成新号又白送一轮。
+        // 所以赠礼只认标记，数量恢复只认缓存，两件事分开。
         //
-        // 标记写死版本后缀（_v1），以后要重新发一轮见面礼时换个 key 就行，
+        // 标记带版本后缀（_v1），以后要重新发一轮见面礼换个 key 就行，
         // 不会和老的存档标记冲突。
         if (CacheManager.instance.getInt(GameDataManager.KEY_FIRST_GIFT, 0) === 0)
         {
@@ -247,6 +251,33 @@ export class GameDataManager implements IManager {
     /** 新手见面礼是否已发放过的本地标记 key */
     private static readonly KEY_FIRST_GIFT: string = "Dogsave_FirstItemGift_v1";
 
+    /** 道具数量的缓存 key 前缀，完整 key = 前缀 + itemid */
+    private static readonly KEY_ITEM_PREFIX: string = "Dogsave_Item_";
+
+    private _itemKey(itemid: number): string
+    {
+        return GameDataManager.KEY_ITEM_PREFIX + itemid;
+    }
+
+    /**
+     * 从本地缓存恢复三个道具的数量。
+     *
+     * 直接写 `itemdict`、不走 `SetItemNum` —— 后者会把同样的值再写回缓存一次，
+     * 启动路径上没必要多三次 localStorage 写入。
+     */
+    private LoadItemsFromCache(): void
+    {
+        const cache: CacheManager = CacheManager.instance;
+        if (cache == null) return;
+
+        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem];
+        for (let i = 0; i < ids.length; i++)
+        {
+            const id: number = ids[i];
+            this.itemdict.set(id, cache.getInt(this._itemKey(id), 0));
+        }
+    }
+
     public GetItemNum(itemid:number):number
     {
         if (this.itemdict.has(itemid))
@@ -254,15 +285,24 @@ export class GameDataManager implements IManager {
         return 0;
     }
 
+    /** 设置数量并**立刻落盘** —— 道具数量是跨启动保留的玩家资产 */
     public SetItemNum(itemid:number, num:number)
     {
         this.itemdict.set(itemid, num);
+
+        const cache: CacheManager = CacheManager.instance;
+        if (cache != null)
+        {
+            cache.setInt(this._itemKey(itemid), num);
+        }
     }
 
     public AddItemNum(itemid:number, num:number)
     {
+        // ⚠️ 必须走 SetItemNum、不能直接 `itemdict.set` —— 直接写内存就绕过了落盘，
+        //    看广告送的那 1 个、用掉的那 1 个，重启后全部不回账。
         if (this.itemdict.has(itemid))
-            this.itemdict.set(itemid, this.GetItemNum(itemid) + num);
+            this.SetItemNum(itemid, this.GetItemNum(itemid) + num);
     }
 
 
