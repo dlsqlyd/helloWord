@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ExcelExport")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad81dd64db508dccd22510f78712540c412585c3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+062c5a94ee72562fa3a675360da7663d2254b625")]
 [assembly: System.Reflection.AssemblyProductAttribute("ExcelExport")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ExcelExport")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
