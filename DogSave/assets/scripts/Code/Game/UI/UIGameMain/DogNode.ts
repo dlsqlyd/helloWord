@@ -1105,6 +1105,29 @@ export class DogNode extends Component {
     }
 
     /**
+     * 消除后「停一下再飞」：**不抬升**，只把表情切成 smile 并把姿态归零。
+     *
+     * 为什么不能复用 `PlayHoverUp('smile')`：`hover_up` 会把 `dog` 子节点抬到
+     * `position.y = 42`（hover_up.anim 的 position 轨道末帧就是 42），而
+     * `FlyToCarDoor` 的落点是按「姿态为零」算的（门世界坐标 - (240, 220)）
+     * ⇒ 整段飞行、以及落点都**高 42px**，这就是"飞进房子的位置不对"。
+     *
+     * 这里只切表情，不播根节点那套 clip：狗停在槽位原位上笑 0.3s，再原地起飞。
+     */
+    public PlayFlyOutSmile(): void {
+        // 先收根节点那套 clip（born / hover_up / hover）和拖尾 —— 留着 hover 循环的话
+        // 它每帧都在写 `dog` 的 position，会立刻把下面 `ResetPose()` 抵消掉。
+        // ⚠️ `StopRootAnim()` **不碰**序列帧，所以表情还在我们手里。
+        this.StopRootAnim();
+        this._idleToken++;
+        this._stopFrameActions();
+        this._forceColorNow();
+        // 先归位再笑 —— 上一只狗可能停在悬浮 / 锤子砸击的旋转姿态上
+        this.ResetPose();
+        void this.PlayFrameAction('smile', true);
+    }
+
+    /**
      * 不管有没有 clip 在播，**同步**把本色的静态狗脸贴上（缓存没有就什么都不做，
      * 交给 `RfreshDogSprite()` 的异步那一条）。
      *
@@ -1389,6 +1412,11 @@ export class DogNode extends Component {
     {
         if (keepFrameAction) this.StopRootAnim();
         else this.StopAnim();
+        // ⚠️ 起飞前**必须**把 `dog` 子节点的姿态归零：
+        //    下面的落点是「门的世界坐标 - (240, 220)」，这个偏移是按**姿态为零**量出来的。
+        //    而 hover_up 的 position 轨道会把 `dog` 抬到 y=42（悬浮过的狗都带着这个抬升），
+        //    不归零的话整段飞行 + 落点都高 42px —— 玩家看到的就是"飞进房子的位置不对"。
+        this.ResetPose();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDoor.node.parent, targetDoor.node.position);
         let newpos:Vec3 = GameDataManager.instance.WorldToLocal(this.node.parent, out);
         newpos.x -= 240;

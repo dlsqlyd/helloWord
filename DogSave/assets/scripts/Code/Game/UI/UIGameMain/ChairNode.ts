@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Label, Node } from 'cc';
+import { _decorator, Button, Component, Label, Layout, Node } from 'cc';
 import { DogNode, DogColor, DogState } from './DogNode';
 import { GameDataManager, LevelState, LevelChairData } from '../../GameDataManager';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
@@ -156,10 +156,27 @@ export class ChairNode extends Component {
         // 槽位坐标按设计稿 08 重新摆：左椅 slot1 在外端、slot6 在靠中缝一端；
         // 右椅（isFlip）整体镜像 —— slot6 在外端、slot1 在靠中缝一端，
         // 这样 reverse 之后的 sortDog[0] 仍然是「外端那只」，左右两列语义一致。
-        // ⚠️ 预制体里的 cc.Layout 已经停用（槽位是绝对坐标），这里每关重摆一次。
         const layoutNode = this.node.getChildByName('layout');
         if (layoutNode != null)
         {
+            // ⚠️ 预制体里 `layout` 上那个 cc.Layout 是 **enabled** 的
+            //    （HORIZONTAL / spacingX=5 / 子节点宽 60），而槽位坐标是这里算的
+            //    绝对坐标（SLOT_X0 + SLOT_DX*k，间距 64.58）。两套排法差得极远：
+            //    Layout 会把 6 只狗压成 35px 间距的一小坨（-170…5）。
+            //
+            //    真正的坑在**时机**：`Layout.onEnable()` 会 `_childrenChanged()` →
+            //    `_doLayoutDirty()`，并注册 `director.on(AFTER_UPDATE, updateLayout)`
+            //    （engine cocos/ui/layout.ts:709-717 / 738）。也就是说：
+            //      · 椅子 `node.active` 从 false 变 true（`FlyToCar` 1s 后关椅子、
+            //        下一关 `start()` 再打开）时 Layout 重新置脏；
+            //      · 真正的重排发生在 **这一帧的 AFTER_UPDATE**，比下面这行
+            //        `setPosition` **晚** ⇒ 把刚摆好的坐标整个盖掉。
+            //    所以"第一关正常、重玩/下一关六只狗挤在一起"。
+            //
+            //    这里每次都显式关掉（预制体里也已改成 `_enabled: false`），双保险。
+            const layout: Layout = layoutNode.getComponent(Layout);
+            if (layout != null && layout.enabled) layout.enabled = false;
+
             const x0 = this.isFlip ? SLOT_X0_FLIP : SLOT_X0;
             for (let k = 0; k < layoutNode.children.length; k++)
                 layoutNode.children[k].setPosition(x0 + SLOT_DX * k, SLOT_Y, 0);
@@ -208,6 +225,11 @@ export class ChairNode extends Component {
             // 新一关开局会在槽位上先炸出一坨上一条命的拖尾。
             // StopAnim() 里的 StopTrail() 走的是 stopSystem()（_stopped = true），把这条路堵死。
             this.sortDog[i].StopAnim();
+            // ⚠️ 姿态也要归零，不能只靠 `InitFlipSlot()` 里的 `ResetPosition()` ——
+            //    那一句只复位**根节点**。上一关停在悬浮（dog 子节点 y=42）、
+            //    锤子砸击（带旋转）或者出生缩放的槽位，`dog` 子节点会带着旧姿态被复用，
+            //    新一关的狗就会"长歪"/整体偏高。`ResetPose()` 把 pos / rot / scale 一起收回。
+            this.sortDog[i].ResetPose();
             // 按槽位错开 0.06s（BORN_STAGGER），整列自下而上依次弹出，而不是 6 只一起蹦
             let bornDelay:number = i * BORN_STAGGER;
             this.sortDog[i].CreateDog(dogs[i], bornDelay);

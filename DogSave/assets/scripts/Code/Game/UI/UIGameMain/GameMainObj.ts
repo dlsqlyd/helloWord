@@ -1664,15 +1664,12 @@ export class GameMainObj extends Component {
         {
             chairNode.sortDog[i].DogState = DogState.FlyToDoor;
             chairNode.sortDog[i].RfreshDogSprite();
-            // ⚠️ smile 必须**从 PlayHoverUp 里面起**，不能在外面先 `PlayFrameAction('smile')`
-            //    再 `PlayHoverUp()` —— 那两句连着写必然失效（PlayHoverUp 会同步顶掉
-            //    `_idleToken` 并 `_stopFrameActions()`，在途的 smile 加载回来直接 return false）。
-            //    见 DogNode.PlayHoverUp 的注释。
-            chairNode.sortDog[i].PlayHoverUp('smile');
-            // ⚠️ PlayHoverUp 会把状态覆盖成 InSelect，这里按原意改回 FlyToDoor ——
-            //    否则 hover_up 播完会误接 hover 循环（`_canIdle()` 两种状态都返回 false，
-            //    但 InSelect 会让「飞行中」的狗被当成"被选中"的那只）。
-            chairNode.sortDog[i].DogState = DogState.FlyToDoor;
+            // 统一 smile + 原地停 0.3s，**不抬升**。
+            // ⚠️ 这里原来调的是 `PlayHoverUp()`，而 hover_up 会把 dog 子节点抬 42px，
+            //    导致后面 FlyToCarDoor 的落点整体偏高（"飞进房子的位置不对"）。
+            //    也不要写成「先 PlayFrameAction('smile') 再 PlayHoverUp()」——
+            //    PlayHoverUp 会同步顶掉 `_idleToken`，在途的 smile 必然失效。
+            chairNode.sortDog[i].PlayFlyOutSmile();
         }
         this.scheduleOnce(() => {
             for (let i = chairNode.sortDog.length - 1; i >= 0; i--)
