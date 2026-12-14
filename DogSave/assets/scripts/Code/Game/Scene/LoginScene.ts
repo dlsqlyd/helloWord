@@ -107,8 +107,17 @@ export class LoginScene implements IScene
     public async onSwitchSceneEnd(): Promise<void>{
         // await UIManager.instance.openWindow(UIMainView,UIMainView.PrefabPath);
         // await UIManager.instance.openWindow(UIGameMainView,UIGameMainView.PrefabPath);
-        const dbg = (globalThis as any).location ? new URLSearchParams((globalThis as any).location.search).get("ui") : null;
-        const dbgLang = (globalThis as any).location ? new URLSearchParams((globalThis as any).location.search).get("lang") : null;
+        // ⚠️ 这里不能用 `new URLSearchParams(...)`：原生运行时（JSB）里没有 URLSearchParams，
+        //    而适配层又让 `globalThis.location` 存在，于是真机/模拟器上会直接抛
+        //    "ReferenceError: URLSearchParams is not defined"，onSwitchSceneEnd 中断，
+        //    首页永远打不开（卡在加载页）。改用正则解析，Web 与原生通用。
+        const search: string = ((globalThis as any).location && (globalThis as any).location.search) || "";
+        const getQuery = (key: string): string | null => {
+            const m = new RegExp("[?&]" + key + "=([^&#]*)").exec(search);
+            return m ? decodeURIComponent(m[1]) : null;
+        };
+        const dbg = getQuery("ui");
+        const dbgLang = getQuery("lang");
         if (dbg) { try { profiler.hideStats(); } catch (e) { console.warn("[dbg] hideStats failed", e); } }
         if (dbgLang === "en") { try { await I18NManager.instance.switchLanguage(LangType.English); } catch (e) { console.warn("[dbg] switchLanguage en failed", e); } }
         else if (dbgLang === "zh") { try { await I18NManager.instance.switchLanguage(LangType.Chinese); } catch (e) { console.warn("[dbg] switchLanguage zh failed", e); } }

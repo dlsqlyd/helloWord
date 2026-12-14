@@ -113,29 +113,29 @@ export class GameMainObj extends Component {
         // ⚠️ start() 一个组件只跑一次，位置不会来回叠加；UI 复用时这里的改动会保留。
         // ⚠️ 不能直接 setPosition：TopNode 上挂着 Widget（对齐 bg 顶边，_top=180，窗口尺寸变化时会
         //    重新对齐），直接改坐标会在下一次窗口 resize 时被抹掉。所以改 Widget 的 _top。
-        const frame = view.getFrameSize();
-        if (frame.width > 0 && frame.height / frame.width > 2.1) {
-            const topNode = find("bg/TopNode", this.node);
-            if (topNode != null) {
-                const w = topNode.getComponent(Widget);
-                if (w != null) {
-                    w.top = w.top - 100;
-                    w.updateAlignment();
-                } else {
-                    const p = topNode.position;
-                    topNode.setPosition(p.x, p.y + 100, p.z);
-                }
-            }
-            // 角饰跟着让位：顶栏上移 100 之后，返回键会压到左上角的骨头装饰上（540×1170 实测重叠
-            // 约 7 像素）。把两个角饰也往上挪 26，让它们和顶栏之间留出空隙。
-            for (const decorName of ["bg/decor-bone", "bg/decor-paw"]) {
-                const decor = find(decorName, this.node);
-                if (decor != null) {
-                    const p = decor.position;
-                    decor.setPosition(p.x, p.y + 26, p.z);
-                }
-            }
-        }
+        // const frame = view.getFrameSize();
+        // if (frame.width > 0 && frame.height / frame.width > 2.1) {
+        //     const topNode = find("bg/TopNode", this.node);
+        //     if (topNode != null) {
+        //         const w = topNode.getComponent(Widget);
+        //         if (w != null) {
+        //             w.top = w.top - 100;
+        //             w.updateAlignment();
+        //         } else {
+        //             const p = topNode.position;
+        //             topNode.setPosition(p.x, p.y + 100, p.z);
+        //         }
+        //     }
+        //     // 角饰跟着让位：顶栏上移 100 之后，返回键会压到左上角的骨头装饰上（540×1170 实测重叠
+        //     // 约 7 像素）。把两个角饰也往上挪 26，让它们和顶栏之间留出空隙。
+        //     for (const decorName of ["bg/decor-bone", "bg/decor-paw"]) {
+        //         const decor = find(decorName, this.node);
+        //         if (decor != null) {
+        //             const p = decor.position;
+        //             decor.setPosition(p.x, p.y + 26, p.z);
+        //         }
+        //     }
+        // }
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
         // 而它依赖 `DogNode._dogfaceCache`。⚠️ 这里只是**兜底** —— 真正的预热在
         // `LoginScene.onPrepare()`（被 await），因为铺盘面和这里的预热在同一个同步 tick，
