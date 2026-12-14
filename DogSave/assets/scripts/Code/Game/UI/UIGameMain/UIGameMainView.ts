@@ -1,4 +1,5 @@
 import { Label, Node, find, math, RichText, Tween, tween } from "cc";
+import { UIFit } from "../../../Module/UI/UIFit";
 import { LoopGridView } from "../../../../ThirdParty/SuperScrollView/GridView/LoopGridView";
 import { LoopGridViewItem } from "../../../../ThirdParty/SuperScrollView/GridView/LoopGridViewItem";
 import { LoopListView2 } from "../../../../ThirdParty/SuperScrollView/ListView/LoopListView2";
@@ -49,6 +50,7 @@ export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable, 
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "bg/background");
         // let tempNode = find("bg/TopNode/levelBg/level_txt", this.node);
         // this.levelText = tempNode.getComponent<Label>(Label);
         // this.levelText.string = "第XX关";

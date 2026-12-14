@@ -1,4 +1,5 @@
 import { Button, Label, Node, ParticleSystem2D } from "cc";
+import { DesignPage, UIFit } from "../../../Module/UI/UIFit";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -14,6 +15,14 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { AdsManager } from "../../Ads/AdsManager";
+
+/**
+ * 胜利 / 失败是两张不同尺寸的设计稿（275×549 / 277×578）。
+ * 根节点的横向压缩系数和顶部角饰的位置都跟着结果走，所以两套都记在这里。
+ */
+const PAGE_WIN: DesignPage = { w: 275, h: 549, bone: { x0: 11, y0: 4, x1: 54, y1: 37 }, paw: { x0: 227, y0: 6, x1: 262, y1: 38 } };
+const PAGE_FAIL: DesignPage = { w: 277, h: 578, bone: { x0: 13, y0: 3, x1: 58, y1: 38 }, paw: { x0: 228, y0: 5, x1: 264, y1: 38 } };
+
 
 // ---------------------------------------------------------------------------
 // 结算界面的弹出动画
@@ -102,6 +111,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "bg");
         this._pop = new PopupAnim(this.node, {
             // 每次 playShow 都重新取 —— win/fail 切换后生效的按钮会变，不能在构造时取一次
             extraTargets: () => this.activeButtonNodes(),
@@ -215,6 +225,14 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         const failNode = panel.parent.getChildByName("fail_node");
         if (winNode != null) winNode.active = isWin;
         if (failNode != null) failNode.active = !isWin;
+
+        // 胜利 / 失败两套设计稿尺寸不同：根节点压缩系数、角饰位置、背景铺满都跟着结果走
+        const page = isWin ? PAGE_WIN : PAGE_FAIL;
+        this.node.setScale((16 / 9) * (page.w / page.h), 1, 1);
+        UIFit.placeDecor(this.node, page);
+        UIFit.fitBg(this.node, "bg");
+        // 底板（整屏背景）刚被换了缩放，弹窗动画的设计态缩放要跟着更新
+        if (this._pop != null) this._pop.refreshHomeScale();
 
         // 礼花跟着结果走：弹窗已经开着、结果才定下来（"先弹窗后算账"）时也要跟上，
         // 否则会出现"输了还在撒花"或者"赢了没花"。

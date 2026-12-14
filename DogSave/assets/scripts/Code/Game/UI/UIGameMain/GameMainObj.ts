@@ -1,4 +1,4 @@
-import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, view } from 'cc';
+import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, view, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -77,6 +77,20 @@ export class GameMainObj extends Component {
     /** 「+20 秒」一次加多少秒 */
     private static readonly ADD_TIME_SECONDS: number = 20;
 
+    /** 货架板中心 |X|（设计稿 08：板内端离中缝 33.1、板宽 540） */
+    private static readonly SHELF_X: number = 301.8;
+
+    /**
+     * 第 `row` 行货架板中心的真实 Y（设计稿 08）。
+     * 3 行时照搬设计稿量出来的三行（121.1 / -30.0 / -178.0）；
+     * 其余行数以设计稿中轴 -30.0 对称外扩，行距取设计稿两段的均值 149.55。
+     */
+    private static chairRowY(row: number, rows: number): number
+    {
+        if (rows === 3) return [121.1, -30.0, -177.0][row];
+        return -30.0 + ((rows - 1) / 2 - row) * 149.55;
+    }
+
     /** 重排动画进行中 —— 期间不接受重复点击，也不让盘面被点 */
     private _isShuffling: boolean = false;
 
@@ -97,12 +111,29 @@ export class GameMainObj extends Component {
         // ⚠️ 用 getFrameSize() 取**物理像素**算比例：fitHeight 下 getVisibleSize() 返回的是
         //    设计尺寸，宽高比已经被适配策略改写过，拿它判断会漏掉瘦屏。
         // ⚠️ start() 一个组件只跑一次，位置不会来回叠加；UI 复用时这里的改动会保留。
+        // ⚠️ 不能直接 setPosition：TopNode 上挂着 Widget（对齐 bg 顶边，_top=180，窗口尺寸变化时会
+        //    重新对齐），直接改坐标会在下一次窗口 resize 时被抹掉。所以改 Widget 的 _top。
         const frame = view.getFrameSize();
         if (frame.width > 0 && frame.height / frame.width > 2.1) {
             const topNode = find("bg/TopNode", this.node);
             if (topNode != null) {
-                const p = topNode.position;
-                topNode.setPosition(p.x, p.y + 100, p.z);
+                const w = topNode.getComponent(Widget);
+                if (w != null) {
+                    w.top = w.top - 100;
+                    w.updateAlignment();
+                } else {
+                    const p = topNode.position;
+                    topNode.setPosition(p.x, p.y + 100, p.z);
+                }
+            }
+            // 角饰跟着让位：顶栏上移 100 之后，返回键会压到左上角的骨头装饰上（540×1170 实测重叠
+            // 约 7 像素）。把两个角饰也往上挪 26，让它们和顶栏之间留出空隙。
+            for (const decorName of ["bg/decor-bone", "bg/decor-paw"]) {
+                const decor = find(decorName, this.node);
+                if (decor != null) {
+                    const p = decor.position;
+                    decor.setPosition(p.x, p.y + 26, p.z);
+                }
             }
         }
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
@@ -124,6 +155,7 @@ export class GameMainObj extends Component {
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Daily) : "每日挑战";
         else if (GameDataManager.instance.gameMode == BattleMode.Puzzle)
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Puzzle) : "拼图挑战";
+        GameMainObj.fitText(this.levelText, 48, 35, 0.845);
 
         this.refreshTips();
 
@@ -134,12 +166,24 @@ export class GameMainObj extends Component {
             if (AdsManager.instance != null) AdsManager.instance.OnGameEnter();
         }, 0.6);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
+        // 椅子版式（设计稿 08）：左右两列、自上而下排行。
+        // ⚠️ 行序沿用预制体里原来的摆放（chairNodes[6,7] 最上、[2,3] 次之、[0,1] 居中…），
+        //    只换几何尺寸 —— 关卡表里每根椅子的狗是按那套上下顺序设计的，换序等于改盘面。
+        const chairCount: number = Math.min(cfg.chairs.length, this.chairNodes.length);
+        const rowCount: number = Math.ceil(chairCount / 2);
+        const centerNode: Node = this.node.getChildByPath("bg/centerNode");
+        const centerTopY: number = centerNode != null ? centerNode.position.y : 828.67;
+        const rowOrder: number[] = [3, 1, 0, 2, 4].filter(p => p < rowCount);
         for (let i = 0; i < this.chairNodes.length; i++)
         {
             let chairNode:ChairNode = this.chairNodes[i];
             if (i < cfg.chairs.length)
             {
                 chairNode.node.active = true;
+                const row: number = rowOrder.indexOf(i >> 1);
+                chairNode.node.setPosition(
+                    i % 2 === 0 ? -GameMainObj.SHELF_X : GameMainObj.SHELF_X,
+                    GameMainObj.chairRowY(row, rowCount) - centerTopY, 0);
                 chairNode.InitFlipSlot();
                 chairNode.RefreshAllSlot(cfg.chairs[i].dogs, i);
             }
@@ -315,6 +359,26 @@ export class GameMainObj extends Component {
             const recycleDog: DogNode = inUse[i];
             this.PutAnimEndDog(recycleDog);
         }
+
+        // ===== [DBGDUMP] 临时诊断：?dbg=1 时把整棵界面树的运行时世界坐标打到控制台 =====
+        if (typeof location !== 'undefined' && location.search.indexOf('dbg=1') >= 0) {
+            this.scheduleOnce(() => this.DbgDumpTree(), 2.5);
+        }
+    }
+
+    private DbgDumpTree(): void {
+        const walk = (n: Node, path: string): void => {
+            const wp = n.worldPosition;
+            const ut = n.getComponent(UITransform);
+            const sp = n.getComponent(Sprite);
+            let s = path + ' wp=(' + wp.x.toFixed(1) + ',' + wp.y.toFixed(1) + ')';
+            if (ut) s += ' size=(' + ut.width.toFixed(1) + ',' + ut.height.toFixed(1) + ') anc=(' + ut.anchorX + ',' + ut.anchorY + ')';
+            if (sp && sp.spriteFrame) s += ' spr=' + sp.spriteFrame.name;
+            s += ' act=' + (n.activeInHierarchy ? 1 : 0);
+            console.log('[DUMP] ' + s);
+            for (let i = 0; i < n.children.length; i++) walk(n.children[i], path + '/' + (n.children[i].name || '?'));
+        };
+        walk(this.node, this.node.name);
     }
 
     private async onClickEvent(button: Button){
@@ -733,6 +797,7 @@ export class GameMainObj extends Component {
         this.timeText.string = i18n != null
             ? i18n.tf(I18NKey.Game_Time_Format, secs)
             : `${secs}秒`;
+        GameMainObj.fitText(this.timeText, 34, 27, 1.1);
     }
 
     /**
@@ -749,12 +814,13 @@ export class GameMainObj extends Component {
             const node = this.node != null ? this.node.getChildByPath("bg/bottomNode/tips/Label") : null;
             this._tipsLabel = node != null ? node.getComponent(Label) : null;
 
-            // 中文那句话是 15 个字、框宽 508；英文同样意思要长得多 ⇒ 放开到 820 并允许缩字
+            // NONE 模式下节点尺寸跟着文字走（引擎会把节点宽高改成文字的实测尺寸），
+            // 框宽给足只是为了不触发换行 / 缩字。
             if (this._tipsLabel != null)
             {
                 const ut = this._tipsLabel.node.getComponent(UITransform);
-                if (ut != null) ut.width = 820;
-                this._tipsLabel.overflow = Label.Overflow.SHRINK;
+                if (ut != null) ut.width = 1000;
+                this._tipsLabel.overflow = Label.Overflow.NONE;
             }
         }
         if (this._tipsLabel == null) return;
@@ -762,10 +828,34 @@ export class GameMainObj extends Component {
         const i18n = I18NManager.instance;
         if (i18n == null) return;
         const text = i18n.t(I18NKey.Game_Tips_Match);
-        if (text != null && text !== String(I18NKey.Game_Tips_Match)) this._tipsLabel.string = text;
+        if (text != null && text !== String(I18NKey.Game_Tips_Match))
+        {
+            this._tipsLabel.string = text;
+            GameMainObj.fitText(this._tipsLabel, 33, 30, 0.803);
+        }
     }
 
     private _tipsLabel: Label = null;
+
+    /**
+     * 按语言把一处文字的**字号 / 行高 / 横向压缩**摆到设计稿 08 的版式上。
+     *
+     * 设计稿那套英文字体比 Baloo2 窄 15~22%，而引擎的 TTF 标签在画布模式下
+     * **不支持字距**（`spacingX` 只对 BMFont 生效，实测改了没反应），
+     * 所以英文这边先把字号放到与设计稿一致的大写高度，再用节点的横向缩放把整行宽度收回来；
+     * 中文没有"大写高度"这回事，字号保持原来的值、也不压。
+     */
+    private static fitText(label: Label, enSize: number, zhSize: number, enScaleX: number): void
+    {
+        if (label == null) return;
+        const text = label.string != null ? label.string : "";
+        const isZh = /[\u4e00-\u9fff]/.test(text);
+        const size = isZh ? zhSize : enSize;
+        if (label.fontSize !== size) label.fontSize = size;
+        label.lineHeight = Math.round(size * 1.2);
+        const node = label.node;
+        if (node != null) node.setScale(isZh ? 1 : enScaleX, 1, 1);
+    }
 
     // ------------------------------------------------------------ 冰晶 / 锤子（第 5 关起）
     /**

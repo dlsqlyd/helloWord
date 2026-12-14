@@ -86,11 +86,11 @@ export class CalendarMath
      * 第 0 行中心 y（屏幕 px，从顶部算）。**固定值**：不管这个月是 4 行还是 6 行，
      * 第一行都在这里 —— 否则翻页时数字会整体上下跳，像"闪了一下"。
      */
-    public static readonly ROW0_CY: number = 763.5;
+    public static readonly ROW0_CY: number = 873.7;
 
     /** 5 行及以下的月份：格高 106 / 行距 121.5（= 效果图那套） */
-    public static readonly CELL_H_ROOMY: number = 106;
-    public static readonly PITCH_ROOMY: number = 121.5;
+    public static readonly CELL_H_ROOMY: number = 83;
+    public static readonly PITCH_ROOMY: number = 96.3;
 
     /**
      * 6 行月份：格高 98 / 行距 106。
@@ -100,8 +100,8 @@ export class CalendarMath
      *   压到 98/106：6*98 + 5*8 = 628，最后一行下沿 1342，余量 20px。
      * ⚠️ 别把格高统一成 98 —— 5 行月份（效果图就是 5 行）会白矮 8px，和稿子对不上。
      */
-    public static readonly CELL_H_TIGHT: number = 98;
-    public static readonly PITCH_TIGHT: number = 106;
+    public static readonly CELL_H_TIGHT: number = 80;
+    public static readonly PITCH_TIGHT: number = 80.8;
 
     /**
      * 按行数选几何档。4/5 行用 roomy（和效果图 1:1），6 行用 tight。

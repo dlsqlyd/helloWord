@@ -1,4 +1,5 @@
 import { Button, Label, Node, Tween, tween, Vec3 } from "cc";
+import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
@@ -132,6 +133,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     /** 列数。格子下标是行主序：`i = r * COLS + c`，和预制体 `cell_{i}` 一致 */
     private static readonly COLS: number = 4;
     private static readonly ROWS: number = 4;
+    /** 新版瓦片是按蒙版预切好的整块（拼口自带），凹口/交界补丁节点全部停用 */
+    private static readonly USE_PATCHES: boolean = false;
 
     /** 连点「开始游戏」的去抖窗口（毫秒）。见 onClickStart 的注释 */
     private static readonly START_DEBOUNCE_MS: number = 600;
@@ -167,6 +170,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "bg");
         this._lblProgress = this.findLabel(UIPuzzleView.PATH_LBL_PROGRESS);
         this._lblDay = this.findLabel(UIPuzzleView.PATH_LBL_DAY);
         this._lblHour = this.findLabel(UIPuzzleView.PATH_LBL_HOUR);
@@ -291,7 +295,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
             if (cell.unlocked != null) cell.unlocked.active = on;
 
             // 凹口补丁：看**下邻**解没解锁，不看自己（洞在本格底部，透下去是下邻的内容）
-            if (cell.fill != null && cell.fillPic != null)
+            // 新版瓦片已经按蒙版把画切好（拼口是瓦片自身的一部分），不再需要补丁节点
+            if (UIPuzzleView.USE_PATCHES && cell.fill != null && cell.fillPic != null)
             {
                 const r = Math.floor(i / UIPuzzleView.COLS);
                 const c = i % UIPuzzleView.COLS;
@@ -306,7 +311,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         // 四格交界：四块砖的圆角之间有个星形洞，全锁时那是砖缝（露板底），
         // 但只要四格里**任意一块**已经是画面，洞里就该是画面。
         // 不处理的话，全解锁时狗脸上会多出 9 颗奶油色小星星（实测直径约 10px）。
-        if (this._joints != null)
+        if (UIPuzzleView.USE_PATCHES && this._joints != null)
         {
             const jw = UIPuzzleView.COLS - 1;
             for (let r = 0; r < UIPuzzleView.ROWS - 1; r++)
@@ -327,8 +332,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
 
         if (this._lblProgress != null)
         {
-            // 空格是有意的：效果图里就是 `0 / 16`，没有空格会挤成 `0/16`
-            this._lblProgress.string = `${done} / ${PuzzleProgress.TOTAL}`;
+            // 新版设计稿是紧凑写法 `3/16`
+            this._lblProgress.string = `${done}/${PuzzleProgress.TOTAL}`;
         }
     }
 
@@ -345,9 +350,9 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         const mins = totalMin % 60;
 
         // 槽位只有两位宽（"02"），超过 99 天会被裁掉 —— 夹住比显示半个数字强
-        if (this._lblDay != null) this._lblDay.string = UIPuzzleView.pad2(Math.min(days, 99));
-        if (this._lblHour != null) this._lblHour.string = UIPuzzleView.pad2(hours);
-        if (this._lblMin != null) this._lblMin.string = UIPuzzleView.pad2(mins);
+        if (this._lblDay != null) this._lblDay.string = UIPuzzleView.pad2(Math.min(days, 99)) + "d";
+        if (this._lblHour != null) this._lblHour.string = UIPuzzleView.pad2(hours) + "h";
+        if (this._lblMin != null) this._lblMin.string = UIPuzzleView.pad2(mins) + "m";
     }
 
     // -----------------------------------------------------------------------

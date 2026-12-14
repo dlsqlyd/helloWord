@@ -1,3 +1,4 @@
+import { profiler } from "cc";
 import { IScene } from "../../Module/Scene/IScene";
 import { UILayerNames } from "../../Module/UI/UILayerNames";
 import { UIManager } from "../../Module/UI/UIManager";
@@ -6,6 +7,15 @@ import { UIMainView } from "../UI/UIMain/UIMainView";
 import { UIGameMainView } from "../UI/UIGameMain/UIGameMainView";
 import { UIGateView } from "../UI/UIGate/UIGateView";
 import { DogNode } from "../UI/UIGameMain/DogNode";
+import { UISettingView } from "../UI/UISetting/UISettingView";
+import { UICalendarView } from "../UI/UICalendar/UICalendarView";
+import { UIPuzzleView } from "../UI/UIPuzzle/UIPuzzleView";
+import { UIGameResultView } from "../UI/UIGameMain/UIGameResultView";
+import { I18NManager } from "../../Module/I18N/I18NManager";
+import { LangType } from "../../Module/Const/LangType";
+import { GameDataManager, BattleMode } from "../GameDataManager";
+import { CacheManager } from "../../Module/Player/CacheManager";
+import { CacheKeys } from "../../Module/Const/CacheKeys";
 
 export class LoginScene implements IScene
 {
@@ -97,7 +107,64 @@ export class LoginScene implements IScene
     public async onSwitchSceneEnd(): Promise<void>{
         // await UIManager.instance.openWindow(UIMainView,UIMainView.PrefabPath);
         // await UIManager.instance.openWindow(UIGameMainView,UIGameMainView.PrefabPath);
-        await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+        const dbg = (globalThis as any).location ? new URLSearchParams((globalThis as any).location.search).get("ui") : null;
+        const dbgLang = (globalThis as any).location ? new URLSearchParams((globalThis as any).location.search).get("lang") : null;
+        if (dbg) { try { profiler.hideStats(); } catch (e) { console.warn("[dbg] hideStats failed", e); } }
+        if (dbgLang === "en") { try { await I18NManager.instance.switchLanguage(LangType.English); } catch (e) { console.warn("[dbg] switchLanguage en failed", e); } }
+        else if (dbgLang === "zh") { try { await I18NManager.instance.switchLanguage(LangType.Chinese); } catch (e) { console.warn("[dbg] switchLanguage zh failed", e); } }
+        if (dbg === "splash") { return; }
+        if (dbg && dbg !== "gate") {
+            if (dbg === "setting") await UIManager.instance.openWindow(UISettingView, UISettingView.PrefabPath);
+            else if (dbg === "daily") await UIManager.instance.openWindow(UICalendarView, UICalendarView.PrefabPath);
+            else if (dbg === "puzzle") {
+                // 调试预览：设计稿是 3/16（第一行前两格 + 第二行第一格已解锁）
+                try { CacheManager.instance.setString(CacheKeys.PuzzleUnlocked, "0,1,4"); } catch (e) { console.warn("[dbg] set puzzle cache failed", e); }
+                await UIManager.instance.openWindow(UIPuzzleView, UIPuzzleView.PrefabPath);
+            }
+            else if (dbg === "game") {
+                // 调试预览：设计稿是 Level 6，先把关卡数据加载好并固定到第 6 关
+                try { CacheManager.instance.setInt("FightLevelId", 6); } catch (e) { console.warn("[dbg] set level failed", e); }
+                try { await GameDataManager.instance.SetGameMode(BattleMode.Main); } catch (e) { console.warn("[dbg] SetGameMode failed", e); }
+                // 调试预览：设计稿 08 是 3 行货架、倒计时 75s，狗的只数/颜色照设计稿示意摆。
+                // 只在 ?ui=game 这条调试分支里改，不动关卡表。
+                // 行序见 GameMainObj.start()：chairs[2,3]=最上排、chairs[0,1]=中间、chairs[4,5]=最下；
+                // 左椅 dogs[0] 在最外端，右椅（镜像）dogs[0] 也在最外端。
+                try {
+                    const cfg: any = GameDataManager.instance.curLevelConfig;
+                    if (cfg != null) {
+                        const G = 4, P = 2, B = 3; // DogColor
+                        cfg.chairs = [
+                            { dogs: [B, G, G, 0, 0, 0] },   // 中排左：蓝 绿 绿
+                            { dogs: [B, B, G, 0, 0, 0] },   // 中排右：蓝 蓝 绿
+                            { dogs: [G, P, G, G, 0, 0] },   // 上排左：绿 粉 绿 绿
+                            { dogs: [B, P, B, 0, 0, 0] },   // 上排右：蓝 粉 蓝
+                            { dogs: [P, P, B, P, P, 0] },   // 下排左：粉 粉 蓝 粉 粉
+                            { dogs: [0, 0, 0, 0, 0, 0] },   // 下排右：空
+                        ];
+                        cfg.time = 80;
+                    }
+                } catch (e) { console.warn("[dbg] override chairs failed", e); }
+                await UIManager.instance.openWindow(UIGameMainView, UIGameMainView.PrefabPath);
+            }
+            else if (dbg === "win" || dbg === "fail") {
+                const p: any = { isWin: dbg === "win", level: 6 };
+                // 调试预览：设计稿上的关卡牌是 "Level 6"，这里把当前关卡号对齐过去
+                try { GameDataManager.instance.curFightLevelId = 6; } catch (e) { console.warn("[dbg] set level failed", e); }
+                const view: any = await UIManager.instance.openBox(UIGameResultView, UIGameResultView.PrefabPath, p);
+                // 调试预览：设计稿是静态图，没有礼花，关掉才能做像素级对照
+                try { if (view != null && view.applyConfetti != null) view.applyConfetti(false); } catch (e) { console.warn("[dbg] confetti off failed", e); }
+            } else {
+                await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+            }
+        } else {
+            if (dbg === "gate") {
+                // 调试预览：把首页数据对齐设计稿（金币 520 / Level 6 / 拼图 3/16）
+                try { CacheManager.instance.setString(CacheKeys.PuzzleUnlocked, "0,1,4"); } catch (e) { console.warn("[dbg] set puzzle cache failed", e); }
+                try { CacheManager.instance.setInt(CacheKeys.Coin, 520); } catch (e) { console.warn("[dbg] set coin failed", e); }
+                try { CacheManager.instance.setInt("FightLevelId", 6); } catch (e) { console.warn("[dbg] set level failed", e); }
+            }
+            await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+        }
         await UIManager.instance.destroyWindow<UILoadingView>(UILoadingView);
         this.win = null;
     }

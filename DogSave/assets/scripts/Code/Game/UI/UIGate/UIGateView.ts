@@ -1,4 +1,5 @@
 import { Button, Label, Node } from "cc";
+import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
@@ -105,6 +106,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "bg");
         this._coinLabel = this.findLabel(UIGateView.PATH_COIN);
         this._levelLabel = this.findLabel(UIGateView.PATH_LEVEL);
         this._progressLabel = this.findLabel(UIGateView.PATH_PROGRESS);

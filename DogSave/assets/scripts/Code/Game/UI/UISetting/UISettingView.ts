@@ -1,4 +1,5 @@
 import { Button, Node, Tween, tween, Vec3 } from "cc";
+import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
@@ -109,6 +110,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "mask");
         this._pop = new PopupAnim(this.node, {
             // 返回钮和 9 行都晚底板一拍弹出来，顺便在弹出那 0.42 秒里被禁掉（见 PopupAnim 的注释）
             extraTargets: () => this.popTargets(),
@@ -121,15 +123,15 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         // 540 = 从文字左边缘到右侧箭头左边缘的可用宽度（行宽 926，图标右边缘 -260，箭头左边缘 341）。
         this._i18n = new I18nLabelBinder(this.node, [
             { path: "panel/title/Text",                        key: I18NKey.Setting_Title },
-            { path: "panel/panel_music/row_music/Text",        key: I18NKey.Setting_Music,    maxWidth: 540 },
-            { path: "panel/panel_music/row_sound/Text",        key: I18NKey.Setting_Sound,    maxWidth: 540 },
-            { path: "panel/panel_music/row_vibrate/Text",      key: I18NKey.Setting_Vibrate,  maxWidth: 540 },
-            { path: "panel/panel_music/row_hint/Text",         key: I18NKey.Setting_Hint,     maxWidth: 540 },
-            { path: "panel/panel_system/row_lang/Text",        key: I18NKey.Setting_Language, maxWidth: 540 },
-            { path: "panel/panel_system/row_save/Text",        key: I18NKey.Setting_Save,     maxWidth: 540 },
-            { path: "panel/panel_system/row_contact/Text",     key: I18NKey.Setting_Contact,  maxWidth: 540 },
-            { path: "panel/panel_legal/row_privacy/Text",      key: I18NKey.Setting_Privacy,  maxWidth: 540 },
-            { path: "panel/panel_legal/row_terms/Text",        key: I18NKey.Setting_Terms,    maxWidth: 540 },
+            { path: "panel/panel_music/row_music/Text",        key: I18NKey.Setting_Music,    maxWidth: 600 },
+            { path: "panel/panel_music/row_sound/Text",        key: I18NKey.Setting_Sound,    maxWidth: 600 },
+            { path: "panel/panel_music/row_vibrate/Text",      key: I18NKey.Setting_Vibrate,  maxWidth: 600 },
+            { path: "panel/panel_music/row_hint/Text",         key: I18NKey.Setting_Hint,     maxWidth: 600 },
+            { path: "panel/panel_system/row_lang/Text",        key: I18NKey.Setting_Language, maxWidth: 600 },
+            { path: "panel/panel_system/row_save/Text",        key: I18NKey.Setting_Save,     maxWidth: 600 },
+            { path: "panel/panel_system/row_contact/Text",     key: I18NKey.Setting_Contact,  maxWidth: 600 },
+            { path: "panel/panel_legal/row_privacy/Text",      key: I18NKey.Setting_Privacy,  maxWidth: 600 },
+            { path: "panel/panel_legal/row_terms/Text",        key: I18NKey.Setting_Terms,    maxWidth: 600 },
         ]);
 
         // 赶在第一次渲染之前把起始姿态摆好，见文件头的时序约束
@@ -251,11 +253,15 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
             return;
         }
 
-        // 语言行是真的能用：点一下在中/英之间切。其余四项（保存进度 / 联系我们 /
-        // 隐私政策 / 服务条款）工程里**都还没有**对应界面，只给一个看得见的反馈，
-        // 不假装已经接上；等二级页做出来，把这里换成 `UIManager.instance.openWindow(...)` 即可。
+        // 语言行：只出英文期间（`I18NManager.ENGLISH_ONLY`）它和下面四项一样只是占位，
+        // 点了给个"敬请期待"，不做切换；开关关掉后恢复成真的中/英互切。
         if (row.def.id === "lang")
         {
+            if (I18NManager.ENGLISH_ONLY)
+            {
+                UIToast.showToast(I18NManager.instance.t(I18NKey.Setting_Toast_ComingSoon));
+                return;
+            }
             this.toggleLanguage();
             return;
         }

@@ -22,6 +22,16 @@ export class I18NManager implements IManager {
 
     public onLanguageChangeEvt: Event = new Event();
 
+    /**
+     * 只出英文（暂时）。
+     *
+     * 中文文案表、中文贴图、设置页的语言行都原样留着，但整条切换链路先屏蔽掉：
+     *  - 初始语言不看存档、也不看设备语言，一律英文（中文机也走英文）；
+     *  - `switchLanguage()` 忽略切到中文的请求。
+     * 以后要恢复中文，把这个开关改成 false 即可，其余代码不用动。
+     */
+    public static readonly ENGLISH_ONLY: boolean = true;
+
     private _curLangType: LangType;
     public get curLangType():LangType{
         return this._curLangType;
@@ -50,7 +60,12 @@ export class I18NManager implements IManager {
         this._ready = new Promise<void>((resolve) => { this._markReady = resolve; });
 
         var lang = CacheManager.instance.getInt(CacheKeys.CurLangType, -1);
-        if (lang < 0)
+        if (I18NManager.ENGLISH_ONLY)
+        {
+            // 只出英文：存档里记着中文、设备是中文机，也一律走英文
+            this._curLangType = LangType.English;
+        }
+        else if (lang < 0)
         {
             this._curLangType = I18NManager.detectLangType();
         }
@@ -190,7 +205,8 @@ export class I18NManager implements IManager {
      */
     public async switchLanguage(langType: number|LangType)
     {
-        const next = langType as LangType;
+        // 只出英文时，一切切到中文的请求都当没收到（当前已是英文，下面的"没变化"分支会直接返回）
+        const next = I18NManager.ENGLISH_ONLY ? LangType.English : (langType as LangType);
         if (next === this._curLangType && this._i18nTextKeyDic.size > 0)
         {
             return;

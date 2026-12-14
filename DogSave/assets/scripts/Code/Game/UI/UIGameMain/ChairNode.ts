@@ -8,6 +8,18 @@ const { ccclass, property } = _decorator;
 // 同一根椅子上相邻两只狗的出生间隔（秒），让整列自下而上依次弹出
 const BORN_STAGGER = 0.06;
 
+/**
+ * 槽位版式（设计稿 08，单位是真实坐标，板中心为原点）。
+ *
+ * 左椅：slot1 在最外端（设计稿第一只狗离屏幕边 40.9px），slot6 在靠中缝一端；
+ * 右椅（isFlip）：整体镜像，slot6 在最外端。
+ * 板宽 540、中心 X=∓303.1，所以外端那只狗的屏幕 X = ∓398。
+ */
+const SLOT_X0 = -94.9;
+const SLOT_X0_FLIP = -226.2;
+const SLOT_DX = 64.58;
+const SLOT_Y = 43.5;
+
 export enum ChairState {
     None, //空白
     Lock, //等待广告解锁
@@ -140,6 +152,18 @@ export class ChairNode extends Component {
         this.sortDog = this.isFlip
             ? this._sortDogSource.slice().reverse()
             : this._sortDogSource.slice();
+
+        // 槽位坐标按设计稿 08 重新摆：左椅 slot1 在外端、slot6 在靠中缝一端；
+        // 右椅（isFlip）整体镜像 —— slot6 在外端、slot1 在靠中缝一端，
+        // 这样 reverse 之后的 sortDog[0] 仍然是「外端那只」，左右两列语义一致。
+        // ⚠️ 预制体里的 cc.Layout 已经停用（槽位是绝对坐标），这里每关重摆一次。
+        const layoutNode = this.node.getChildByName('layout');
+        if (layoutNode != null)
+        {
+            const x0 = this.isFlip ? SLOT_X0_FLIP : SLOT_X0;
+            for (let k = 0; k < layoutNode.children.length; k++)
+                layoutNode.children[k].setPosition(x0 + SLOT_DX * k, SLOT_Y, 0);
+        }
 
         for (let i = 0; i < this.sortDog.length; i++)
         {

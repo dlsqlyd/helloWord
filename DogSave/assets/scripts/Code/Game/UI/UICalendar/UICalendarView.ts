@@ -1,4 +1,5 @@
 import { Button, Color, Label, Node, Sprite, UITransform } from "cc";
+import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
@@ -10,6 +11,7 @@ import { CalendarMath, DayState } from "./CalendarMath";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
+import { LangType } from "../../../Module/Const/LangType";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
 
@@ -113,25 +115,33 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     /** 日期格容器 `grid` 节点的中心（屏幕 px）。预制体里烘死的，运行时不改 */
     private static readonly GRID_CY: number = CalendarMath.ROW0_CY
         + CalendarMath.PITCH_ROOMY * 2.5;
-    private static readonly COL0: number = 155.5;
-    private static readonly COL_PITCH: number = 128.33;
+    private static readonly COL0: number = 125.4;
+    private static readonly COL_PITCH: number = 138.9;
     private static readonly PANEL_CX: number = 540;
 
-    private static readonly CELL_W: number = 113;
-    private static readonly SEL_W: number = 121;
-    private static readonly SEL_H: number = 114;
+    private static readonly CELL_W: number = 123.4;
+    private static readonly SEL_W: number = 131;
+    private static readonly SEL_H: number = 93;
 
-    /** 字号：普通 46，今天 55（效果图的「30」比别的数字大一档，实测 42px vs 35px） */
-    private static readonly FONT_DAY: number = 46;
-    private static readonly FONT_TODAY: number = 55;
+    /** 英文月份名（设计稿是全大写 "DECEMBER 2026"，格式串做不了大写） */
+    private static readonly MONTH_NAMES_EN: string[] = [
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
+    ];
+
+    /** 字号：设计稿量测（数字高 10mock px -> 52） */
+    private static readonly FONT_DAY: number = 52;
+    private static readonly FONT_TODAY: number = 52;
 
     // 文字颜色，和 gen_prefab2.py / preview_prefab2.py 保持一致
     private static readonly C_READY: Color = new Color(255, 255, 255, 255);
-    private static readonly C_LOCKED: Color = new Color(165, 168, 166, 255);
-    private static readonly C_MISSED: Color = new Color(35, 3, 3, 255);
+    private static readonly C_LOCKED: Color = new Color(137, 109, 83, 255);
+    private static readonly C_MISSED: Color = new Color(96, 44, 20, 255);
     /** 今天格的数字描边。⚠️ 只比底色深一档 —— 效果图外沿最暗 (41,159,46)，底色 (48,176,53)。
      *  原来是 (4,110,20)，一圈近黑绿，55 号字下会把「0」的内孔糊死。 */
     private static readonly C_OL_TODAY: Color = new Color(38, 155, 44, 255);
+    /** 普通日期数字的奶油描边 */
+    private static readonly C_OL_DAY: Color = new Color(255, 247, 232, 255);
     private static readonly C_ARROW_ON: Color = new Color(255, 255, 255, 255);
     private static readonly C_ARROW_OFF: Color = new Color(150, 150, 150, 255);
 
@@ -205,6 +215,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
 
     public onCreate()
     {
+        UIFit.fitBg(this.node, "bg");
         this._monthLabel = this.findLabel(UICalendarView.PATH_MONTH);
         this._arrowPrev = this.findButton(UICalendarView.PATH_ARROW_PREV);
         this._arrowNext = this.findButton(UICalendarView.PATH_ARROW_NEXT);
@@ -418,9 +429,17 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         // 英文反而更短，不会溢出。
         if (this._monthLabel != null)
         {
-            this._monthLabel.string = I18NManager.instance != null
-                ? I18NManager.instance.tf(I18NKey.Calendar_Month_Format, year, month)
-                : `${year}年${month}月`;
+            const i18n = I18NManager.instance;
+            if (i18n != null && i18n.curLangType === LangType.English)
+            {
+                this._monthLabel.string = `${UICalendarView.MONTH_NAMES_EN[month - 1]} ${year}`;
+            }
+            else
+            {
+                this._monthLabel.string = i18n != null
+                    ? i18n.tf(I18NKey.Calendar_Month_Format, year, month)
+                    : `${year}年${month}月`;
+            }
         }
 
         this._gridDays = CalendarMath.buildMonth(year, month);
@@ -506,6 +525,14 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         const day = this._gridDays[index];
         if (day == null)
         {
+            // 月末的留白格不画（设计稿 31 号后面的 SAT/SUN 是空的），月初的留白格保留。
+            const lastIndex = CalendarMath.firstWeekday(year, month)
+                + CalendarMath.daysInMonth(year, month) - 1;
+            if (index > lastIndex)
+            {
+                cell.active = false;
+                return;
+            }
             if (numeral != null) numeral.node.active = false;
             if (plateToday != null) plateToday.active = false;
             if (plateDone != null) plateDone.active = false;
@@ -533,18 +560,22 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
 
             // 今天的白字带深绿描边（效果图就是这样，否则压在绿块上边缘发糊）。
             // ⚠️ 预制体里是关着的，只有 Ready 打开 —— 灰字/黑字加绿描边会很脏。
-            numeral.enableOutline = ready;
-            if (ready)
+            // 深色数字带奶油描边（设计稿就是这样）；今天的白字压在青绿块上，不要描边。
+            numeral.enableOutline = !ready;
+            if (!ready)
             {
-                numeral.outlineColor = UICalendarView.C_OL_TODAY;
-                numeral.outlineWidth = 4;
+                numeral.outlineColor = UICalendarView.C_OL_DAY;
+                numeral.outlineWidth = 3;
             }
         }
 
         if (sel != null)
         {
+            // 设计稿里今天格就是一块青绿 + 白字，没有选中环；
+            // 选中环只在玩家点了别的日期时出现。
             sel.active = this._selectedKey != null
-                && this._selectedKey === CalendarMath.dayKey(year, month, day);
+                && this._selectedKey === CalendarMath.dayKey(year, month, day)
+                && state !== DayState.Ready;
         }
     }
 

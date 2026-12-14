@@ -114,6 +114,13 @@ export class PopupAnim
      */
     private _panelHome: Vec3 = null;
 
+    /**
+     * 底板的设计态缩放。动画里的 0.72 / 1.06 / 1 都是**相对它**的倍率。
+     * 结算页的底板是整屏背景，为了抵消页面根节点的横向压缩会被设成 (1/k, 1, 1)，
+     * 动画不能把它冲回 (1, 1, 1)。
+     */
+    private _panelHomeScale: Vec3 = null;
+
     /** 本次播放的额外目标（按钮）及其设计态位置 */
     private _targets: Node[] = [];
     private _targetHomes: Map<Node, Vec3> = new Map();
@@ -224,8 +231,25 @@ export class PopupAnim
         if (this._dim != null) this._dimOpacity = this.ensureOpacity(this._dim);
 
         if (this._panelHome == null) this._panelHome = this._panel.position.clone();
+        if (this._panelHomeScale == null) this._panelHomeScale = this._panel.scale.clone();
 
         this._resolved = true;
+    }
+
+    /**
+     * 底板的设计态缩放被外面改了（比如换了屏幕适配系数）之后调一次，重新记一遍。
+     * 只记缩放、不记位置：调用时底板可能正停在起始姿态上，位置不能当设计态。
+     */
+    public refreshHomeScale(): void
+    {
+        this.resolve();
+        if (this._panel == null) return;
+        this._panelHomeScale = this._panel.scale.clone();
+    }
+
+    private homeScale(): Vec3
+    {
+        return this._panelHomeScale != null ? this._panelHomeScale : new Vec3(1, 1, 1);
     }
 
     // -----------------------------------------------------------------------
@@ -248,6 +272,7 @@ export class PopupAnim
 
         const style = this._style;
         const home = this._panelHome;
+        const hs = this.homeScale();
 
         // 遮罩淡入
         if (this._dimOpacity != null)
@@ -277,8 +302,8 @@ export class PopupAnim
         // 底板缩放弹出：先冲到过冲位、再回落（两段串在一条 tween 里 ——
         // 是"放大 → 回弹"一个动作，不是两个独立动作，所以不能拆成两条 tween）
         tween(this._panel)
-            .to(style.panelPopUp, { scale: new Vec3(style.peakScale, style.peakScale, 1) }, { easing: 'quadOut' })
-            .to(style.panelPopSettle, { scale: new Vec3(1, 1, 1) }, { easing: 'sineInOut' })
+            .to(style.panelPopUp, { scale: new Vec3(hs.x * style.peakScale, hs.y * style.peakScale, hs.z) }, { easing: 'quadOut' })
+            .to(style.panelPopSettle, { scale: new Vec3(hs.x, hs.y, hs.z) }, { easing: 'sineInOut' })
             .start();
 
         // 额外目标（按钮）晚一拍
@@ -329,6 +354,7 @@ export class PopupAnim
 
         const style = this._style;
         const home = this._panelHome;
+        const hs = this.homeScale();
 
         if (this._dimOpacity != null)
         {
@@ -346,7 +372,7 @@ export class PopupAnim
 
         // onComplete 挂在缩放这条上（它是收起动画的"主时长"）
         tween(this._panel)
-            .to(style.hideDuration, { scale: new Vec3(style.hideScale, style.hideScale, 1) }, { easing: 'quadIn' })
+            .to(style.hideDuration, { scale: new Vec3(hs.x * style.hideScale, hs.y * style.hideScale, hs.z) }, { easing: 'quadIn' })
             .call(() =>
             {
                 this.finishHide();
@@ -412,7 +438,8 @@ export class PopupAnim
         if (this._dimOpacity != null) this._dimOpacity.opacity = 255;
         if (this._panelOpacity != null) this._panelOpacity.opacity = 255;
 
-        this._panel.setScale(1, 1, 1);
+        const hs = this.homeScale();
+        this._panel.setScale(hs.x, hs.y, hs.z);
         if (this._panelHome != null)
         {
             this._panel.setPosition(this._panelHome.x, this._panelHome.y, this._panelHome.z);
@@ -439,7 +466,8 @@ export class PopupAnim
         if (this._dimOpacity != null) this._dimOpacity.opacity = 0;
         if (this._panelOpacity != null) this._panelOpacity.opacity = 0;
 
-        this._panel.setScale(this._style.fromScale, this._style.fromScale, 1);
+        const hs = this.homeScale();
+        this._panel.setScale(hs.x * this._style.fromScale, hs.y * this._style.fromScale, hs.z);
         if (this._panelHome != null)
         {
             this._panel.setPosition(this._panelHome.x, this._panelHome.y + this._style.fromOffsetY, this._panelHome.z);

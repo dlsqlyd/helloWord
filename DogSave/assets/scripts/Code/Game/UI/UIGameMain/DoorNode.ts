@@ -2,7 +2,6 @@ import { _decorator, Button, Component, Label, Node, ParticleSystem2D, Sprite } 
 import { DogColor, DogNode } from './DogNode';
 import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager';
 import { GameDataManager, LevelState } from '../../GameDataManager';
-import { close } from '../../../../../../extensions/taowu-editor/source/panel';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
 import { AdsManager } from '../../Ads/AdsManager';
 const { ccclass, property } = _decorator;
@@ -182,42 +181,11 @@ export class DoorNode extends Component {
         const token = ++this._doorSpriteToken;
         const color = this.waitDogColor;
         const state = this.doorState;
-        let imgPath:string = "ui/uigamemain/atlas/";   
-        let icon:string = "doghouse-pure-grey-empty"; 
-        if (state == DoorState.Idle || state == DoorState.Open)
-        {
-            switch(color)
-            {
-                case DogColor.Orange:
-                    icon = "doghouse-orange-empty";
-                    break;
-                case DogColor.Pink:
-                    icon = "doghouse-pink-empty";
-                    break;
-                case DogColor.Blue:
-                    icon = "doghouse-blue-empty";
-                    break;
-                case DogColor.Green:
-                    icon = "doghouse-green-empty";
-                    break;
-                case DogColor.Purple:
-                    icon = "doghouse-purple-empty";
-                    break;
-                case DogColor.Yellow:
-                    icon = "doghouse-yellow-empty";
-                    break;
-                case DogColor.Mint:
-                    icon = "doghouse-mint-empty";
-                    break;
-                case DogColor.Grey:
-                    icon = "doghouse-grey-empty";
-                    break;
-                case DogColor.None:
-                    icon = "doghouse-pure-grey-empty";
-                    break
-            } 
-        }
-        var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);      
+        let imgPath:string = "ui/uigamemain/atlas/";
+        // 设计稿 08：三间狗屋统一用同一张浅木色空屋（`doghouse-empty`），
+        // 不再按等待的狗色换屋色 —— 颜色只留在狗脸上。
+        let icon:string = "doghouse-empty";
+        var sprite = await ImageLoaderManager.instance.loadSpriteAsync(imgPath + icon);
         if (token !== this._doorSpriteToken) return;
         if (this.waitDogColor !== color || this.doorState !== state) return;
         this.openCarIcon.spriteFrame = sprite;

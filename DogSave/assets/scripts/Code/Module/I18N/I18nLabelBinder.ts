@@ -57,6 +57,10 @@ export class I18nLabelBinder
         this._afterApply = afterApply != null ? afterApply : null;
         if (root == null || bindings == null) return;
 
+        // 页面根节点可能被横向压缩（等比还原设计稿，见 UIFit）。
+        // maxWidth 是"屏幕上能占多宽"，换算回根节点的局部坐标要除掉这个系数。
+        const k = root != null && root.scale.x != 0 ? root.scale.x : 1;
+
         for (let i = 0; i < bindings.length; i++)
         {
             const b = bindings[i];
@@ -80,7 +84,7 @@ export class I18nLabelBinder
             if (b.maxWidth != null && b.maxWidth > 0 && label != null)
             {
                 const ut = node.getComponent(UITransform);
-                if (ut != null) ut.width = b.maxWidth;
+                if (ut != null) ut.width = b.maxWidth / k;
                 label.overflow = Label.Overflow.SHRINK;
             }
 
