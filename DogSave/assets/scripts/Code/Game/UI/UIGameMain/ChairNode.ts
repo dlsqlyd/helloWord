@@ -174,12 +174,12 @@ export class ChairNode extends Component {
             //    所以"第一关正常、重玩/下一关六只狗挤在一起"。
             //
             //    这里每次都显式关掉（预制体里也已改成 `_enabled: false`），双保险。
-            const layout: Layout = layoutNode.getComponent(Layout);
-            if (layout != null && layout.enabled) layout.enabled = false;
+            // const layout: Layout = layoutNode.getComponent(Layout);
+            // if (layout != null && layout.enabled) layout.enabled = false;
 
-            const x0 = this.isFlip ? SLOT_X0_FLIP : SLOT_X0;
-            for (let k = 0; k < layoutNode.children.length; k++)
-                layoutNode.children[k].setPosition(x0 + SLOT_DX * k, SLOT_Y, 0);
+            // const x0 = this.isFlip ? SLOT_X0_FLIP : SLOT_X0;
+            // for (let k = 0; k < layoutNode.children.length; k++)
+            //     layoutNode.children[k].setPosition(x0 + SLOT_DX * k, SLOT_Y, 0);
         }
 
         for (let i = 0; i < this.sortDog.length; i++)

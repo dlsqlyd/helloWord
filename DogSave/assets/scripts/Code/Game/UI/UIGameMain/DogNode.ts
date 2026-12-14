@@ -1419,8 +1419,8 @@ export class DogNode extends Component {
         this.ResetPose();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDoor.node.parent, targetDoor.node.position);
         let newpos:Vec3 = GameDataManager.instance.WorldToLocal(this.node.parent, out);
-        newpos.x -= 240;
-        newpos.y -= 220;
+        // newpos.x = 240;
+        // newpos.y = 220;
         let dis = Vec3.distance(out, newpos);
         let time = dis / 4000;
         const dirX = newpos.x - this.node.position.x;
