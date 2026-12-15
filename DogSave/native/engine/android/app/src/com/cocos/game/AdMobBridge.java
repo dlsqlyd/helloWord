@@ -1,6 +1,10 @@
 package com.cocos.game;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -54,6 +58,13 @@ public class AdMobBridge {
     /** 全屏广告关闭后 1 秒内不再弹开屏，避免"插屏关掉 → 开屏立刻顶上" */
     private static final long APP_OPEN_COOLDOWN_MS = 1000L;
 
+    /** 开屏最短间隔：30 分钟内只弹一次（关掉后立刻切回来不再骚扰） */
+    private static final long APP_OPEN_MIN_INTERVAL_MS = 30 * 60 * 1000L;
+    /** 后台停留不足 20 秒就切回来，不弹开屏（快速来回切不打扰） */
+    private static final long APP_OPEN_MIN_BACKGROUND_MS = 20 * 1000L;
+    /** onResume 之后延迟这么久再弹，等窗口拿到焦点、SurfaceView 恢复干净 */
+    private static final long APP_OPEN_RESUME_DELAY_MS = 800L;
+
     private static Activity sActivity;
 
     // 广告位 id（由 JS 侧 init 传进来，集中放在 AdMobConfig.ts，改 id 不用重新编 Java）
@@ -77,6 +88,13 @@ public class AdMobBridge {
     /** 当前是否有全屏广告正在展示 */
     private static boolean sFullScreenShowing = false;
     private static long sLastFullScreenClosedAt = 0L;
+    /** 上次展示开屏的时间（持久化，杀进程重进也认） */
+    private static long sLastAppOpenShownAt = 0L;
+    /** 进入后台的时间点，用来判断在后台待了多久 */
+    private static long sBackgroundEnteredAt = 0L;
+
+    private static final Handler sMainHandler = new Handler(Looper.getMainLooper());
+    private static Runnable sPendingAppOpen;
 
     // =====================================================================
     // 生命周期
@@ -85,6 +103,7 @@ public class AdMobBridge {
     /** AppActivity.onCreate 调一次。注册 JS 频道。 */
     public static void attach(final Activity activity) {
         sActivity = activity;
+        loadAppOpenTimestamp();
         try {
             JsbBridgeWrapper.getInstance().addScriptEventListener(CHANNEL, new JsbBridgeWrapper.OnScriptEventListener() {
                 @Override
@@ -97,23 +116,82 @@ public class AdMobBridge {
         }
     }
 
-    /** AppActivity.onResume 调。从后台回来时尝试展示开屏。 */
+    /**
+     * AppActivity.onResume 调。从后台回来时尝试展示开屏。
+     *
+     * ⚠️ 这里**绝对不能同步 show**：在 onResume 里直接把 AdActivity 拉到前台，会让宿主
+     *    的 SurfaceView 卡在"恢复了一半"的状态（引擎画不出东西，整屏黑、只剩 banner）。
+     *    所以一律 post 延迟到窗口真正拿到焦点之后再弹，并且加了三道闸：
+     *    · 后台停留 ≥ 20 秒（快速来回切不弹）
+     *    · 距上次开屏 ≥ 30 分钟（持久化，杀进程也认）
+     *    · 弹之前再确认一次有焦点、没有别的全屏广告在播
+     */
     public static void onResume() {
         if (sActivity == null) return;
+        long backgroundMs = (sBackgroundEnteredAt == 0L)
+            ? Long.MAX_VALUE : System.currentTimeMillis() - sBackgroundEnteredAt;
+        sBackgroundEnteredAt = 0L;
+
         if (sAppOpen == null) {
             // 没货就先补一次，下次回来才有得弹
             loadAppOpen();
             return;
         }
-        if (sFullScreenShowing) return;
-        if (System.currentTimeMillis() - sLastFullScreenClosedAt < APP_OPEN_COOLDOWN_MS) return;
-        showAppOpenNow();
+        if (backgroundMs < APP_OPEN_MIN_BACKGROUND_MS) return;
+        if (System.currentTimeMillis() - sLastAppOpenShownAt < APP_OPEN_MIN_INTERVAL_MS) return;
+        scheduleAppOpenShow(APP_OPEN_RESUME_DELAY_MS);
     }
 
-    /** AppActivity.onPause 调。 */
+    /** AppActivity.onPause 调。记下进入后台的时刻，顺便取消还没弹出去的开屏。 */
     public static void onPause() {
-        // 目前不需要做什么。留这个钩子是因为「后台时不该再弹任何广告」——
-        // 由 sFullScreenShowing 和 onResume 的条件共同保证。
+        sBackgroundEnteredAt = System.currentTimeMillis();
+        cancelPendingAppOpen();
+    }
+
+    /** 延迟弹开屏，弹之前再复核一遍状态，避免在窗口还没恢复时抢焦点。 */
+    private static void scheduleAppOpenShow(long delayMs) {
+        cancelPendingAppOpen();
+        sPendingAppOpen = new Runnable() {
+            @Override
+            public void run() {
+                sPendingAppOpen = null;
+                if (sActivity == null || sActivity.isFinishing()) return;
+                if (!sActivity.hasWindowFocus()) return;
+                if (sFullScreenShowing || sAppOpen == null) return;
+                if (System.currentTimeMillis() - sLastFullScreenClosedAt < APP_OPEN_COOLDOWN_MS) return;
+                showAppOpenNow();
+            }
+        };
+        sMainHandler.postDelayed(sPendingAppOpen, delayMs);
+    }
+
+    private static void cancelPendingAppOpen() {
+        if (sPendingAppOpen != null) {
+            sMainHandler.removeCallbacks(sPendingAppOpen);
+            sPendingAppOpen = null;
+        }
+    }
+
+    // ---------------- 开屏时间的持久化 ----------------
+
+    private static void loadAppOpenTimestamp() {
+        if (sLastAppOpenShownAt != 0L || sActivity == null) return;
+        try {
+            SharedPreferences sp = sActivity.getSharedPreferences("admob", Context.MODE_PRIVATE);
+            sLastAppOpenShownAt = sp.getLong("lastAppOpenShownAt", 0L);
+        } catch (Throwable t) {
+            Log.e(TAG, "load app open timestamp failed", t);
+        }
+    }
+
+    private static void saveAppOpenTimestamp() {
+        if (sActivity == null) return;
+        try {
+            SharedPreferences sp = sActivity.getSharedPreferences("admob", Context.MODE_PRIVATE);
+            sp.edit().putLong("lastAppOpenShownAt", sLastAppOpenShownAt).apply();
+        } catch (Throwable t) {
+            Log.e(TAG, "save app open timestamp failed", t);
+        }
     }
 
     // =====================================================================
@@ -144,7 +222,7 @@ public class AdMobBridge {
             } else if ("loadAppOpen".equals(action)) {
                 loadAppOpen();
             } else if ("showAppOpen".equals(action)) {
-                showAppOpenNow();
+                scheduleAppOpenShow(APP_OPEN_RESUME_DELAY_MS);
             } else if ("showBanner".equals(action)) {
                 showBanner();
             } else if ("hideBanner".equals(action)) {
@@ -394,6 +472,8 @@ public class AdMobBridge {
                 ad.setFullScreenContentCallback(new FullScreenContentCallback() {
                     @Override
                     public void onAdShowedFullScreenContent() {
+                        sLastAppOpenShownAt = System.currentTimeMillis();
+                        saveAppOpenTimestamp();
                         emit("appopen_shown", "{}");
                     }
 
