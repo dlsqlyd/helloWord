@@ -8,7 +8,7 @@ using System.Collections;
 
 public class ReporterEditor : Editor
 {
-	[MenuItem("Reporter/Create")]
+	// Reporter/Create is already registered by Framework/LogUtils/Reporter.
 	public static void CreateReporter()
 	{
 		const int ReporterExecOrder = -12000;

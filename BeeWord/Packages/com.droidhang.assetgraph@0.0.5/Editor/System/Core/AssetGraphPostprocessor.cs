@@ -150,6 +150,11 @@ namespace UnityEngine.AssetGraph {
 
 			foreach(var guid in guids) {
 				string path = AssetDatabase.GUIDToAssetPath(guid);
+#if !BEEWORD_DH_ONLINE
+                // These manual graphs depend on DH.AssetsTool and never run as postprocessors.
+                if (path.StartsWith("Assets/AssetGraph/Flow/Import/Manually/", System.StringComparison.Ordinal))
+                    continue;
+#endif
 				var graph = AssetDatabase.LoadAssetAtPath<Model.ConfigGraph>(path);
                 if (graph != null && graph.UseAsAssetPostprocessor) {
                     bool isAnyNodeAffected = false;
