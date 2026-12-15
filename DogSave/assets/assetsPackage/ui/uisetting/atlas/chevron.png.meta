@@ -22,7 +22,7 @@
         "visible": false,
         "minfilter": "linear",
         "magfilter": "linear",
-        "mipfilter": "none",
+        "mipfilter": "linear",
         "anisotropy": 0
       },
       "ver": "1.0.22",
@@ -41,14 +41,14 @@
       "userData": {
         "trimThreshold": 1,
         "rotated": false,
-        "offsetX": 0,
+        "offsetX": -2,
         "offsetY": 0,
-        "trimX": 0,
-        "trimY": 0,
-        "width": 68,
-        "height": 100,
-        "rawWidth": 68,
-        "rawHeight": 100,
+        "trimX": 4,
+        "trimY": 4,
+        "width": 128,
+        "height": 212,
+        "rawWidth": 140,
+        "rawHeight": 220,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -34,
-            -50,
+            -64,
+            -106,
             0,
-            34,
-            -50,
+            64,
+            -106,
             0,
-            -34,
-            50,
+            -64,
+            106,
             0,
-            34,
-            50,
+            64,
+            106,
             0
           ],
           "indexes": [
@@ -82,33 +82,33 @@
             3
           ],
           "uv": [
-            0,
-            100,
-            68,
-            100,
-            0,
-            0,
-            68,
-            0
+            4,
+            216,
+            132,
+            216,
+            4,
+            4,
+            132,
+            4
           ],
           "nuv": [
-            0,
-            0,
-            1,
-            0,
-            0,
-            1,
-            1,
-            1
+            0.02857142857142857,
+            0.01818181818181818,
+            0.9428571428571428,
+            0.01818181818181818,
+            0.02857142857142857,
+            0.9818181818181818,
+            0.9428571428571428,
+            0.9818181818181818
           ],
           "minPos": [
-            -34,
-            -50,
+            -64,
+            -106,
             0
           ],
           "maxPos": [
-            34,
-            50,
+            64,
+            106,
             0
           ]
         },
@@ -131,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "cb60b28e-87f7-4102-9c20-11358a7d03ac@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }

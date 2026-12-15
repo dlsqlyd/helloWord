@@ -1,36 +1,5 @@
-import { Node, UITransform } from "cc";
+import { Color, Node, Sprite, UITransform } from "cc";
 import { UIManager } from "./UIManager";
-
-/**
- * 设计稿上一个矩形的像素框（原点在左上角）。
- * 01–07 这几页的设计稿是总览图里抠出来的缩略屏（宽 275~280、高 549 或 578），
- * 和 1080×1920 的画布不是同一个比例，所以这里所有换算都按"设计稿像素"走。
- */
-export interface DesignBox
-{
-    x0: number;
-    y0: number;
-    x1: number;
-    y1: number;
-}
-
-/** 一页设计稿：尺寸 + 顶部骨头 / 爪印两个角饰的外框 */
-export interface DesignPage
-{
-    w: number;
-    h: number;
-    bone: DesignBox;
-    paw: DesignBox;
-}
-
-/**
- * 角饰贴图里"图案本体"的外框（贴图像素）。
- * 贴图四周留了一圈透明边，按本体外框对齐设计稿，节点尺寸要按整张贴图算。
- */
-const ART = {
-    bone: { tw: 102, th: 79, ax: 1, ay: 1, aw: 97, ah: 73 },
-    paw: { tw: 86, th: 80, ax: 4, ay: 6, aw: 77, ah: 73 },
-};
 
 /**
  * 屏幕适配的小工具。
@@ -42,14 +11,7 @@ const ART = {
  */
 export class UIFit
 {
-    /**
-     * 背景铺满整屏。
-     *
-     * - 抵消父节点的横向压缩（背景不该跟着一起变窄）；
-     * - 宽度拉到逻辑分辨率宽，9:16 以外的屏幕左右不露黑边；
-     * - 高度保持 1920：墙面/地板的分界要跟着内容走，瘦长屏上多出来的那一截
-     *   由上下两块纯色填充接上（颜色取自背景贴图的顶行 / 底行）。
-     */
+    /** 普通页面整图铺满。关卡页要让地垫与暂存位对齐，只延展墙顶和地板。 */
     public static fitBg(root: Node, path: string): void
     {
         if (root == null) return;
@@ -66,59 +28,34 @@ export class UIFit
         const parent = bg.parent;
         const sx = parent != null && parent.scale.x != 0 ? parent.scale.x : 1;
         bg.setScale(1 / sx, 1, 1);
-        ut.setContentSize(Math.max(w, 1080), 1920);
+        const width = Math.max(w, 1080);
+        const isBoard = path === "bg/background";
+        ut.setContentSize(width, isBoard ? 1920 : Math.max(h, 1920));
 
-        const extra = h - 1920;
-        const show = extra > 0.5;
-        const half = extra * 0.5;
-        const top = bg.getChildByName("bg_top_fill");
-        if (top != null)
+        const extra = isBoard ? (h - 1920) / 2 : 0;
+        const frame = bg.getComponent(Sprite)?.spriteFrame;
+        for (const isTop of [true, false])
         {
-            top.active = show;
-            if (show)
-            {
-                top.getComponent(UITransform).setContentSize(w, half);
-                top.setPosition(0, 960 + half * 0.5, 0);
-            }
+            const edge = bg.getChildByName(isTop ? "bg_top_fill" : "bg_bottom_fill");
+            if (edge == null) continue;
+            edge.active = extra > 0.5 && frame != null;
+            if (!edge.active) continue;
+
+            // 从原图边缘镜像延展，不另载贴图。底部只取地板部分，避免重复地垫。
+            const sprite = edge.getComponent(Sprite);
+            const transform = edge.getComponent(UITransform);
+            const strip = Math.min(extra, isTop ? 280 : 210);
+            sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+            sprite.spriteFrame = frame;
+            sprite.color = Color.WHITE;
+            sprite.type = Sprite.Type.FILLED;
+            sprite.fillType = Sprite.FillType.VERTICAL;
+            sprite.fillRange = strip / 1920;
+            sprite.fillStart = isTop ? 1 - sprite.fillRange : 0;
+            transform.setAnchorPoint(0.5, isTop ? 1 : 0);
+            transform.setContentSize(width, 1920 * extra / strip);
+            edge.setScale(1, -1, 1);
+            edge.setPosition(0, isTop ? 960 : -960, 0);
         }
-        const bottom = bg.getChildByName("bg_bottom_fill");
-        if (bottom != null)
-        {
-            bottom.active = show;
-            if (show)
-            {
-                bottom.getComponent(UITransform).setContentSize(w, half);
-                bottom.setPosition(0, -960 - half * 0.5, 0);
-            }
-        }
-    }
-
-    /** 按设计稿重新摆放根节点下的 decor_bone / decor_paw */
-    public static placeDecor(root: Node, page: DesignPage): void
-    {
-        if (root == null || page == null) return;
-        this.placeOne(root, "decor_bone", ART.bone, page.bone, page);
-        this.placeOne(root, "decor_paw", ART.paw, page.paw, page);
-    }
-
-    private static placeOne(root: Node, name: string, art: any, box: DesignBox, page: DesignPage): void
-    {
-        const node = root.getChildByName(name);
-        if (node == null) return;
-        const ut = node.getComponent(UITransform);
-        if (ut == null) return;
-
-        // 根节点已被横向压缩，所以横向按 1080/设计稿宽、纵向按 1920/设计稿高 换算
-        const kx = 1080 / page.w;
-        const ky = 1920 / page.h;
-        const sx = (box.x1 - box.x0) / art.aw;
-        const sy = (box.y1 - box.y0) / art.ah;
-        const tw = art.tw * sx;
-        const th = art.th * sy;
-        const cx = box.x0 - art.ax * sx + tw * 0.5;
-        const cy = box.y0 - art.ay * sy + th * 0.5;
-
-        ut.setContentSize(tw * kx, th * ky);
-        node.setPosition((cx - page.w * 0.5) * kx, (page.h * 0.5 - cy) * ky, 0);
     }
 }

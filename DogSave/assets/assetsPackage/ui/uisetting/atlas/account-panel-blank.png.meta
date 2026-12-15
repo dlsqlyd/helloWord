@@ -22,7 +22,7 @@
         "visible": false,
         "minfilter": "linear",
         "magfilter": "linear",
-        "mipfilter": "none",
+        "mipfilter": "linear",
         "anisotropy": 0
       },
       "ver": "1.0.22",
@@ -45,10 +45,10 @@
         "offsetY": 0,
         "trimX": 0,
         "trimY": 0,
-        "width": 259,
-        "height": 112,
-        "rawWidth": 259,
-        "rawHeight": 112,
+        "width": 1359,
+        "height": 588,
+        "rawWidth": 1359,
+        "rawHeight": 588,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -129.5,
-            -56.0,
+            -679.5,
+            -294,
             0,
-            129.5,
-            -56.0,
+            679.5,
+            -294,
             0,
-            -129.5,
-            56.0,
+            -679.5,
+            294,
             0,
-            129.5,
-            56.0,
+            679.5,
+            294,
             0
           ],
           "indexes": [
@@ -83,32 +83,32 @@
           ],
           "uv": [
             0,
-            112,
-            259,
-            112,
+            588,
+            1359,
+            588,
             0,
             0,
-            259,
+            1359,
             0
           ],
           "nuv": [
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
           ],
           "minPos": [
-            -129.5,
-            -56.0,
+            -679.5,
+            -294,
             0
           ],
           "maxPos": [
-            129.5,
-            56.0,
+            679.5,
+            294,
             0
           ]
         },
@@ -131,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "59889e82-6050-473c-8e38-1160830b67d1@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }

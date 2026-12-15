@@ -1,4 +1,4 @@
-import { Button, Label, Node, Tween, tween, Vec3 } from "cc";
+import { Button, Graphics, Label, Mask, Node, Tween, tween, UITransform, Vec3 } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -28,7 +28,7 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 //      会先命中它，把整屏底色当成底板去缩放，内容反而不动。要加就先把 `bg` 改名。
 //
 //   标题「拼图活动」和「开始游戏」都是**美术字**（资源包里就是烘好文字的整图），
-//   所以那两处没有 Label。倒计时里的「天/时/分」也是中文烘焙，只有数字是 Label。
+//   所以那两处没有 Label。倒计时和进度仅由图标和独立的 Label 组成。
 //
 // ## 4x4 格子的绘制顺序（改预制体之前必读）
 //
@@ -171,6 +171,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     public onCreate()
     {
         UIFit.fitBg(this.node, "bg");
+        this.clipPuzzleGrid();
         this._lblProgress = this.findLabel(UIPuzzleView.PATH_LBL_PROGRESS);
         this._lblDay = this.findLabel(UIPuzzleView.PATH_LBL_DAY);
         this._lblHour = this.findLabel(UIPuzzleView.PATH_LBL_HOUR);
@@ -207,6 +208,27 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
                 ? this.node.getChildByPath(UIPuzzleView.PATH_JOINT + j)
                 : null;
         }
+    }
+
+    /** 整块拼图共用外框内沿，切换贴图和解锁弹跳时保持圆角边界。 */
+    private clipPuzzleGrid(): void
+    {
+        const grid = this.findNode("content/grid");
+        const board = this.findNode("content/board");
+        const frame = board?.getComponent(UITransform);
+        if (!grid || !frame) return;
+
+        // 外框和格子是同级节点，中心有偏移。底部的立体边比顶部厚。
+        const width = frame.width - 2 * 27;
+        const height = frame.height - 2 * 24;
+        const x = board.position.x - grid.position.x - width / 2;
+        const y = board.position.y - grid.position.y - height / 2 + 4;
+        const mask = grid.getComponent(Mask) ?? grid.addComponent(Mask);
+        mask.type = Mask.Type.GRAPHICS_STENCIL;
+        const shape = grid.getComponent(Graphics);
+        shape.clear();
+        shape.roundRect(x, y, width, height, 33);
+        shape.fill();
     }
 
     public onEnable(para?: UIPuzzlePara)

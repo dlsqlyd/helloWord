@@ -45,25 +45,33 @@
         "offsetY": 0,
         "trimX": 0,
         "trimY": 0,
-        "width": 382,
-        "height": 120,
-        "rawWidth": 382,
-        "rawHeight": 120,
+        "width": 768,
+        "height": 240,
+        "rawWidth": 768,
+        "rawHeight": 240,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
         "borderRight": 0,
-        "packable": true,
+        "packable": false,
         "pixelsToUnit": 100,
         "pivotX": 0.5,
         "pivotY": 0.5,
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -191, -60, 0,
-            191, -60, 0,
-            -191, 60, 0,
-            191, 60, 0
+            -384,
+            -120,
+            0,
+            384,
+            -120,
+            0,
+            -384,
+            120,
+            0,
+            384,
+            120,
+            0
           ],
           "indexes": [
             0,
@@ -75,12 +83,12 @@
           ],
           "uv": [
             0,
-            120,
-            382,
-            120,
+            240,
+            768,
+            240,
             0,
             0,
-            382,
+            768,
             0
           ],
           "nuv": [
@@ -94,20 +102,20 @@
             1
           ],
           "minPos": [
-            -191,
-            -60,
+            -384,
+            -120,
             0
           ],
           "maxPos": [
-            191,
-            60,
+            384,
+            120,
             0
           ]
         },
         "isUuid": true,
         "imageUuidOrDatabaseUri": "cd0ba310-0f31-4896-8d0b-ce71614262f6@6c48a",
         "atlasUuid": "",
-        "trimType": "auto"
+        "trimType": "none"
       },
       "ver": "1.0.12",
       "imported": true,
@@ -123,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "cd0ba310-0f31-4896-8d0b-ce71614262f6@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }

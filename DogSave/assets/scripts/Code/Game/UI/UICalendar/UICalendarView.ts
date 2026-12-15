@@ -7,6 +7,7 @@ import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIManager } from "../../../Module/UI/UIManager";
 import { UIGameMainView } from "../UIGameMain/UIGameMainView";
 import { UIToast } from "../UICommon/UIToast";
+import { TrophyRoom } from "./TrophyRoom";
 import { CalendarMath, DayState } from "./CalendarMath";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
@@ -35,7 +36,7 @@ import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
 //
 // ## 42 个格子是常驻的
 //
-//   翻页区间 2026-11 .. 2036-12 共 122 个月。翻页只改数字/颜色/尺寸/位置/active，
+//   翻页范围从首个活动月到当月。翻页只改数字/颜色/尺寸/位置/active，
 //   不 destroy/instantiate —— 每翻一次建 42 个节点在低端机上有可感知的卡顿，
 //   而且节点一换，上一页挂的监听很容易残留。
 //
@@ -71,7 +72,7 @@ import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
 // ## 哪些是真接通的
 //
 //   返回        关掉自己（closeSelf）
-//   左右箭头    翻月，到边界禁用并置灰；翻到别的月份会清掉选中（见 syncSelectionToMonth）
+//   左右箭头    当月隐藏下一月，首月禁用上一月。翻月会清掉选中（见 syncSelectionToMonth）
 //   日期格      单选，**不能取消**（点同一格不生效）—— 选中即 `GameDataManager.curSelectDate`
 //   开始今日挑战 校验选中日状态后打开关卡界面（工程里没有"每日挑战"玩法，走的是普通关卡）
 //
@@ -97,7 +98,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     /** 已完成的格子里要不要保留日期数字。效果图里是不保留（只有对勾） */
     public static readonly SHOW_NUMERAL_WHEN_DONE: boolean = false;
 
-    private static readonly PATH_MONTH: string = "content/panel/pill_month/Text";
+    private static readonly PATH_MONTH: string = "content/month_label/Text";
     private static readonly PATH_ARROW_PREV: string = "content/panel/arrow_prev";
     private static readonly PATH_ARROW_NEXT: string = "content/panel/arrow_next";
     private static readonly PATH_BACK: string = "content/btn_back";
@@ -123,10 +124,10 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     private static readonly SEL_W: number = 131;
     private static readonly SEL_H: number = 93;
 
-    /** 英文月份名（设计稿是全大写 "DECEMBER 2026"，格式串做不了大写） */
+    /** 横幅上方使用三字母英文月份，如 DEC 2026。 */
     private static readonly MONTH_NAMES_EN: string[] = [
-        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
-        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
+        "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+        "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
     ];
 
     /** 字号：设计稿量测（数字高 10mock px -> 52） */
@@ -169,7 +170,10 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     private _selTrans: UITransform[] = null;
 
     /** [月份 0..11][0=unlit, 1=lit] */
-    // private _trophyNodes: Node[][] = null;
+    private _trophyNodes: Node[][] = [];
+    private _room: TrophyRoom;
+    private _btnTrophy: Button;
+    private _btnRoomBack: Button;
 
     // ---- 监听（onDisable 要用同一份引用摘掉，所以存起来而不是现场 new）----
     private _cellHandlers: (() => void)[] = null;
@@ -260,15 +264,21 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
             this._gridDays[i] = null;
         }
 
-        // this._trophyNodes = [];
-        // const trophyRoot = this.findNode(UICalendarView.PATH_TROPHY);
-        // for (let m = 1; m <= 12; m++)
-        // {
-        //     const pair: Node[] = [];
-        //     pair.push(this.findChild(trophyRoot, `m${this.pad2(m)}_unlit`));
-        //     pair.push(this.findChild(trophyRoot, `m${this.pad2(m)}_lit`));
-        //     this._trophyNodes.push(pair);
-        // }
+        const trophyRoot = this.findNode(UICalendarView.PATH_TROPHY);
+        for (let month = 1; month <= 12; month++)
+        {
+            const prefix = `m${this.pad2(month)}`;
+            this._trophyNodes.push([
+                this.findChild(trophyRoot, `${prefix}_unlit`),
+                this.findChild(trophyRoot, `${prefix}_lit`),
+            ]);
+        }
+
+        this._btnTrophy = trophyRoot.getComponent(Button);
+        TrophyRoom.addEntryBadge(trophyRoot);
+        this._btnRoomBack = this.findButton("trophy_room/btn_back");
+        this._room = new TrophyRoom(this.findNode("trophy_room"), this.findNode("content"),
+            this._trophyNodes, UICalendarView.MONTH_NAMES_EN);
 
         this._arrowHandlers = [
             () => this.onClickPrevMonth(),
@@ -320,6 +330,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
 
     public onDisable()
     {
+        this._room.close();
         this.unbindButtons();
         this._i18n?.disable();
         this._openingGame = false;
@@ -373,10 +384,16 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         return CalendarMath.monthDone(this.year, this.month, today, this.dailyDone);
     }
 
+    /** 翻页与选日共用本次打开日历时的本地日期。 */
+    private get latestMonthIndex(): number
+    {
+        return CalendarMath.indexOfDate(this._today ?? new Date());
+    }
+
     /** 跳到指定月份（超出区间会被夹到边界） */
     public jumpToMonth(year: number, month: number): void
     {
-        const idx = CalendarMath.clampIndex(CalendarMath.monthIndex(year, month));
+        const idx = Math.min(this.latestMonthIndex, CalendarMath.clampIndex(CalendarMath.monthIndex(year, month)));
         if (idx === this._monthIndex) return;
         this._monthIndex = idx;
         this.syncSelectionToMonth();
@@ -425,8 +442,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         const year = this.year;
         const month = this.month;
 
-        // 中文 "2026年11月"，英文 "11/2026" —— 月份牌宽度是按中文设计的，
-        // 英文反而更短，不会溢出。
+        // 年月位于狗头上方，箭头在日历两侧。
         if (this._monthLabel != null)
         {
             const i18n = I18NManager.instance;
@@ -582,38 +598,34 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     /** 24 个奖杯节点里只点亮当前月、对应状态的那一个 */
     private refreshTrophy(): void
     {
-        // if (this._trophyNodes == null) return;
-
-        // const month = this.month;                    // 1..12
-        // const lit = this.isTrophyLit();
-        // const want = lit ? 1 : 0;
-
-        // for (let m = 0; m < 12; m++)
-        // {
-        //     const pair = this._trophyNodes[m];
-        //     if (pair == null) continue;
-        //     const isThis = (m + 1) === month;
-        //     for (let s = 0; s < 2; s++)
-        //     {
-        //         const n = pair[s];
-        //         if (n == null) continue;
-        //         n.active = isThis && s === want;
-        //     }
-        // }
+        const month = this.month - 1;
+        const state = this.isTrophyLit() ? 1 : 0;
+        this._trophyNodes.forEach((pair, index) => {
+            pair.forEach((trophy, trophyState) => {
+                if (trophy != null)
+                {
+                    trophy.active = index === month && trophyState === state;
+                }
+            });
+        });
     }
 
     private refreshArrows(): void
     {
         this.setArrowEnabled(this._arrowPrev, this._monthIndex > CalendarMath.START_INDEX);
-        this.setArrowEnabled(this._arrowNext, this._monthIndex < CalendarMath.END_INDEX);
+        if (this._arrowNext != null)
+        {
+            this._arrowNext.node.active = this._monthIndex < this.latestMonthIndex;
+        }
     }
 
-    /** 到区间尽头就把箭头禁掉并置灰 —— 只置灰不禁用的话点了没反应，像卡住了 */
+    /** 首个活动月保留左箭头并置灰，避免翻出有效日期范围。 */
     private setArrowEnabled(btn: Button, on: boolean): void
     {
         if (btn == null) return;
         btn.interactable = on;
-        const sp = btn.node.getComponent(Sprite);
+        // 图标比点击区域小，置灰作用于按钮的显示目标。
+        const sp = btn.target.getComponent(Sprite);
         if (sp != null) sp.color = on ? UICalendarView.C_ARROW_ON : UICalendarView.C_ARROW_OFF;
     }
 
@@ -635,6 +647,8 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         this.bindOne(this._arrowNext, this._arrowHandlers[1]);
         this.bindOne(this._btnBack, this._btnHandlers[0]);
         this.bindOne(this._btnStart, this._btnHandlers[1]);
+        this.bindOne(this._btnTrophy, this.openTrophyRoom);
+        this.bindOne(this._btnRoomBack, this.onClickBack);
     }
 
     private unbindButtons()
@@ -651,6 +665,8 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         this.unbindOne(this._arrowNext, this._arrowHandlers != null ? this._arrowHandlers[1] : null);
         this.unbindOne(this._btnBack, this._btnHandlers != null ? this._btnHandlers[0] : null);
         this.unbindOne(this._btnStart, this._btnHandlers != null ? this._btnHandlers[1] : null);
+        this.unbindOne(this._btnTrophy, this.openTrophyRoom);
+        this.unbindOne(this._btnRoomBack, this.onClickBack);
     }
 
     private bindOne(btn: Button, handler: () => void)
@@ -703,7 +719,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
 
     private onClickNextMonth(): void
     {
-        if (this._monthIndex >= CalendarMath.END_INDEX) return;
+        if (this._monthIndex >= this.latestMonthIndex) return;
         if (SoundManager.instance != null)
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         this._monthIndex++;
@@ -711,11 +727,28 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         this.render();
     }
 
+    private openTrophyRoom(): void
+    {
+        if (this._openingGame || this._room.isOpen) return;
+        SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+        this._room.open(this.year, this._today, this.dailyDone);
+    }
+
+    public async onInputKeyBack(): Promise<void>
+    {
+        if (this._room.isOpen)
+        {
+            this._room.close();
+            return;
+        }
+        await super.onInputKeyBack();
+    }
+
     private onClickBack(): void
     {
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        this.closeSelf();
+        void this.onInputKeyBack();
     }
 
     private async onClickStart(): Promise<void>

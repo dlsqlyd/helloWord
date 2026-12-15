@@ -36,13 +36,6 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 //      `bg`（dimNames 里就有 bg），于是**整屏底色被当成底板**去缩放，内容反而不动。
 //      真要加弹出动画，先把 `bg` 改名（例如 `dim`），再传 dim/panel 显式指定。
 //
-// ## 入口
-//
-//   ⚠️ 本界面**目前不是**启动页。`LoginScene.onSwitchSceneEnd()` 里打开的仍然是
-//      `UIGameMainView`。要把大门当主页，把那一行换成：
-//          await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
-//      这是**导航改动**（谁先出现、结算完回到哪），不是纯粹的换皮，所以没有擅自改。
-//
 // ## 哪些按钮是真接通的
 //
 //   齿轮         -> 设置界面（UISettingView，真接通）
@@ -67,7 +60,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     /** 预制体里的节点路径。改预制体要同步改这里（路径错了会静默失效，只留一条 Log） */
     private static readonly PATH_COIN: string = "content/coin_bar/Text";
-    private static readonly PATH_LEVEL: string = "content/pill_level/Text";
+    private static readonly PATH_LEVEL: string = "content/btn_play/Text";
     private static readonly PATH_PROGRESS: string = "content/card_puzzle/pill_prog/Text";
 
     private static readonly PATH_BTN_GEAR: string = "content/gear";
@@ -117,9 +110,8 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
             { path: "content/card_daily/pill_today/Text",   key: I18NKey.Gate_Pill_Today,   maxWidth: 250 },
             { path: "content/card_daily/btn_start/Text",    key: I18NKey.Gate_Btn_Start,    maxWidth: 330 },
             { path: "content/card_puzzle/Text",             key: I18NKey.Gate_Card_Puzzle,  maxWidth: 420 },
-            { path: "content/card_puzzle/btn_join/Text",    key: I18NKey.Gate_Btn_Join,     maxWidth: 330 },
-            { path: "content/btn_play/Text",                key: I18NKey.Gate_Btn_Play },
-        ]);
+            { path: "content/card_puzzle/btn_join/Text",    key: I18NKey.Gate_Btn_Start,    maxWidth: 330 },
+        ], () => this.refreshLevel());
 
         this._buttons = [
             this.findButton(UIGateView.PATH_BTN_GEAR),
@@ -143,7 +135,6 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
         // 先刷数据再挂按钮：反过来的话，刷新期间玩家点一下会读到上一关的关卡号
         this._i18n?.enable();
-        this.refreshLevel();
         this.refreshCoin();
         this.refreshProgress();
 
@@ -171,14 +162,14 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         this._coinLabel.string = `${CacheManager.instance.getInt(CacheKeys.Coin, 0)}`;
     }
 
-    /** 关卡号。格式和 GameMainObj 里的一致：`第N关` / `Level N` */
+    /** 首页开始按钮显示主线存档，避免把活动关卡号带回首页。 */
     public refreshLevel(): void
     {
         if (this._levelLabel == null) return;
-        let curFightLevelId = CacheManager.instance.getInt("FightLevelId", 1);
-        this._levelLabel.string = I18NManager.instance != null
-            ? I18NManager.instance.tf(I18NKey.Game_Level_Format, curFightLevelId)
-            : `第${curFightLevelId}关`;
+        const level = Math.max(1, CacheManager.instance.getInt("FightLevelId", 1));
+        const play = I18NManager.instance?.t(I18NKey.Gate_Btn_Play);
+        const title = play && play !== String(I18NKey.Gate_Btn_Play) ? play.toUpperCase() : "PLAY";
+        this._levelLabel.string = title + " " + level;
     }
 
     /**

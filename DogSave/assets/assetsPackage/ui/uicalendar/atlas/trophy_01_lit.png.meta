@@ -41,14 +41,14 @@
       "userData": {
         "trimThreshold": 1,
         "rotated": false,
-        "offsetX": 4.5,
-        "offsetY": 3,
-        "trimX": 12,
-        "trimY": 0,
-        "width": 135,
-        "height": 144,
-        "rawWidth": 150,
-        "rawHeight": 150,
+        "offsetX": 14.5,
+        "offsetY": 3.5,
+        "trimX": 38,
+        "trimY": 13,
+        "width": 209,
+        "height": 223,
+        "rawWidth": 256,
+        "rawHeight": 256,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -67.5,
-            -72,
+            -104.5,
+            -111.5,
             0,
-            67.5,
-            -72,
+            104.5,
+            -111.5,
             0,
-            -67.5,
-            72,
+            -104.5,
+            111.5,
             0,
-            67.5,
-            72,
+            104.5,
+            111.5,
             0
           ],
           "indexes": [
@@ -82,33 +82,33 @@
             3
           ],
           "uv": [
-            12,
-            150,
-            147,
-            150,
-            12,
-            6,
-            147,
-            6
+            38,
+            243,
+            247,
+            243,
+            38,
+            20,
+            247,
+            20
           ],
           "nuv": [
-            0.08,
-            0.04,
-            0.98,
-            0.04,
-            0.08,
-            1,
-            0.98,
-            1
+            0.1484375,
+            0.078125,
+            0.96484375,
+            0.078125,
+            0.1484375,
+            0.94921875,
+            0.96484375,
+            0.94921875
           ],
           "minPos": [
-            -67.5,
-            -72,
+            -104.5,
+            -111.5,
             0
           ],
           "maxPos": [
-            67.5,
-            72,
+            104.5,
+            111.5,
             0
           ]
         },
@@ -131,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "608d727e-a739-4a2a-a19c-5ed9da38ee3d@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }

@@ -22,7 +22,7 @@
         "visible": false,
         "minfilter": "linear",
         "magfilter": "linear",
-        "mipfilter": "none",
+        "mipfilter": "linear",
         "anisotropy": 0
       },
       "ver": "1.0.22",
@@ -45,10 +45,10 @@
         "offsetY": 0,
         "trimX": 0,
         "trimY": 0,
-        "width": 215,
-        "height": 26,
-        "rawWidth": 215,
-        "rawHeight": 26,
+        "width": 1504,
+        "height": 182,
+        "rawWidth": 1504,
+        "rawHeight": 182,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -107.5,
-            -13.0,
+            -752,
+            -91,
             0,
-            107.5,
-            -13.0,
+            752,
+            -91,
             0,
-            -107.5,
-            13.0,
+            -752,
+            91,
             0,
-            107.5,
-            13.0,
+            752,
+            91,
             0
           ],
           "indexes": [
@@ -83,32 +83,32 @@
           ],
           "uv": [
             0,
-            26,
-            215,
-            26,
+            182,
+            1504,
+            182,
             0,
             0,
-            215,
+            1504,
             0
           ],
           "nuv": [
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
           ],
           "minPos": [
-            -107.5,
-            -13.0,
+            -752,
+            -91,
             0
           ],
           "maxPos": [
-            107.5,
-            13.0,
+            752,
+            91,
             0
           ]
         },
@@ -131,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "af682117-f8bb-44d1-a995-bfd6aca3b239@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }

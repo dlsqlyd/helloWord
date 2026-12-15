@@ -39,7 +39,7 @@ export class UILoadingView extends UIBaseView implements IOnCreate, IOnEnable, I
     public setProgress(value: number) {
         if (value > this.progress)
         {
-            this.progress = value;
+            this.progress = Math.min(1, value);
         }
         this.slider.setValue(this.progress);
         // 填充条用九宫格胶囊，按宽度驱动，保证右端是圆头（与设计稿一致）

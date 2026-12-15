@@ -1,4 +1,4 @@
-import { Button, Node, Tween, tween, Vec3 } from "cc";
+import { Button, Node, sys, Tween, tween, Vec3 } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -33,10 +33,11 @@ import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
 //   onEnable() -> afterOnEnable() -> node.active = true，也就是 **onEnable 跑完节点才 active**。
 //   起始姿态必须在 onCreate 里就摆好，否则会先闪一帧成品画面再跳回 0.72 倍。
 //
-// 数据来源（工程里现在真实存在的只有前两项）：
+// 设置项行为：
 //   音乐 / 音效 -> SoundManager（音量本身就是 0..10，已经在 CacheManager 里持久化）
 //   震动 / 提示 -> CacheManager 的 Vibrate / Hint（**没有**消费方，见 writeToggle 的注释）
-//   语言 / 保存进度 / 联系我们 / 隐私政策 / 服务条款 -> 工程里还没有对应界面，点击只弹提示
+//   语言（仅英文时）/ 保存进度 / 联系我们 -> 点击只弹提示
+//   隐私政策 / 服务条款 -> 打开对应网页
 export type SettingRowId =
     "music" | "sound" | "vibrate" | "hint" |
     "lang" | "save" | "contact" | "privacy" | "terms";
@@ -48,6 +49,7 @@ interface RowDef
     nodeName: string;
     /** true = 行尾是开关（点一下切状态）；false = 行尾是箭头（点一下进二级页） */
     isToggle: boolean;
+    url?: string;
 }
 
 const ROWS: RowDef[] = [
@@ -58,8 +60,8 @@ const ROWS: RowDef[] = [
     { id: "lang",    nodeName: "row_lang",    isToggle: false },
     { id: "save",    nodeName: "row_save",    isToggle: false },
     { id: "contact", nodeName: "row_contact", isToggle: false },
-    { id: "privacy", nodeName: "row_privacy", isToggle: false },
-    { id: "terms",   nodeName: "row_terms",   isToggle: false },
+    { id: "privacy", nodeName: "row_privacy", isToggle: false, url: "https://superdaoti.com/privacy" },
+    { id: "terms",   nodeName: "row_terms",   isToggle: false, url: "https://superdaoti.com/terms" },
 ];
 
 /** 旋钮在"开"状态下的局部 x，必须和 gen_prefab.py 的 KNOB_ON_X 一致 */
@@ -253,8 +255,13 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
             return;
         }
 
-        // 语言行：只出英文期间（`I18NManager.ENGLISH_ONLY`）它和下面四项一样只是占位，
-        // 点了给个"敬请期待"，不做切换；开关关掉后恢复成真的中/英互切。
+        if (row.def.url)
+        {
+            sys.openURL(row.def.url);
+            return;
+        }
+
+        // 仅英文模式下点击语言行显示“敬请期待”，关闭后恢复中英切换。
         if (row.def.id === "lang")
         {
             if (I18NManager.ENGLISH_ONLY)

@@ -22,7 +22,7 @@
         "visible": false,
         "minfilter": "linear",
         "magfilter": "linear",
-        "mipfilter": "none",
+        "mipfilter": "linear",
         "anisotropy": 0
       },
       "ver": "1.0.22",
@@ -45,10 +45,10 @@
         "offsetY": 0,
         "trimX": 0,
         "trimY": 0,
-        "width": 192,
-        "height": 186,
-        "rawWidth": 192,
-        "rawHeight": 186,
+        "width": 336,
+        "height": 324,
+        "rawWidth": 336,
+        "rawHeight": 324,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -96,
-            -93,
+            -168,
+            -162,
             0,
-            96,
-            -93,
+            168,
+            -162,
             0,
-            -96,
-            93,
+            -168,
+            162,
             0,
-            96,
-            93,
+            168,
+            162,
             0
           ],
           "indexes": [
@@ -83,12 +83,12 @@
           ],
           "uv": [
             0,
-            186,
-            192,
-            186,
+            324,
+            336,
+            324,
             0,
             0,
-            192,
+            336,
             0
           ],
           "nuv": [
@@ -102,13 +102,13 @@
             1
           ],
           "minPos": [
-            -96,
-            -93,
+            -168,
+            -162,
             0
           ],
           "maxPos": [
-            96,
-            93,
+            168,
+            162,
             0
           ]
         },
@@ -131,7 +131,7 @@
     "hasAlpha": true,
     "redirect": "646f998c-466f-40c8-b647-669da7eeb5a0@6c48a",
     "compressSettings": {
-      "useCompressTexture": true,
+      "useCompressTexture": false,
       "presetId": "91I12GucVJMaomwAqK5UYN"
     }
   }
