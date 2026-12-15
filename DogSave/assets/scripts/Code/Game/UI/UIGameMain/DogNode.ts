@@ -1325,7 +1325,7 @@ export class DogNode extends Component {
     }
 
     //飞到选中的椅子
-    public FlyToNear(targetDog:DogNode, callback: () => void, delay = 0)
+    public FlyToNear(targetDog:DogNode, callback: () => void, delay = 0, inward = 0)
     {
         this.StopAnim();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDog.node.parent, targetDog.node.position);
@@ -1339,9 +1339,12 @@ export class DogNode extends Component {
         const start = this.node.position.clone();
         const distance = Math.hypot(dirX, dirY);
         const time = Math.min(0.42, 0.21 + distance / 3400);
-        const lift = Math.min(112, 36 + distance * 0.14);
-        // 纵向相邻的两把椅子也要有侧弧，避免沿直线上下折返。
-        const side = Math.abs(dirX) < Math.abs(dirY) ? (dirY > 0 ? 1 : -1) * lift * 0.65 : 0;
+        // 同列只做横向拱起，纵向保持单调；跨列和狗窝来路沿用原弧线。
+        const height = Math.min(112, 36 + distance * 0.14);
+        const lift = inward ? 0 : height;
+        const side = inward
+            ? inward * Math.min(145, 55 + Math.abs(dirY) * 0.18)
+            : Math.abs(dirX) < Math.abs(dirY) ? Math.sign(dirY) * height * 0.65 : 0;
         const recycleGen = this._recycleGen;
         tween(this.node).delay(delay)
         .call(() => {

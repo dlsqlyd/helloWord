@@ -1372,6 +1372,10 @@ export class GameMainObj extends Component {
         GameDataManager.instance.isCanClick = false;
         let fromChairNode:ChairNode = this.GetChairNodeByChairId(fromChairId);   
         let toChairNode:ChairNode = this.GetChairNodeByChairId(toChairId); 
+        // 用椅子中心判断列，避免同一批狗因起落槽位不同而走不同方向。
+        const fromX = fromChairNode.node.position.x;
+        const toX = toChairNode.node.position.x;
+        const inward = fromX * toX > 0 ? -Math.sign(fromX) : 0;
         let toColor = 0;
         let reciveNum = 0;
         let sendNum = 0
@@ -1461,7 +1465,7 @@ export class GameMainObj extends Component {
                         // 它可能马上发起下一批飞行并把 `isCanClick` 置回 false。
                         // 反过来写的话，这一句会在飞行途中把输入又打开。
                         onLanded();
-                    }, (flying - 1) * 0.075);
+                    }, (flying - 1) * 0.075, inward);
                 }
                 else
                 {
