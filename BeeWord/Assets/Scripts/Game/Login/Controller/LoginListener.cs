@@ -1,4 +1,5 @@
-﻿using System;
+#if BEEWORD_DH_ONLINE
+using System;
 using System.Collections.Generic;
 using DH.NativeCore;
 using DHFramework;
@@ -71,3 +72,4 @@ namespace Slot.Game
         }
     }
 }
+#endif

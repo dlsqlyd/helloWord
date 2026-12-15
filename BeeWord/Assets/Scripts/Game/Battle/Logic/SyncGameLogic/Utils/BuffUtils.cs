@@ -851,8 +851,10 @@ namespace BGame.Battle
             }
             else
             {
+#if BEEWORD_DH_ONLINE
                 if(statusCfg == null)
                     DH.Log.ULogClient.ReportError("Battle", "战斗错误上报", "buffId is Null:"+ buffId);
+#endif
             }
             // ListenerUtils.CheckListener(ListenerType.DamageReboundHurt, beAttackedEntity, attackEntity, ref hurtNum);
             

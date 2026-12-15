@@ -1,4 +1,6 @@
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
 using UnityEngine;
 using SP.Framework;
 using TMPro;
@@ -24,7 +26,9 @@ namespace Slot.Game
 
         private void OnClickGuestBtn()
         {
+#if BEEWORD_DH_ONLINE
             LoginController.Instance.LoginSdk(LoginType.Guest);
+#endif
         }
 
         private void OnClickSwitch()

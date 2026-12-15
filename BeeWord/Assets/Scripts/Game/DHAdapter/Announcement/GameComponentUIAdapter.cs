@@ -1,6 +1,8 @@
 using System;
 using DH.ComponentUI;
+#if BEEWORD_DH_ONLINE
 using DH.UChat;
+#endif
 using DH.UIFramework;
 using SP.Framework;
 
@@ -71,7 +73,11 @@ public class GameComponentUIAdapter : IComponentUIAdapter
             dlg.SetDataContext(source);
         });
         
+#if BEEWORD_DH_ONLINE
         ManagerCenter.UiMgr.OpenUI<UChatDlgBase>(uiPath, callback);
+#else
+        ManagerCenter.UiMgr.OpenUI<UComponentDlgBase>(uiPath, callback);
+#endif
     }
 
     private void CloseDlg(string uiPath)

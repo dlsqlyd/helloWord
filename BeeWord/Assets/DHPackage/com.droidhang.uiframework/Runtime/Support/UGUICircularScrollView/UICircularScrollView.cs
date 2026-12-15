@@ -14,7 +14,9 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -1642,6 +1644,7 @@ namespace DH.UIFramework
         {
             if (!m_DynamicPrefabDic.TryGetValue(prefabPath, out var prefabTemplate))
             {
+#if BEEWORD_DH_ONLINE
                 prefab = AssetsManager.LoadAssetSync<GameObject>(prefabPath);
                 m_DynamicPrefabDic.Add(prefabPath, prefab);
                 
@@ -1650,6 +1653,9 @@ namespace DH.UIFramework
                 rectTrans.pivot = new Vector2(0, 1);
                 rectTrans.anchorMin = new Vector2(0, 1);
                 rectTrans.anchorMax = new Vector2(0, 1);
+#else
+                return;
+#endif
             }
             
             if (prefabTemplate)

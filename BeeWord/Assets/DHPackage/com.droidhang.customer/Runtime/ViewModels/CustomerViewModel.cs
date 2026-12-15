@@ -1,17 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using System.Net.Sockets;
+#endif
 using System.Security.Cryptography;
 using System.Text;
 using Cysharp.Threading.Tasks;
 using DH.Customer.Model;
+#if BEEWORD_DH_ONLINE
 using DH.Log;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
 using DH.UIFramework.Commands;
 using DH.UIFramework.Observables;
 using DHFramework;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using UnityEngine.Networking;
+#endif
 using UnityEngine.Scripting;
 
 namespace DH.Customer
@@ -26,7 +34,9 @@ namespace DH.Customer
         
         private static long requestId = 0;
         
+#if BEEWORD_DH_ONLINE
         private CustomerNetworkManager networkManager;
+#endif
         private ICustomerAdapter adapter;
         private bool loading;
         private FormConfig formConfig;
@@ -40,8 +50,12 @@ namespace DH.Customer
         private string httpAddress;
         private string redPointAddress;
         private bool loadingForms;
+#if BEEWORD_DH_ONLINE
         private UsdkConfig initInfo;
+#endif
+#if BEEWORD_DH_ONLINE
         private RoleInfo roleInfo;
+#endif
 
         public bool Loading
         {
@@ -86,6 +100,7 @@ namespace DH.Customer
 
         public async UniTask Init(ICustomerAdapter customerAdapter)
         {
+#if BEEWORD_DH_ONLINE
             token = GenerateToken();
             adapter = customerAdapter;
             networkManager = new CustomerNetworkManager();
@@ -98,10 +113,15 @@ namespace DH.Customer
             redPointAddress = $"{httpUrl}/dh_aics_gate/work/unread_comment_num";
             networkManager.Init(address,customerAdapter,token);
             await UniTask.CompletedTask;
+#else
+            adapter = customerAdapter;
+            await UniTask.CompletedTask;
+#endif
         }
 
         public async UniTask<bool> CheckRedPoint()
         {
+#if BEEWORD_DH_ONLINE
             var req = new getCommentHistoryReq()
             {
                 BundleId = Usdk.CallFunction("Utils_getUsdkId", ""),
@@ -141,11 +161,16 @@ namespace DH.Customer
                 {
                     adapter.LogError($"Load work forms history failed with deserialize failed with exception: {e}");
                     adapter.Toast(UCustomer18NConfig.LoadHistoryFailed);
+#if BEEWORD_DH_ONLINE
                     ULogClient.ReportError("Customer","LoadHistory",e.ToString());
+#endif
                 }
             }
 
             return false;
+#else
+            return false;
+#endif
         }
 
         public void OpenCustomer()
@@ -166,7 +191,9 @@ namespace DH.Customer
         public void CloseCustomerDlg()
         {
             adapter.CloseDlg(UCustomerUIKey.CustomerDlg);
+#if BEEWORD_DH_ONLINE
             networkManager.Close();
+#endif
         }
 
         public void CloseSubmitRecordDlg()
@@ -176,11 +203,14 @@ namespace DH.Customer
         
         public void Shutdown()
         {
+#if BEEWORD_DH_ONLINE
             networkManager.Release();
+#endif
         }
 
         private async UniTask<wsResp> Sync()
         {
+#if BEEWORD_DH_ONLINE
             var req = new wsMsgInfo()
             {
                 Cmd = "sync",
@@ -202,12 +232,17 @@ namespace DH.Customer
             };
 
             return await networkManager.Send(req);
+#else
+            return null;
+#endif
         }
         
         
         public void Update(float elapseSeconds, float realElapseSeconds)
         {
+#if BEEWORD_DH_ONLINE
             networkManager.Update(elapseSeconds,realElapseSeconds);
+#endif
         }
         
         private async UniTask<bool> WaitUserConfirmRetry()
@@ -226,7 +261,9 @@ namespace DH.Customer
             var message = adapter.GetTipContent(UCustomer18NConfig.SendMsgFailed);
             if (!string.IsNullOrEmpty(resp?.Data?.Errmsg))
             {
+#if BEEWORD_DH_ONLINE
                 ULogClient.ReportError("Customer","SendMsg",resp?.Data.Errmsg);    
+#endif
             }
             
             var cts = new UniTaskCompletionSource<bool>();
@@ -261,6 +298,7 @@ namespace DH.Customer
         
         private async UniTaskVoid OpenCustomerInternal()
         {
+#if BEEWORD_DH_ONLINE
             adapter.OpenDlg(UCustomerUIKey.CustomerDlg,this);
             Loading = true;
             if (!await DoTaskWithUserConfirm(networkManager.Connect))
@@ -285,10 +323,14 @@ namespace DH.Customer
 
             submitFormItemModel.Question = rsp.Data.Question;
             GenerateFormModels(rsp);
+#else
+            adapter.Toast(UCustomer18NConfig.ConnectFailed);
+#endif
         }
 
         private async UniTaskVoid LoadHistoryAsync()
         {
+#if BEEWORD_DH_ONLINE
             var req = new getCommentHistoryReq()
             {
                 BundleId = Usdk.CallFunction("Utils_getUsdkId", ""),
@@ -324,7 +366,9 @@ namespace DH.Customer
                         Newtonsoft.Json.JsonConvert.DeserializeObject<getCommentHistoryResp>(request.downloadHandler.text,SnakeCaseConverterSetting.Default);
                     if (data == null || data?.Errno != 0)
                     {
+#if BEEWORD_DH_ONLINE
                         ULogClient.ReportError("Customer","LoadHistory",data?.Errmsg ?? "Unknown error");
+#endif
                         adapter.LogError($"Load work forms history failed with error {data?.Errmsg}");
                         adapter.Toast(UCustomer18NConfig.LoadHistoryFailed);
                         return;
@@ -354,9 +398,14 @@ namespace DH.Customer
                 {
                     adapter.LogError($"Load work forms history failed with deserialize failed with exception: {e}");
                     adapter.Toast(UCustomer18NConfig.LoadHistoryFailed);
+#if BEEWORD_DH_ONLINE
                     ULogClient.ReportError("Customer","LoadHistory",e.ToString());
+#endif
                 }
             }
+#else
+            return;
+#endif
         }
 
         private void GenerateFormModels(wsResp rsp)
@@ -419,6 +468,7 @@ namespace DH.Customer
 
         private async UniTask<wsResp> GetFormInfo()
         {
+#if BEEWORD_DH_ONLINE
             var req = new wsMsgInfo()
             {
                 Cmd = "form_info",
@@ -430,6 +480,9 @@ namespace DH.Customer
             };
             
             return await networkManager.Send(req);
+#else
+            return null;
+#endif
         }
 
         private async UniTask<bool> UploadImages()
@@ -444,6 +497,7 @@ namespace DH.Customer
 
         private async UniTaskVoid SubmitFormAsync()
         {
+#if BEEWORD_DH_ONLINE
             Loading = true;
             var req = new wsMsgInfo()
             {
@@ -468,10 +522,14 @@ namespace DH.Customer
             CloseSubmitDlg();
             Loading = false;
             adapter.Toast(adapter.GetTipContent(UCustomer18NConfig.SubmitSuccess));
+#else
+            adapter.Toast(UCustomer18NConfig.ConnectFailed);
+#endif
         }
         
         private async UniTaskVoid UploadImage()
         {
+#if BEEWORD_DH_ONLINE
             var req = new wsMsgInfo()
             {
                 Cmd = "cos_temp_token",
@@ -508,6 +566,9 @@ namespace DH.Customer
             {
                 Debug.Log("upload file success");
             }
+#else
+            return;
+#endif
         }
     }
 }

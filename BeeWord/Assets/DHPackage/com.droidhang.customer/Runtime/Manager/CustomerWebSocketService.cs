@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if BEEWORD_DH_ONLINE
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityWebSocket;
@@ -112,3 +113,4 @@ namespace DH.Customer
         }
     }
 }
+#endif

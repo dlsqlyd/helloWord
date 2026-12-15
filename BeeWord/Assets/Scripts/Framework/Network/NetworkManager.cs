@@ -1,3 +1,4 @@
+#if BEEWORD_DH_ONLINE
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -464,3 +465,4 @@ namespace SP.Framework
         #endregion
     }
 }
+#endif

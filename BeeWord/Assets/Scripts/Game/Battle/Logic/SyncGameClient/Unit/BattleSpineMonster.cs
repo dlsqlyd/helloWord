@@ -5,7 +5,11 @@ using SP.Framework;
 using Slot.Config;
 using Slot.Game;
 using SP.Base;
+#if BEEWORD_DH_ONLINE
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
+#endif
 
 namespace BGame.Battle.Client
 {
@@ -271,7 +275,7 @@ namespace BGame.Battle.Client
         private void StartRedOutLine()
         {
             if (OutlineMaterial == null)
-                OutlineMaterial = AssetsManager.LoadAssetSync<Material>(outlineMaterialPath);
+                OutlineMaterial = Resources.Load<Material>(outlineMaterialPath);
             OutlineEff?.SetActive(true);
             isInRedOutLine = true;
         }

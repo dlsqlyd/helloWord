@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.UChat;
+#endif
 using DHFramework;
 using Slot.Game;
+#if BEEWORD_DH_ONLINE
 using UChat;
+#endif
 
 public static class ChatShareHelper
 {
@@ -17,6 +21,8 @@ public static class ChatShareHelper
             {"roomId", roomId}, 
         };
         
+#if BEEWORD_DH_ONLINE
         DH.UChat.UChat.Instance.ShareData(UChatShareType.JoinRoom, ChatViewModel.WorldChannelType, DHUtility.Json.ToJson(info), false);
+#endif
     }
 }

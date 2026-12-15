@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DH.UIFramework.Contexts;
 using DH.UIFramework.Converters;
 using DH.UIFramework.Observables;
@@ -49,6 +51,7 @@ namespace DH.UIFramework
 
         public virtual void Release()
         {
+#if BEEWORD_DH_ONLINE
             foreach (var item in loadingTasks)
             {
                 AssetsManager.CancelLoad(item);
@@ -61,7 +64,7 @@ namespace DH.UIFramework
                     AssetsManager.Release(sprite);
                 }
             }
-
+#endif
             if (BindingContext != null)
             {
                 BindingContext.BindingContext.Clear();
@@ -70,6 +73,7 @@ namespace DH.UIFramework
 
         public void ConvertDirectly(string path, Image image)
         {
+#if BEEWORD_DH_ONLINE
             if (cacheSprite.TryGetValue(path,out var cache))
             {
                 image.sprite = cache[0];
@@ -96,10 +100,12 @@ namespace DH.UIFramework
                 
             });
             loadingTasks.Add(id);
+#endif
         }
         
         public void Convert(object value,IModifiable target)
         {
+#if BEEWORD_DH_ONLINE
             if (value == null)
             {
                 return;
@@ -135,6 +141,7 @@ namespace DH.UIFramework
                 
             });
             loadingTasks.Add(id);
+#endif
         }
 
         public object ConvertBack(object value)

@@ -21,7 +21,9 @@ public class UChatBetaEntry : MonoBehaviour
             return;
         }
         
+#if BEEWORD_DH_ONLINE
         DH.UChat.UChat.Instance.Open();
+#endif
         ChatGuildBridge.RefreshRedPoint(false);
     }
 }

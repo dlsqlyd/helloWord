@@ -5,7 +5,9 @@ using UnityEngine.UI;
 using TMPro;
 using static UIState;
 using System.IO;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using Slot.Config;
 using UnityEngine.AddressableAssets;
 #if UNITY_EDITOR
@@ -183,20 +185,24 @@ public class UIState : MonoBehaviour
             {
                 if (item.spriteAddressable.EndsWith(".png"))
                 {
+#if BEEWORD_DH_ONLINE
                     AssetsManager.LoadSpriteAsync(item.spriteAddressableTemp, (Sprite sprite) =>
                     { 
                          if (item.image != null && !ReferenceEquals(item.image, null))
                         item.image.sprite = sprite;
                     });
+#endif
                 }
                 else
                 {
                     var temp = item;
+#if BEEWORD_DH_ONLINE
                     AssetsManager.LoadSpriteAsync(CorrectSpriteAddressablePath(temp.spriteAddressable), (Sprite sprite) =>
                     {
                         if (temp.image != null && !ReferenceEquals(temp.image, null))
                             temp.image.sprite = sprite;
                     });
+#endif
                 }
             }
 

@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using Cysharp.Threading.Tasks;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DH.UIFramework.Observables;
 using DHFramework;
 using UnityEngine;
@@ -75,7 +77,9 @@ namespace DH.UIFramework
                 prefabPath = value;
                 if (string.IsNullOrEmpty(prefabPath) && prefab != null)
                 {
+#if BEEWORD_DH_ONLINE
                     AssetsManager.Release(prefab);
+#endif
                     prefab = null;
                 }
                 else
@@ -87,17 +91,25 @@ namespace DH.UIFramework
 
         protected async UniTaskVoid LoadPrefab()
         {
+#if BEEWORD_DH_ONLINE
             prefab = await AssetsManager.LoadAssetAsync<GameObject>(prefabPath);
             Init();
             InitPrefab(prefab);
             this.OnItemsChanged();
+#else
+            return;
+#endif
         }
 
         protected async UniTaskVoid LoadDynamicPrefab(string path)
         {
+#if BEEWORD_DH_ONLINE
             prefab = await AssetsManager.LoadAssetAsync<GameObject>(path);
             m_DynamicPrefabDic[path] = prefab;
             InitPrefab(prefab);
+#else
+            return;
+#endif
         }
 
         protected void OnItemRemoved(GameObject cell,int index)

@@ -227,6 +227,14 @@ namespace DH.UIFramework
 
         private IEnumerator Downloader(bool isLocal)
         {
+#if !BEEWORD_DH_ONLINE
+            if (!isLocal)
+            {
+                underDownloadProcesses.Remove(uniqueHash);
+                OnError("Remote image downloads are disabled.");
+                yield break;
+            }
+#endif
             if (enableLog)
                 Debug.Log("[DownLoadImageFromUrl] Download started.");
 

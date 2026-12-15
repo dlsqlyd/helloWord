@@ -3,7 +3,9 @@ using UnityEngine;
 using System;
 using System.IO;
 using Cysharp.Threading.Tasks;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DHFramework;
 
 namespace SP.Framework
@@ -55,14 +57,16 @@ namespace SP.Framework
 
         public async UniTask<byte[]> LoadConfigBytesAsync(string configPath)
         {
-            TextAsset configFile = await AssetsManager.LoadAssetAsync<TextAsset>(configPath);
+            TextAsset configFile = Resources.Load<TextAsset>(configPath);
             if (!configFile)
             {
                 throw new Exception($"{configPath} 的配置读取失败");
             }
 
             var bytes = configFile.bytes;
+#if BEEWORD_DH_ONLINE
             AssetsManager.Release(configFile);
+#endif
 
             return bytes;
         }

@@ -18,7 +18,9 @@ namespace Slot.Game
 
         protected override void OnGoodReviewBtn()
         {
+#if BEEWORD_DH_ONLINE
             Usdk.CallService("Utils_evaluateApp", string.Empty);
+#endif
             CloseUI();
         }
 

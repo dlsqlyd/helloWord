@@ -4,12 +4,16 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Cysharp.Threading.Tasks;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DH.Config;
+#if BEEWORD_DH_ONLINE
 #if !DISABLE_BESTHTTP
 using DHBestHttp;
 #endif
 using DHFramework.Download;
+#endif
 using UnityEngine;
 using UnityEngine.Scripting;
 using System.Numerics;
@@ -37,11 +41,13 @@ public class RefTypes
     [Preserve]
     public void MyAOTRefs()
     {
+#if BEEWORD_DH_ONLINE
 #if !DISABLE_BESTHTTP
         _ = new BestHttpHelper();
 #endif
         _ = new ResourceComponent();
         _ = new DownloaderComponent();
+#endif
         TestEnum tmpEnum = TestEnum.E1;
         _ = Unsafe.As<TestEnum, Int32>(ref tmpEnum);
         _ = new JsonSerializerSettings
@@ -50,15 +56,20 @@ public class RefTypes
             DefaultValueHandling = DefaultValueHandling.Ignore // 忽略默认值
         };
         new RefCfgClass().Add();
+#if BEEWORD_DH_ONLINE
         Task().Forget();
+#endif
         _ = BigInteger.Parse("1");
         _ = (int[])Enum.GetValues(typeof(TestEnum));
         _ = JsonConvert.DeserializeObject<object>("");
+#if BEEWORD_DH_ONLINE
         TaskWithReturn().Forget();
+#endif
         Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>("");
         DataTableManager.LoadLocalizeTable<RefCfgClass>("");
     }
 
+#if BEEWORD_DH_ONLINE
     [Preserve]
     private async UniTask<TextAsset> TaskWithReturn()
     {
@@ -71,13 +82,14 @@ public class RefTypes
     {
         var result = await AssetsManager.LoadAssetAsync<TextAsset>("");
     }
-
+#endif
     [Preserve]
     private async UniTask Load()
     {
         await DataTableManager.LoadLocalizeTableAsync<RefCfgClass>("");
     }
 
+#if BEEWORD_DH_ONLINE
     [Preserve]
     private void Startup()
     {
@@ -94,5 +106,7 @@ public class RefTypes
     {
         var result = await AssetsManager.LoadAssetAsync<TextAsset>("");
     }
+#endif
+
 }
 #endif

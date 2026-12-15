@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using Google.Protobuf;
 using Qd.Proto;
 using Slot.Config;

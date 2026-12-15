@@ -1,7 +1,11 @@
 using SP.Framework;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.HotService;
+#endif
 using Slot.Data;
 using System.Threading;
 

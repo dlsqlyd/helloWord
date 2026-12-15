@@ -25,6 +25,7 @@ namespace DH.Customer
             texture = new Texture2D(4, 4);
             texture.LoadImage(System.IO.File.ReadAllBytes(AssetsAddress));
 #else
+#if BEEWORD_DH_ONLINE
             using ( var request = UnityWebRequestTexture.GetTexture(AssetsAddress,true))
             {
                 var rsp = await request.SendWebRequest();
@@ -37,6 +38,9 @@ namespace DH.Customer
                 // Get downloaded asset bundle
                 texture = DownloadHandlerTexture.GetContent(rsp);
             }
+#else
+            return;
+#endif
 #endif
             
             RawImage.texture = texture;

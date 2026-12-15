@@ -8,6 +8,7 @@ namespace DH.Customer
     {
         public static UnityWebRequest CreatePost(string url,string postJson)
         {
+#if BEEWORD_DH_ONLINE
             var data = Encoding.UTF8.GetBytes(postJson);
             var httpRequest = new UnityWebRequest(url, UnityWebRequest.kHttpVerbPOST)
             {
@@ -19,6 +20,9 @@ namespace DH.Customer
             httpRequest.downloadHandler = new DownloadHandlerBuffer();
 
             return httpRequest;
+#else
+            throw new NotSupportedException("Customer HTTP is disabled.");
+#endif
         }
         
         public static DateTime ConvertFromUnixTimestamp(double timestamp)

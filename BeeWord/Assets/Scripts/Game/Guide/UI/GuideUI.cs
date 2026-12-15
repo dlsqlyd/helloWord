@@ -1,7 +1,9 @@
 using System;
 using BGame.Battle;
 using DG.Tweening;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
 using Slot.Config;
 using Slot.Game;
 using SP.Base;
@@ -320,7 +322,9 @@ namespace SP.Framework
             if (isFirstGuide)
             {
                 //上报引导事件
+#if BEEWORD_DH_ONLINE
                 StartupEntry.Instance.SendGuideEvent(guideData.Cfg.Id, 1);
+#endif
             }
 
             //设置遮罩

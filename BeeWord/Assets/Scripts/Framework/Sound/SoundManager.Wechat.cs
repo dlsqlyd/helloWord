@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 #if UNITY_EDITOR
 using UnityEditor;
 #endif

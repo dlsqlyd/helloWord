@@ -109,7 +109,11 @@ namespace BGame.Battle
             {
                 DropItem tr = dropTrs[i];
                 GameObject.Destroy(tr.gameObject);
+#if BEEWORD_DH_ONLINE
                 DH.Asset.AssetsManager.ReleaseInstance(tr.gameObject);
+#else
+                UnityEngine.Object.Destroy(tr.gameObject);
+#endif
             }
             dropTrs.Clear();
             for (int i = dropWorldBossBox.Count - 1; i >= 0; i--)
@@ -118,7 +122,11 @@ namespace BGame.Battle
                 if (!GameUtils.IsNull(tr.gameObject))
                 {
                     GameObject.Destroy(tr.gameObject);
+#if BEEWORD_DH_ONLINE
                     DH.Asset.AssetsManager.ReleaseInstance(tr.gameObject);
+#else
+                    UnityEngine.Object.Destroy(tr.gameObject);
+#endif
                 }
             }
             dropWorldBossBox.Clear();

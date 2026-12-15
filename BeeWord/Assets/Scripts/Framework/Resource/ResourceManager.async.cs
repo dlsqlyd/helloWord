@@ -1,7 +1,9 @@
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DHFramework;
 using SP.Base;
 using UObject = UnityEngine.Object;
@@ -20,7 +22,11 @@ namespace SP.Framework
         /// <param name="complete"></param>
         public async UniTask<GameObject> UniTaskInstantiateAsync(string path, Transform parent, bool worldStay)
         {
+#if BEEWORD_DH_ONLINE
             return await AssetsManager.InstantiateWithParentAsync(path, parent, worldStay);
+#else
+            return null;
+#endif
         }
 
     }

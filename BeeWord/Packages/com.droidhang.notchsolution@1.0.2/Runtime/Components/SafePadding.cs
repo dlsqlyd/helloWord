@@ -1,6 +1,5 @@
 ﻿//#define DEBUG_NOTCH_SOLUTION
 
-using DH.NativeCore.Platform;
 using UnityEngine;
 #if DEBUG_NOTCH_SOLUTION
 using System.Linq;

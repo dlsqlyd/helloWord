@@ -8,7 +8,9 @@ using SP.Framework;
 using System;
 using Qd.Proto;
 using Google.Protobuf;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DG.Tweening;
 using Spine.Unity;
 using Sequence = DG.Tweening.Sequence;

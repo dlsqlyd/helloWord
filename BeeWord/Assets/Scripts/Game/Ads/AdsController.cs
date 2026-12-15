@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using DH;
+#if BEEWORD_DH_ONLINE
 using DH.Log;
+#endif
 using DHFramework;
 using Qd.Proto;
 using Slot.Config;
@@ -81,9 +83,13 @@ namespace Slot.Game
 #if !UNITY_WEBGL && !WECHAT_MINI
             IsOpenAds = true;
             // 监听加载广告
+#if BEEWORD_DH_ONLINE
             Usdk.Subscribe("Advertising_addAdCallback", OnAddAdResult);
+#endif
             // 监听展示广告
+#if BEEWORD_DH_ONLINE
             Usdk.Subscribe("Advertising_showAdCallback", OnShowAdResult);
+#endif
 #else
             IsOpenAds = true;
             InitForWechat();
@@ -94,8 +100,12 @@ namespace Slot.Game
         {
 #if !UNITY_WEBGL && !WECHAT_MINI
             //取消绑定监听
+#if BEEWORD_DH_ONLINE
             Usdk.Unsubscribe("Advertising_addAdCallback", OnAddAdResult);
+#endif
+#if BEEWORD_DH_ONLINE
             Usdk.Unsubscribe("Advertising_showAdCallback", OnShowAdResult);
+#endif
 #else
             ClearForWechat();
 #endif
@@ -249,7 +259,9 @@ namespace Slot.Game
             param.placements = placements;
 
             var paramJson = DHUtility.Json.ToJson(param);
+#if BEEWORD_DH_ONLINE
             Usdk.CallService(serviceName, paramJson);
+#endif
             ReferencePool.Release(param);
         }
 
@@ -296,7 +308,9 @@ namespace Slot.Game
             catch (Exception e)
             {
                 adsStatusDic.Clear();
+#if BEEWORD_DH_ONLINE
                 ULogClient.ReportError(LogTag, "OnAddAdResult", $"[Ads] OnAddAdResult {e.Message}\n{e.StackTrace}");
+#endif
                 DHLog.Error($"[Ads] OnAddAdResult {e.Message}\n{e.StackTrace}");
             }
         }
@@ -328,7 +342,9 @@ namespace Slot.Game
                             DHLog.Debug(debugStr);
                             
                             callback?.Invoke();
+#if BEEWORD_DH_ONLINE
                             ULogClient.ReportError(LogTag, "OnShowAdResult", debugStr);
+#endif
                         }
                         
                         OnShowAdsFinish(adsId);
@@ -346,7 +362,9 @@ namespace Slot.Game
                 ManagerCenter.UiMgr.netWaittingUI.Close();
                 adsShowCallbackDic.Clear();
                 DHLog.Error($"[Ads] OnShowAdResult {e.Message}\n{e.StackTrace}");
+#if BEEWORD_DH_ONLINE
                 ULogClient.ReportError(LogTag, "OnShowAdResult", $"[Ads] OnShowAdResult {e.Message}\n{e.StackTrace}");
+#endif
             }
         }
 

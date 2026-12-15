@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.Log;
+#endif
 using Slot.Config;
 using Slot.Game;
 using SP.Framework;

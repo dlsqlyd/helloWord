@@ -5,7 +5,9 @@ using TMPro;
 using Slot.Data;
 using Slot.Config;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using Google.Protobuf;
 using Qd.Proto;
 
@@ -172,7 +174,11 @@ namespace Slot.Game
 
         protected override void OnCopyBtn()
         {
+#if BEEWORD_DH_ONLINE
             DeviceUtility.CopyToClipboard(guild.Id.ToString());
+#else
+            UnityEngine.GUIUtility.systemCopyBuffer = guild.Id.ToString();
+#endif
             GameUtils.ShowToast(ConfigCenter.GetGlobalString(GlobalLanguageId.ConfChat10));
         }
 

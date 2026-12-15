@@ -21,14 +21,18 @@ namespace DH.ComponentUI
         private AgreementItemModel userAgreementItem;
         private AgreementItemModel privacyAgreementItem;
         private AgreementItemModel currentItem;
+#if BEEWORD_DH_ONLINE
         private StartupLauncherConfig agreementConfig;
+#endif
         private SimpleCommand closeDlgCmd;
         
         public void Init()
         {
+#if BEEWORD_DH_ONLINE
             agreementConfig = Resources.Load<StartupLauncherConfig>("StartupLauncherConfig");
             userAgreementItem = new AgreementItemModel(agreementConfig.UserAgreement, "UserTitle");
             privacyAgreementItem = new AgreementItemModel(agreementConfig.PrivacyAgreement, "PrivacyTitle");
+#endif
             
             CloseDlgCmd = new SimpleCommand(() =>
             {
@@ -53,6 +57,7 @@ namespace DH.ComponentUI
 
         private void OnSelectOneAgreementItem(AgreementItemModel item)
         {
+            if (item == null) return;
             CurrentItem = item;
             CurrentItem.OnSelected();
             UComponentUI.Instance.Adapter.OpenAgreementDlg(this);

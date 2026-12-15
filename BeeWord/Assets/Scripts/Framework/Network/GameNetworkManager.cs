@@ -5,9 +5,15 @@ using SP.Base;
 using Qd.Proto;
 using Google.Protobuf;
 using DHFramework.Json;
+#if BEEWORD_DH_ONLINE
 using DH.UNet;
+#endif
+#if BEEWORD_DH_ONLINE
 using static DH.Usdk;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.Log;
+#endif
 
 namespace SP.Framework
 {
@@ -30,7 +36,9 @@ namespace SP.Framework
         public bool IsConnect { get; private set; }
         public bool Waitting { get; private set; }
 
+#if BEEWORD_DH_ONLINE
         private NetworkManager networkMgr;
+#endif
         private Type typeOfRspMsgType;
         private Type typeOfReqMsgType;
         private List<int> waitRspList = new List<int>();
@@ -49,15 +57,25 @@ namespace SP.Framework
 
         public GameNetworkManager()
         {
+#if BEEWORD_DH_ONLINE
             networkMgr = NetworkManager.Instance;
+#endif
 
             typeOfRspMsgType = typeof(RspGameMsg);
             typeOfReqMsgType = typeof(ReqGameMsg);
 
+#if BEEWORD_DH_ONLINE
             networkMgr.RegisterHandleReceiveMessageEvent(connectId, HandleReceiveMessage);
+#endif
+#if BEEWORD_DH_ONLINE
             networkMgr.RegisterConnectEvent(connectId, HandleConnectEvent);
+#endif
+#if BEEWORD_DH_ONLINE
             networkMgr.RegisterDisconnectEvent(connectId, HandleDisconnectEvent);
+#endif
+#if BEEWORD_DH_ONLINE
             networkMgr.RegisterHandleReceiveErrorMessageEvent(connectId, HandleReceiveErrorMessage);
+#endif
         }
 
         private static int GetRspMsgId(byte group, byte cmd)
@@ -120,9 +138,13 @@ namespace SP.Framework
                 catch (Exception e)
                 {
                     RELog.LogError($"===HandleReceiveMessage error==: group {group} cmd {cmd} exceptipn " + e);
+#if BEEWORD_DH_ONLINE
                     ULogClient.ReportError( "protobuf parse error", string.Empty, e.ToString());
+#endif
                     string content = Convert.ToBase64String(bytes);
+#if BEEWORD_DH_ONLINE
                     ULogClient.ReportError( "protobuf parse error content", string.Empty, content);
+#endif
                 }
                 int reqId = rspId - 1;
                
@@ -205,6 +227,7 @@ namespace SP.Framework
 
         private void HandleReceiveErrorMessage(int errorCode)
         {
+#if BEEWORD_DH_ONLINE
             RELog.LogError($"[GameNetworkManager]HandleReceiveErrorMessage {errorCode}");
             switch (errorCode)
             {
@@ -232,10 +255,12 @@ namespace SP.Framework
                     Close();
                     break;
             }
+#endif
         }
 
         public void Connect()
         {
+#if BEEWORD_DH_ONLINE
             string url = LoginCenterConfigDic.ReadValue<string>(DH.Usdk.Config.UgateAddr);
 #if UNITY_WEBGL || WECHAT_MINI
             string host = url;
@@ -252,12 +277,16 @@ namespace SP.Framework
 #endif
 
             networkMgr.Connect(connectId, host, port);
+#else
+            onConnectFailed?.Invoke();
+#endif
         }
         /// <summary>
         /// 发送网络协议。
         /// </summary> 
         public void Send(ReqGameMsg reqType, IMessage data,bool needQueueUp = true)
         {
+#if BEEWORD_DH_ONLINE
             if (!IsConnect)
             {
                 return;
@@ -288,6 +317,7 @@ namespace SP.Framework
             {
                 Send(sendMsg);
             }
+#endif
         }
 
         private bool IsSpecialReq(ReqGameMsg reqType)
@@ -334,6 +364,7 @@ namespace SP.Framework
 
         private void Send(SendMsg msg)
         {
+#if BEEWORD_DH_ONLINE
             if (!IsSpecialReq(msg.reqType))
             {
                 ManagerCenter.UiMgr.netWaittingUI.Show();
@@ -345,6 +376,7 @@ namespace SP.Framework
             networkMgr.NetClient.Send(connectId, group, cmd, msg.data.ToByteArray());
 #if UNITY_EDITOR
             RELog.Log($"发送网络消息:{msg.reqType}\n{FormatRequestLog(msg)}");
+#endif
 #endif
         }
 
@@ -370,6 +402,7 @@ namespace SP.Framework
 
         public void Close()
         {
+#if BEEWORD_DH_ONLINE
             if (!networkMgr)
             {
                 return;
@@ -377,6 +410,7 @@ namespace SP.Framework
 
             networkMgr.Close(connectId);
             IsConnect = false;
+#endif
         }
 
         public void GoLoginUI()
@@ -402,6 +436,7 @@ namespace SP.Framework
 
         public async UniTask Destroy()
         {
+#if BEEWORD_DH_ONLINE
             if (!networkMgr)
             {
                 return;
@@ -413,16 +448,19 @@ namespace SP.Framework
             networkMgr.UnregisterConnectEvent(connectId, HandleConnectEvent);
             networkMgr.UnregisterDisconnectEvent(connectId, HandleDisconnectEvent);
             networkMgr.UnregisterHandleReceiveErrorMessageEvent(connectId, HandleReceiveErrorMessage);
+#endif
         }
 
         public async UniTask Update()
         {
+#if BEEWORD_DH_ONLINE
             long time = networkMgr.GetServerTimestamp(connectId);
             if (time != serverTime)
             {
                 serverTime = time;
                 onServerTimeUpdate?.Invoke(serverTime);
             }
+#endif
         }
     }
 }

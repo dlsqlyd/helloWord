@@ -36,6 +36,7 @@ public class AgreementItemModel : ObservableObject
         
     private async UniTaskVoid GetAnnouncementContent()
     {
+#if BEEWORD_DH_ONLINE
         if (hasRequestUrl)
         {
             return;
@@ -61,5 +62,8 @@ public class AgreementItemModel : ObservableObject
         }
                 
         request.Dispose();
+#else
+        return;
+#endif
     }
 }

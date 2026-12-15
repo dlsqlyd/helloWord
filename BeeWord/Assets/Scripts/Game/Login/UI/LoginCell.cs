@@ -30,12 +30,15 @@ namespace Slot.Game
             });
         }
 
+#if BEEWORD_DH_ONLINE
         public void Refresh(DH.NativeCore.Server data, DH.NativeCore.RoleDigest roleData)
         {
             RefreshSever(data);
             RefreshInfo(roleData);
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         private void RefreshSever(DH.NativeCore.Server data)
         {
             if (data != null)
@@ -56,7 +59,9 @@ namespace Slot.Game
                 }
             }
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         private void RefreshInfo(DH.NativeCore.RoleDigest data)
         {
             if (GameUtils.IsNull(data))
@@ -75,5 +80,6 @@ namespace Slot.Game
                 // baseUI.SetCircleImageSprite(headImg, GameConst.IconItemPath, iconCfg?.HeadIcon);
             } 
         }
+#endif
     }
 }

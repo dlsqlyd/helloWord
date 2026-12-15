@@ -5,7 +5,9 @@ using TMPro;
 using System.Collections.Generic;
 using Slot.Config;
 using Qd.Proto;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using Google.Protobuf.Collections;
 using Slot.Data;
 using BGame.Battle;
@@ -260,7 +262,11 @@ namespace Slot.Game
 
         private void RefreshBottomBtnState()
         {
+#if BEEWORD_DH_ONLINE
             var isBlocked = DH.UChat.UChat.Instance.IsPlayerBlocked(roleId);
+#else
+            var isBlocked = false;
+#endif
             if (isBlocked)
                 e_shieldBtnTxt.text = ConfigCenter.GetGlobalString(GlobalLanguageId.ConfChat32);
             else
@@ -350,7 +356,11 @@ namespace Slot.Game
 
         protected override void OnCopyIdBtn()
         {
+#if BEEWORD_DH_ONLINE
             DeviceUtility.CopyToClipboard(roleId.ToString());
+#else
+            UnityEngine.GUIUtility.systemCopyBuffer = roleId.ToString();
+#endif
             GameUtils.ShowToast(ConfigCenter.GetGlobalString(GlobalLanguageId.ConfChat10));
         }
 
@@ -375,6 +385,7 @@ namespace Slot.Game
 
         protected override void OnShieldBtn()
         {
+#if BEEWORD_DH_ONLINE
             var isBlocked = DH.UChat.UChat.Instance.IsPlayerBlocked(roleId);
             if (isBlocked)
             {
@@ -396,11 +407,14 @@ namespace Slot.Game
                     }
                 });
             }
+#endif
         }
 
         protected override void OnChatBtn()
         {
+#if BEEWORD_DH_ONLINE
             DH.UChat.UChat.Instance.OpenPrivate(roleId);
+#endif
             CloseUI();
         }
 

@@ -16,19 +16,27 @@ namespace Slot.Game
         public override void InitController()
         {
             //注册客服被关闭回调，用于处理声音恢复或者其他事件
+#if BEEWORD_DH_ONLINE
             Usdk.Subscribe(Usdk.CustomerCallback.Close, OnCustomerClosed);
+#endif
 
             //注册客服是否有新消息回调函数
+#if BEEWORD_DH_ONLINE
             Usdk.Subscribe(Usdk.CustomerCallback.IsRedPoint, OnCustomerRedpointRefresh);
+#endif
         }
 
         public override void ClearController()
         {
             //取消客服被关闭回调
+#if BEEWORD_DH_ONLINE
             Usdk.Unsubscribe(Usdk.CustomerCallback.Close, OnCustomerClosed);
+#endif
 
             //取消客服新消息通知回调
+#if BEEWORD_DH_ONLINE
             Usdk.Unsubscribe(Usdk.CustomerCallback.IsRedPoint, OnCustomerRedpointRefresh);
+#endif
         }
 
         private void OnCustomerClosed(string data)
@@ -54,12 +62,16 @@ namespace Slot.Game
 
         public void OpenCustomerService(string args = "")
         {
+#if BEEWORD_DH_ONLINE
             Usdk.CallService(Usdk.Customer.Open, args);
+#endif
         }
 
         public void CheckNews()
         {
+#if BEEWORD_DH_ONLINE
             Usdk.CallService("Customer_asyncCheckNews", "");
+#endif
         }
 
         public bool GetCustomerRedPoint()

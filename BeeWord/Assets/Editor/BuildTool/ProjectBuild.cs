@@ -1,3 +1,4 @@
+#if BEEWORD_DH_ONLINE
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -864,3 +865,4 @@ namespace DH.Tool
 }
 
     
+#endif

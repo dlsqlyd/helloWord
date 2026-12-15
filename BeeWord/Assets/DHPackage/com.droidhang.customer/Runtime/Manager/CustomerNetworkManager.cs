@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if BEEWORD_DH_ONLINE
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
@@ -146,3 +147,4 @@ namespace DH.Customer
         }
     }
 }
+#endif

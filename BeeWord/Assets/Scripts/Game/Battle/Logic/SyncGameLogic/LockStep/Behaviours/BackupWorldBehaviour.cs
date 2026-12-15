@@ -77,7 +77,9 @@ namespace BGame.Battle
             catch(Exception e)
             {
                 BattleLog.LogError(e.ToString());
+#if BEEWORD_DH_ONLINE
                 DH.Log.ULogClient.ReportError("BattleErrorReport","战斗错误上报",$"战斗错误上报:DispatchMsgCommand Exception:{e.ToString()}");
+#endif
             }
         }
 

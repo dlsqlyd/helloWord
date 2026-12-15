@@ -54,7 +54,11 @@ namespace SP.Framework
                 if(iObject != null)
                 {
                     GameObject.Destroy(iObject.gameObject); 
+#if BEEWORD_DH_ONLINE
                     DH.Asset.AssetsManager.ReleaseInstance(iObject.gameObject);
+#else
+                    UnityEngine.Object.Destroy(iObject.gameObject);
+#endif
                 }
             }
             pool.Clear();

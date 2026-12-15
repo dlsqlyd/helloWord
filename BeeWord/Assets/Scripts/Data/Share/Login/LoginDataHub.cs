@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
 using UnityEngine;
 using Google.Protobuf;
 using SP.Base;
@@ -16,8 +18,12 @@ namespace Slot.Data
         public List<int> ServerRoleIdList = new List<int>();
 
         //<sid, roleDigest>
+#if BEEWORD_DH_ONLINE
         private Dictionary<int, DH.NativeCore.RoleDigest> serverRoleDic = new Dictionary<int, DH.NativeCore.RoleDigest>();
+#endif
+#if BEEWORD_DH_ONLINE
         private Dictionary<int, DH.NativeCore.Server> serverDic = new Dictionary<int, DH.NativeCore.Server>();
+#endif
 
         private int recommendSid = -1;
         private const string LastLoginServerKey = "LAST_LOGIN_SERVER";
@@ -39,6 +45,7 @@ namespace Slot.Data
             var data = message as RspAccountAuth;
         }
 
+#if BEEWORD_DH_ONLINE
         public void HandleServersAndRoles(RspServers data)
         {
             if (data.errno != 0)
@@ -53,7 +60,9 @@ namespace Slot.Data
                 return;
             }
 
+#if BEEWORD_DH_ONLINE
             serverRoleDic.Clear();
+#endif
             foreach (var roleInfo in data.roles)
             {
                 if (!serverRoleDic.ContainsKey(roleInfo.sid))
@@ -64,7 +73,9 @@ namespace Slot.Data
 
             ServerIdList.Clear();
             ServerRoleIdList.Clear();
+#if BEEWORD_DH_ONLINE
             serverDic.Clear();
+#endif
             int recommendLevel = 0;
             uint cTime = 0;
             List<DH.NativeCore.Server> serverListTemp = new List<DH.NativeCore.Server>();
@@ -108,9 +119,11 @@ namespace Slot.Data
             LoginAccount = true;
             CheckDefaultServerId();
         }
+#endif
 
         #endregion
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.Server GetServerItem(int idx)
         {
             DH.NativeCore.Server serverInfo = null;
@@ -122,24 +135,29 @@ namespace Slot.Data
 
             return serverInfo;
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.Server GetServerDate(int sid)
         {
             serverDic.TryGetValue(sid, out var serverInfo);
 
             return serverInfo;
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.Server GetCurrentServerItem()
         {
             serverDic.TryGetValue(CurrentServerId, out var serverInfo);
 
             return serverInfo;
         }
+#endif
 
         public int GetServerTotalCount()
         {
-            return serverDic.Count;
+            return ServerIdList.Count;
         }
 
 
@@ -155,17 +173,20 @@ namespace Slot.Data
 
         public bool IsHasRoleInCurrentServer()
         {
-            return serverRoleDic.ContainsKey(CurrentServerId);
+            return ServerRoleIdList.Contains(CurrentServerId);
         }
 
+#if BEEWORD_DH_ONLINE
         public void SaveRole2CurrentServer(DH.NativeCore.RoleDigest role)
         {
-            if (!serverRoleDic.ContainsKey(CurrentServerId))
+            if (!ServerRoleIdList.Contains(CurrentServerId))
             {
                 serverRoleDic.Add(CurrentServerId, role);
             }
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.RoleDigest GetServerRoleItem(int idx)
         {
             DH.NativeCore.RoleDigest serverInfo = null;
@@ -177,32 +198,41 @@ namespace Slot.Data
 
             return serverInfo;
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.RoleDigest GetServerRoleDate(int sid)
         {
             serverRoleDic.TryGetValue(sid, out var serverInfo);
 
             return serverInfo;
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         public DH.NativeCore.RoleDigest GetRoleInCurrentServer()
         {
             serverRoleDic.TryGetValue(CurrentServerId, out var role);
 
             return role;
         }
+#endif
 
         public int GetRoleTotalCount()
         {
-            return serverRoleDic.Count;
+            return ServerRoleIdList.Count;
         }
 
         public void Reset()
         {
             LoginAccount = false;
             CurrentServerId = -1;
+#if BEEWORD_DH_ONLINE
             serverRoleDic.Clear();
+#endif
+#if BEEWORD_DH_ONLINE
             serverDic.Clear();
+#endif
             ServerIdList.Clear();
             ServerRoleIdList.Clear();
         }
@@ -211,7 +241,7 @@ namespace Slot.Data
         {
             var serverId = GetRecordServerId();
 
-            if (serverId < 0 || !serverDic.ContainsKey(serverId))
+            if (serverId < 0 || !ServerIdList.Contains(serverId))
             {
                 CurrentServerId = recommendSid > 0 ? recommendSid : -1;
             }

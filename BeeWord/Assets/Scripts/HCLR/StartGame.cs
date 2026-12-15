@@ -1,4 +1,6 @@
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using Slot.Game;
 using UIFramework.Binding;
 using UnityEngine;
@@ -17,7 +19,7 @@ public static class StartGame
 #endif
         
         Debug.Log("force_compile begin");
-        ShaderVariantCollection collection = await AssetsManager.LoadAssetAsync<ShaderVariantCollection>("force_compile.shadervariants");
+        ShaderVariantCollection collection = Resources.Load<ShaderVariantCollection>("force_compile.shadervariants");
         Debug.Log("force_compile step1");
         if (collection != null)
             collection.WarmUp();

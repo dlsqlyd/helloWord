@@ -34,12 +34,14 @@ namespace SP.Framework
 
             refreshUiTextAction?.Invoke();
 
+#if BEEWORD_DH_ONLINE
             var updateConfig = new UsdkUpdatedConfig
             {
                 language = CurLanguageName,
             };
 
             Usdk.UpdateInitData(updateConfig);
+#endif
         }
     }
 }

@@ -91,7 +91,9 @@ namespace Slot.Game
                 }
                 cell.gameObject.SetActive(true);
                 var sid = DataCenter.LoginData.ServerIdList[idx];
+#if BEEWORD_DH_ONLINE
                 cell.Refresh(DataCenter.LoginData.GetServerDate(sid), DataCenter.LoginData.GetServerRoleDate(sid));
+#endif
             }
             else
             {
@@ -102,7 +104,9 @@ namespace Slot.Game
                 }
                 cell.gameObject.SetActive(true);
                 var sid = DataCenter.LoginData.ServerRoleIdList[idx];
+#if BEEWORD_DH_ONLINE
                 cell.Refresh(DataCenter.LoginData.GetServerDate(sid), DataCenter.LoginData.GetServerRoleDate(sid));
+#endif
             }
         }
 

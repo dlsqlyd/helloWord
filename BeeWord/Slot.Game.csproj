@@ -1,0 +1,2208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <_TargetFrameworkDirectories>non_empty_path_generated_by_unity.rider.package</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>non_empty_path_generated_by_unity.rider.package</_FullFrameworkReferenceAssemblyPaths>
+    <DisableHandlePackageFileConflicts>true</DisableHandlePackageFileConflicts>
+    <ResolveNuGetPackages>false</ResolveNuGetPackages>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0.20506</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <RootNamespace></RootNamespace>
+    <ProjectGuid>{1974ece2-8931-0d79-fa3a-94242b4daf4d}</ProjectGuid>
+    <ProjectTypeGuids>{E097FAD1-6243-4DAD-9C02-E9B9EFC3FFC1};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <AssemblyName>Slot.Game</AssemblyName>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <BaseDirectory>.</BaseDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>Temp\Bin\Debug\Slot.Game\</OutputPath>
+    <DefineConstants>UNITY_2022_3_62;UNITY_2022_3;UNITY_2022;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;PLATFORM_ARCH_64;UNITY_64;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_VIRTUALTEXTURING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;RENDER_SOFTWARE_CURSOR;ENABLE_VIDEO;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_NAVIGATION_PACKAGE_DEBUG_VISUALIZATION;ENABLE_NAVIGATION_HEIGHTMESH_RUNTIME_SUPPORT;ENABLE_NAVIGATION_UI_REQUIRES_PACKAGE;PLATFORM_STANDALONE;TEXTCORE_1_0_OR_NEWER;PLATFORM_STANDALONE_OSX;UNITY_STANDALONE_OSX;UNITY_STANDALONE;ENABLE_GAMECENTER;ENABLE_RUNTIME_GI;ENABLE_MOVIES;ENABLE_NETWORK;ENABLE_CRUNCH_TEXTURE_COMPRESSION;ENABLE_CLUSTER_SYNC;ENABLE_CLUSTERINPUT;ENABLE_SPATIALTRACKING;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;ENABLE_MONO;NET_4_6;NET_UNITY_4_8;ENABLE_PROFILER;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_OSX;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;UNITY_PRO_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;DH_DEBUG;DISABLE_BESTHTTP;HYBRID_CLR;MANAGED_DEVICEINFO;UNITASK_ADDRESSABLE_SUPPORT;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>0169,0649</NoWarn>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoConfig>true</NoConfig>
+    <NoStdLib>true</NoStdLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
+    <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
+  </PropertyGroup>
+  <ItemGroup>
+    <Analyzer Include="/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll" />
+    <Analyzer Include="/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Assets/Scripts/Game/Main/MainAdventure/Obj/MainAdventureObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventoryController.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpStar/Obj/PetUpStarObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponKissRate/UI/WeaponKissRateUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/BattleHPMPObj.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstTopUp/Obj/FirstTopUpObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSelect/Obj/BattleSelectUISkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomTabs/Obj/CommonBottomTabsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/SoulGearSkillData.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletMain/Obj/GemAmuletMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopBuyMulti/UI/ShopBuyMultiUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroDetail/UI/BattleHeroDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyReward/Cell/ActivityTurkeyRewardUIRankCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleAttributeDetails/Cell/RoleAttributeDetailsUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainCenter/Obj/MainCenterObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewards/Obj/CommonRewardsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrUpgradeItem/Obj/CommonAttrUpgradeItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopBoss/Cell/ShopBossObjShopCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ComponentTypeBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleSearchPlayer/Obj/ActivityCastleSearchPlayerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMaxlv/Obj/PetMaxlvObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerPetDetail/UI/PlayerPetDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipInfo/UI/EquipInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Simulation.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerApply/Obj/GuildManagerApplyObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/SprintsSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonConsume/Obj/CommonConsumeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilItemGridNode/Obj/FossilItemGridNodeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleTalentMain/Obj/RoleTalentMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecord/UI/ToparenaRecordUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/BattleCache.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemMain/Obj/GemMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Obj/ActivitySecretObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainPvp/Obj/GuildMainPvpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSettle/UI/BattleSettleUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponLevelAttrTips/UI/WeaponLevelAttrTipsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingAvatar/Cell/SettingAvatarUIAvatarCell.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/EnterLoginTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/Mail/Cell/MailUIMailCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerInfo/UI/TowerInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/CommonResObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TrueSyncExtensions.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/PartnerLockSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopPass/Obj/ShopPassObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/Setting/UI/SettingUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearGuide/UI/SoulGearGuideUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPLog/UI/GuildPVPLogUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMaxlv/Obj/PetMaxlvObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Cell/ActivityagencyclueMainUITaskCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/BattleGridUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/Controller/ActivityController.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPReward/UI/GuildPVPRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Core/ByteBuffer.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/ClearManagerTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/UI/ArenaRewardListUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilCultivate/UI/FossilCultivateUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleInfoItem/Obj/TitleInfoItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/MailController.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/Controller/FunctionOpenController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/ListenerSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaHonorFlag/Obj/ToparenaHonorFlagObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMain/UI/PetMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopBoss/Obj/ShopBossObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopBoss/Obj/ShopBossObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquip/UI/SoulGearEquipUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaWinFail/UI/ToparenaWinFailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Avatar/Avatar/Obj/AvatarObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponSummonResult/UI/WeaponSummonResultUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/GlyphsSummonFinish/Obj/GlyphsSummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/System/SyncSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskShow/Obj/TaskShowObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossPartDmg/Obj/GuildBossPartDmgObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/PassSkillCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineItem/Obj/SoulRefineItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/MainUIBattleObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Controller/ActivitySecretController.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaHonorFlag/Obj/ToparenaHonorFlagObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormationSkill/Obj/ArenaFormationSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/PullSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainUIChapterProgressNode/Obj/MainUIChapterProgressNodeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySeven/Cell/ActivitySevenUIGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrStrengthItem/Obj/CommonAttrStrengthItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainChat/Obj/MainChatObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingStatue/UI/HuntingStatueUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildName/UI/GuildNameUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSynthesis/UI/EquipSynthesisUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonPartnerHp/Obj/CommonPartnerHpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyTips/UI/ActivityTurkeyTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattlePause/UI/BattlePauseUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPLog/UI/GuildPVPLogUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGuild/Cell/ShopGuildObjShopCell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/UI/ActivityCastleMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetListItem/Obj/PetListItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainCenter/Obj/MainCenterObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilSummonResult/Obj/FossilSummonResultObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleAttrGroup/Obj/RoleAttrGroupObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationProgress/Obj/GuildDonationProgressObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildCreate/UI/GuildCreateUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEggReward/Obj/ActivityLuckyEggRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossJoin/UI/BossJoinUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/Obj/SoulGearObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/DeadSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHeadInfo/Obj/CommonHeadInfoObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaReward/UI/ToparenaRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSmallTips/UI/CommonSmallTipsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetFight/Obj/PetAttrObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerMain/UI/TowerMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/MoveSweet.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/UI/BattleGmUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/GuildManagerTipUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSummonItem/Obj/PetSummonItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerReward/UI/TowerRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/BattleLog.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/UISpineObject.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventBox/Obj/ActivityshadowEventBoxObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonGuildRank/Obj/CommonGuildRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/Cell/CommonItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/UI/SkillMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrUpgradeItem/Obj/CommonAttrUpgradeItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLog/UI/GuildLogUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowStamina/UI/ActivityshadowStaminaUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormationSkill/Obj/ArenaFormationSkillObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomPages/Obj/CommonBottomPagesObjTagObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/LifeComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecommend/Cell/ToparenaRecommendUIRecommendCell.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossChallenge/UI/MainBossChallengeUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainPower/Obj/MainPowerUICellObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingAvatar/UI/SettingAvatarUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/FixedMath.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHeadR/Obj/CommonHeadRObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonArenaPlayerInfo/Obj/CommonArenaPlayerInfoObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAssist/Cell/ActivityshadowAssistUIAssistCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/UIManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/CommandManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/IBattleSceneController.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBattleTop/Obj/AdventureBattleTopObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerApply/Cell/GuildManagerApplyObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonation/UI/GuildDonationUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/LogicCommandComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonEditPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySummon/ActivitySummon/UI/ActivitySummonUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenLogin/Obj/ActivitySevenLoginObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinObjJoinObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/FunctionOpen/UI/FunctionOpenUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBattleMain/Cell/AdventureBattleMainObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerBattleSettlement/UI/TowerBattleSettlementUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Power/PowerBuy/UI/PowerBuyUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/UnitTestGenerateBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/BaseTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/Cell/PetListItemCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowShop/UI/ActivityshadowShopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleBullet.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillSummonResult/UI/SkillSummonResultUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GameMath.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRank/UI/WorldBossRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/Controller/MountController.cs" />
+    <Compile Include="Assets/Scripts/Game/Map/MapEnemy/UI/MapEnemyUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem/Obj/CommonAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopTime/Obj/ShopTimeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemMain/Obj/GemMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAwardPreview/UI/ActivityshadowAwardPreviewUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleBuffTips/UI/BattleBuffTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingStatue/UI/HuntingStatueUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/InputCommandManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingAvatar/UI/SettingAvatarUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/DelayComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSMatrix.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/CustomAttributes.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopTime/Obj/ShopTimeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Obj/ActivityCastleMainUIGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummonSelectPop/UI/GemSummonSelectPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRightRoleInfo/Obj/ArenaRightRoleInfoObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSMatrix4x4.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipReset/UI/EquipResetUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/UI/BattleUI.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/ChatShareHelper.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Obj/ActivityCastleMainUICastleObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityGuards/ActivityGuardsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Cell/ActivitySecretSelectUISelectedCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRandomBoxPreview/UI/CommonRandomBoxPreviewUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeamInfo/UI/BossTeamInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/RedPoint/PointObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMain/UI/GuildMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleInfoItem/Obj/TitleInfoItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyReward/UI/ActivityTurkeyRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/VanishSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitSoundTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Command/CommandData.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ClientTime.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleUIReleationIconObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventBox/Obj/ActivityshadowEventBoxObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainPvp/Obj/GuildMainPvpObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fashion/Fashion/Cell/FashionUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Fashion/Fashion/UI/FashionUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/RenderExistingMesh.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/BattleViewManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMainHp/Obj/CommonMainHpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Select/SelectReward/UI/SelectRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Chapter/ChapterTxt/Obj/ChapterTxtObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/UI/ShopMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpStarSuccess/UI/PetUpStarSuccessUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonNormalAttrItem/Obj/CommonNormalAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBuild/UI/GuildBuildUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSelect/UI/BattleSelectUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/Cell/FossilMainUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingRename/UI/SettingRenameUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/RestSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem2/Obj/CommonAttrItem2ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerRank/UI/TowerRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemEquipItem/Obj/GemEquipItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/PenetrateBulletComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/BattleControllerCommand.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowSelectLayer/Obj/ActivityshadowSelectLayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skip/SkipController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleItem/Obj/ActivityCastleItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpStar/Obj/PetUpStarObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityRebate/UI/ActivityRebateUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRank/UI/ActivityshadowRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossial/FossialItem/Obj/FossialItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Cell/ActivityshadowRecordUIAssistCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIShopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSuccess/UI/EquipSuccessUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyMain/UI/ActivityTurkeyMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerSweep/UI/TowerSweepUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletMain/Cell/GemAmuletMainObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponDetail/UI/WeaponDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPFightMain/Obj/GuildPVPFightMainUIEnemyObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSkillStatus/Obj/BattleSkillStatusObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBookPet/Obj/PetBookObjPetObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyRank/UI/ActivityTurkeyRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleViewObject.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearResolve/UI/SoulGearResolveUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/ListenerUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRank/Obj/CommonRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossMain/UI/WorldBossMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ECSGroupManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Obj/GuildBossRankUIRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Obj/GuildBossRankObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/SplitBulletComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Scene/BattleCamera.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Obj/ActivityshadowRecordUIRecordPersonalObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainMatch/UI/MainMatchUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainChapter/Obj/MainChapterObj.cs" />
+    <Compile Include="Assets/Scripts/Game/DailyTask/DailyTask/UI/DailyTaskUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowShop/Cell/ActivityshadowShopObjGiftScrollCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerInfo/UI/PlayerInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Team/TeamBattleDetail/UI/TeamBattleDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/FramesTest.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/ClearConfigTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaMain/UI/ToparenaMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMonthCard/Obj/ShopMonthCardObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainPower/UI/MainPowerUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainGuild/Obj/GuildMainGuildObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/UI/ActivityshadowMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/MainSkillGroupObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureEquipSlot/Obj/AdventureEquipSlotObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountInfo/UI/MountInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Announcement/UComponentDlgBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleReplace/UI/BattleReplaceUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptional/UI/ActivityOptionalUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskInfo/UI/TaskInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainPvp/Cell/GuildMainPvpObjPvprankCell.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitControllerTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaGroupTog/Obj/ToparenaGroupTogObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainAdventure/Obj/MainAdventureObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/MonsterGenerateData.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstActHeroPkg/Obj/FirstActHeroPkgObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Obj/ActivityCastleMainUIOrderObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleCommonRelationObj.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossRank/UI/MainBossRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerRank/UI/TowerRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopBuyMulti/UI/ShopBuyMultiUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitConfigTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponUpgrade/UI/WeaponUpgradeUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUIIllObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMaxStart/Obj/PetMaxStartObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecommend/UI/ToparenaRecommendUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/MatchController.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingGuild/UI/HuntingGuildUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/Cell/SoulGearGuideCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/MagnetComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillController.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaMain/Obj/ToparenaMainUIChampionObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Instance/InstanceMain/Obj/InstanceMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPReward/UI/GuildPVPRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPFightMain/UI/GuildPVPFightMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipReset/UI/EquipResetUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleBattleWinFail/UI/ActivityCastleBattleWinFailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopCard/Obj/ShopCardObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetAllBuff/UI/PetAllBuffUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gift/GiftLimit/UI/GiftLimitUI.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossPlayer/Obj/MainBossPlayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquiping/Obj/SoulGearEquipingObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroInteract/Obj/BattleHeroInteractObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUnlock/UI/PetUnlockUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleMain/UI/TitleMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecord/UI/ToparenaRecordUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/ChapterLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/MailContent/UI/MailContentUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleSearch/UI/ActivityCastleSearchUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/EntityBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBtn/Obj/CommonBtnObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Cell/ActivityagencyclueMainUIRewardScrollCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Sacrifice/Sacrifice/Obj/SacrificeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSelect/UI/BattleSelectUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/AdjustMVSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ECSEvent.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeam/UI/BossTeamUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBuild/UI/GuildBuildUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/BattleToastLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearGuide/UI/SoulGearGuideUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Schedule.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenLoginDay/Obj/ActivitySevenLoginDayObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentPoint/Cell/TalentPointObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/DailyTask/DailyTaskController.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventMonster/UI/ActivityshadowEventMonsterUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMainSkill/Obj/CommonMainSkillObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyController.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonIconTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopNormal/Obj/ShopNormalObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossMain/UI/WorldBossMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/AIUnitBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaMain/UI/ToparenaMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/SimulationManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGroup/Obj/ShopGroupObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Obj/ActivitySecretGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Fashion/Controller/FashionController.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletDetail/UI/GemAmuletDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/UI/GuildBossRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Team/TeamBattleDetail/Cell/TeamBattleDetailUITeamCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/HPLayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSellConfirm/UI/CommonSellConfirmUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/Cell/ArenaRewardListUIToggle3Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilCultivate/UI/FossilCultivateUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureLevelDetail/UI/AdventureLevelDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/VanishComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSynthesis/Cell/EquipSynthesisUIAffixCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventMonster/UI/ActivityshadowEventMonsterUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossFormation/Obj/GuildBossFormationObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/Cell/GemItemCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Joy/JoystickUGUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewardItem2/Obj/CommonRewardItem2ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/SkillData.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEggItem/Obj/ActivityLuckyEggItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopPass/Cell/ShopPassObjRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomTabs/Obj/CommonBottomTabsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaBuyTicket/UI/ArenaBuyTicketUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyGift/Obj/ActivityTurkeyGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineTips/Obj/SoulRefineTipsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeam/UI/BossTeamUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummonSelectPop/UI/GemSummonSelectPopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSuit/Obj/SoulGearSuitObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/GridObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/PhyscisExpandMethod.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponSummon/Obj/WeaponSummonObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventryInfo/UI/InventryInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaPlayer/Obj/ToparenaPlayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureHangup/UI/AdventureHangupUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityMain/UI/ActivityMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponMain/UI/WeaponMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityNewPlayer/Obj/ActivityNewPlayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/MoveComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskList/UI/TaskListUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskController.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaHall/UI/ToparenaHallUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSuitPop/Obj/SoulGearSuitPopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/Cell/SacrificeStatueCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/CommandUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerSimpleInfo/UI/PlayerSimpleInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIHoleObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Instance/Instance/UI/InstanceUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Cell/GuildJoinUIJoinCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentPoint/Obj/TalentPointObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/Cell/ArenaRewardListUIToggle2Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Command/InputData.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerInfoSkillItem/Obj/PlayerInfoSkillItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleAttrGroup/Obj/RoleAttrGroupObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityStoneSelect/Controller/ActivitySecretStoneController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guide/UI/GuideUI.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossChallenge/UI/MainBossChallengeUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/MainAttrObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Cell/GuildBossRankUIToggle2Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowNextLevel/UI/ActivityshadowNextLevelUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureHangupReward/Obj/AdventureHangupRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Common/MonsterGenerateSingletonComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/MsgCommandBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRank/Cell/WorldBossRankUIToggle2Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulResolvePop/UI/SoulResolvePopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Cell/DungeonSelectUITowerCell.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitI18NTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/CommonRchargeScoreObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetRefine/Obj/PetRefineObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/MonsterComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/Controller/TowerController.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossBattle/UI/MainBossBattleUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenLogin/Obj/ActivitySevenLoginObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/DynamicNum/JRandom.cs" />
+    <Compile Include="Assets/Scripts/Game/HangUp/HangUpMain/UI/HangUpMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipInfo/UI/EquipInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingBag/UI/HuntingBagUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationProgress/Obj/GuildDonationProgressObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLog/UI/GuildLogUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMain/UI/PetMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonRewardCountSettingUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/BattleStatComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/Hunting/Obj/HuntingObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Select/SelectReward/Cell/SelectRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/BondData.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/BiDictionary.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventBox/Cell/ActivityshadowEventBoxObjRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySevenProgressItem/Obj/ActivitySevenProgressItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/UI/ActivitySecretSelectUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Command/LocalMsgData.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/Component/SyncComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAwardPreview/UI/ActivityshadowAwardPreviewUI.cs" />
+    <Compile Include="Assets/Scripts/Game/HangUp/HangUpMain/UI/HangUpMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRank/UI/InvasionRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemType/Obj/GemTypeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGuild/Obj/ShopGuildObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyTips/UI/ActivityTurkeyTipsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/BornManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowGift/UI/ActivityshadowGiftUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/UI/SoulGearUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitApplicationTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Utils/ReflectionUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossBattleSettle/UI/WorldBossBattleSettleUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Obj/DungeonSelectUIBossObj.cs" />
+    <Compile Include="Assets/Scripts/Game/TipsPop/Controller/ConfirmPopController.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaReward/UI/ToparenaRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillSummonInfo/UI/SkillSummonInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponKissRate/UI/WeaponKissRateUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomPages/Obj/CommonBottomPagesObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Controller/MainController.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossial/FossialItem/Obj/FossialItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingController.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/GameChatAdapter.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureDragEquip/Obj/AdventureDragEquipObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Ads/AdsController.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipHero/Obj/EquipHeroObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/StatusComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEggReward/Obj/ActivityLuckyEggRewardObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIExploreObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Cell/GuildBossRankUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaLeftRoleInfo/Obj/ArenaLeftRoleInfoObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIMonsterObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Joy/UIEventListener.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonPlayerData/Obj/CommonPlayerDataObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpStarSuccess/UI/PetUpStarSuccessUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/ISimulativeBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSlot/Obj/EquipSlotObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleWinfail/UI/BattleWinfailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventryMain/UI/InventryMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonRewardCountSettingUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaMain/Obj/ToparenaMainUIGroupObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/Cell/ReviewShopGoodCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenTask/Obj/ActivitySevenTaskObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummon/Obj/GemSummonObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/HelpInform/HelpInform/InformController.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenTaskDay/Obj/ActivitySevenTaskDayObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceExpBall/PlayerAdvanceExpBallObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/UI/GuildJoinUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossDailyReward/UI/GuildBossDailyRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/HeroDistanceComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/BattleConst.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySevenProgressItem/Obj/ActivitySevenProgressItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Good/GoodReview/UI/GoodReviewUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/BattleDataManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleHero.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearAttribute/UI/SoulGearAttributeUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/RepelComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleWeaponMain/Obj/RoleWeaponMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSuit/Obj/SoulGearSuitObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipInfo/Cell/EquipInfoUIAffixCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonation/UI/GuildDonationUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonPlayerData/Obj/CommonPlayerDataObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrRoleUIItem/Obj/CommonAttrRoleUIItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSkillInfo/UI/BattleSkillInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonCompareAttr/Obj/CommonCompareAttrObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaMain/UI/ArenaMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowShop/Obj/ActivityshadowShopObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerReward/Cell/TowerRewardUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Obj/ActivitySecretGiftObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroDetail/Cell/BattleHeroDetailAttrCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainMount/Obj/MainMountObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/UI/FossilMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/SceneTransUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Map/MapEnemy/UI/MapEnemyUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/ClickLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Act/ActPetDetail/UI/ActPetDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipStrengthen/Cell/EquipStrengthenUIAttrCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/FastQueue.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpgrad/Obj/PetUpgradObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonStarH/Obj/CommonStarHObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/AttackComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/ListenerData.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/Controller/ActivityLuckyEggController.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMain/UI/RoleMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewards/Obj/CommonRewardsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptional/Cell/ActivityOptionalChooseItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Scene/TestBattleScene.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/MoveBoundSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetResetConfirm/UI/PetResetConfirmUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Meta.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Core/DeJson.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLogItem/Obj/GuildLogItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/Mail/UI/MailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquip/UI/SoulGearEquipUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaChallengeList/UI/ArenaChallengeListUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/BattleSkillNameTextObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/Cell/RewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHeadInfo/Obj/CommonHeadInfoObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpgrade/UI/PetUpgradeUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/Controller/GemController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/LifeSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Scene/MainScene.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGift/Obj/ShopGiftObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptional/UI/ActivityOptionalUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem5/Obj/CommonAttrItem5ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/Vector2d.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewardItem2/Obj/CommonRewardItem2Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/CampComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerSimpleInfo/UI/PlayerSimpleInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceMain/UI/PlayerAdvanceMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/Fix64AcosLut.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyBoss/Obj/ActivityTurkeyBossObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineResult/UI/SoulRefineResultUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/Cell/ArenaFormationUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossDailyReward/Cell/GuildBossDailyRewardUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonArenaPlayerInfo/Obj/CommonArenaPlayerInfoObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/Controller/FossilController.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleTask/Cell/TitleTaskUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventryMain/UI/InventryMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Debug/LoopSingle.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopNormal/Cell/ShopNormalGroceryCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopPassTab/Obj/ShopPassTabObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gift/Controller/GiftLimitController.cs" />
+    <Compile Include="Assets/Scripts/Game/MainShop/UIObject/MainShopGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBattleTop/Obj/AdventureBattleTopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/BackupWorldBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Announcement/GameComponentUIAdapter.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBanner/Obj/AdventureBannerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Cell/ActivityCastleMainUIOrderCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleDetail/UI/TitleDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattlePause/UI/BattlePauseUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gift/GiftLimit/Obj/GiftLimitUINormalGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleDetail/Cell/TitleDetailUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskList/UI/TaskListUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/Controller/CommonPopUIController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleSearch/UI/ActivityCastleSearchUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Instance/InstanceMain/Obj/InstanceMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/DelaySystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBuffAttr/UI/PetBuffAttrUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/FunctionOpen/UI/FunctionOpenUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginUIGuestPart.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRankListReward/Obj/WorldBossRankListRewardObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillSummonResult/Obj/SkillSummonResultUICellObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSummonBtns/Obj/CommonSummonBtnsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/LevelComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/PartnerData.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineTips/Obj/SoulRefineTipsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/Cell/SoulGearCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilSummonResult/UI/FossilSummonResultUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaLeftRoleInfo/Obj/ArenaLeftRoleInfoObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetAttrItem/Obj/PetAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerPetDetail/UI/PlayerPetDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUIIllustratedObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginUISelectSeverObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/BuffUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceRankup/UI/PlayerAdvanceRankupUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemMain/UI/GemMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/ViewBornManager.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/Controller/GuildPVPController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/Tools/ComponentPool.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem4/Obj/CommonAttrItem4ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillInfo/UI/SkillInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Cell/GuildJoinObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSCircle.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/RestComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/Controller/GmController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySevenLogin/ActivitySevenLogin/UI/ActivitySevenLoginUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPBattleWinFail/UI/GuildPVPBattleWinFailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/UI/ActivityagencyclueMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/CommonRes2Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/Fix64SinLut.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillInfo/Cell/SkillInfoUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/DynamicNum/JInt.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSVector.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/BattleDataItem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem3/Obj/CommonAttrItem3Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstTopUp/UI/FirstTopUpUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/UIRewardGridObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureRoute/Obj/AdventureRouteObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/UI/ActivityagencyclueMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonConsume/Obj/CommonConsume2Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/Vector3d.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttr/Obj/HuntingAttrObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulResolvePop/UI/SoulResolvePopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountItem/Obj/MountItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSkillDesc/UI/PetSkillDescUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GameUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetController.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Obj/DungeonSelectUIDungeonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeamPublic/UI/BossTeamPublicUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Chapter/ChapterStory/UI/ChapterStoryUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleController.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeam/Cell/BossTeamUITeamCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleBuffTips/UI/BattleBuffTipsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/UI/ActivityshadowMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaWinFail/UI/ToparenaWinFailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroDetail/UI/BattleHeroDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletMain/Obj/GemAmuletMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaBattleWin/UI/ArenaBattleWinUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAwardPreview/Cell/ActivityshadowAwardPreviewUIBoxCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/MomentComponentBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/DeadComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/Controller/LoginListener.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/Controller/MainBossController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleRank/Obj/ActivityCastleRankUIRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaMain/UI/ArenaMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskMain/UI/TaskMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ComponentBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttr/Obj/HuntingAttrObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MainTask/MainTaskObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrStrengthItem/Obj/CommonAttrStrengthItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSettle/UI/BattleSettleUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/GlyphsSummonFinish/UI/GlyphsSummonFinishUI.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossBattle/UI/MainBossBattleUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitBattleTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/InvincibleSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Seashell/Seashell/UI/SeashellRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRank/Cell/WorldBossRankUIToggle1Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationRewardToast/Obj/GuildDonationRewardToastObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingResolve/UI/HuntingResolveUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildName/UI/GuildNameUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptional/Cell/ActivityOptionalGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventPvp/UI/ActivityshadowEventPvpUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/WorldManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventBox/UI/ActivityshadowEventBoxUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/SprintsComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPShop/UI/GuildPVPShopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleDetail/UI/TitleDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrRoleUIItem/Obj/CommonAttrRoleUIItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleUINormalHpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/SystemBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/UIPreRewardsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBattleMain/Obj/AdventureBattleMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinObjCreateObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUIRoleObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/TrapComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/TupleBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MainShop/UIObject/MainShopPrivilegeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/Controller/GuildController.cs" />
+    <Compile Include="Assets/Scripts/Game/Chapter/ChapterTxt/Obj/ChapterTxtObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/Body.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowShop/Obj/ActivityshadowShopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineAttriTips/Obj/SoulRefineAttriTipsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/MainSkillObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopPassTab/Obj/ShopPassTabObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Cell/ActivityCastleMainUIGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetFight/UI/PetFightUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSynthesis/UI/EquipSynthesisUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptional/Cell/ActivityOptionalGiftRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSummon/Obj/PetSummonObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerMember/Obj/GuildManagerMemberObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Cell/ActivityagencyclueMainUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/GameCenter.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/UChatBetaEntry.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/Attribute.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEgg/UI/ActivityLuckyEggUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/UI/HuntingAttriUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureDragEquip/Obj/AdventureDragEquipObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleRank/UI/ActivityCastleRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponMain/Cell/WeaponMainObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/InitSystemBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/UI/ArenaFormationUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySeven/Cell/ActivitySevenUIGoalCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentTreeFruit/Obj/TalentTreeFruitObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonGuildRank/Obj/CommonGuildRankObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMainSkill/Obj/CommonMainSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetAllBuff/UI/PetAllBuffUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPFightResult/UI/GuildPVPFightResultUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginUIReloginPart.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetPossession/Obj/PetPossessionObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossJoin/UI/BossJoinUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowSelectLayer/Obj/ActivityshadowSelectLayerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponLevelAttrTips/UI/WeaponLevelAttrTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonation/Cell/GuildDonationUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/HangUp/HangUpController.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/Controller/RoleController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleRank/UI/ActivityCastleRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaHall/UI/ToparenaHallUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearAttribute/UI/SoulGearAttributeUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/UI/ArenaRewardListUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonEquipAttrItem/Obj/CommonEquipAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipHero/Obj/EquipHeroObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/Fix64TanLut.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummon/Obj/GemSummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleUITipObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponDetail/UI/WeaponDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainMatch/UI/MainMatchUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentTree/Obj/TalentTreeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleRelation/UI/BattleRelationUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/Hunting/UI/HuntingUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/ParabolaSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponController.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/Controller/GlyphsController.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonConsume/Obj/CommonConsume2ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/CollisionComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Obj/ActivityagencyclueMainUIGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountSpine/Obj/MountSpineObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountRearing/UI/MountRearingUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecommend/UI/ToparenaRecommendUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureMain/Obj/AdventureMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSelect/Obj/SoulGearSelectObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetItem/Obj/PetItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/Obj/FossilMainUIBookObj.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossFail/UI/MainBossFailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaBuyTicket/UI/ArenaBuyTicketUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/Obj/GuildFlagObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Obj/ActivitySecretObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleUIBossHpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/JoySystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaHistoryList/UI/ArenaHistoryListUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Chapter/ChapterStory/UI/ChapterStoryUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMultiAttrItem/Obj/CommonMultiAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Common/AutoIdSingletonComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/Obj/SoulGearObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleRank/Cell/ActivityCastleRankUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventrySkip/Obj/InventrySkipObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainHangUpScoreNum/Obj/MainHangUpScoreNumObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/Cell/PetPossessCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/Obj/ArenaBattleUITopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/BattleCalcUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSummon/Obj/PetSummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetCarry/Obj/PetCarryObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonTipsPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Obj/GuildBossRankUIRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRightRoleInfo/Obj/ArenaRightRoleInfoObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummonItem/Obj/GemSummonItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Obj/GuildBossRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/NormalStrikeComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureHangupReward/Obj/AdventureHangupRewardObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Genius/Genius/Cell/GeniusUIGeniusCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/BuffData.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/PassSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipController.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/MainSkillItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/Obj/FossilMainUISummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/Behaviours/RollbackWorldBehaviour.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletItem/Obj/GemAmuletItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureFormation/Obj/AdventureFormationSlotView.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleRelation/UI/BattleRelationUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleScrollItem/Obj/TitleScrollItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonArenaSkill/Obj/CommonArenaSkillObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainMount/Obj/MainMountObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/Obj/ArenaFormationObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/BattleController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleRelation/Cell/BattleRelationUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityGuards/GuardsController.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/ClearGameTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonActivityGift/Obj/CommonActivityGiftObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletItem/Obj/GemAmuletItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossDailyReward/UI/GuildBossDailyRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerSkillDetail/UI/PlayerSkillDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySevenLogin/ActivitySevenLogin/Cell/SevenLoginCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponKissRate/Cell/WeaponKissRateUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/UI/ActivityshadowRecordUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomPages/Obj/CommonBottomPagesObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/MailContent/UI/MailContentUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerBattleSettlement/UI/TowerBattleSettlementUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerMember/Cell/GuildManagerMemberObjMemberCell.cs" />
+    <Compile Include="Assets/Scripts/Game/GoogleBack/GoogleBackUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/Obj/ShopMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLog/GuildLogCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopCard/Obj/ShopCardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetFight/UI/PetFightUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossPlayer/Obj/MainBossPlayerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonStarH/Obj/CommonStarHObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleReplace/UI/BattleReplaceUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMonthCard/Obj/ShopMonthCardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerMain/UI/TowerMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Utils/EditorDrawGUIUtil.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSuccess/UI/EquipSuccessUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/StatusSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearRefine/Obj/SoulGearRefineObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBook/Obj/PetBookObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerLog/Obj/GuildManagerLogObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaChallengeList/Cell/ArenaChallengeListUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/World/Controller/WorldBossController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/AttributeSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Team/TeamBattleSettle/UI/TeamBattleSettleUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/GlyphsSummonFinish/UI/GlyphsSummonFinishUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Log/LogFileModule.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityRebate/UI/ActivityRebateUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/RankRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponSummonResult/UI/WeaponSummonResultUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/Cell/HuntingGuildCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSkillStatus/Obj/BattleSkillStatusObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleGuard/UI/ActivityCastleGuardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Cell/ActivitySecretGiftUIGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetResetConfirm/UI/PetResetConfirmUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/ThrowBulletComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/RedPoint/UIRedPointObj.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPSearch/UI/GuildPVPSearchUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUISkill2Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainTop/Obj/MainTopObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstTopUpController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyShop/Cell/ActivityTurkeyShopObjShopCell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleItem/Obj/ActivityCastleItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitNetTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBattleMain/Obj/AdventureBattleMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleScrollGroup/Obj/TitleScrollGroupObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/DailyTask/DailyTask/Cell/DailyTaskUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/CommonRes3Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/PullComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemType/Obj/GemTypeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/System/OptimisticLockStep/OptimsticSyncSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillSummonInfo/UI/SkillSummonInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerApply/Obj/GuildManagerApplyObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/UI/MainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/TipsPop/UI/EditPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUISkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/DailyTask/DailyTask/UI/DailyTaskUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleSkillInfo/UI/BattleSkillInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/AdjustMVComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSellConfirm/UI/CommonSellConfirmUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/MoveBoundComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManager/UI/GuildManagerUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/TrackSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainUIChapterProgressNode/Obj/MainUIChapterProgressNodeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleWeaponMain/Obj/RoleWeaponMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBoss/UI/GuildBossUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/UI/GuildJoinUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillRelation/UI/SkillRelationUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GameEvent/GameEventType.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMainBottom/Obj/RoleMainBottomObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountInfo/UI/MountInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemSummonItem/Obj/GemSummonItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Cell/MainUISkillCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRewards/UI/InvasionRewardsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/TipsPop/UI/ConfirmPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleController.cs" />
+    <Compile Include="Assets/Scripts/Game/Power/PowerBuy/UI/PowerBuyUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/UI/ActivitySecretSelectUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentPoint/Obj/TalentPointObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetList/Obj/PetListObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainUIHangupBubble/Obj/MainUIHangupBubbleObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipStrengthen/UI/EquipStrengthenUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/UChatDlgBaseFullScreen.cs" />
+    <Compile Include="Assets/Scripts/Game/Attribute/AttributeDetail/UI/AttributeDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponMain/Obj/WeaponMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponSummon/Obj/WeaponSummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainChapter/Obj/MainChapterObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEgg/UI/ActivityLuckyEggUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/BattleHurtTextObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/BulldozerComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquipPreview/UI/SoulGearEquipPreviewUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/UI/ArenaFormationUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MrSDKAdatper/IMrAdapter.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroInteract/Obj/BattleHeroInteractObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonCompareAttr/Obj/CommonCompareAttrObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUnlock/UI/PetUnlockUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Calc/Calc.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/System/ReconnectSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/SkillUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/HurtLayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/TagBtn.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskMain/UI/TaskMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingGuild/UI/HuntingGuildUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountRearing/UI/MountRearingUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPSearch/UI/GuildPVPSearchUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/UI/ShopMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureEquipSlot/Obj/AdventureEquipSlotObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainSkill/Obj/MainSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponSummonResult/Cell/WeaponSummonResultUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBottomTabs/Obj/CommonBottomTabsObjTagObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossFormation/Obj/GuildBossFormationObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilSummonResult/Obj/FossilSummonResultObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/BuffSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/Match3BoardStateMachine.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleAttributeDetails/UI/RoleAttributeDetailsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAssist/UI/ActivityshadowAssistUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/UISpineRoleObject.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonConsume/Obj/CommonConsumeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/Controller/CustomerController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/Cell/GuildFlagUIFlagCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildNotice/UI/GuildNoticeUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitDataTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponUpgrade/UI/WeaponUpgradeUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpgrade/UI/PetUpgradeUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/ServerGameStart.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityShadowController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMain/Obj/GuildMainUIPvpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMultiAttrItem/Obj/CommonMultiAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/GameSweet.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingGuildDesc/UI/HuntingGuildDescUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/TestUnit/TestHPMPObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaTopRoleRank/Obj/ArenaTopRoleRankObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildNotice/UI/GuildNoticeUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSRandom.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ECSGroup.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/CollisionSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/BattleReviveObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopNormal/Obj/ShopNormalObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Obj/ActivityagencyclueMainUIOrderObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingSvip/UI/HuntingSvipUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyReward/UI/ActivityTurkeyRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/UI/GmUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/AutoWalkSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRandomBoxPreview/UI/CommonRandomBoxPreviewUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySeven/UI/ActivitySevenUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipInfo/Cell/EquipInfoUIAttrCell.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyBoss/Obj/ActivityTurkeyBossObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemEquipItem/Obj/GemEquipItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillInfo/UI/SkillInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGift/Cell/ShopGiftObjDiamondCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/PartnerSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemAmuletDetail/UI/GemAmuletDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleSearchPlayer/Obj/ActivityCastleSearchPlayerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/RedPoint/RedPointObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBoxRewardPreview/Obj/AdventureBoxRewardPreviewObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipBagList.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstTopUp/UI/FirstTopUpUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/UI/HuntingAttriUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/MainUIHomeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossBattleSettlement/UI/GuildBossBattleSettlementUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineAttriTips/Obj/SoulRefineAttriTipsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Utils/MD5Tool.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/FastStack.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquipPreview/UI/SoulGearEquipPreviewUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/InvincibleComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Chapter/ChapterStoryController.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearResolve/UI/SoulGearResolveUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/BattleUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMainBottom/Obj/RoleMainBottomObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/GlyphsSummon/UI/GlyphsSummonUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Sacrifice/Sacrifice/Obj/SacrificeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMain/Obj/RoleMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Spine/RenderExistingMeshGraphic.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/EntitySystems/ClientCommandSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBoss/UI/GuildBossUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/UI/GuildBossRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Core/MiniJSON.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountRearing/Obj/MountRearingObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPShop/Cell/GuildPVPShopUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleWinfail/UI/BattleWinfailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSuccessTips/Obj/CommonSuccessTipsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/Controller/ArenaController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/FastList.cs" />
+    <Compile Include="Assets/Scripts/Game/Glyphs/GlyphsSummon/UI/GlyphsSummonUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHead/Obj/CommonHeadObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/SyncComponentBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowGift/UI/ActivityshadowGiftUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationMain/UI/GuildDonationMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleBattleWinFail/UI/ActivityCastleBattleWinFailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonInfo/UI/DungeonInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Physics/QuadTree.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleRank/Obj/ActivityCastleRankUIRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Good/GoodReview/UI/GoodReviewUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSkillDesc/UI/PetSkillDescUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityLuckyEgg/ActivityLuckyEggItem/Obj/ActivityLuckyEggItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySummon/ActivitySummon/UI/ActivitySummonUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceMain/UI/PlayerAdvanceMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainBuilding/Obj/MainBuildingObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerMember/Obj/GuildManagerMemberObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentMain/UI/TalentMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponMain/UI/WeaponMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/JumpCastSkillSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipStrengthen/UI/EquipStrengthenUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainHangUpScoreNum/MainHangUpScoreNumAnimEvent.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureFormation/Obj/AdventureFormationObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSuitPop/Obj/SoulGearSuitPopObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/EntityAutoBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Refine/RefineAttrItem/Obj/RefineAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBoss/UI/GuildBossTopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskList/Cell/TaskListUITaskCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonPartnerHp/Obj/CommonPartnerHpObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstTopUp/Obj/FirstTopUpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Utils/MapList.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainHangUpScoreNum/Obj/MainHangUpScoreNumObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIPvpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonBtn/Obj/CommonBtnObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/UI/GmCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerReward/UI/TowerRewardUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/JoyComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityRebate/ActivityRebatController.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemEquipPop/UI/GemEquipPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/MonsterBuildSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/MainTask/Controller/MainTaskController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinUICreateObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGuild/Obj/ShopGuildObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilItemGridNode/Obj/FossilItemGridNodeObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/DataStruct/TriggerData.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/Obj/ArenaRewardListObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Obj/DungeonSelectUIInvasionObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/ListenerComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetAttrItem/Obj/PetAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/ClearDataTask.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/UI/ActivityCastleMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaHistoryList/UI/ArenaHistoryListUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/Component/AIComponentBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenTask/ActivitySevenTaskCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/HeroComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Select/SelectReward/UI/SelectRewardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonFloorHp/Obj/CommonFloorHpObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilSummonResult/UI/FossilSummonResultUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerInfo/UI/PlayerInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonNormalAttrItem/Obj/CommonNormalAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/Hunting/Obj/HuntingObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/UI/GmSendUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainPower/UI/MainPowerUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/BattleControllerHero.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/CameraLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossBattleSettlement/UI/GuildBossBattleSettlementUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingBag/UI/HuntingBagUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaChallengeList/UI/ArenaChallengeListUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Time/BattleTime.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Cell/DungeonSelectUIDungeonCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainGuild/Cell/GuildMainGuildObjMemberCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptionalChoose/UI/ActivityOptionalChooseUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLog/GuildLogInfoCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleTask/UI/TitleTaskUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Core/HeapObjectPool.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/MainBattleUIObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskShow/Obj/TaskShowObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/AttackSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleInfoSkill/Obj/RoleInfoSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSlot/Obj/EquipSlotObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gm/UI/GmBtnUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/info/CommonRewardCountSettingInfo.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMain/Obj/GuildMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRankListReward/Obj/WorldBossRankListRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/BattleEntryPoint.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyShop/Obj/ActivityTurkeyShopObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetUpgrad/Obj/PetUpgradObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/Obj/FossilMainUIMuseumObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/FunctionPreview/Cell/FunctionPreviewCell.cs" />
+    <Compile Include="Assets/Scripts/Game/RoleInfo/RoleInfoController.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonInfo/UI/DungeonInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Fossil/FossilMain/UI/FossilMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerRank/Cell/TowerRankUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetMaxStart/Obj/PetMaxStartObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopPass/Obj/ShopPassObj.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/ReUiMgrAdapter.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/Setting/UI/SettingUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetItem/Obj/PetItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainBottom/Obj/MainBottomObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/FunctionPreview/UI/FunctionPreviewUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMain/UI/RoleMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetPossession/Obj/PetPossessionObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleBuilding.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/SyncLogic/System/SyncDebugSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBoxRewardPreview/Obj/AdventureBoxRewardPreviewObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationMain/UI/GuildDonationMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGear/UI/SoulGearUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Team/TeamBattleDetail/UI/TeamBattleDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Cell/GuildJoinUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManager/UI/GuildManagerUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Cell/ActivitySecretRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Cell/ActivityagencyclueMainUITaskScrollCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/EntityWorldFrameData.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/TrackComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonActivityGift/Obj/CommonActivityGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleMain/UI/TitleMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/EntitySystems/PrefabSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerInfo/UI/TowerInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaGroupTog/Obj/ToparenaGroupTogObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleGet/UI/TitleGetUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceRankup/UI/PlayerAdvanceRankupUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/Obj/ShopMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/SkillSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Function/FunctionPreview/UI/FunctionPreviewUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonArenaSkill/Obj/CommonArenaSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowGift/Cell/ActivityshadowGiftUIGiftScrollCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/FastDictionary.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/Obj/DungeonSelectUITowerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainChat/Obj/MainChatObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentTreeFruit/Obj/TalentTreeFruitObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPFightMain/UI/GuildPVPFightMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossBattle/Obj/MainBossBattleUIBuffsObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guide/Controller/GuideController.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonDesTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/LSEnumerable.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Obj/ActivityagencyclueMainUITaskObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Obj/ActivityshadowRecordUIAssistObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainTown/Obj/MainTownObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountList/Obj/MountListObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceHangupInfo/UI/PlayerAdvanceHangupInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/PlayerAdvance/PlayerAdvanceController.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowAssist/UI/ActivityshadowAssistUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleTrap.cs" />
+    <Compile Include="Assets/Scripts/Game/TipsPop/Controller/EditPopController.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMark/UI/ActivityshadowMarkUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventryInfo/UI/InventryInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/CommonRes1Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/Obj/SkillMainUISummonObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UIObject/UITitleObject.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleMain/Obj/RoleMainObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventPvp/UI/ActivityshadowEventPvpUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGroup/Obj/ShopGroupObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildJoin/Obj/GuildJoinUIJoinObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainUIHangupBubble/Obj/MainUIHangupBubbleObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/BuffComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/DestroySweet.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/RepelSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/Cell/ArenaRewardListUIToggle1Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountSpine/Obj/MountSpineObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Debug/DebugMgr.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleAttributeDetails/UI/RoleAttributeDetailsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/FramesAnimation.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem3/Obj/CommonAttrItem3ObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem2/Obj/CommonAttrItem2Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearEquiping/Obj/SoulGearEquipingObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/UIObject/MainTribeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossRank/UI/WorldBossRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossFormation/Obj/WorldBossFormationObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewardTips/UI/CommonRewardTipsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySeven/UI/ActivitySevenUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSkillTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Genius/Genius/UI/GeniusUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountItem/Obj/MountItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineItem/Obj/SoulRefineItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRank/UI/ActivityshadowRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Seashell/Seashell/UI/SeashellUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Mail/Mail/UI/MailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHeadR/Obj/CommonHeadRObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/BondComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaHistoryList/Cell/ArenaHistoryListUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/ParabolaComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowStamina/UI/ActivityshadowStaminaUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetCarry/Obj/PetCarryObj.cs" />
+    <Compile Include="Assets/Scripts/Game/BoxReward/BoxRewardCell/Obj/BoxRewardCellObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingResolve/UI/HuntingResolveUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureBanner/Obj/AdventureBannerObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem5/Obj/CommonAttrItem5Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/JumpCastSkillComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/MagnetSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/AutoWalkComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBuffAttr/UI/PetBuffAttrUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerLog/Obj/GuildManagerLogObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleScrollGroup/Obj/TitleScrollGroupObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/Setting/Cell/SettingUILangCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureLevelDetail/UI/AdventureLevelDetailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/UI/GuildFlagUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Cell/GuildBossRankUIToggle1Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSmallTips/UI/CommonSmallTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/BuffIconObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemDetailPop/UI/GemDetailPopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaBattleWin/UI/ArenaBattleWinUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/UI/ActivitySecretUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Debug/LoopBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyShop/Obj/ActivityTurkeyShopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureFormation/Utils/FormationUtils.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/TrapSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleMain/Cell/ActivityCastleMainUIOrderScrollCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/Battle/HPNameObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonEquipAttrItem/Obj/CommonEquipAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/SingletonComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/Cell/HuntingAttriCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRank/Cell/InvasionRankUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/Obj/BoxResFlyObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaRewardList/Obj/ArenaRewardListObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowEventBox/UI/ActivityshadowEventBoxUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/Obj/MainActivityShadowObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ProgramHash.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingSvip/UI/HuntingSvipUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillMain/UI/SkillMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/Time/Schedule.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetList/Obj/PetListObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Seashell/SeashellController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/HeroSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaPlayer/Obj/ToparenaPlayerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyGift/Obj/ActivityTurkeyGiftObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemMain/UI/GemMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GameEvent/GameEvent.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Cell/GuildBossRankUIToggle3Cell.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGift/Obj/ShopGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/BgLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaFormation/Obj/ArenaFormationObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/UI/UIReviewShopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventrySkip/Obj/InventrySkipObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/HeroDistanceSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRank/UI/InvasionRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetFight/Obj/PetSkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerAdvanceHangupInfo/UI/PlayerAdvanceHangupInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Refine/RefineAttrItem/Obj/RefineAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Setting/SettingRename/UI/SettingRenameUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemEquipPop/UI/GemEquipPopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewards/Cell/CommonRewardsObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/BattleControllerSoulGear.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonRewardsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPFightResult/UI/GuildPVPFightResultUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Common/GlobalBuffSingletonComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityOptionalChoose/UI/ActivityOptionalChooseUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearRefine/Obj/SoulGearRefineObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowNextLevel/UI/ActivityshadowNextLevelUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPShop/UI/GuildPVPShopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySecretSelect/Cell/ActivitySecretProgressNodeCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRank/Obj/InvasionRankUIRewardObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerInfoSkillItem/Obj/PlayerInfoSkillItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillRelation/UI/SkillRelationUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySummon/ActivitySummon/Cell/ActivitySummonUITaskCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Cell/ActivityshadowRecordUIRecordPersonalCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIBoxObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSuccessTips/Obj/CommonSuccessTipsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/SkillComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPLog/Cell/GuildPVPLogUILogCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/SweetColor.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityNewPlayer/Obj/ActivityNewPlayerObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Cell/ActivityshadowRecordUIRecordTotalCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBook/Obj/PetBookObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildLogItem/Obj/GuildLogItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/DynamicNum/JLong.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/TagGroup.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRank/Obj/InvasionRankUIRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattlePause/Cell/BattlePauseUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/Obj/BattleUISkillObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/EntitySystems/MoveSystem.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenLoginDay/Obj/ActivitySevenLoginDayObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Tower/TowerSweep/UI/TowerSweepUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Fashion/Fashion/UI/FashionUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaMain/Obj/ArenaMainUITopHeroObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountRearing/Obj/MountRearingObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleGet/UI/TitleGetUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMainGuild/Obj/GuildMainGuildObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentMain/UI/TalentMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySummon/ActivitySummon/Cell/ActivitySummonUICell.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureRoute/Obj/AdventureRouteObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/Main/UI/MainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guide/UI/GuideMask.cs" />
+    <Compile Include="Assets/Scripts/Game/Team/TeamBattleSettle/UI/TeamBattleSettleUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenTask/Obj/ActivitySevenTaskObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeamInfo/UI/BossTeamInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/BattleHeroDetail/Cell/BattleHeroDetailSkillCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/Hunting/UI/HuntingUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Gem/GemDetailPop/UI/GemDetailPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillPreviewInfo/UI/SkillPreviewInfoUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/ViewSystemBase.cs" />
+    <Compile Include="Assets/Scripts/Game/GuildPVP/GuildPVPBattleWinFail/UI/GuildPVPBattleWinFailUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/Cell/GuildFlagUIPatternCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/BattleCfgManager.cs" />
+    <Compile Include="Assets/Scripts/Game/GameCenter/InitUiTask.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSQuaternion.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/UI/ActivityshadowRecordUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossFormation/Obj/WorldBossFormationObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainBuilding/Obj/MainBuildingObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMain/UI/GuildMainUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildDonationRewardToast/Obj/GuildDonationRewardToastObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulRefineResult/UI/SoulRefineResultUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSVector2.cs" />
+    <Compile Include="Assets/Scripts/Game/Task/TaskInfo/UI/TaskInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowShop/UI/ActivityshadowShopUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Act/ActPetDetail/UI/ActPetDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Good/Controller/GoodReviewController.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaMain/Cell/ArenaMainUIRankCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Seashell/Seashell/Cell/SeashellItemCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/BattleGridView.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMark/Obj/ActivityshadowMarkObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem4/Obj/CommonAttrItem4Obj.cs" />
+    <Compile Include="Assets/Scripts/Game/DHAdapter/Chat/UChatDlgBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Select/Controller/SelectController.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaRecord/Cell/ToparenaRecordUIRecordCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonMainHp/Obj/CommonMainHpObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonHead/Obj/CommonHeadObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonFloorHp/Obj/CommonFloorHpObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/UI/BattleUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Gift/GiftLimit/UI/GiftLimitUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Ads/AdsController.Wechat.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/GameManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/UI/GuildFlagUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleTask/UI/TitleTaskUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponMain/Obj/WeaponMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildManagerLog/Cell/GuildManagerLogObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/FastCollections/Shortcuts.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleTalentMain/Obj/RoleTalentMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/UI/CommonTipsMsgPopUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Controller/BattleUIController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/Fix64.cs" />
+    <Compile Include="Assets/Scripts/Game/Equip/EquipSuccess/Cell/EquipSuccessUIAffixCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Bridge/ChatGuildBridge.cs" />
+    <Compile Include="Assets/Scripts/Game/Instance/Instance/UI/InstanceUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Boss/BossTeamPublic/UI/BossTeamPublicUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/NormalStrikeBulletComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonAttrItem/Obj/CommonAttrItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Components/PrefabComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyRank/Cell/ActivityTurkeyRankUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Title/TitleScrollItem/Obj/TitleScrollItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyRank/UI/ActivityTurkeyRankUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Spine/OutlineSkeletonGraphic.cs" />
+    <Compile Include="Assets/Scripts/Game/GameConst.cs" />
+    <Compile Include="Assets/Scripts/Game/Attribute/AttributeDetail/UI/AttributeDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainBottom/Obj/MainBottomObj.cs" />
+    <Compile Include="Assets/Scripts/Game/BoxReward/BoxRewardCell/Obj/BoxRewardCellObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/GameWorldBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearSelect/Obj/SoulGearSelectObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/StartScene.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyGift/Cell/ActivityTurkeyGiftObjGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/UI/DungeonSelectUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRank/Obj/CommonRankObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityMain/UI/ActivityMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/Controller/AdventureController.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityNewPlayer/ActivityNewPlayerCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossPartDmg/Obj/GuildBossPartDmgObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/TestUnit/TestBattleManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSMath.cs" />
+    <Compile Include="Assets/Scripts/Game/First/FirstActHeroPkg/Obj/FirstActHeroPkgObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetSummonItem/Obj/PetSummonItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildBossRank/Cell/GuildBossRankUIRewardCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityagencyclue/ActivityagencyclueMain/Obj/ActivityagencyclueMainUICustomGiftObj.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityCastle/ActivityCastleGuard/UI/ActivityCastleGuardUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/AttrComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentController.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/TargetPointBulletComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/Controller/ToparenaController.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySeven/ActivitySeven/Cell/ActivitySevenUIDayTabCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/UI/RankCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/AttrManager.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivitySevenLogin/ActivitySevenLogin/UI/ActivitySevenLoginUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMark/Obj/ActivityshadowMarkObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillSummonResult/UI/SkillSummonResultUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMain/Obj/ActivityshadowMainUIRestObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleSpineMonster.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Scene/BattleScene.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetRefine/Obj/PetRefineObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonSummonBtns/Obj/CommonSummonBtnsObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingGuildDesc/UI/HuntingGuildDescUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSRect.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopGiftCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Common/PartnerSingletonComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowMark/UI/ActivityshadowMarkUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponAttrDescItem/Obj/WeaponAttrDescItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/UI/LoginUIServersPart.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/LockStep/EntityWorld.cs" />
+    <Compile Include="Assets/Scripts/Game/Genius/Genius/UI/GeniusUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Pay/PayController.cs" />
+    <Compile Include="Assets/Scripts/Game/Genius/Genius/GeniusController.cs" />
+    <Compile Include="Assets/Scripts/Game/Mount/MountList/Obj/MountListObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Arena/ArenaTopRoleRank/Obj/ArenaTopRoleRankObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Talent/TalentTree/Obj/TalentTreeObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Inventry/InventryMain/Cell/InventryMainUITabCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponCombine/UI/WeaponCombineUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Dungeon/DungeonSelect/UI/DungeonSelectUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Skill/SkillPreviewInfo/UI/SkillPreviewInfoUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/ECS/WorldBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Login/Controller/LoginController.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainTown/Obj/MainTownObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Activityshadow/ActivityshadowRecord/Obj/ActivityshadowRecordUIRecordTotalObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/DropLayer.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Battle/DropItem.cs" />
+    <Compile Include="Assets/Scripts/Game/Common/CommonRewardTips/UI/CommonRewardTipsUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameLogic/Components/CloneComponent.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetListItem/Obj/PetListItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/AudioManager.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/Controller/HuntingController.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBook/Cell/PetBookObjCell.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossRank/UI/MainBossRankUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Shop/ShopMain/Cell/ShopMainUITabCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Player/PlayerSkillDetail/UI/PlayerSkillDetailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildFlag/Obj/GuildFlagObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/World/WorldBossBattleSettle/UI/WorldBossBattleSettleUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Pet/PetBookPet/Obj/PetBookObjPetObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/RoleInfo/RoleInfo/Cell/RoleAttrItemObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureHangup/UI/AdventureHangupUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Hunting/HuntingAttri/Cell/HuntingGuildDescCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivitySevenTaskDay/Obj/ActivitySevenTaskDayObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Soul/SoulGearController.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildMain/Obj/GuildMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/ActivityTurkey/ActivityTurkeyMain/UI/ActivityTurkeyMainUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Role/RoleInfoSkill/Obj/RoleInfoSkillObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/MainBoss/MainBossFail/UI/MainBossFailUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponAttrDescItem/Obj/WeaponAttrDescItemObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Match3/SweetHero.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureFormation/Obj/AdventureFormationObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Invasion/InvasionRewards/UI/InvasionRewardsUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Adventure/AdventureMain/Obj/AdventureMainObjBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Main/MainTop/Obj/MainTopObj.cs" />
+    <Compile Include="Assets/Scripts/Game/Guild/GuildCreate/UI/GuildCreateUIBase.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncFrameWork/TrueSync/TSVector4.cs" />
+    <Compile Include="Assets/Scripts/Game/Battle/Logic/SyncGameClient/Unit/BattleMonster.cs" />
+    <Compile Include="Assets/Scripts/Game/Weapon/WeaponCombine/UI/WeaponCombineUI.cs" />
+    <Compile Include="Assets/Scripts/Game/Activity/ActivityRebate/Cell/ActivityRebateUIShopCell.cs" />
+    <Compile Include="Assets/Scripts/Game/Toparena/ToparenaMain/Obj/ToparenaMainUIHonorObj.cs" />
+    <None Include="Assets/Scripts/Game/Adventure/LogicTxt/Adventure文档.txt" />
+    <None Include="Assets/Scripts/Game/Player/LogicTxt/PlayerAdvance文档.txt" />
+    <None Include="Assets/Scripts/Game/Slot.Game.asmdef" />
+    <Reference Include="UnityEngine">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ARModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ARModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AccessibilityModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ClusterInputModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ClusterRendererModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ContentLoadModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ContentLoadModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CrashReportingModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.DSPGraphModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.DirectorModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.DirectorModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.GIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GameCenterModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.GameCenterModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GridModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.GridModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.HotReloadModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.HotReloadModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.InputModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.LocalizationModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.LocalizationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PerformanceReportingModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ProfilerModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ProfilerModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PropertiesModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.PropertiesModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SharedInternalsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.SharedInternalsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteMaskModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.StreamingModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.StreamingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SubstanceModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.SubstanceModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TLSModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.TLSModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreTextEngineModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.TilemapModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UIElementsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsCommonModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityAnalyticsCommonModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityConnectModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityCurlModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityCurlModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityTestProtocolModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityTestProtocolModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestTextureModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VFXModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.VFXModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VirtualTexturingModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.VirtualTexturingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.CoreModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.DeviceSimulatorModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.DeviceSimulatorModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.DiagnosticsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.DiagnosticsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.EditorToolbarModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.EditorToolbarModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.GraphViewModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.GraphViewModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.PresetsUIModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.PresetsUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.QuickSearchModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.QuickSearchModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.SceneTemplateModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.SceneTemplateModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.SceneViewModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.SceneViewModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.TextCoreFontEngineModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.TextCoreFontEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.TextCoreTextEngineModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.TextCoreTextEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.UIBuilderModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.UIBuilderModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.UIElementsModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.UIElementsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.UIElementsSamplesModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.UIElementsSamplesModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.UnityConnectModule">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEditor.UnityConnectModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.Graphs">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEditor.Graphs.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.WebGL.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.OSXStandalone.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.Android.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="wx-runtime-editor">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.qq.weixin.minigame@a5a5f32fbd/Runtime/Plugins/wx-runtime-editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Packages/com.droidhang.dataserializer@0.0.4/Runtime/Plugins/GoogleProtobuf/Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="wx-perf">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.qq.weixin.minigame@a5a5f32fbd/Runtime/Plugins/wx-perf.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Collections.LowLevel.ILSupport">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.unity.collections@2.1.4/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.FontABTool">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.qq.weixin.minigame@a5a5f32fbd/Runtime/Plugins/Unity.FontABTool.dll</HintPath>
+    </Reference>
+    <Reference Include="LitJson">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.qq.weixin.minigame@a5a5f32fbd/Runtime/Plugins/LitJson.dll</HintPath>
+    </Reference>
+    <Reference Include="DOTweenEditor">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll</HintPath>
+    </Reference>
+    <Reference Include="DOTween">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Assets/Plugins/Demigiant/DOTween/DOTween.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.unity.nuget.mono-cecil@1.11.4/Mono.Cecil.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.droidhang.systemlibrary@0.0.1/Runtime/Plugins/System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="dnlib">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.code-philosophy.hybridclr@e5b52922f7/Plugins/dnlib.dll</HintPath>
+    </Reference>
+    <Reference Include="LZ4">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.code-philosophy.hybridclr@e5b52922f7/Plugins/LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="wx-editor">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.qq.weixin.minigame@a5a5f32fbd/Editor/wx-editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/jillejr.newtonsoft.json-for-unity@13.0.102/Plugins/Newtonsoft.Json Editor/Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.NET.StringTools">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/PackageCache/com.droidhang.systemlibrary@0.0.1/Runtime/Plugins/Microsoft.NET.StringTools.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Android.Types">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Unity.Android.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Android.Gradle">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Unity.Android.Gradle.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Android.GradleProject">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Unity.Android.GradleProject.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.iOS.Extensions.Xcode">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Runtime.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Xml.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.IO.Compression.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Microsoft.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Data.DataSetExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.IO.Compression.FileSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/System.Transactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.AppContext">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Concurrent">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.Concurrent.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.NonGeneric">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.NonGeneric.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Specialized">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.Specialized.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.EventBasedAsync">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.EventBasedAsync.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.TypeConverter">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.TypeConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Console">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.Common">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Data.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Contracts">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Debug">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Debug.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.FileVersionInfo">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.FileVersionInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Process">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Process.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.StackTrace">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.StackTrace.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.TextWriterTraceListener">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.TextWriterTraceListener.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Tools">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Tools.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.TraceSource">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.TraceSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Drawing.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Dynamic.Runtime">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Dynamic.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Globalization.Calendars">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.Calendars.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Globalization.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Globalization">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression.ZipFile">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.Compression.ZipFile.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.DriveInfo">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.DriveInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Watcher">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.Watcher.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.IsolatedStorage">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.IsolatedStorage.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.MemoryMappedFiles">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.MemoryMappedFiles.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipes">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.Pipes.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.UnmanagedMemoryStream">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.UnmanagedMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq.Expressions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Expressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq.Parallel">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Parallel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq.Queryable">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Queryable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Rtc">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Http.Rtc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.NameResolution">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.NameResolution.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.NetworkInformation">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.NetworkInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Ping">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Ping.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Requests">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Requests.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Security">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Sockets">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Sockets.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.WebHeaderCollection">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebHeaderCollection.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.WebSockets.Client">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebSockets.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.WebSockets">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebSockets.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ObjectModel">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.DispatchProxy">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.DispatchProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.ILGeneration">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.ILGeneration.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.Lightweight">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.Lightweight.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Resources.Reader">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.Reader.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Resources.ResourceManager">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.ResourceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Resources.Writer">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.Writer.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.VisualC">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.CompilerServices.VisualC.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Handles">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Handles.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.WindowsRuntime">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Numerics">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Formatters">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Formatters.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Json">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Xml">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Claims">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Claims.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Algorithms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Csp">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Csp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Encoding.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.X509Certificates.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Principal.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.SecureString">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.SecureString.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Duplex">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Duplex.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Http">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.NetTcp">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.NetTcp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Primitives">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Security">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.Encoding.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.Encoding.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.RegularExpressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Overlapped">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Overlapped.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Parallel">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.Parallel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Thread">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Thread.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.ThreadPool">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.ThreadPool.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Timer">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Timer.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.ReaderWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XDocument">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XDocument.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XPath.XDocument">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XPath.XDocument.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XPath">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XPath.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XmlDocument">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XmlDocument.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XmlSerializer">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XmlSerializer.dll</HintPath>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/UnityReferenceAssemblies/unity-4.8-api/Facades/netstandard.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/ScriptAssemblies/UniTask.dll</HintPath>
+    </Reference>
+    <Reference Include="Wx">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/ScriptAssemblies/Wx.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEditor.UI">
+      <HintPath>/Users/liyudong/Documents/ydli/proj/private/helloworld/BeeWord/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="SP.Framework.csproj">
+      <Project>{40390d04-c54a-8be8-20f7-23020808a2f6}</Project>
+      <Name>SP.Framework</Name>
+    </ProjectReference>
+    <ProjectReference Include="SP.Base.csproj">
+      <Project>{ca04d80b-ccb8-b6da-7f25-410ea1fec94f}</Project>
+      <Name>SP.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="Slot.Data.csproj">
+      <Project>{e95dddc0-d7af-c5ba-4f83-f2a7a044c00b}</Project>
+      <Name>Slot.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="Slot.Proto.csproj">
+      <Project>{0d6a01aa-b88d-c0e5-4d25-9b04f9c2322b}</Project>
+      <Name>Slot.Proto</Name>
+    </ProjectReference>
+    <ProjectReference Include="Slot.Config.csproj">
+      <Project>{02fdfc60-f444-1e57-9bf8-9d8406a9b4e9}</Project>
+      <Name>Slot.Config</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TextMeshPro.csproj">
+      <Project>{92d14c64-b40d-6f6b-eae1-d9c41621a77a}</Project>
+      <Name>Unity.TextMeshPro</Name>
+    </ProjectReference>
+    <ProjectReference Include="spine-unity.csproj">
+      <Project>{07a32a2a-0917-2537-5e00-73655556294c}</Project>
+      <Name>spine-unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="spine-csharp.csproj">
+      <Project>{79023c49-7264-4310-aa9d-cf04566346da}</Project>
+      <Name>spine-csharp</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.Config.csproj">
+      <Project>{8e9df9fc-2549-7e7d-d91e-71b120102009}</Project>
+      <Name>DH.Config</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.Foundation.csproj">
+      <Project>{4179b567-d099-c752-528d-2081170fcd4a}</Project>
+      <Name>DH.Foundation</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.Localization.csproj">
+      <Project>{126a4a67-3d17-f166-850e-3a690b798883}</Project>
+      <Name>DH.Localization</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.csproj">
+      <Project>{d5f61dc1-472a-4b61-3133-1ae93a3da70b}</Project>
+      <Name>Unity.RenderPipelines.Core.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.csproj">
+      <Project>{f3051146-f66a-5951-011e-d7ddff233415}</Project>
+      <Name>Unity.RenderPipelines.Universal.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.UComponent.csproj">
+      <Project>{49d63ac2-00c2-4213-378d-5e53f29d0834}</Project>
+      <Name>DH.UComponent</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.UIFramework.csproj">
+      <Project>{f3b4e1d7-87ac-a0cf-4451-e6403ff506f1}</Project>
+      <Name>DH.UIFramework</Name>
+    </ProjectReference>
+    <ProjectReference Include="DH.UIFramework.MVVM.csproj">
+      <Project>{99567177-cd88-853f-3fc2-453d6aafc1eb}</Project>
+      <Name>DH.UIFramework.MVVM</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
+      <Project>{35cb5aa2-5c6b-da25-b94e-625419f241b6}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="E7.NotchSolution.csproj">
+      <Project>{99e64d42-6c3b-93f0-d8c3-ba1839e019d8}</Project>
+      <Name>E7.NotchSolution</Name>
+    </ProjectReference>
+    <ProjectReference Include="MessagePack.csproj">
+      <Project>{fa157daf-b422-858c-a554-3f5b9a772373}</Project>
+      <Name>MessagePack</Name>
+    </ProjectReference>
+    <ProjectReference Include="MessagePack.Annotations.csproj">
+      <Project>{3e82b843-7990-f7e4-2784-c3f350eede57}</Project>
+      <Name>MessagePack.Annotations</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.UI.csproj">
+      <Project>{f3e87cb8-ea62-e8a7-e6f8-6f068746ea52}</Project>
+      <Name>UnityEngine.UI</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

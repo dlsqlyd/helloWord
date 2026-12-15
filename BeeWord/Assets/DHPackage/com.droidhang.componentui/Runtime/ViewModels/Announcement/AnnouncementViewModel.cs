@@ -142,6 +142,7 @@ namespace DH.ComponentUI
         
         public async UniTask<int> RequestAnnouncement()
         {
+#if BEEWORD_DH_ONLINE
             var languageCode = Localization.GetCurrentLanguageNumber();
             var data = await Usdk.GetNotice(languageCode, AnnouncementMd5);
          
@@ -174,6 +175,9 @@ namespace DH.ComponentUI
             
             DHLog.Debug($"[Notice] noticeList request Error : {data.errno}");
             return data.errno;
+#else
+            return -1;
+#endif
         }
 
         public bool HasUnreadAnnouncement()

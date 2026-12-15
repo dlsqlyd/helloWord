@@ -29,7 +29,9 @@ namespace DH.Customer
 
         private void Start()
         {
+#if BEEWORD_DH_ONLINE
             Usdk.Subscribe("ChooseSystemMediaCallback",ChooseSystemMedia);
+#endif
         }
 
         private void OnDestroy()
@@ -39,7 +41,9 @@ namespace DH.Customer
                 item.Release();
             }
             
+#if BEEWORD_DH_ONLINE
             Usdk.Unsubscribe("ChooseSystemMediaCallback",ChooseSystemMedia);
+#endif
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -68,7 +72,9 @@ namespace DH.Customer
             };
 
             opening = true;
+#if BEEWORD_DH_ONLINE
             Usdk.CallService("ChooseSystemMedia", JsonConvert.SerializeObject(info));
+#endif
         }
         
         private void ChooseSystemMedia(string data)

@@ -2,10 +2,18 @@ using System;
 using Cysharp.Threading.Tasks;
 using DH;
 using DH.ComponentUI;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.Log;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using DHFramework;
 using Google.Protobuf;
 using SP.Framework;
@@ -32,7 +40,9 @@ namespace Slot.Game
         public bool IsLogoutSDK { get; set; }
         public int CurrentAccountId { get; private set; }
 
+#if BEEWORD_DH_ONLINE
         private LoginListener loginListener;
+#endif
         private string curDhToken;
         private TaskContainer taskContainer = new TaskContainer();
         private InitNetTask initNetTask = new InitNetTask();
@@ -53,9 +63,11 @@ namespace Slot.Game
 
         public override void InitController()
         {
+#if BEEWORD_DH_ONLINE
             if (loginListener == null)
                 loginListener = new LoginListener();
             ULogin.SetULoginListener(loginListener);
+#endif
             // CustomerController.Instance.CheckNews();
         }
 
@@ -89,6 +101,7 @@ namespace Slot.Game
         /// 登录Sdk
         /// </summary>
         /// <param name="loginType"></param>
+#if BEEWORD_DH_ONLINE
         public void LoginSdk(LoginType loginType)
         {
             initNetTask.SetConnectEvent(OnNetworkConnectResult);
@@ -115,6 +128,7 @@ namespace Slot.Game
 
             ULogin.Login(loginType);
         }
+#endif
 
         /// <summary>
         /// 登出
@@ -123,6 +137,7 @@ namespace Slot.Game
         /// <param name="callback">完成回调</param>
         public void Logout(bool logoutSdk, Action callback)
         {
+#if BEEWORD_DH_ONLINE
             if (logoutSdk)
             {
                 IsLogoutSDK = true;
@@ -139,6 +154,7 @@ namespace Slot.Game
                 ULogin.Logout();
             }
             else
+#endif
             {
                 DataCenter.LoginData.Reset();
                 callback?.Invoke();
@@ -162,6 +178,7 @@ namespace Slot.Game
             }
         }
 
+#if BEEWORD_DH_ONLINE
         public RoleInfo CreateUsdkRoleInfo()
         {
             var serverInfo = DataCenter.LoginData.GetCurrentServerItem();
@@ -182,6 +199,7 @@ namespace Slot.Game
                 token = curDhToken,
             };
         }
+#endif
 
         #region 消息处理函数
 
@@ -191,7 +209,9 @@ namespace Slot.Game
             if (data.Errno == 0)
             {
                 CurrentAccountId = data.Accountid;
+#if BEEWORD_DH_ONLINE
                 StartupEntry.Instance.SendULogEvent("2100210009", "acct_login_end");
+#endif
                 SendServersAndRoles();
             }
             else
@@ -205,6 +225,7 @@ namespace Slot.Game
             }
         }
 
+#if BEEWORD_DH_ONLINE
         private void HandleServersAndRoles(RspServers data)
         {
             ManagerCenter.UiMgr.netWaittingUI.Close();
@@ -234,6 +255,7 @@ namespace Slot.Game
                 loginUI.OnGetServersAndRoles();
             }
         }
+#endif
 
         private void HandleRspCreateRole(IMessage message)
         {
@@ -241,12 +263,14 @@ namespace Slot.Game
 
             if (data != null && data.Errno == 0)
             {
+#if BEEWORD_DH_ONLINE
                 DataCenter.LoginData.SaveRole2CurrentServer(new DH.NativeCore.RoleDigest
                 {
                     account = CurrentAccountId,
                     roleId = data.RoleId,
                     name = data.Name
                 });
+#endif
 
                 RoleCreate();
                 SendLoginRole();
@@ -288,10 +312,12 @@ namespace Slot.Game
             //广告初始化
             AdsController.Instance.InitLoadRewardAds();
             // Usdk进入游戏
+#if BEEWORD_DH_ONLINE
             var info = CreateUsdkRoleInfo();
             Usdk.RoleEnterGame(info);
             // init 聊天
             DH.UChat.UChat.Instance.Init(new GameChatAdapter()).Forget();
+#endif
             SkillController.Instance.InitController();
             FirstTopUpController.Instance.NeedCheckLoginPopUp = true;
 
@@ -334,7 +360,9 @@ namespace Slot.Game
                 //GameUtils.StopWatchTime(1, "===>>>>场景加载结束");
                 ManagerCenter.UiMgr.UpdateLoading(LoadingSceneDoneProgress);
                 RELog.Log("==>>【open main scene Ok】");
+#if BEEWORD_DH_ONLINE
                 StartupEntry.Instance.SendULogEvent("2100210005", "scene");
+#endif
 
                 // 序幕
                 // var isShowFirstStory = ChapterStoryController.Instance.IsShowFirstStory(); // 是否打开序幕
@@ -389,6 +417,7 @@ namespace Slot.Game
 
         #region LoginResult
 
+#if BEEWORD_DH_ONLINE
         private bool LoginResult(ULoginResult loginResult)
         {
             if (loginResult == ULoginResult.Success)
@@ -429,7 +458,9 @@ namespace Slot.Game
             LogError(loginResult, $"登录错误码:{loginResult}");
             return false;
         }
+#endif
 
+#if BEEWORD_DH_ONLINE
         private void LogError(ULoginResult errorCode, string errorInfo)
         {
             ManagerCenter.UiMgr.netWaittingUI.Close();
@@ -439,6 +470,7 @@ namespace Slot.Game
             var boxParam = new MessageBoxParam(errorInfo, MessageBoxType.OkOnly, null);
             ManagerCenter.UiMgr.ShowMessageBox(boxParam);
         }
+#endif
 
         #endregion
 
@@ -492,7 +524,9 @@ namespace Slot.Game
             {
                 Token = ByteString.CopyFromUtf8(curDhToken),
                 Client = info,
+#if BEEWORD_DH_ONLINE
                 ClusterType = Usdk.RspFullCfg.cluster_type
+#endif
             });
         }
 
@@ -504,6 +538,7 @@ namespace Slot.Game
         {
             return new ClientInfo
             {
+#if BEEWORD_DH_ONLINE
                 Adid = DeviceUtility.GetGoogleAdvertisingID(),
                 Idfv = DeviceUtility.GetIDFV(),
                 Dhid = DeviceUtility.GetShuMeiDroidHangID(),
@@ -522,10 +557,13 @@ namespace Slot.Game
                 Country = DeviceUtility.GetCountry(),
                 AppVersion = DeviceUtility.GetAppVersionName(),
                 Platform = DeviceUtility.GetPlatform(),
+#endif
                 Channel = "UnityDev",
                 Att = "",
                 SubPackage = "",
+#if BEEWORD_DH_ONLINE
                 ClientSessionId = DH.Log.ULogClient.Instance.ClientSessionID, //BI日志前后端串连标识
+#endif
 #if UNITY_EDITOR
 #elif Mr_MiNi
                 Openid = DH.MiniGame.MrMini.LoginManager.Instance.OpenId,
@@ -543,7 +581,9 @@ namespace Slot.Game
         private void SendServersAndRoles()
         {
             RELog.Log($"[Login] ReqServersAndRoles");
+#if BEEWORD_DH_ONLINE
             Usdk.GetServerListCallback(HandleServersAndRoles);
+#endif
         }
 
         /// <summary>
@@ -565,6 +605,7 @@ namespace Slot.Game
 
         public void RoleCreate()
         {
+#if BEEWORD_DH_ONLINE
             var serverInfo = DataCenter.LoginData.GetCurrentServerItem();
             var role = DataCenter.LoginData.GetRoleInCurrentServer();
             var info = new RoleInfo
@@ -582,6 +623,7 @@ namespace Slot.Game
             };
 
             Usdk.RoleCreated(info);
+#endif
         }
 
         /// <summary>
@@ -589,6 +631,7 @@ namespace Slot.Game
         /// </summary>
         private void SendLoginRole()
         {
+#if BEEWORD_DH_ONLINE
             RELog.Log($"[Login] SendLoginRole");
             var role = DataCenter.LoginData.GetRoleInCurrentServer();
 
@@ -605,6 +648,7 @@ namespace Slot.Game
             };
 
             ManagerCenter.NetMgr.Send(ReqGameMsg.ReqLoginRole, loginRole);
+#endif
         }
 
         /// <summary>

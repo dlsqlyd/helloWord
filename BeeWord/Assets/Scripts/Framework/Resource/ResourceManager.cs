@@ -1,7 +1,9 @@
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DHFramework;
 using SP.Base;
 using UObject = UnityEngine.Object;
@@ -12,7 +14,11 @@ namespace SP.Framework
     {
         public void Init(Action callback)
         {
+#if BEEWORD_DH_ONLINE
             AssetsManager.Instance.Init(callback);
+#else
+            callback?.Invoke();
+#endif
         }
 
         /// <summary>
@@ -21,7 +27,9 @@ namespace SP.Framework
         /// <param name="handle">加载时返回的HandlerID</param>
         public void CancelLoad(long handle)
         {
+#if BEEWORD_DH_ONLINE
             AssetsManager.CancelLoad(handle);
+#endif
         }
 
         /// <summary>
@@ -33,7 +41,11 @@ namespace SP.Framework
         /// <param name="callback"></param>
         public void UpdateLocationData(Action callback)
         {
+#if BEEWORD_DH_ONLINE
             AssetsManager.UpdateLocationData(callback);
+#else
+            callback?.Invoke();
+#endif
         }
 
         /// <summary>
@@ -43,7 +55,11 @@ namespace SP.Framework
         /// <returns></returns>
         public async UniTask<UObject> LoadAssetSync(string path)
         {
+#if BEEWORD_DH_ONLINE
             return await AssetsManager.LoadAssetSync(path);
+#else
+            return Resources.Load(path);
+#endif
         }
 #if !UNITY_EDITOR && UNITY_WEBGL
 
@@ -55,7 +71,11 @@ namespace SP.Framework
         /// <returns></returns>
         public T LoadAssetSync<T>(string path)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.LoadAssetSync<T>(path);
+#else
+            return default;
+#endif
         }
 
 #else
@@ -68,7 +88,11 @@ namespace SP.Framework
         /// <returns></returns>
         public T LoadAssetSync<T>(string path) where T: UnityEngine.Object
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.LoadAssetSyncWithoutUniTask(path) as T;
+#else
+            return Resources.Load<T>(path);
+#endif
         }
 #endif
         /// <summary>
@@ -78,7 +102,11 @@ namespace SP.Framework
         /// <param name="complete"></param>
         public void InstantiateSyncWithCallback<T>(string path, Action<T> callback)
         {
+#if BEEWORD_DH_ONLINE
             AssetsManager.LoadAssetAsyncWithCallback(path, callback);
+#else
+            callback?.Invoke(default);
+#endif
         }
 
         /// <summary>
@@ -88,7 +116,11 @@ namespace SP.Framework
         /// <param name="complete"></param>
         public GameObject InstantiateSync(string path)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.InstantiateSync(path);
+#else
+            return null;
+#endif
         }
 
         /// <summary>
@@ -100,7 +132,11 @@ namespace SP.Framework
         /// <param name="complete"></param>
         public GameObject InstantiateSync(string path, Transform parent, bool worldStay)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.InstantiateWithParentSync(path, parent, worldStay);
+#else
+            return null;
+#endif
         }
 
         /// <summary>
@@ -113,7 +149,11 @@ namespace SP.Framework
         /// <param name="complete"></param>
         public GameObject InstantiateSync(string path, Vector3 position, Quaternion rotation, Transform parent)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.InstantiateWithParamsSync(path, position, rotation, parent);
+#else
+            return null;
+#endif
         }
 
         /// <summary>
@@ -124,9 +164,14 @@ namespace SP.Framework
         /// <returns></returns>
         public long LoadAssetAsync(string path, Action<UObject> complete)
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.LoadAssetAsync(path, complete);
             RELog.LogAssert(id >= 0, $"LoadAssetAsync {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -137,9 +182,14 @@ namespace SP.Framework
         /// <returns></returns>
         public long LoadAssetAsync<T>(string path, Action<T> complete) where T : UObject
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.LoadAssetAsync(path, complete);
             RELog.LogAssert(id >= 0, $"LoadAssetAsync {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -150,9 +200,14 @@ namespace SP.Framework
         /// <returns></returns>
         public long InstantiateAsync(string path, Action<GameObject> complete)
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.InstantiateAsync(path, complete);
             RELog.LogAssert(id >= 0, $"InstantiateAsync {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -165,9 +220,14 @@ namespace SP.Framework
         /// <returns></returns>
         public long InstantiateAsync(string path, Transform parent, bool worldStay, Action<GameObject> complete)
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.InstantiateAsyncWithParent(path, parent, worldStay, complete);
             RELog.LogAssert(id >= 0, $"InstantiateAsyncWithParent {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -181,9 +241,14 @@ namespace SP.Framework
         /// <returns></returns>
         public long InstantiateAsync(string path, Vector3 position, Quaternion rotation, Transform parent, Action<GameObject> complete)
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.InstantiateAsyncWithParams(path, position, rotation, parent, complete);
             RELog.LogAssert(id >= 0, $"InstantiateAsyncWithParent {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -193,6 +258,7 @@ namespace SP.Framework
         /// <param name="obj"></param>
         public void Release(UObject obj)
         {
+#if BEEWORD_DH_ONLINE
             try
             {
                 AssetsManager.Release(obj);
@@ -201,6 +267,7 @@ namespace SP.Framework
             {
                 DHLog.Error($"Release exception: {e.Message}\n{e.StackTrace}");
             }
+#endif
         }
 
         /// <summary>
@@ -209,6 +276,7 @@ namespace SP.Framework
         /// <param name="gameObject"></param>
         public void ReleaseInstance(GameObject gameObject)
         {
+#if BEEWORD_DH_ONLINE
             try
             {
                 AssetsManager.ReleaseInstance(gameObject);
@@ -217,6 +285,9 @@ namespace SP.Framework
             {
                 DHLog.Error($"ReleaseInstance exception: {e.Message}\n{e.StackTrace}");
             }
+#else
+            UObject.Destroy(gameObject);
+#endif
         }
 
         /// <summary>
@@ -226,7 +297,11 @@ namespace SP.Framework
         /// <returns></returns>
         public Sprite LoadSpriteSync(string path)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.LoadSpriteSync(path);
+#else
+            return Resources.Load<Sprite>(path);
+#endif
         }
 
         /// <summary>
@@ -237,19 +312,32 @@ namespace SP.Framework
         /// <returns></returns>
         public long LoadSpriteAsync(string path, Action<Sprite> complete)
         {
+#if BEEWORD_DH_ONLINE
             long id = AssetsManager.LoadSpriteAsync(path, complete);
             RELog.LogAssert(id >= 0, $"LoadSpriteAsync {path} 出错");
             return id;
+#else
+            complete?.Invoke(null);
+            return -1;
+#endif
         }
 
         public bool CheckAssetsValidStrict(string key)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.CheckAssetsValidStrict(key);
+#else
+            return false;
+#endif
         }
 
         public bool CheckAssetsValid(string key)
         {
+#if BEEWORD_DH_ONLINE
             return AssetsManager.CheckAssetsValid(key);
+#else
+            return false;
+#endif
         }
     }
 }

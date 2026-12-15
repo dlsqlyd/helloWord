@@ -1,6 +1,9 @@
+#if BEEWORD_DH_ONLINE
 using System;
 using System.Collections.Generic;
+#if BEEWORD_DH_ONLINE
 using DH.UChat;
+#endif
 using DH.UIFramework;
 using DHFramework;
 using Slot.Config;
@@ -345,3 +348,4 @@ public class GameChatAdapter : IChatAdapter
         ManagerCenter.UiMgr.ShowToast(content);
     }
 }
+#endif

@@ -8,7 +8,9 @@ using Slot.Config;
 using SP.Framework;
 using SP.Base;
 using UnityEngine.UI;
+#if BEEWORD_DH_ONLINE
 using UChat;
+#endif
 
 namespace Slot.Game
 {
@@ -206,6 +208,7 @@ namespace Slot.Game
 
         }
 
+#if BEEWORD_DH_ONLINE
         public static void OnChannelRedPointRefresh(ChannelType channelId, bool redPoint)
         {
             if(channelId == ChannelType.Team)
@@ -213,5 +216,6 @@ namespace Slot.Game
                
             }
         }
+#endif
     }
 }

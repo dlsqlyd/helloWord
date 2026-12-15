@@ -1,6 +1,12 @@
+#if BEEWORD_DH_ONLINE
 using DH.HotService;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
 using Slot.Data;
 using SP.Framework;
 using Qd.Proto;
@@ -22,7 +28,9 @@ namespace Slot.Game
         public Transform year;
         public override void Init()
         {
+#if BEEWORD_DH_ONLINE
             StartupEntry.Instance.DestroyStartupPage();
+#endif
             serverPart.Init(this);
             guestPart.Init(this);
             reloginPart.Init(this);
@@ -76,7 +84,9 @@ namespace Slot.Game
 #else
         year.gameObject.SetActive(false);
 #endif
+#if BEEWORD_DH_ONLINE
             StartupEntry.Instance.SendULogEvent("2100210008", "acct_login_start");
+#endif
 
             serverPart.gameObject.SetActive(false);
             reloginPart.Refresh();
@@ -126,7 +136,11 @@ namespace Slot.Game
             }
 
 
+#if BEEWORD_DH_ONLINE
             version.text = $"version:{HotUpdateUtils.GetVersion()}";
+#else
+            version.text = $"version:{Application.version}";
+#endif
         }
 
         private void ShowDebugLogin()
@@ -134,10 +148,12 @@ namespace Slot.Game
             guestPart.gameObject.SetActive(true);
         }
 
+#if BEEWORD_DH_ONLINE
         private void UseDirectLogin(LoginType loginType)
         {
             guestPart.gameObject.SetActive(false);
             LoginController.Instance.LoginSdk(loginType);
         }
+#endif
     }
 }

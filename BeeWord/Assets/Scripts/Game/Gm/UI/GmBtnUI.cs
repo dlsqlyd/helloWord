@@ -1,7 +1,11 @@
 using SP.Framework;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
+#if BEEWORD_DH_ONLINE
 using DH.HotService;
+#endif
 using Slot.Data;
 using System.Threading;
 using UnityEngine.SceneManagement;
@@ -23,6 +27,7 @@ namespace Slot.Game
             downTime = 0;
             gmSc = gmBtn.gameObject.GetComponent<RectTransform>();
             gmBtn.AddTouchEventListener(OnTouchGmBtn);
+#if BEEWORD_DH_ONLINE
             if (StartupEntry.Instance.StartupConfig == null)
                 gameObject.SetActive(true);
             else
@@ -30,6 +35,9 @@ namespace Slot.Game
                 bool publish = StartupEntry.Instance.StartupConfig.EnableRelease || HotUpdateUtils.IsReviewCluster() || DataCenter.GmData.SimulateEnvironment;
                 gameObject.SetActive(!publish);
             }
+#else
+            gameObject.SetActive(false);
+#endif
 #if UNITY_WEBGL || WECHAT_MINI
 #else
             if (GameObject.Find("Debug(Clone)") == null && gameObject.activeSelf)

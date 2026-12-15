@@ -8,7 +8,11 @@ using Slot.Config;
 using Slot.Game;
 using SP.Base;
 using System.Linq;
+#if BEEWORD_DH_ONLINE
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
+#endif
 using Slot.Data;
 using Spine.Unity;
 
@@ -1178,7 +1182,7 @@ namespace BGame.Battle.Client
             if (spriteRenderer != null)
             {
                 if (yellowMaterial == null)
-                    yellowMaterial = AssetsManager.LoadAssetSync<Material>(yellowMaterialPath);
+                    yellowMaterial = Resources.Load<Material>(yellowMaterialPath);
                 spriteRenderer.material = yellowMaterial;
             }
 

@@ -101,7 +101,9 @@ namespace Slot.Game
             {
                 case FunctionType.Chat:
                     GameEvent.MainUIContainer.TriggerEvent(MainUIType.SwitchTag, MainUITagType.Role, 0, 0);
+#if BEEWORD_DH_ONLINE
                     DH.UChat.UChat.Instance.Open();
+#endif
                     break;
                 case FunctionType.Arena:
                     GameEvent.MainUIContainer.TriggerEvent(MainUIType.SwitchTag, MainUITagType.Instance, (int)InstacneType.Arena, 0);

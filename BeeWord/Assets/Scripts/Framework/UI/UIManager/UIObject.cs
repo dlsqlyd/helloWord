@@ -167,7 +167,11 @@ namespace SP.Framework
                 foreach (var uiObj2 in uiObjects)
                 {
                     uiObj2.ReleaseRes();
+#if BEEWORD_DH_ONLINE
                     DH.Asset.AssetsManager.ReleaseInstance(uiObj2.gameObject);
+#else
+                    UnityEngine.Object.Destroy(uiObj2.gameObject);
+#endif
                 }
             }
         }

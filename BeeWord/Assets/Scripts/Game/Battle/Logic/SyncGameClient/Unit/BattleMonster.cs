@@ -4,7 +4,11 @@ using SP.Framework;
 using Slot.Config;
 using Slot.Game;
 using SP.Base;
+#if BEEWORD_DH_ONLINE
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
+#endif
 
 namespace BGame.Battle.Client
 {
@@ -263,7 +267,7 @@ namespace BGame.Battle.Client
             if (isInRedOutLine)
                 return;
             if (WhiteMaterial == null)
-                WhiteMaterial = AssetsManager.LoadAssetSync<Material>(whiteMaterialPath);
+                WhiteMaterial = Resources.Load<Material>(whiteMaterialPath);
             spriteRenderer.material = WhiteMaterial;
             BattleDataManager.Instance.GetWorld().Sim.battleTime.CreateSchedule(() =>
             {
@@ -290,7 +294,7 @@ namespace BGame.Battle.Client
         private void StartRedOutLine()
         {
             if (OutlineMaterial == null)
-                OutlineMaterial = AssetsManager.LoadAssetSync<Material>(outlineMaterialPath);
+                OutlineMaterial = Resources.Load<Material>(outlineMaterialPath);
             spriteRenderer.material = OutlineMaterial;
             isInRedOutLine = true;
         }

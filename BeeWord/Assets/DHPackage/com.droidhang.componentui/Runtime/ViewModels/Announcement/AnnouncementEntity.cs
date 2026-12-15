@@ -91,6 +91,7 @@ namespace DH.ComponentUI
         
         private async UniTaskVoid GetAnnouncementContent()
         {
+#if BEEWORD_DH_ONLINE
             if (hasRequestUrl)
             {
                 return;
@@ -116,6 +117,9 @@ namespace DH.ComponentUI
             }
                 
             request.Dispose();
+#else
+            return;
+#endif
         }
     }
 }

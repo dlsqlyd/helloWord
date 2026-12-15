@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DH;
 using DH.Config;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
 using DHFramework;
 using Slot.Game;
 using UnityEngine;
@@ -11,7 +13,10 @@ using UnityEngine;
 using WeChatWASM;
 #endif
 
-public class AppMain : MonoBehaviour, IStartGameDll
+public class AppMain : MonoBehaviour
+#if BEEWORD_DH_ONLINE
+    , IStartGameDll
+#endif
 {
     [SerializeField] [Header("调试标记")] private bool IsDebug;
     [SerializeField] [Header("常驻节点")] private List<GameObject> DontDestroys;
@@ -33,7 +38,9 @@ public class AppMain : MonoBehaviour, IStartGameDll
         AppGlobal.Instance.GlobalMono = this;
         
 #if UNITY_WEBGL
+#if BEEWORD_DH_ONLINE
         StartupEntry.Instance.startGameDll = this;
+#endif
 #endif
         
 #if !UNITY_EDITOR && (WECHAT_MINI || Mr_MiNi)

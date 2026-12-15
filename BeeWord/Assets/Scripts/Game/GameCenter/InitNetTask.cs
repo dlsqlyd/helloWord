@@ -101,7 +101,9 @@ namespace Slot.Game
 
         public static void ClearAndEnterRelogin()
         {
+#if BEEWORD_DH_ONLINE
             DH.UChat.UChat.Instance.Dispose();
+#endif
 
             GameCenter.ClearGame();
 

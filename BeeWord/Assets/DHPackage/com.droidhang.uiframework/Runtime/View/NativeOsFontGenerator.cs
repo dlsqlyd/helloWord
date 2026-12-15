@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using DH.NativeCore.MonoSingleton;
 using DHFramework;
 using TMPro;
 using UnityEngine;

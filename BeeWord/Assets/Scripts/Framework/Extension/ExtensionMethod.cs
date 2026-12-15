@@ -101,7 +101,11 @@ namespace SP.Framework
             for (int i = 0; i < tr.childCount; i++)
             {
                 GameObject obj = tr.GetChild(i).gameObject;
+#if BEEWORD_DH_ONLINE
                 DH.Asset.AssetsManager.ReleaseInstance(obj);
+#else
+                UnityEngine.Object.Destroy(obj);
+#endif
                 GameObject.Destroy(obj);
             }
         }

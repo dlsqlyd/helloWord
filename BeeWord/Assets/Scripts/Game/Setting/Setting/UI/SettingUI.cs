@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BGame.Battle;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using Google.Protobuf;
 using Qd.Proto;
 using Slot.Config;
@@ -403,7 +405,11 @@ namespace Slot.Game
         //
         protected override void OnIdBtn()
         {
+#if BEEWORD_DH_ONLINE
             DeviceUtility.CopyToClipboard(DataCenter.RoleData.CurRole.Id.ToString());
+#else
+            UnityEngine.GUIUtility.systemCopyBuffer = DataCenter.RoleData.CurRole.Id.ToString();
+#endif
             GameUtils.ShowToast(ConfigCenter.GetGlobalString(GlobalLanguageId.ConfChat10));
         }
 

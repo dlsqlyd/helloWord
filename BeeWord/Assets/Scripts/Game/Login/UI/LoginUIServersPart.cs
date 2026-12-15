@@ -1,4 +1,6 @@
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
 using Slot.Data;
 using UnityEngine;
 using TMPro;
@@ -115,6 +117,7 @@ namespace Slot.Game
             if (lockTouch)
                 return;
 
+#if BEEWORD_DH_ONLINE
             StartupEntry.Instance.SendULogEvent("2100210010", "click_start_button");
 
             var serverInfo = DataCenter.LoginData.GetCurrentServerItem();
@@ -136,6 +139,7 @@ namespace Slot.Game
             {
                 lockTouch = false;
             }, 2.1f);
+#endif
         }
 
         private void OnClickBack()

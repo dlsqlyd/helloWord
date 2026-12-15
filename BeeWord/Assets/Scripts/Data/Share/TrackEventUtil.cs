@@ -5,7 +5,9 @@ namespace Slot.Data
         // 客户端打点
         public static void TrackEvent(string eventName)
         {
+#if BEEWORD_DH_ONLINE
             DH.Usdk.ThirdEvent.TrackEvent(eventName, new string[] { DH.Usdk.ThirdEvent.Appsflyer, DH.Usdk.ThirdEvent.Firebase });
+#endif
         }
 
         public const string purchase_1st = "purchase_1st";

@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Security.Cryptography;
 using Cysharp.Threading.Tasks;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
+#endif
 using DH.UIFramework.Observables;
 using DHFramework;
 using UnityEngine;
@@ -80,7 +82,9 @@ namespace DH.UIFramework
                 prefabPath = value;
                 if (string.IsNullOrEmpty(prefabPath) && prefab != null)
                 {
+#if BEEWORD_DH_ONLINE
                     AssetsManager.Release(prefab);
+#endif
                     prefab = null;
                 }
                 else
@@ -92,8 +96,12 @@ namespace DH.UIFramework
         
         protected async UniTaskVoid LoadPrefab()
         {
+#if BEEWORD_DH_ONLINE
             prefab = await AssetsManager.LoadAssetAsync<GameObject>(prefabPath);
             this.OnItemsChanged();
+#else
+            return;
+#endif
         }
 
         protected void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs eventArgs)

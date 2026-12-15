@@ -289,7 +289,9 @@ namespace Slot.Game
             var currentStepData = currentGroup.GetCurrentStep();
             if (currentStepData != null)
             {
+#if BEEWORD_DH_ONLINE
                 DH.Launch.StartupEntry.Instance.SendGuideEvent(currentStepData.Cfg.Id, 2);
+#endif
                 // 即时提示动作已在步骤开始时执行
                 if (currentStepData.ActionType == GuideActionType.StopMatchTips
                     || currentStepData.ActionType == GuideActionType.MatchTipIndex)

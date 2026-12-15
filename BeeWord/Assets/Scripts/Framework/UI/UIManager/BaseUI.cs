@@ -325,7 +325,11 @@ namespace SP.Framework
                     if (uiObj != null)
                     {
                         uiObj.ReleaseRes();
+#if BEEWORD_DH_ONLINE
                         DH.Asset.AssetsManager.ReleaseInstance(uiObj.gameObject);
+#else
+                        UnityEngine.Object.Destroy(uiObj.gameObject);
+#endif
                     }
                 }
             }

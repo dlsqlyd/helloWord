@@ -13,16 +13,6 @@
       "source": "embedded",
       "dependencies": {}
     },
-    "com.droidhang.assets": {
-      "version": "file:com.droidhang.assets@0.3.6",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.droidhang.nativecore": "2.5.0",
-        "com.droidhang.foundation": "0.2.4",
-        "com.droidhang.unitask": "2.3.4"
-      }
-    },
     "com.droidhang.commonui": {
       "version": "0.0.4",
       "depth": 0,
@@ -41,16 +31,14 @@
       }
     },
     "com.droidhang.datatable": {
-      "version": "0.1.7",
+      "version": "file:com.droidhang.datatable@0.1.7",
       "depth": 0,
-      "source": "registry",
+      "source": "embedded",
       "dependencies": {
-        "com.droidhang.assets": "0.1.0",
         "com.droidhang.foundation": "0.2.0",
         "com.droidhang.unitask": "2.3.4",
         "com.droidhang.dataserializer": "0.0.1"
-      },
-      "url": "http://unityregistry.dhgames.cn"
+      }
     },
     "com.droidhang.foundation": {
       "version": "file:com.droidhang.foundation@0.2.10",
@@ -58,51 +46,20 @@
       "source": "embedded",
       "dependencies": {}
     },
-    "com.droidhang.hybridclr": {
-      "version": "file:com.droidhang.hybridclr@0.1.3",
+    "com.droidhang.localization": {
+      "version": "file:com.droidhang.localization@0.0.11",
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "com.droidhang.assets": "0.1.9",
-        "com.droidhang.foundation": "0.2.0"
-      }
-    },
-    "com.droidhang.localization": {
-      "version": "0.0.11",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {
-        "com.droidhang.assets": "0.3.1",
         "com.droidhang.foundation": "0.2.5",
         "com.droidhang.unitask": "2.3.5"
-      },
-      "url": "http://unityregistry.dhgames.cn"
-    },
-    "com.droidhang.minigame.plugins": {
-      "version": "file:com.droidhang.minigame.plugins",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {}
-    },
-    "com.droidhang.nativecore": {
-      "version": "file:com.droidhang.nativecore@2.6.26",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.droidhang.u3ddhcore": "3.2.0",
-        "com.droidhang.foundation": "0.2.5",
-        "com.droidhang.unitask": "2.3.4",
-        "com.droidhang.toolset": "3.1.22",
-        "com.droidhang.xcode.toolset": "1.0.6"
       }
     },
     "com.droidhang.notchsolution": {
       "version": "file:com.droidhang.notchsolution@1.0.2",
       "depth": 0,
       "source": "embedded",
-      "dependencies": {
-        "com.droidhang.nativecore": "2.6.20"
-      }
+      "dependencies": {}
     },
     "com.droidhang.shadertools": {
       "version": "0.1.5",
@@ -110,21 +67,6 @@
       "source": "registry",
       "dependencies": {},
       "url": "http://unityregistry.dhgames.cn"
-    },
-    "com.droidhang.startup": {
-      "version": "file:com.droidhang.startup@0.3.1",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.droidhang.toolset": "2.0.17",
-        "com.droidhang.datatable": "0.1.7",
-        "com.droidhang.nativecore": "2.5.7",
-        "com.droidhang.u3ddhcore": "3.0.20",
-        "com.droidhang.assets": "0.1.9",
-        "com.droidhang.foundation": "0.2.1",
-        "com.droidhang.unitask": "2.3.4",
-        "com.droidhang.hybridclr": "0.0.11"
-      }
     },
     "com.droidhang.systemlibrary": {
       "version": "0.0.1",
@@ -140,24 +82,6 @@
       "dependencies": {
         "com.droidhang.xcode.toolset": "1.0.8",
         "com.droidhang.foundation": "0.2.0"
-      },
-      "url": "http://unityregistry.dhgames.cn"
-    },
-    "com.droidhang.u3ddhcore": {
-      "version": "file:com.droidhang.u3ddhcore@3.2.17",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.droidhang.foundation": "0.2.4"
-      }
-    },
-    "com.droidhang.udownload": {
-      "version": "2.0.11",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {
-        "com.droidhang.u3ddhcore": "3.0.20",
-        "com.droidhang.foundation": "0.2.9"
       },
       "url": "http://unityregistry.dhgames.cn"
     },

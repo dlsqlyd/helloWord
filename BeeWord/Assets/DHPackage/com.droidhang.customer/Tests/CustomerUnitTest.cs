@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if BEEWORD_DH_ONLINE
+using System;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -126,3 +127,4 @@ namespace DH.Customer.Tests
         }
     }
 }
+#endif

@@ -1,23 +1,35 @@
 using System;
+#if BEEWORD_DH_ONLINE
 using DH.Launch;
+#endif
 using SP.Framework;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore;
+#endif
 using Slot.Config;
 using Qd.Proto;
 using Google.Protobuf;
+#if BEEWORD_DH_ONLINE
 using DH.NativeCore.Platform;
+#endif
 using DHFramework;
 using Slot.Data;
 using UnityEngine;
+#if BEEWORD_DH_ONLINE
 using DH.HotService;
+#endif
 using UnityEngine.Scripting;
 
 namespace Slot.Game
 {
-    public class PayController : BaseController<PayController>, IPayListener
+    public class PayController : BaseController<PayController>
     {
+#if BEEWORD_DH_ONLINE
         private IPayController controller;
+#endif
+#if BEEWORD_DH_ONLINE
         private IPayExtension payExtension;
+#endif
         private bool isInitialized = false;
         private string pendingProductId = string.Empty;
         private int pendingCfgId = 0;
@@ -41,6 +53,7 @@ namespace Slot.Game
             pendingProductId = string.Empty;
             pendingCfgId = 0;
 
+#if BEEWORD_DH_ONLINE
             ConfigurationBuilder builder = new ConfigurationBuilder();
 
             builder.PayPlatform = GetPayPlatform();
@@ -65,6 +78,7 @@ namespace Slot.Game
 
             //注册 支付 回调事件（IPayListener接口）
             UPay.InitializeStore(this, builder);
+#endif
         }
 
         /// <summary>
@@ -101,18 +115,21 @@ namespace Slot.Game
         /// 初始化失败后的回调
         /// </summary>
         /// <param name="reason">失败的原因</param>
+#if BEEWORD_DH_ONLINE
         public void OnInitializeFailed(InitializationFailReason reason)
         {
             DHLog.Error($"IPayListener OnInitializeFailed reason = {reason}");
 
             isInitialized = false;
         }
+#endif
 
         /// <summary>
         /// 初始化成功后的回调
         /// </summary>
         /// <param name="controller">初始化参数指定的平台Controller，用于拉起支付</param>
         /// <param name="extension">初始化参数指定的平台extension，用于获取平台的特定信息（例如：Google play的本地化价格信息）</param>
+#if BEEWORD_DH_ONLINE
         public void OnInitialized(IPayController controller, IPayExtension extension)
         {
             DHLog.Debug($"IPayListener OnInitialized " + (extension != null));
@@ -125,6 +142,7 @@ namespace Slot.Game
 
             isInitialized = true;
         }
+#endif
 
         /// <summary>
         /// 支付失败回调
@@ -132,6 +150,7 @@ namespace Slot.Game
         /// <param name="reason">失败原因</param>
         /// <param name="errorMsg">第三方返回的错误信息</param>
         /// <param name="productId">购买失败的商品Id，有可能是null</param>
+#if BEEWORD_DH_ONLINE
         public void OnPurchaseFailed(PayFailReason reason, string errorMsg, string productId)
         {
             string errMsg = $"IPayListener OnPurchaseFailed reason = {reason}";
@@ -188,11 +207,13 @@ namespace Slot.Game
             }
             GameEvent.PayContainer.TriggerEvent(PayEventType.EnableClick);
         }
+#endif
 
         /// <summary>
         ///  支付成功的回调，项目接受后，开始处理奖励下发，此处保证订单已被消耗掉，可以添加付费上报事件
         /// </summary>
         /// <param name="eventArgs">购买成功的商品参数，包含productId， OrderId</param>
+#if BEEWORD_DH_ONLINE
         public void ProcessPurchase(PayEventArgs eventArgs)
         {
             DHLog.Debug($"IPayListener ProcessPurchase: OrderId = {eventArgs.OrderId}, ProductId = {eventArgs.ProductId}");
@@ -208,6 +229,7 @@ namespace Slot.Game
 
             GameEvent.PayContainer.TriggerEvent(PayEventType.EnableClick);
         }
+#endif
 
         #endregion
 
@@ -293,9 +315,11 @@ namespace Slot.Game
         private appInfo CreateAppInfo()
         {
             var appInfo = new appInfo();
+#if BEEWORD_DH_ONLINE
             appInfo.DeviceId = DeviceUtility.GetShuMeiDroidHangID();
             appInfo.Package = DeviceUtility.GetBundleId();
             appInfo.Plat = UPay.GetPayPlatformName();
+#endif
             appInfo.PayType = "inapp";
             return appInfo;
         }
@@ -326,6 +350,7 @@ namespace Slot.Game
             var cfg = cfgList[0];
             string priceStr = cfg.PriceCnStr;
             string targetPriceStr = "";
+#if BEEWORD_DH_ONLINE
 #if UNITY_WEBGL && Mr_MiNi && !UNITY_EDITOR
             targetPriceStr = priceStr;
 #else
@@ -336,6 +361,9 @@ namespace Slot.Game
             {
                 DHLog.Debug($"GetLocalizePrice{productId} is {targetPriceStr}");
             }
+#else
+targetPriceStr = priceStr;
+#endif
 
             return targetPriceStr;
         }
@@ -357,6 +385,7 @@ namespace Slot.Game
 
             var cfg = cfgList[0];
             double targetPrice;
+#if BEEWORD_DH_ONLINE
 #if UNITY_WEBGL && Mr_MiNi && !UNITY_EDITOR
             targetPrice = Convert.ToDouble(cfg.PriceCn);
 #else
@@ -366,6 +395,9 @@ namespace Slot.Game
             {
                 DHLog.Debug($"GetLocalizePrice{productId} is {targetPrice}");
             }
+#else
+targetPrice = cfg.Price;
+#endif
 
             DHLog.Debug("=====GetLocalizePriceDecimal==productId = " +productId+ "  /  cfg.PriceCn =" + cfg.PriceCn + "  /  targetPrice = " + targetPrice + " uint price = " +
                         (UInt64)targetPrice);
@@ -388,12 +420,16 @@ namespace Slot.Game
             }
 
             var cfg = cfgList[0];
+#if BEEWORD_DH_ONLINE
             var currencyCode = payExtension == null ? "" : payExtension.GetPriceCurrencyCode(cfg.PayId.ToString());
 
             if (payExtension != null)
             {
                 DHLog.Debug($"GetPriceCurrencyCode{productId} is {currencyCode}");
             }
+#else
+            var currencyCode = string.Empty;
+#endif
 
             return currencyCode;
         }
@@ -424,7 +460,9 @@ namespace Slot.Game
             if (data.Status == 0)
             {
                 DHLog.Debug($"RspPrePay Succ");
+#if BEEWORD_DH_ONLINE
                 controller.StartPay(data.OrderId, pendingProductId);
+#endif
             }
             else
             {
@@ -442,7 +480,9 @@ namespace Slot.Game
             if (data.Status == 0)
             {
                 DHLog.Debug($"RspShenHePrePay Succ");
+#if BEEWORD_DH_ONLINE
                 controller.StartPay(data.OrderId, pendingProductId);
+#endif
             }
             else
             {
@@ -540,6 +580,7 @@ namespace Slot.Game
             pendingCfgId = 0;
         }
 
+#if BEEWORD_DH_ONLINE
         private PayPlatform GetPayPlatform()
         {
 #if UNITY_WEBGL && Mr_MiNi && !UNITY_EDITOR
@@ -580,5 +621,6 @@ namespace Slot.Game
 
             return PayPlatform.Fake;
         }
+#endif
     }
 }
