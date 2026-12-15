@@ -1280,12 +1280,15 @@ export class DogNode extends Component {
         // ⚠️ 先把引用抓到局部变量：`RoomNode.dogNode` 在预制体里**没有绑定**（是 null），
         //    原来直接 `this.AnimDog.node` 会在狗窝这条路径上空指针。
         const originDog: DogNode = this.AnimDog;
+        // 取消选择时冻结当前抬升，避免回落过程中悬浮动画把狗推回上一排。
+        this.StopRootAnim();
         let newpos: Vec3 = this.node.position.clone();
         if (originDog != null && originDog.node != null)
         {
             let out:Vec3 = GameDataManager.instance.LocalToWorld(originDog.node.parent, originDog.node.position);
             newpos = GameDataManager.instance.WorldToLocal(this.node.parent, out);
         }
+        newpos.y -= this.dogIcon.node.position.y * this.node.scale.y;
         this.DogState = DogState.Idle;
         // ⚠️ 这 0.1s 里**必须**把这条拷贝上的待机随机链掐掉。
         // 上面把 `DogState` 置回了 Idle，而 `PlayHover()` 早就把 `_oneShot` 清成了 ''，

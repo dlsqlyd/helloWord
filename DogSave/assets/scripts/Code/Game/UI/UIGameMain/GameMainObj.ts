@@ -100,6 +100,32 @@ export class GameMainObj extends Component {
         [DogColor.Grey]: [46, 44],
     };
     private shelfWidth = GameMainObj.SHELF_DESIGN_WIDTH;
+    private hoverReduction = 0;
+
+    /** 顶栏和底部工具栏固定。先收起留白，连选中态也放不下时才缩小整排狗。 */
+    private static fitRows(width: number, height: number, rows: number)
+    {
+        const gap = width * GameMainObj.SHELF_GAP_RATIO;
+        const shelfWidth = (width - gap) / 2;
+        const target = shelfWidth / GameMainObj.SHELF_DESIGN_WIDTH;
+        const intervals = rows - 1;
+        // 高度从原狗屋下沿量到托盘锚点。狗屋最多上移 46，屋顶距顶栏仍有 23。
+        const doorTravel = 46;
+        const regular = 140 + (162 + 54 + intervals * 168) * target;
+        // 紧凑模式的最后一排需避开托盘选中态和墙脚线，二者取较高者。
+        const compactRows = 139 + intervals * 152;
+        const compact = compactRows * target + Math.max(108, 115 * target) - doorTravel;
+        const compression = Math.max(0, Math.min(1, (regular - height) / (regular - compact)));
+        const doorLift = doorTravel * compression;
+        const space = height + doorLift;
+        const scale = Math.min(target, space / (compactRows + 115), (space - 108) / compactRows);
+        const above = (162 - 23 * compression) * scale;
+        const regularBottom = 140 + 54 * scale;
+        const below = regularBottom + (Math.max(108, 115 * scale) - regularBottom) * compression;
+        const pitch = Math.min(width * GameMainObj.ROW_PITCH_RATIO,
+            (space - above - below) / Math.max(1, intervals));
+        return { gap, shelfWidth, scale, doorLift, compression, pitch, above, below };
+    }
 
     /** 只调整各组的几何位置。切换屏幕尺寸时不要重新铺狗、复位选中态或重启计时。 */
     public layoutBoard(): void
@@ -147,20 +173,19 @@ export class GameMainObj extends Component {
         // 行序由关卡表定义。不能用当前可见的椅子数，消除后剩余的狗应留在原位。
         const rowOrder = [3, 1, 0, 2, 4].filter(p => p < rows);
         const safeWidth = area.right - area.left + 2 * area.margin / (this.node.scale.x || 1);
-        // 狗屋底边距顶栏 286，货架区与底部操作区保留 140 的距离。给最上排悬浮留出空间。
-        const ceiling = area.headerY - 286;
-        const floor = trayAnchorY + 140;
-        const available = ceiling - floor;
-        if (safeWidth <= 0 || available <= 0) return;
-
-        const gap = safeWidth * GameMainObj.SHELF_GAP_RATIO;
-        const shelfWidth = (safeWidth - gap) / 2;
-        // 短屏先压缩行间留白，行距达到悬浮下限后再等比缩小狗，板面仍铺满两侧。
-        const above = 162, below = 54, minPitch = 168;
-        const scale = Math.min(shelfWidth / GameMainObj.SHELF_DESIGN_WIDTH,
-            available / (above + below + (rows - 1) * minPitch));
-        const pitch = Math.min(safeWidth * GameMainObj.ROW_PITCH_RATIO / scale,
-            (available / scale - above - below) / Math.max(1, rows - 1));
+        const doorBottom = area.headerY - 286;
+        const available = doorBottom - trayAnchorY;
+        if (safeWidth <= 0 || available <= 108) return;
+        const fit = GameMainObj.fitRows(safeWidth, available, rows);
+        const { gap, shelfWidth, scale, doorLift, compression } = fit;
+        // 以预制体位置为基准，旋转、回前台及换关不会累积偏移。
+        for (const door of this.doorNodes) {
+            const pos = door.node.position;
+            door.node.setPosition(pos.x, -208.9 + doorLift, pos.z);
+        }
+        const pitch = fit.pitch / scale;
+        // 悬浮最大抬升约 34，行距从 168 收到 152 时同步减去 16。
+        this.hoverReduction = 16 * compression / 34;
         this.shelfWidth = shelfWidth / scale;
         const shelfX = (shelfWidth + gap) / (2 * scale);
         const screenWidth = (UIManager.instance?.resolution?.x ?? 1080) / (this.node.scale.x || 1);
@@ -169,8 +194,8 @@ export class GameMainObj extends Component {
         const plateHeight = 54 / Math.max(1, scale);
         // 触摸区向中缝延伸，左右、上下各留出防误触间隙。
         const innerReach = gap / (2 * scale) - 8;
-        const touchHeight = Math.max(minPitch, pitch) - 10;
-        const boardY = (ceiling + floor - (above - below) * scale) / 2;
+        const touchHeight = pitch - 6;
+        const boardY = (doorBottom + doorLift - fit.above + trayAnchorY + fit.below) / 2;
         for (const group of [board, flying])
         {
             group.setPosition(centerX, boardY, 0);
@@ -191,7 +216,7 @@ export class GameMainObj extends Component {
             chair.bg.getComponent(UITransform).setContentSize(this.shelfWidth + bleed, plateHeight);
             // 触摸区覆盖板面和悬浮的耳朵，避免点到上一排。
             const touch = chair.touchNode;
-            touch.setPosition(inward * innerReach / 2, 60, touch.position.z);
+            touch.setPosition(inward * innerReach / 2, 67 - 7 * compression, touch.position.z);
             touch.getComponent(UITransform).setContentSize(this.shelfWidth + innerReach, touchHeight);
             this.layoutShelfSlots(i);
         }
@@ -204,6 +229,19 @@ export class GameMainObj extends Component {
         for (const room of this.roomNodes)
             if (room.AnimDog != null)
                 room.AnimDog.node.setWorldPosition(room.dogIcon.node.worldPosition);
+    }
+
+    /** 动画写入子节点后，只对仍在货架上选中的副本补偿抬升，不改飞行轨迹和托盘。 */
+    lateUpdate(): void
+    {
+        if (!this.hoverReduction) return;
+        for (const copy of this.UsingdDogs) {
+            const source = copy.AnimDog;
+            if (source?.AnimDog !== copy || copy.DogState !== DogState.InSelect) continue;
+            const origin = source.node.worldPosition;
+            const lift = copy.dogIcon.node.position.y * copy.node.worldScale.y;
+            copy.node.setWorldPosition(origin.x, origin.y - lift * this.hoverReduction, origin.z);
+        }
     }
 
     /** 外侧按第一只狗的轮廓贴边，内侧位置固定，中间槽位均分剩余宽度。 */

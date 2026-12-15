@@ -60,8 +60,10 @@ export class UIFit
             return safeBottom + UIFit.BANNER_SPACE * (1 + gapDp / bannerDp);
         }
 
-        // 网页试玩按标准 Banner 模拟，底部手势区单独保留。
-        return safeBottom + (bannerDp + gapDp) * screen.devicePixelRatio / scale;
+        // 缩小网页预览时，模拟广告最多按 360 宽手机折算，避免窗口越窄棋盘越小。
+        // 原生端保留真实广告高度，手势区仍由安全区处理。
+        const unitsPerDp = screen.devicePixelRatio / scale;
+        return safeBottom + (bannerDp + gapDp) * (sys.isBrowser ? Math.min(unitsPerDp, 1080 / 360) : unitsPerDp);
     }
 
     /** 子页的返回键贴安全区左侧，标题在余下空间内居中。 */
