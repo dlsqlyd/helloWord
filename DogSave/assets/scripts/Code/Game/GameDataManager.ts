@@ -137,6 +137,7 @@ export enum ItemID {
     AddTimeItem = 2,//时间道具
     /** 金色锤子：场上还有冰晶时，让一只抱锤子的狗**主动**把锤子甩出去砸冰晶 */
     GoldenHammerItem = 3,
+    UndoItem = 4,
 }
 
 // ---------------------------------------------------------------- 炸弹投放参数
@@ -162,7 +163,11 @@ export class GameDataManager implements IManager {
     public curSelectRoomIdx:number = -1;
     public curLevelConfig:LevelConfig;
     public gameMainObj:GameMainObj;
-    public isCanClick:boolean = true;
+    private clickEnabled = true;
+    private undoing = false;
+    // 之前的开门延时回调也会解锁点击，不能让它打断回退。
+    public get isCanClick(): boolean { return this.clickEnabled && !this.undoing; }
+    public set isCanClick(value: boolean) { this.clickEnabled = value; }
     public itemdict: Map<number, number> = new Map<number, number>();
 
     /**
@@ -270,11 +275,11 @@ export class GameDataManager implements IManager {
         const cache: CacheManager = CacheManager.instance;
         if (cache == null) return;
 
-        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem];
+        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem];
         for (let i = 0; i < ids.length; i++)
         {
             const id: number = ids[i];
-            this.itemdict.set(id, cache.getInt(this._itemKey(id), 0));
+            this.itemdict.set(id, cache.getInt(this._itemKey(id), id === ItemID.UndoItem ? 1 : 0));
         }
     }
 
@@ -441,6 +446,8 @@ export class GameDataManager implements IManager {
     /** 开一关：重置倒计时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
     public StartLevel(): void
     {
+        this.undoing = false;
+        this.moveHistory.length = 0;
         this.curTime = this.curLevelConfig != null ? this.curLevelConfig.time : 0;
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
@@ -1021,6 +1028,17 @@ export class GameDataManager implements IManager {
     {
         if (pair == null || pair.broken) return;
         pair.broken = true;
+        // 金锤独立于搬动，回退时不能复原已破碎的冰晶或已用掉的锤子。
+        for (const step of this.moveHistory) {
+            if (step.hammer === pair.holderColor) step.hammer = 0;
+            for (const chair of step.chairs) {
+                chair.flags.forEach((flag, slot) => {
+                    if ((flag === SlotFlag.Hammer && chair.dogs[slot] === pair.holderColor) ||
+                        (flag === SlotFlag.Crystal && chair.id === pair.crystalChair && slot === pair.crystalSlot))
+                        chair.flags[slot] = SlotFlag.Normal;
+                });
+            }
+        }
         if (this.IsSlotCrystal(pair.crystalChair, pair.crystalSlot))
             this.SetSlotFlag(pair.crystalChair, pair.crystalSlot, SlotFlag.Normal);
         // 锤子跟着消失：金色锤子那条路上抱锤子的狗**不会**被消除，不摘标记的话
@@ -1135,6 +1153,7 @@ export class GameDataManager implements IManager {
             if (slots[k].color != colors[k]) moved = true;
             cfg.chairs[slots[k].chair].dogs[slots[k].slot] = colors[k];
         }
+        if (moved) this.moveHistory.length = 0;
         return moved;
     }
 
@@ -1419,6 +1438,66 @@ export class GameDataManager implements IManager {
         }
     }
 
+    // 只保存搬动涉及的位置。关卡时间、门、解锁状态和道具库存不回滚。
+    private readonly moveHistory: {
+        chairs: { id: number, dogs: number[], flags: number[] }[],
+        roomId: number, roomColor: DogColor, hammer: number, bombRoom: number
+    }[] = [];
+
+    // 广告结束后只允许自动撤销发起广告时的那一步。
+    public get undoStepToken(): object | undefined {
+        return this.moveHistory[this.moveHistory.length - 1];
+    }
+
+    public get canUndoMove(): boolean {
+        return this.moveHistory.length > 0;
+    }
+
+    private RememberMove(ids: number[], roomId = 0): void {
+        const chairs = ids.map(id => {
+            const dogs = this.curLevelConfig.chairs[id].dogs.slice();
+            return { id, dogs, flags: dogs.map((_, slot) => this.GetSlotFlag(id, slot)) };
+        });
+        if (this.moveHistory.length >= 3) this.moveHistory.shift();
+        this.moveHistory.push({
+            chairs, roomId, bombRoom: this.bombInRoom,
+            roomColor: roomId ? this.gameMainObj.GetRoomNode(roomId).sleepDogColor : DogColor.None,
+            hammer: this.hammerInRoom.get(roomId) || 0
+        });
+    }
+
+    public UndoMove(): boolean {
+        if (!this.isCanClick || this.levelState !== LevelState.Playing) return false;
+        const step = this.moveHistory.pop();
+        if (!step) return false;
+        this.undoing = true;
+        this.gameMainObj.PlayUndo(step.chairs, step.roomId, step.roomColor, () => {
+            for (const { id, dogs, flags } of step.chairs) {
+                const current = this.curLevelConfig.chairs[id].dogs;
+                const slots = this.gameMainObj.GetChairNodeByChairId(id).sortDog;
+                dogs.forEach((color, slot) => {
+                    current[slot] = color;
+                    this.SetSlotFlag(id, slot, flags[slot]);
+                    const dog = slots[slot];
+                    if (dog.DogColor === color && dog.node.active === (color > 0)) return;
+                    dog.StopAnim();
+                    dog.ResetPose();
+                    dog.CreateDog(color, -1);
+                });
+            }
+            if (step.roomId) {
+                if (step.hammer) this.hammerInRoom.set(step.roomId, step.hammer);
+                else this.hammerInRoom.delete(step.roomId);
+                this.bombInRoom = step.bombRoom;
+                this.gameMainObj.GetRoomNode(step.roomId).CreateWithColor(step.roomColor);
+            }
+            this.gameMainObj.RefreshCrystalOverlays();
+            this.undoing = false;
+        });
+        this.curSelectChairIdx = this.curSelectRoomIdx = -1;
+        return true;
+    }
+
     public SetSelectChairId(chairId:number)
     {
         // 结算弹窗弹出后盘面必须冻住（否则还能继续搬狗、搬完再弹一次结算）。见 LevelState
@@ -1431,6 +1510,8 @@ export class GameDataManager implements IManager {
             {
                 if ((i == 0 && chairData.dogs[i] <= 0) || (i > 0 && chairData.dogs[i] <= 0 && chairData.dogs[i-1] == roomNode.sleepDogColor))
                 {
+                    if (!roomNode.sleepDogColor || !roomNode.AnimDog) return;
+                    this.RememberMove([chairId], this.curSelectRoomIdx);
                     chairData.dogs[i] = roomNode.sleepDogColor;
                     // 从窝里搬回椅子的这只如果抱着锤子，标记也要放回这个槽位
                     if (this.hammerInRoom.has(this.curSelectRoomIdx))
@@ -1447,17 +1528,6 @@ export class GameDataManager implements IManager {
                     roomNode.CreateWithColor(DogColor.None);
                     this.gameMainObj.FlyToSameColorChairFromRoomId(this.curSelectRoomIdx, chairId);
                     this.curSelectRoomIdx = -1;
-                    // ⚠️ 这条路上也可能把椅子**集满** —— 椅子已有 5 只同色、狗窝那只
-                    // 正好补上第 6 只（穷举合法盘面下来这是**唯一**能集满的形态，
-                    // 见 level_tools/verify_level_loop.py 第 14 项）。而"集满就飞向卡车"
-                    // 的触发原先只挂在椅子→椅子那条路末尾（本函数下面那个 scheduleOnce）。
-                    //
-                    // 漏掉这一条 ⇒ 椅子明明集满了却不飞，玩家再走一步**无关**的棋它才飞；
-                    // 盘面要是再也走不出椅子→椅子的步子，就只能干等超时判负。
-                    // 延迟 1s 与那条路保持一致：数据是同步写好的，等的是飞行动画。
-                    this.gameMainObj.scheduleOnce(() => {
-                        this.CheckDogFlyToCar();
-                    }, 1);
                     break;
                 }
             }
@@ -1479,6 +1549,7 @@ export class GameDataManager implements IManager {
             if (this.IsCanChange(this.curSelectChairIdx, chairId))
             {
                 //todo 创建拷贝狗狗 先刷新数据
+                this.RememberMove([this.curSelectChairIdx, chairId]);
                 this.ChangeChairDogColor(this.curSelectChairIdx, chairId);
                 this.gameMainObj.FlyToSameColorChair(this.curSelectChairIdx, chairId, () => {
                     this.CheckDogFlyToCar();
@@ -1530,8 +1601,9 @@ export class GameDataManager implements IManager {
                     // 这时再点狗窝就会把冰晶狗送走 —— 冰晶跟着狗进了窝，那一对
                     // 再也敲不碎，那根椅子永远飞不了（而且窝里的冰晶没有任何 UI 表示）。
                     const topSlot: number = this.GetTopDogSlot(fromChairId);
-                    if (topSlot >= 0 && this.IsSlotCrystal(fromChairId, topSlot))
-                        return;
+                    if (topSlot < 0 || this.IsSlotCrystal(fromChairId, topSlot)) return;
+                    if (!this.gameMainObj.GetChairNodeByChairId(fromChairId).sortDog[topSlot].AnimDog) return;
+                    this.RememberMove([fromChairId], roomId);
 
                     // 回调在狗真的落进窝里之后才跑 —— 那时狗窝的 `sleepDogColor` 才是新的，
                     // 覆盖层重画才不会把锤子画到一个还空着的窝上。
@@ -1599,6 +1671,7 @@ export class GameDataManager implements IManager {
 
     public CheckDogFlyToCar()
     {
+        if (this.undoing) return;
         if (this.levelState != LevelState.Playing) return;
         // 这一轮有没有椅子真的起飞。飞了的话飞完会回调回来再扫一遍，
         // 所以"扫完一遍一只都没飞"才是整个级联的终点。
@@ -1631,6 +1704,7 @@ export class GameDataManager implements IManager {
                 }); 
                 if (isOk)
                 {
+                    this.moveHistory.length = 0;
                     // 抱锤子的狗被消除 ⇒ 锤子飞向同色的冰晶狗、把它砸开。
                     // 必须在**清数据之前**把槽位号交给界面：清完 dogs/flags 就找不到这只狗了。
                     if (hammerSlot >= 0)

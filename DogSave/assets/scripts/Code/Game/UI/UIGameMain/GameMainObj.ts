@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+=======
+import { Color, Graphics, instantiate, _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+>>>>>>> Stashed changes
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -379,6 +383,7 @@ export class GameMainObj extends Component {
         //    onResetClickEvent）。传 undefined 进去，Cocos 不会报错，只是这个按钮
         //    一辈子不响应：点上去连点击音都没有。改成真正的处理函数。
         this.resetBtn.node.off(Button.EventType.CLICK, this.onResetClickEvent, this);
+        this.BindUndoButton();
         this.resetBtn.node.on(Button.EventType.CLICK, this.onResetClickEvent, this);
 
         this.addtimeBtn.node.off(Button.EventType.CLICK, this.onAddTimeClickEvent, this);
@@ -513,19 +518,138 @@ export class GameMainObj extends Component {
     }
 
     // ------------------------------------------------------------ 道具（数量 / 扣减）
-    /**
-     * 把两个道具的**剩余数量**写到按钮右下角。
-     *
-     * 数据源只有一个：`GameDataManager.GetItemNum()` —— 这里**只读不写**，
-     * 扣减走 `ConsumeItem()`。`start()`（每次换关）+ 每次消耗后各刷一次。
-     *
-     * 空值判断是给"编辑器里有人解绑了 @property、路径兜底也没找到"的情况留的：
-     * 少一个数字不该让整个主界面报错。
-     */
+    private undoCountText: Label = null;
+
+    private BindUndoButton(): void {
+        const template = this.resetBtn.node;
+        const bar = template.parent;
+        let undo = bar.getChildByName("undo_Button");
+        if (!undo) {
+            undo = instantiate(template);
+            undo.name = "undo_Button";
+            bar.addChild(undo);
+            // 保留同款方形底板，双倒带键与退出箭头区分。
+            const icon = undo.getChildByName("icon");
+            icon.getComponent(Sprite).enabled = false;
+            const rewind = new Node("Rewind");
+            rewind.layer = icon.layer;
+            icon.addChild(rewind);
+            const pen = rewind.addComponent(Graphics);
+            pen.lineJoin = Graphics.LineJoin.ROUND;
+            for (const x of [-19, 15]) {
+                for (const dy of [-4, 0]) {
+                    pen.moveTo(x - 19, dy);
+                    pen.lineTo(x + 13, 23 + dy);
+                    pen.lineTo(x + 13, -23 + dy);
+                    pen.close();
+                    pen.lineWidth = 10;
+                    pen.strokeColor = new Color(88, 48, 40);
+                    pen.stroke();
+                    pen.fillColor = dy ? new Color(14, 126, 155) : new Color(71, 229, 240);
+                    pen.fill();
+                }
+                pen.lineWidth = 3;
+                pen.strokeColor = new Color(221, 255, 255);
+                pen.moveTo(x - 9, 1);
+                pen.lineTo(x + 8, 13);
+                pen.stroke();
+            }
+        }
+        const buttons = [template, bar.getChildByName("golden_Button"), this.addtimeBtn.node, undo].filter(Boolean);
+        buttons.forEach((button, i) => button.setPosition(
+            (i - (buttons.length - 1) / 2) * 173, button.position.y, button.position.z));
+        this.undoCountText = undo.getChildByName("count_txt").getComponent(Label);
+        undo.off(Button.EventType.CLICK, this.onUndoClick, this);
+        undo.on(Button.EventType.CLICK, this.onUndoClick, this);
+    }
+
+    private onUndoClick(): void {
+        SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+        const gdm = GameDataManager.instance;
+        if (!gdm || gdm.levelState !== LevelState.Playing || !gdm.isCanClick ||
+            this._isHammering || this._isShuffling) return;
+        if (!gdm.canUndoMove) {
+            UIToast.showToast(I18NManager.instance?.t(I18NKey.Game_Toast_NoUndo) || "没有可回退的步骤");
+            return;
+        }
+        if (gdm.GetItemNum(ItemID.UndoItem) <= 0) {
+            const step = gdm.undoStepToken;
+            this.GrantItemByAd(ItemID.UndoItem, "item_undo", () => {
+                if (this.isValid && step === gdm.undoStepToken) this.onUndoClick();
+            });
+            return;
+        }
+        if (gdm.UndoMove()) this.ConsumeItem(ItemID.UndoItem);
+    }
+
+    public PlayUndo(chairs: {id: number, dogs: number[]}[], roomId: number,
+                    roomColor: DogColor, restore: () => void): void {
+        const gdm = GameDataManager.instance;
+        const cfg = gdm.curLevelConfig;
+        const room = roomId ? this.GetRoomNode(roomId) : null;
+        // 只搬动占用状态变化的槽位，避免带走目的椅上原有的同色狗。
+        type Seat = { dog: DogNode, chair: ChairNode, slot: number };
+        const sources: Seat[] = [], targets: Seat[] = [];
+        for (const { id, dogs } of chairs) {
+            const chair = this.GetChairNodeByChairId(id);
+            dogs.forEach((oldColor, slot) => {
+                const current = cfg.chairs[id].dogs[slot];
+                const seat = { dog: chair.sortDog[slot], chair, slot };
+                if (current && !oldColor) sources.push(seat);
+                if (!current && oldColor) targets.push(seat);
+            });
+        }
+        sources.reverse();
+        const count = Math.max(sources.length, targets.length);
+        const launch = () => {
+            if (cfg !== gdm.curLevelConfig) return;
+            if (!count || gdm.levelState !== LevelState.Playing) { restore(); return; }
+            let pending = count;
+            const landed = () => {
+                if (--pending === 0 && cfg === gdm.curLevelConfig) restore();
+            };
+            for (let i = 0; i < count; i++) {
+                const from = sources[i], to = targets[i];
+                const fly = this.GetUnusedAnimDog();
+                if (!fly) { landed(); continue; }
+                const origin = from ? from.dog.node : room.dogIcon.node;
+                const color = from ? from.dog.DogColor : room.sleepDogColor;
+                fly.AnimDog = null;
+                fly.node.position = gdm.WorldToLocal(fly.node.parent, origin.worldPosition.clone());
+                fly.CreateDog(color, -1);
+                if (from) {
+                    this.CopyHammerOverlay(fly, from.chair.chairId, from.slot, color);
+                    from.dog.CreateDog(DogColor.None, -1);
+                } else {
+                    const hammer = gdm.GetHammerColorInRoom(roomId);
+                    if (hammer >= 0) fly.ShowHammer(hammer);
+                    if (gdm.bombInRoom === roomId) fly.ShowBomb();
+                    room.CreateWithColor(DogColor.None);
+                }
+                const finish = () => {
+                    this.PutAnimEndDog(fly);
+                    landed();
+                };
+                if (roomColor && !to) fly._FlyToRoom(room, finish);
+                else {
+                    const x = from?.chair.node.position.x || 0;
+                    const inward = x * to.chair.node.position.x > 0 ? -Math.sign(x) : 0;
+                    fly.FlyToNear(to.dog, finish, i * 0.075, inward);
+                }
+            }
+        };
+        // 等全部悬浮副本落地并归还，再借飞行节点。
+        if (gdm.curSelectChairIdx >= 0) this.PlayEndHover(gdm.curSelectChairIdx, launch);
+        else if (gdm.curSelectRoomIdx > 0) this.PlayEndHoverByRoomId(gdm.curSelectRoomIdx, launch);
+        else launch();
+    }
+
     private RefreshItemCount(): void
     {
         const gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null) return;
+        if (this.undoCountText != null)
+            this.undoCountText.string = String(gdm.GetItemNum(ItemID.UndoItem));
         if (this.resetCountText != null)
             this.resetCountText.string = String(gdm.GetItemNum(ItemID.RefreshLevelItem));
         if (this.addtimeCountText != null)
@@ -1363,7 +1487,7 @@ export class GameMainObj extends Component {
        
     }
 
-    PlayEndHoverByRoomId(roomId:number) 
+    PlayEndHoverByRoomId(roomId:number, done?: () => void)
     {
         let roomNode = this.GetRoomNode(roomId);
         let animDog:DogNode = roomNode.AnimDog;
@@ -1377,16 +1501,18 @@ export class GameMainObj extends Component {
             roomNode.AnimDog = null;
             animDog.PlayEndHover( ()=>{
                 this.PutAnimEndDog(animDog);
-                roomNode.dogIcon.node.active = true;
+                roomNode.dogIcon.node.active = roomNode.sleepDogColor !== DogColor.None && !roomNode.AnimDog;
+                if (done) this.scheduleOnce(done, 0);
             });
             
-        }
+        } else done?.();
     }
 
     //结束悬浮 狗狗回到椅子上
-    PlayEndHover(chairId:number) 
+    PlayEndHover(chairId:number, done?: () => void)
     {
         let chairNode:ChairNode = this.GetChairNodeByChairId(chairId);
+        let pending = 0;
         let len = chairNode.sortDog.length;
         let firstColor = DogColor.None;
         for (let i = len - 1; i >= 0; i--)
@@ -1404,15 +1530,18 @@ export class GameMainObj extends Component {
                     // 同 PlayEndHoverByRoomId：先摘字段再进动画。否则这 0.1s 内重新选中
                     // 同一根椅子会借走新的一只，而旧回调把**新那只**还回池子。
                     dogNode.AnimDog = null;
+                    pending++;
                     animDog.PlayEndHover( ()=>{
                         this.PutAnimEndDog(animDog);
+                        if (dogNode.DogColor === DogColor.None || dogNode.AnimDog) dogNode.node.active = false;
+                        if (--pending === 0 && done) this.scheduleOnce(done, 0);
                     });
                    
                 }
             }
         }
+        if (!pending) done?.();
     }
-
 
     GetRoomNode(roomId:number):RoomNode
     {
@@ -1453,8 +1582,8 @@ export class GameMainObj extends Component {
                 this.PutAnimEndDog(animDog);
                 GameDataManager.instance.isCanClick = true;
                 roomNode.CreateWithColor(DogColor.None);
-                // 窝里那只（可能抱着锤子）刚落到椅子上 —— 按数据把覆盖层重画一遍
                 this.RefreshCrystalOverlays();
+                GameDataManager.instance.CheckDogFlyToCar();
             });   
         }
     }
@@ -1588,13 +1717,17 @@ export class GameMainObj extends Component {
     }
 
     /**
+<<<<<<< Updated upstream
      * 同色消除时在狗狗头顶播放表扬特效。
      * 从已就绪的表扬特效中随机选择，画面和人声使用同一个名字。
+=======
+     * 同色消除时头顶飘字：wow / nice / perfect / good / well done 五选一。
+     * `PraiseFx` 是 uiGameMainView.prefab 里的独立节点，自带 5 个 .anim clip。
+>>>>>>> Stashed changes
      */
     private PlayPraise(worldPos: Vec3): void
     {
-        // 飘字不是每次都出：竞品也不是每消一椅都飘，连着消的时候尤其会跳。
-        // 20% 概率整段跳过（连人声一起跳），剩下的 80% 正常播。
+        // 20% 概率同时跳过飘字和人声。
         if (Math.random() < 0.2) return;
         const n = this.node.getChildByName('PraiseFx');
         const anim = n?.getComponent(Animation);

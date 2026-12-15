@@ -144,4 +144,5 @@ export enum I18NKey
     /** 五星按钮，只有星星没有字，两边语言一样 */
     Rate_Btn_Star5 = 102,
     Rate_Btn_Star14 = 103,
+    Game_Toast_NoUndo = 104,
 }
