@@ -1,0 +1,41 @@
+using System.Collections;
+using System.Collections.Generic;
+using DH.Log;
+using Slot.Config;
+using Slot.Game;
+using SP.Framework;
+using UnityEngine;
+
+public class GoogleBackUI : MonoBehaviour
+{
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (ManagerCenter.UiMgr.messageBoxUI.canvas.enabled)
+            {
+                ManagerCenter.UiMgr.messageBoxUI.OnClickCancel();
+                return;
+            }
+            Debug.Log("GoogleBackUI escape");
+            //引导运行中
+            bool bInguide = GuideController.Instance.InGuide;
+            if (bInguide) return;
+
+            var ui = ManagerCenter.UiMgr.GetTopUI();
+            if (ui == null)
+                return;
+            if (ui.ExitGame)
+            {
+                var boxParam = new MessageBoxParam(ConfigCenter.GetGlobalString(GlobalLanguageId.ConfQuit), MessageBoxType.OkCancel,
+                    () => { UnityEngine.Application.Quit(); });
+                ManagerCenter.UiMgr.ShowMessageBox(boxParam);
+            }
+            else
+            {
+                ui.CloseUI();
+                ui.DoClickCloseEvent();
+            }
+        }
+    }
+}

@@ -1,0 +1,1189 @@
+{"data": [
+	{
+		"id": 100101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			100101
+		],
+		"effectDelay": [
+			600
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_common_10001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 200101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			200101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_common_10002_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 300101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			300101
+		],
+		"effectDelay": [
+			600
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_common_10001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 400101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			400101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_common_10002_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 500101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			500101
+		],
+		"effectDelay": [
+			600
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_elite_10001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 600101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			600101
+		],
+		"effectDelay": [
+			600
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "monster_elite_10001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 700101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 7,
+		"targetNumber": 1,
+		"StatusId": [
+			700101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "up",
+				"fxName": "monster_boss_10001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 800101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 2,
+		"targetNumber": 2,
+		"StatusId": [
+			800101
+		],
+		"effectDelay": [
+			100
+		],
+		"fxTarget": [
+			{
+				"bind": "down",
+				"fxName": "monster_boss_10001_skill_hit"
+			}
+		]
+	},
+	{
+		"id": 101010101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 5,
+		"targetTypeParam": [
+			3000,
+			3000
+		],
+		"StatusId": [
+			101010101
+		],
+		"effectDelay": [
+			650
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 101010102,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 5,
+		"targetTypeParam": [
+			3000,
+			3000
+		],
+		"StatusId": [
+			101010102
+		],
+		"effectDelay": [
+			650
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 101010103,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 5,
+		"targetTypeParam": [
+			3000,
+			3000
+		],
+		"StatusId": [
+			101010103
+		],
+		"effectDelay": [
+			650
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 101010104,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 5,
+		"targetTypeParam": [
+			3000,
+			3000
+		],
+		"StatusId": [
+			101010104
+		],
+		"effectDelay": [
+			650
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 101010105,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 5,
+		"targetTypeParam": [
+			3000,
+			3000
+		],
+		"StatusId": [
+			101010105
+		],
+		"effectDelay": [
+			650
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 101020101,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 4,
+		"targetTypeParam": [
+			2000
+		],
+		"StatusId": [
+			101020101
+		],
+		"effectDelay": [
+			1000
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		],
+		"fxSpecial": "hero_1001_active_trap"
+	},
+	{
+		"id": 101020102,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 4,
+		"targetTypeParam": [
+			2000
+		],
+		"StatusId": [
+			101020102
+		],
+		"effectDelay": [
+			1000
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		],
+		"fxSpecial": "hero_1002_active_trap"
+	},
+	{
+		"id": 101020103,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 4,
+		"targetTypeParam": [
+			2000
+		],
+		"StatusId": [
+			101020103
+		],
+		"effectDelay": [
+			1000
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		],
+		"fxSpecial": "hero_1003_active_trap"
+	},
+	{
+		"id": 101020104,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 4,
+		"targetTypeParam": [
+			2000
+		],
+		"StatusId": [
+			101020104
+		],
+		"effectDelay": [
+			1000
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		],
+		"fxSpecial": "hero_1004_active_trap"
+	},
+	{
+		"id": 101020105,
+		"skillObj": 2,
+		"numberType": 2,
+		"targetType": 4,
+		"targetTypeParam": [
+			2000
+		],
+		"StatusId": [
+			101020105
+		],
+		"effectDelay": [
+			1000
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_attack_hit"
+			}
+		],
+		"fxSpecial": "hero_1005_active_trap"
+	},
+	{
+		"id": 101030101,
+		"skillObj": 3,
+		"StatusId": [
+			101030101
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 101030102,
+		"skillObj": 3,
+		"StatusId": [
+			101030102
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 101030103,
+		"skillObj": 3,
+		"StatusId": [
+			101030103
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 101030104,
+		"skillObj": 3,
+		"StatusId": [
+			101030104
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 101030105,
+		"skillObj": 3,
+		"StatusId": [
+			101030105
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 101030201,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			101030201
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 101030202,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			101030202
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 101030203,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			101030203
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 101030204,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			101030204
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 101030205,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			101030205
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_1001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 102010101,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102010101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102010102,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102010102
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102010103,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102010103
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102010104,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102010104
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102010105,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102010105
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102020101,
+		"skillObj": 2,
+		"numberType": 5,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102020101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102020102,
+		"skillObj": 2,
+		"numberType": 5,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102020102
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102020103,
+		"skillObj": 2,
+		"numberType": 5,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102020103
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102020104,
+		"skillObj": 2,
+		"numberType": 5,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102020104
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102020105,
+		"skillObj": 2,
+		"numberType": 5,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102020105
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 102030101,
+		"skillObj": 3,
+		"StatusId": [
+			102030101
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 102030102,
+		"skillObj": 3,
+		"StatusId": [
+			102030102
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 102030103,
+		"skillObj": 3,
+		"StatusId": [
+			102030103
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 102030104,
+		"skillObj": 3,
+		"StatusId": [
+			102030104
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 102030105,
+		"skillObj": 3,
+		"StatusId": [
+			102030105
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 102030201,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102030201
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 102030202,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102030202
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 102030203,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102030203
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 102030204,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102030204
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 102030205,
+		"skillObj": 2,
+		"numberType": 3,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			102030205
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_2001_passive_hit"
+			}
+		]
+	},
+	{
+		"id": 103010101,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103010101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103010102,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103010102
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103010103,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103010103
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103010104,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103010104
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103010105,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103010105
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103020101,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103020101
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_active_hit"
+			}
+		]
+	},
+	{
+		"id": 103020102,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103020102
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_active_hit"
+			}
+		]
+	},
+	{
+		"id": 103020103,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103020103
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_active_hit"
+			}
+		]
+	},
+	{
+		"id": 103020104,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103020104
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_active_hit"
+			}
+		]
+	},
+	{
+		"id": 103020105,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103020105
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_active_hit"
+			}
+		]
+	},
+	{
+		"id": 103040101,
+		"skillObj": 3,
+		"StatusId": [
+			103040101
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 103040102,
+		"skillObj": 3,
+		"StatusId": [
+			103040102
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 103040103,
+		"skillObj": 3,
+		"StatusId": [
+			103040103
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 103040104,
+		"skillObj": 3,
+		"StatusId": [
+			103040104
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 103040105,
+		"skillObj": 3,
+		"StatusId": [
+			103040105
+		],
+		"effectDelay": [
+			0
+		]
+	},
+	{
+		"id": 103040201,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103040201
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103040202,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103040202
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103040203,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103040203
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103040204,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103040204
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	},
+	{
+		"id": 103040205,
+		"skillObj": 2,
+		"numberType": 4,
+		"targetType": 2,
+		"targetNumber": 1,
+		"StatusId": [
+			103040205
+		],
+		"effectDelay": [
+			0
+		],
+		"fxTarget": [
+			{
+				"bind": "mid",
+				"fxName": "hero_3001_attack_hit"
+			}
+		]
+	}
+]}

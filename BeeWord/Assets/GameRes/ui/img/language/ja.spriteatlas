@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ja
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: b47e9ef2e16b7e945bbcef7ddac94b64, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - fe9d7d42a1818b6439e01d3f05ec62c0: 21300000
+    - c3ddc4e2f8ae5e24592ee0f284f3f17e: 21300000
+    - 0b5f020380011f441ac7cad69c362f5a: 21300000
+    - c38d6683baed787439bae0b5f59f4e38: 21300000
+    - cf3464a37a8bc8f4794188c40a681802: 21300000
+    - eb418bc5c7c21054795741fb6ef395fc: 21300000
+    - d1b3187a397b43d449aee21b49920583: 21300000
+    - 9055a4db48d55b14aadd5f8d0ffbf36d: 21300000
+    - dfcebc5c3d9aa6a4787707087558429a: 21300000
+    - 39e2f0dcaa47f6c4e968e1009c0f5198: 21300000
+    - fc4680fc981c1034299d56ebb179c406: 21300000
+    - 15e3e15da0290784cbb53522ee0b92e7: 21300000
+    - 01b8a96d794d5f641aad798902177f68: 21300000
+    - 538a84cee6022e04d83200bcc87827cd: 21300000
+    - a78a82efb270a4a418ddf7f632303788: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: fe9d7d42a1818b6439e01d3f05ec62c0, type: 3}
+  - {fileID: 21300000, guid: c3ddc4e2f8ae5e24592ee0f284f3f17e, type: 3}
+  - {fileID: 21300000, guid: 0b5f020380011f441ac7cad69c362f5a, type: 3}
+  - {fileID: 21300000, guid: c38d6683baed787439bae0b5f59f4e38, type: 3}
+  - {fileID: 21300000, guid: cf3464a37a8bc8f4794188c40a681802, type: 3}
+  - {fileID: 21300000, guid: eb418bc5c7c21054795741fb6ef395fc, type: 3}
+  - {fileID: 21300000, guid: d1b3187a397b43d449aee21b49920583, type: 3}
+  - {fileID: 21300000, guid: 9055a4db48d55b14aadd5f8d0ffbf36d, type: 3}
+  - {fileID: 21300000, guid: dfcebc5c3d9aa6a4787707087558429a, type: 3}
+  - {fileID: 21300000, guid: 39e2f0dcaa47f6c4e968e1009c0f5198, type: 3}
+  - {fileID: 21300000, guid: fc4680fc981c1034299d56ebb179c406, type: 3}
+  - {fileID: 21300000, guid: 15e3e15da0290784cbb53522ee0b92e7, type: 3}
+  - {fileID: 21300000, guid: 01b8a96d794d5f641aad798902177f68, type: 3}
+  - {fileID: 21300000, guid: 538a84cee6022e04d83200bcc87827cd, type: 3}
+  - {fileID: 21300000, guid: a78a82efb270a4a418ddf7f632303788, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - mouthcard_2
+  - battle_fail
+  - passcard_1
+  - mouthcard_1
+  - guild_shop
+  - package_weekly
+  - package_daily
+  - shop_arena
+  - first_recharge_slogan
+  - shop_rarity
+  - passcard_2
+  - passcard_3
+  - passcard_4
+  - battle_victory
+  - package_diamond
+  m_RenderDataMap: {}
+  m_Tag: ja
+  m_IsVariant: 0

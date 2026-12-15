@@ -1,0 +1,1940 @@
+{"data": [
+	{
+		"id": 1,
+		"payId": "com.droidhang.al.diamond.1",
+		"name": "终生卡",
+		"actType": 1,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"value": "500%",
+		"reward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			},
+			{
+				"count": 120,
+				"id": 16,
+				"type": 1
+			}
+		],
+		"dailyGems": [
+			{
+				"count": 10,
+				"id": 16,
+				"type": 1
+			}
+		],
+		"eventName": "super_monthly_card",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 2,
+		"payId": "com.droidhang.al.diamond.2",
+		"name": "月卡",
+		"actType": 2,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"value": "500%",
+		"reward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			},
+			{
+				"count": 15,
+				"id": 8,
+				"type": 1
+			}
+		],
+		"dailyGems": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		],
+		"days": 30,
+		"eventName": "normal_monthly_card",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 3,
+		"payId": "com.droidhang.al.diamond.3",
+		"name": "钻石礼包1",
+		"actType": 4,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"diamonds": 60,
+		"icon": "shop_diamond1",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 4,
+		"payId": "com.droidhang.al.diamond.4",
+		"name": "钻石礼包2",
+		"actType": 4,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"diamonds": 300,
+		"icon": "shop_diamond2",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 5,
+		"payId": "com.droidhang.al.diamond.5",
+		"name": "钻石礼包3",
+		"actType": 4,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"diamonds": 680,
+		"icon": "shop_diamond3",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 6,
+		"payId": "com.droidhang.al.diamond.6",
+		"name": "钻石礼包4",
+		"actType": 4,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"diamonds": 1280,
+		"icon": "shop_diamond4",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 7,
+		"payId": "com.droidhang.al.diamond.7",
+		"name": "钻石礼包5",
+		"actType": 4,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"diamonds": 3280,
+		"icon": "shop_diamond5",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 8,
+		"payId": "com.droidhang.al.diamond.8",
+		"name": "钻石礼包6",
+		"actType": 4,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"diamonds": 6480,
+		"icon": "shop_diamond6",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 9,
+		"payId": "com.droidhang.al.diamond.9",
+		"name": "每日礼包1",
+		"actType": 5,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 10,
+		"payId": "com.droidhang.al.diamond.10",
+		"name": "每日礼包2",
+		"actType": 5,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 11,
+		"payId": "com.droidhang.al.diamond.11",
+		"name": "每日礼包3",
+		"actType": 5,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 12,
+		"payId": "com.droidhang.al.diamond.12",
+		"name": "每日礼包4",
+		"actType": 5,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 13,
+		"payId": "com.droidhang.al.diamond.13",
+		"name": "每日礼包5",
+		"actType": 5,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 14,
+		"payId": "com.droidhang.al.diamond.14",
+		"name": "每周礼包1",
+		"actType": 6,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 15,
+		"payId": "com.droidhang.al.diamond.15",
+		"name": "每周礼包2",
+		"actType": 6,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 16,
+		"payId": "com.droidhang.al.diamond.16",
+		"name": "每周礼包3",
+		"actType": 6,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 17,
+		"payId": "com.droidhang.al.diamond.17",
+		"name": "每周礼包4",
+		"actType": 6,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 18,
+		"payId": "com.droidhang.al.diamond.18",
+		"name": "每周礼包5",
+		"actType": 6,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 19,
+		"payId": "com.droidhang.al.diamond.19",
+		"name": "首充礼包1",
+		"actType": 11,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 20,
+		"payId": "com.droidhang.al.diamond.20",
+		"name": "首充礼包2",
+		"actType": 11,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 21,
+		"payId": "com.droidhang.al.diamond.21",
+		"name": "首充礼包3",
+		"actType": 11,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 22,
+		"payId": "com.droidhang.al.diamond.22",
+		"name": "新人礼包1",
+		"actType": 7,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"icon": "gift_2",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 23,
+		"payId": "com.droidhang.al.diamond.23",
+		"name": "新人礼包2",
+		"actType": 7,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"icon": "gift_3",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 24,
+		"payId": "com.droidhang.al.diamond.24",
+		"name": "新人礼包3",
+		"actType": 7,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"icon": "gift_4",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 25,
+		"payId": "com.droidhang.al.diamond.25",
+		"name": "新人礼包4",
+		"actType": 7,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"icon": "gift_5",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 26,
+		"payId": "com.droidhang.al.diamond.26",
+		"name": "新人礼包5",
+		"actType": 7,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"icon": "gift_6",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 27,
+		"payId": "com.droidhang.al.diamond.27",
+		"name": "冒险通行证",
+		"actType": 12,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 28,
+		"payId": "com.droidhang.al.diamond.28",
+		"name": "角斗通行证",
+		"actType": 14,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 29,
+		"payId": "com.droidhang.al.diamond.29",
+		"name": "成长通行证",
+		"actType": 3,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 30,
+		"payId": "com.droidhang.al.diamond.30",
+		"name": "扭蛋机通行证",
+		"actType": 13,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 31,
+		"payId": "com.droidhang.al.diamond.31",
+		"name": "7日目标-第1天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 32,
+		"payId": "com.droidhang.al.diamond.32",
+		"name": "7日目标-第1天-礼包3",
+		"actType": 15,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 33,
+		"payId": "com.droidhang.al.diamond.33",
+		"name": "7日目标-第2天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 34,
+		"payId": "com.droidhang.al.diamond.34",
+		"name": "7日目标-第2天-礼包3",
+		"actType": 15,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 35,
+		"payId": "com.droidhang.al.diamond.35",
+		"name": "7日目标-第3天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 36,
+		"payId": "com.droidhang.al.diamond.36",
+		"name": "7日目标-第3天-礼包3",
+		"actType": 15,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 37,
+		"payId": "com.droidhang.al.diamond.37",
+		"name": "7日目标-第3天-礼包4",
+		"actType": 15,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 38,
+		"payId": "com.droidhang.al.diamond.38",
+		"name": "7日目标-第4天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 39,
+		"payId": "com.droidhang.al.diamond.39",
+		"name": "7日目标-第4天-礼包3",
+		"actType": 15,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 40,
+		"payId": "com.droidhang.al.diamond.40",
+		"name": "7日目标-第4天-礼包4",
+		"actType": 15,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 41,
+		"payId": "com.droidhang.al.diamond.41",
+		"name": "7日目标-第5天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 42,
+		"payId": "com.droidhang.al.diamond.42",
+		"name": "7日目标-第5天-礼包3",
+		"actType": 15,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 43,
+		"payId": "com.droidhang.al.diamond.43",
+		"name": "7日目标-第5天-礼包4",
+		"actType": 15,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 44,
+		"payId": "com.droidhang.al.diamond.44",
+		"name": "7日目标-第6天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 45,
+		"payId": "com.droidhang.al.diamond.45",
+		"name": "7日目标-第6天-礼包3",
+		"actType": 15,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 46,
+		"payId": "com.droidhang.al.diamond.46",
+		"name": "7日目标-第6天-礼包4",
+		"actType": 15,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 47,
+		"payId": "com.droidhang.al.diamond.47",
+		"name": "7日目标-第7天-礼包2",
+		"actType": 15,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 48,
+		"payId": "com.droidhang.al.diamond.48",
+		"name": "7日目标-第7天-礼包3",
+		"actType": 15,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 49,
+		"payId": "com.droidhang.al.diamond.49",
+		"name": "7日目标-第7天-礼包4",
+		"actType": 15,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 50,
+		"payId": "com.droidhang.al.diamond.50",
+		"name": "预留礼包50",
+		"actType": 0,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 51,
+		"payId": "com.droidhang.al.diamond.51",
+		"name": "预留礼包51",
+		"actType": 0,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 52,
+		"payId": "com.droidhang.al.diamond.52",
+		"name": "预留礼包52",
+		"actType": 0,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 53,
+		"payId": "com.droidhang.al.diamond.53",
+		"name": "预留礼包53",
+		"actType": 0,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 54,
+		"payId": "com.droidhang.al.diamond.54",
+		"name": "预留礼包54",
+		"actType": 0,
+		"price": 0.99,
+		"priceStr": "$0.99",
+		"vouchersDollar": 1,
+		"priceCn": "6",
+		"priceCnStr": "¥6",
+		"eventName": "0d99_purchase",
+		"appsFlyerId": 60,
+		"iOSReward": [
+			{
+				"count": 60,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 55,
+		"payId": "com.droidhang.al.diamond.55",
+		"name": "预留礼包55",
+		"actType": 0,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 56,
+		"payId": "com.droidhang.al.diamond.56",
+		"name": "预留礼包56",
+		"actType": 0,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 57,
+		"payId": "com.droidhang.al.diamond.57",
+		"name": "预留礼包57",
+		"actType": 0,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 58,
+		"payId": "com.droidhang.al.diamond.58",
+		"name": "预留礼包58",
+		"actType": 0,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 59,
+		"payId": "com.droidhang.al.diamond.59",
+		"name": "预留礼包59",
+		"actType": 0,
+		"price": 1.99,
+		"priceStr": "$1.99",
+		"vouchersDollar": 2,
+		"priceCn": "12",
+		"priceCnStr": "¥12",
+		"eventName": "1d99_purchase",
+		"appsFlyerId": 10,
+		"iOSReward": [
+			{
+				"count": 120,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 60,
+		"payId": "com.droidhang.al.diamond.60",
+		"name": "预留礼包60",
+		"actType": 0,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 61,
+		"payId": "com.droidhang.al.diamond.61",
+		"name": "预留礼包61",
+		"actType": 0,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 62,
+		"payId": "com.droidhang.al.diamond.62",
+		"name": "预留礼包62",
+		"actType": 0,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 63,
+		"payId": "com.droidhang.al.diamond.63",
+		"name": "预留礼包63",
+		"actType": 0,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 64,
+		"payId": "com.droidhang.al.diamond.64",
+		"name": "预留礼包64",
+		"actType": 0,
+		"price": 4.99,
+		"priceStr": "$4.99",
+		"vouchersDollar": 5,
+		"priceCn": "30",
+		"priceCnStr": "¥30",
+		"eventName": "4d99_purchase",
+		"appsFlyerId": 2,
+		"iOSReward": [
+			{
+				"count": 300,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 65,
+		"payId": "com.droidhang.al.diamond.65",
+		"name": "预留礼包65",
+		"actType": 0,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 66,
+		"payId": "com.droidhang.al.diamond.66",
+		"name": "预留礼包66",
+		"actType": 0,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 67,
+		"payId": "com.droidhang.al.diamond.67",
+		"name": "预留礼包67",
+		"actType": 0,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 68,
+		"payId": "com.droidhang.al.diamond.68",
+		"name": "预留礼包68",
+		"actType": 0,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 69,
+		"payId": "com.droidhang.al.diamond.69",
+		"name": "预留礼包69",
+		"actType": 0,
+		"price": 9.99,
+		"priceStr": "$9.99",
+		"vouchersDollar": 10,
+		"priceCn": "68",
+		"priceCnStr": "¥68",
+		"eventName": "9d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 680,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 70,
+		"payId": "com.droidhang.al.diamond.70",
+		"name": "预留礼包70",
+		"actType": 0,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 71,
+		"payId": "com.droidhang.al.diamond.71",
+		"name": "预留礼包71",
+		"actType": 0,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 72,
+		"payId": "com.droidhang.al.diamond.72",
+		"name": "预留礼包72",
+		"actType": 0,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 73,
+		"payId": "com.droidhang.al.diamond.73",
+		"name": "预留礼包73",
+		"actType": 0,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 74,
+		"payId": "com.droidhang.al.diamond.74",
+		"name": "预留礼包74",
+		"actType": 0,
+		"price": 14.99,
+		"priceStr": "$14.99",
+		"vouchersDollar": 15,
+		"priceCn": "98",
+		"priceCnStr": "¥98",
+		"eventName": "14d99_purchase",
+		"appsFlyerId": 3,
+		"iOSReward": [
+			{
+				"count": 2000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 75,
+		"payId": "com.droidhang.al.diamond.75",
+		"name": "预留礼包75",
+		"actType": 0,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 76,
+		"payId": "com.droidhang.al.diamond.76",
+		"name": "预留礼包76",
+		"actType": 0,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 77,
+		"payId": "com.droidhang.al.diamond.77",
+		"name": "预留礼包77",
+		"actType": 0,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 78,
+		"payId": "com.droidhang.al.diamond.78",
+		"name": "预留礼包78",
+		"actType": 0,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 79,
+		"payId": "com.droidhang.al.diamond.79",
+		"name": "预留礼包79",
+		"actType": 0,
+		"price": 19.99,
+		"priceStr": "$19.99",
+		"vouchersDollar": 20,
+		"priceCn": "128",
+		"priceCnStr": "¥128",
+		"eventName": "19d99_purchase",
+		"appsFlyerId": 4,
+		"iOSReward": [
+			{
+				"count": 1280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 80,
+		"payId": "com.droidhang.al.diamond.80",
+		"name": "预留礼包80",
+		"actType": 0,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 81,
+		"payId": "com.droidhang.al.diamond.81",
+		"name": "预留礼包81",
+		"actType": 0,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 82,
+		"payId": "com.droidhang.al.diamond.82",
+		"name": "预留礼包82",
+		"actType": 0,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 83,
+		"payId": "com.droidhang.al.diamond.83",
+		"name": "预留礼包83",
+		"actType": 0,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 84,
+		"payId": "com.droidhang.al.diamond.84",
+		"name": "预留礼包84",
+		"actType": 0,
+		"price": 29.99,
+		"priceStr": "$29.99",
+		"vouchersDollar": 30,
+		"priceCn": "198",
+		"priceCnStr": "¥198",
+		"eventName": "29d99_purchase",
+		"appsFlyerId": 11,
+		"iOSReward": [
+			{
+				"count": 3000,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 85,
+		"payId": "com.droidhang.al.diamond.85",
+		"name": "预留礼包85",
+		"actType": 0,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 86,
+		"payId": "com.droidhang.al.diamond.86",
+		"name": "预留礼包86",
+		"actType": 0,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 87,
+		"payId": "com.droidhang.al.diamond.87",
+		"name": "预留礼包87",
+		"actType": 0,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 88,
+		"payId": "com.droidhang.al.diamond.88",
+		"name": "预留礼包88",
+		"actType": 0,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 89,
+		"payId": "com.droidhang.al.diamond.89",
+		"name": "预留礼包89",
+		"actType": 0,
+		"price": 49.99,
+		"priceStr": "$49.99",
+		"vouchersDollar": 50,
+		"priceCn": "328",
+		"priceCnStr": "¥328",
+		"eventName": "49d99_purchase",
+		"appsFlyerId": 6,
+		"iOSReward": [
+			{
+				"count": 3280,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 90,
+		"payId": "com.droidhang.al.diamond.90",
+		"name": "预留礼包90",
+		"actType": 0,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 91,
+		"payId": "com.droidhang.al.diamond.91",
+		"name": "预留礼包91",
+		"actType": 0,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 92,
+		"payId": "com.droidhang.al.diamond.92",
+		"name": "预留礼包92",
+		"actType": 0,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 93,
+		"payId": "com.droidhang.al.diamond.93",
+		"name": "预留礼包93",
+		"actType": 0,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	},
+	{
+		"id": 94,
+		"payId": "com.droidhang.al.diamond.94",
+		"name": "预留礼包94",
+		"actType": 0,
+		"price": 99.99,
+		"priceStr": "$99.99",
+		"vouchersDollar": 100,
+		"priceCn": "648",
+		"priceCnStr": "¥648",
+		"eventName": "99d99_purchase",
+		"appsFlyerId": 7,
+		"iOSReward": [
+			{
+				"count": 6480,
+				"id": 2,
+				"type": 1
+			}
+		]
+	}
+]}

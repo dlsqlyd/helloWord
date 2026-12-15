@@ -1,0 +1,203 @@
+{"data": [
+	{
+		"id": 101,
+		"type": 1,
+		"sequence": 1,
+		"nextBoss": 102,
+		"playerlevel": 80,
+		"cost": 1,
+		"monster": [
+			[
+				101
+			]
+		],
+		"reward": [
+			{
+				"count": 50,
+				"id": 2,
+				"type": 1
+			},
+			{
+				"count": 60,
+				"id": 11,
+				"type": 1
+			},
+			{
+				"count": 50,
+				"id": 9,
+				"type": 1
+			}
+		],
+		"ProbabilityReward": [
+			[
+				1,
+				100000,
+				1,
+				500
+			],
+			[
+				1,
+				100501,
+				1,
+				300
+			],
+			[
+				1,
+				100401,
+				1,
+				1000
+			],
+			[
+				1,
+				100402,
+				1,
+				1000
+			]
+		],
+		"ProbabilityRewardLimit": 2,
+		"helpReward": [
+			{
+				"count": 1,
+				"id": 103,
+				"type": 1
+			}
+		],
+		"nameRuinBossChapter": "ConfRuinBossTitle1",
+		"battleMap": "chapter_1010",
+		"Monsterbg": "monsterbg_1_10"
+	},
+	{
+		"id": 102,
+		"type": 1,
+		"sequence": 2,
+		"nextBoss": 103,
+		"playerlevel": 80,
+		"cost": 1,
+		"monster": [
+			[
+				102
+			]
+		],
+		"reward": [
+			{
+				"count": 50,
+				"id": 2,
+				"type": 1
+			},
+			{
+				"count": 60,
+				"id": 11,
+				"type": 1
+			},
+			{
+				"count": 50,
+				"id": 9,
+				"type": 1
+			}
+		],
+		"ProbabilityReward": [
+			[
+				1,
+				100000,
+				1,
+				500
+			],
+			[
+				1,
+				100502,
+				1,
+				300
+			],
+			[
+				1,
+				100401,
+				1,
+				1000
+			],
+			[
+				1,
+				100402,
+				1,
+				1000
+			]
+		],
+		"ProbabilityRewardLimit": 2,
+		"helpReward": [
+			{
+				"count": 1,
+				"id": 103,
+				"type": 1
+			}
+		],
+		"nameRuinBossChapter": "ConfRuinBossTitle1",
+		"battleMap": "chapter_1010",
+		"Monsterbg": "monsterbg_1_10"
+	},
+	{
+		"id": 103,
+		"type": 1,
+		"sequence": 3,
+		"nextBoss": 101,
+		"playerlevel": 80,
+		"cost": 1,
+		"monster": [
+			[
+				103
+			]
+		],
+		"reward": [
+			{
+				"count": 50,
+				"id": 2,
+				"type": 1
+			},
+			{
+				"count": 60,
+				"id": 11,
+				"type": 1
+			},
+			{
+				"count": 50,
+				"id": 9,
+				"type": 1
+			}
+		],
+		"ProbabilityReward": [
+			[
+				1,
+				100000,
+				1,
+				500
+			],
+			[
+				1,
+				100503,
+				1,
+				300
+			],
+			[
+				1,
+				100401,
+				1,
+				1000
+			],
+			[
+				1,
+				100402,
+				1,
+				1000
+			]
+		],
+		"ProbabilityRewardLimit": 2,
+		"helpReward": [
+			{
+				"count": 1,
+				"id": 103,
+				"type": 1
+			}
+		],
+		"nameRuinBossChapter": "ConfRuinBossTitle1",
+		"battleMap": "chapter_1010",
+		"Monsterbg": "monsterbg_1_10"
+	}
+]}

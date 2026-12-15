@@ -1,0 +1,39 @@
+﻿using UnityEngine;
+using UnityEngine.UI;
+using SP.Framework;
+using TMPro;
+using Slot.Config;
+using SP.Base;
+namespace Slot.Game
+{
+	public class CommonAttrItem5Obj : CommonAttrItem5ObjBase
+	{
+        private RectTransform rectTran;
+        public override void Init()
+        {
+            base.Init();
+            rectTran = GetComponent<RectTransform>();
+        }
+
+        public void Refresh(int attrId, long attrValue, bool showAdd = true,int extraValue = 0)
+        {
+            var attrCfg = ConfigCenter.AttributesCfgColl.GetDataById(attrId);
+            var attrLanguage = ConfigCenter.AttributesLanguageCfgColl.GetDataById(attrId);
+            if (attrLanguage == null)
+            {
+                RELog.LogError($"attrId:{attrId}  多语言未配置");
+                return;
+            }
+            //e_attrValueTxt.gameObject.SetActive(false);
+            string strAttr = GameUtils.FormatAttrValue(attrCfg.AttribType, attrValue, showAdd);
+            if (extraValue > 0)
+            {
+                strAttr = $"{strAttr}<color={GameConst.Green2Golor}>(+{(float)extraValue / 10}%)</color>";
+            }
+            e_attrNameTxt.text = attrLanguage.AttribName;
+            e_attrValueTxt.text = strAttr;
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rectTran);
+        }
+    }
+}

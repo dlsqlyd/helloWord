@@ -1,0 +1,1014 @@
+{
+ "psd": "/Users/liyudong/Downloads/1(1).psd",
+ "module": "test1",
+ "canvas": [
+  1444,
+  2558
+ ],
+ "pngSubdir": "Assets/GameRes/ui/img/test1",
+ "images": [
+  {
+   "key": "001_e_black_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/001_e_black_img.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_black_70.png",
+   "alias": null,
+   "reuseHow": "solid",
+   "hamming": null,
+   "border": null,
+   "w": 1444,
+   "h": 2558,
+   "baseName": "test1_black_img"
+  },
+  {
+   "key": "002_e_bottom_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/002_e_bottom_img.png",
+   "reuse": "Assets/GameRes/ui/img/power/power_bg_img.png",
+   "alias": null,
+   "reuseHow": "9slice",
+   "hamming": null,
+   "border": [
+    0,
+    46,
+    0,
+    130
+   ],
+   "w": 897,
+   "h": 1337,
+   "baseName": "test1_bottom_img"
+  },
+  {
+   "key": "003_e_btn2_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/003_e_btn2_btn.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_btn_2.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 386,
+   "h": 154,
+   "baseName": "test1_btn2_btn"
+  },
+  {
+   "key": "004_e_red_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/004_e_red_img.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_redot.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 48,
+   "h": 48,
+   "baseName": "test1_red_img"
+  },
+  {
+   "key": "005_e_btn3_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/005_e_btn3_btn.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_btn_1.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 386,
+   "h": 154,
+   "baseName": "test1_btn3_btn"
+  },
+  {
+   "key": "006_e_btn1_btn",
+   "png": null,
+   "reuse": null,
+   "alias": "005_e_btn3_btn",
+   "reuseHow": "same-run",
+   "hamming": 0,
+   "w": 386,
+   "h": 154,
+   "baseName": "test1_btn1_btn"
+  },
+  {
+   "key": "007_e_attri_bg_lock_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/007_e_attri_bg_lock_img.png",
+   "reuse": null,
+   "alias": null,
+   "reuseHow": null,
+   "hamming": null,
+   "border": null,
+   "w": 843,
+   "h": 83,
+   "baseName": "test1_attri_bg_lock_img"
+  },
+  {
+   "key": "008_e_lock_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/008_e_lock_img.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_icon_lock.png",
+   "alias": null,
+   "reuseHow": "same-art",
+   "hamming": 4,
+   "border": null,
+   "w": 47,
+   "h": 58,
+   "baseName": "test1_lock_img"
+  },
+  {
+   "key": "009_e_attri_bg_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/009_e_attri_bg_img.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_bak_1.png",
+   "alias": null,
+   "reuseHow": "exact",
+   "hamming": 0,
+   "border": null,
+   "w": 843,
+   "h": 83,
+   "baseName": "test1_attri_bg_img"
+  },
+  {
+   "key": "010_e_point_quality_1_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/010_e_point_quality_1_img.png",
+   "reuse": "Assets/GameRes/ui/img/common_quality/point_quality_1.png",
+   "alias": null,
+   "reuseHow": "exact",
+   "hamming": 0,
+   "border": null,
+   "w": 50,
+   "h": 50,
+   "baseName": "test1_point_quality_1_img"
+  },
+  {
+   "key": "011_e_titlebg_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/011_e_titlebg_img.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_bak_title.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 842,
+   "h": 78,
+   "baseName": "test1_titlebg_img"
+  },
+  {
+   "key": "012_e_attri_bg_img",
+   "png": null,
+   "reuse": null,
+   "alias": "009_e_attri_bg_img",
+   "reuseHow": "same-run",
+   "hamming": 0,
+   "w": 843,
+   "h": 83,
+   "baseName": "test1_attri_bg_img"
+  },
+  {
+   "key": "013_e_attri_icon_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/013_e_attri_icon_img.png",
+   "reuse": null,
+   "alias": null,
+   "reuseHow": null,
+   "hamming": null,
+   "border": null,
+   "w": 42,
+   "h": 57,
+   "baseName": "test1_attri_icon_img"
+  },
+  {
+   "key": "014_e_equipbg_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/014_e_equipbg_img.png",
+   "reuse": "Assets/GameRes/ui/img/common_quality/equip_quality_4.png",
+   "alias": null,
+   "reuseHow": "exact",
+   "hamming": 0,
+   "border": null,
+   "w": 898,
+   "h": 258,
+   "baseName": "test1_equipbg_img"
+  },
+  {
+   "key": "015_e_type_bg_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/015_e_type_bg_img.png",
+   "reuse": null,
+   "alias": null,
+   "reuseHow": null,
+   "hamming": null,
+   "border": null,
+   "w": 194,
+   "h": 68,
+   "baseName": "test1_type_bg_img"
+  },
+  {
+   "key": "016_e_type1_img",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/016_e_type1_img.png",
+   "reuse": "Assets/GameRes/ui/icon/profession/ARC.png",
+   "alias": null,
+   "reuseHow": "exact",
+   "hamming": 0,
+   "border": null,
+   "w": 94,
+   "h": 94,
+   "baseName": "test1_type1_img"
+  },
+  {
+   "key": "017_e_btn_s3_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/017_e_btn_s3_btn.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_btn_s3.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 208,
+   "h": 84,
+   "baseName": "test1_btn_s3_btn"
+  },
+  {
+   "key": "018_e_arrow_2_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/018_e_arrow_2_btn.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_arrow_4.png",
+   "alias": null,
+   "reuseHow": "exact",
+   "hamming": 0,
+   "border": null,
+   "w": 36,
+   "h": 54,
+   "baseName": "test1_arrow_2_btn"
+  },
+  {
+   "key": "019_e_arrow_3_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/019_e_arrow_3_btn.png",
+   "reuse": null,
+   "alias": null,
+   "reuseHow": null,
+   "hamming": null,
+   "border": null,
+   "w": 36,
+   "h": 54,
+   "baseName": "test1_arrow_3_btn"
+  },
+  {
+   "key": "020_e_reset_btn",
+   "png": "/Users/liyudong/Documents/ydli/proj/qidian12/client12/Psd2UIWork/png/020_e_reset_btn.png",
+   "reuse": "Assets/GameRes/ui/img/common/common_icon_reset.png",
+   "alias": null,
+   "reuseHow": "confident",
+   "hamming": 0,
+   "border": null,
+   "w": 94,
+   "h": 94,
+   "baseName": "test1_reset_btn"
+  }
+ ],
+ "objNodes": [],
+ "prefabs": [
+  {
+   "name": "equip_info_ui",
+   "source": "e_equip_info_ui",
+   "rootRect": [
+    0,
+    0,
+    1444,
+    2558
+   ],
+   "tree": {
+    "name": "content",
+    "role": "group",
+    "rect": [
+     0,
+     0,
+     1444,
+     2558
+    ],
+    "children": [
+     {
+      "name": "e_black_img",
+      "role": "image",
+      "rect": [
+       0,
+       0,
+       1444,
+       2558
+      ],
+      "image": "001_e_black_img"
+     },
+     {
+      "name": "e_bottom_img",
+      "role": "image",
+      "rect": [
+       273,
+       672,
+       897,
+       1337
+      ],
+      "image": "002_e_bottom_img"
+     },
+     {
+      "name": "e_btn1_go",
+      "role": "group",
+      "rect": [
+       321,
+       1776,
+       386,
+       154
+      ],
+      "children": [
+       {
+        "name": "e_btn2_btn",
+        "role": "btn",
+        "rect": [
+         321,
+         1776,
+         386,
+         154
+        ],
+        "image": "003_e_btn2_btn"
+       },
+       {
+        "name": "e_btn2_txt",
+        "role": "text",
+        "rect": [
+         455,
+         1819,
+         117,
+         58
+        ],
+        "text": {
+         "content": "合成",
+         "size": 60.0,
+         "color": [
+          255,
+          250,
+          243
+         ],
+         "caps": 2,
+         "tracking": 0,
+         "align": "center",
+         "stroke": {
+          "size": 4.0,
+          "color": [
+           38,
+           108,
+           11
+          ]
+         },
+         "pixel": false
+        }
+       },
+       {
+        "name": "e_red_img",
+        "role": "image",
+        "rect": [
+         656,
+         1779,
+         48,
+         48
+        ],
+        "image": "004_e_red_img"
+       }
+      ]
+     },
+     {
+      "name": "e_btn2_go",
+      "role": "group",
+      "rect": [
+       737,
+       1776,
+       386,
+       154
+      ],
+      "children": [
+       {
+        "name": "e_btn3_btn",
+        "role": "btn",
+        "rect": [
+         737,
+         1776,
+         386,
+         154
+        ],
+        "image": "005_e_btn3_btn"
+       },
+       {
+        "name": "e_btn1_txt",
+        "role": "text",
+        "rect": [
+         873,
+         1819,
+         114,
+         57
+        ],
+        "text": {
+         "content": "强化",
+         "size": 60.0,
+         "color": [
+          255,
+          250,
+          243
+         ],
+         "caps": 2,
+         "tracking": 0,
+         "align": "center",
+         "stroke": {
+          "size": 4.0,
+          "color": [
+           98,
+           41,
+           4
+          ]
+         },
+         "pixel": false
+        }
+       }
+      ]
+     },
+     {
+      "name": "e_btn3_go",
+      "role": "group",
+      "rect": [
+       529,
+       1776,
+       386,
+       154
+      ],
+      "children": [
+       {
+        "name": "e_btn1_btn",
+        "role": "btn",
+        "rect": [
+         529,
+         1776,
+         386,
+         154
+        ],
+        "image": "006_e_btn1_btn"
+       },
+       {
+        "name": "e_btn1_txt",
+        "role": "text",
+        "rect": [
+         664,
+         1819,
+         116,
+         57
+        ],
+        "text": {
+         "content": "穿戴",
+         "size": 60.0,
+         "color": [
+          255,
+          250,
+          243
+         ],
+         "caps": 2,
+         "tracking": 0,
+         "align": "center",
+         "stroke": {
+          "size": 4.0,
+          "color": [
+           98,
+           41,
+           4
+          ]
+         },
+         "pixel": false
+        }
+       }
+      ]
+     },
+     {
+      "name": "e_quality_entries_go",
+      "role": "group",
+      "rect": [
+       300,
+       1011,
+       843,
+       706
+      ],
+      "children": [
+       {
+        "name": "e_quality_entries_1_go",
+        "role": "group",
+        "rect": [
+         300,
+         1115,
+         843,
+         83
+        ],
+        "children": [
+         {
+          "name": "e_attri_bg_lock_img",
+          "role": "image",
+          "rect": [
+           300,
+           1115,
+           843,
+           83
+          ],
+          "image": "007_e_attri_bg_lock_img"
+         },
+         {
+          "name": "e_lock_img",
+          "role": "image",
+          "rect": [
+           1080,
+           1128,
+           47,
+           58
+          ],
+          "image": "008_e_lock_img"
+         },
+         {
+          "name": "e_attri_bg_img",
+          "role": "image",
+          "rect": [
+           300,
+           1115,
+           843,
+           83
+          ],
+          "image": "009_e_attri_bg_img"
+         },
+         {
+          "name": "e_attri_txt",
+          "role": "text",
+          "rect": [
+           386,
+           1142,
+           222,
+           31
+          ],
+          "text": {
+           "content": "基础攻击力提升",
+           "size": 32.0,
+           "color": [
+            38,
+            54,
+            71
+           ],
+           "caps": 0,
+           "tracking": 0,
+           "align": "left",
+           "stroke": null,
+           "pixel": false
+          }
+         },
+         {
+          "name": "e_point_quality_1_img",
+          "role": "image",
+          "rect": [
+           317,
+           1132,
+           50,
+           50
+          ],
+          "image": "010_e_point_quality_1_img"
+         }
+        ]
+       },
+       {
+        "name": "e_quality_entries_2_go",
+        "role": "group",
+        "rect": [
+         302,
+         1221,
+         840,
+         80
+        ]
+       },
+       {
+        "name": "e_quality_entries_3_go",
+        "role": "group",
+        "rect": [
+         302,
+         1325,
+         840,
+         80
+        ]
+       },
+       {
+        "name": "e_quality_entries_4_go",
+        "role": "group",
+        "rect": [
+         302,
+         1429,
+         840,
+         80
+        ]
+       },
+       {
+        "name": "e_quality_entries_5_go",
+        "role": "group",
+        "rect": [
+         302,
+         1533,
+         840,
+         80
+        ]
+       },
+       {
+        "name": "e_quality_entries_6_go",
+        "role": "group",
+        "rect": [
+         302,
+         1637,
+         840,
+         80
+        ]
+       },
+       {
+        "name": "e_title_go",
+        "role": "group",
+        "rect": [
+         301,
+         1011,
+         842,
+         78
+        ],
+        "children": [
+         {
+          "name": "e_titlebg_img",
+          "role": "image",
+          "rect": [
+           301,
+           1011,
+           842,
+           78
+          ],
+          "image": "011_e_titlebg_img"
+         },
+         {
+          "name": "e_title_txt",
+          "role": "text",
+          "rect": [
+           645,
+           1031,
+           155,
+           39
+          ],
+          "text": {
+           "content": "品质词条",
+           "size": 40.0,
+           "color": [
+            255,
+            250,
+            243
+           ],
+           "caps": 0,
+           "tracking": 0,
+           "align": "center",
+           "stroke": {
+            "size": 4.0,
+            "color": [
+             13,
+             12,
+             12
+            ]
+           },
+           "pixel": false
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "e_attri_go",
+      "role": "group",
+      "rect": [
+       300,
+       851,
+       843,
+       134
+      ],
+      "children": [
+       {
+        "name": "e_attri_bg_img",
+        "role": "image",
+        "rect": [
+         300,
+         902,
+         843,
+         83
+        ],
+        "image": "012_e_attri_bg_img"
+       },
+       {
+        "name": "e_attri_number_txt",
+        "role": "text",
+        "rect": [
+         1013,
+         933,
+         106,
+         27
+        ],
+        "text": {
+         "content": "+9999",
+         "size": 32.0,
+         "color": [
+          38,
+          54,
+          71
+         ],
+         "caps": 0,
+         "tracking": 0,
+         "align": "right",
+         "stroke": null,
+         "pixel": false
+        }
+       },
+       {
+        "name": "e_attri_txt",
+        "role": "text",
+        "rect": [
+         389,
+         931,
+         62,
+         31
+        ],
+        "text": {
+         "content": "攻击",
+         "size": 32.0,
+         "color": [
+          38,
+          54,
+          71
+         ],
+         "caps": 0,
+         "tracking": 0,
+         "align": "left",
+         "stroke": null,
+         "pixel": false
+        }
+       },
+       {
+        "name": "e_attri_icon_img",
+        "role": "image",
+        "rect": [
+         326,
+         917,
+         42,
+         57
+        ],
+        "image": "013_e_attri_icon_img"
+       },
+       {
+        "name": "e_attri_title_txt",
+        "role": "text",
+        "rect": [
+         643,
+         851,
+         158,
+         37
+        ],
+        "text": {
+         "content": "基础属性",
+         "size": 40.0,
+         "color": [
+          38,
+          54,
+          71
+         ],
+         "caps": 0,
+         "tracking": 0,
+         "align": "center",
+         "stroke": null,
+         "pixel": false
+        }
+       }
+      ]
+     },
+     {
+      "name": "e_equipbg_img",
+      "role": "image",
+      "rect": [
+       272,
+       577,
+       898,
+       258
+      ],
+      "image": "014_e_equipbg_img"
+     },
+     {
+      "name": "e_type_go",
+      "role": "group",
+      "rect": [
+       633,
+       706,
+       245,
+       94
+      ],
+      "children": [
+       {
+        "name": "e_type_bg_img",
+        "role": "image",
+        "rect": [
+         684,
+         719,
+         194,
+         68
+        ],
+        "image": "015_e_type_bg_img"
+       },
+       {
+        "name": "e_type1_img",
+        "role": "image",
+        "rect": [
+         633,
+         706,
+         94,
+         94
+        ],
+        "image": "016_e_type1_img"
+       },
+       {
+        "name": "e_type1_txt",
+        "role": "text",
+        "rect": [
+         735,
+         739,
+         118,
+         29
+        ],
+        "text": {
+         "content": "职业名称",
+         "size": 30.0,
+         "color": [
+          255,
+          250,
+          243
+         ],
+         "caps": 0,
+         "tracking": 0,
+         "align": "center",
+         "stroke": {
+          "size": 4.0,
+          "color": [
+           13,
+           12,
+           12
+          ]
+         },
+         "pixel": false
+        }
+       }
+      ]
+     },
+     {
+      "name": "e_recommend_txt",
+      "role": "text",
+      "rect": [
+       530,
+       738,
+       75,
+       31
+      ],
+      "text": {
+       "content": "推荐：",
+       "size": 32.0,
+       "color": [
+        255,
+        250,
+        243
+       ],
+       "caps": 0,
+       "tracking": 0,
+       "align": "left",
+       "stroke": {
+        "size": 4.0,
+        "color": [
+         13,
+         12,
+         12
+        ]
+       },
+       "pixel": false
+      }
+     },
+     {
+      "name": "e_equipname_txt",
+      "role": "text",
+      "rect": [
+       530,
+       649,
+       451,
+       42
+      ],
+      "text": {
+       "content": "[精英+2]NameXXXX",
+       "size": 44.0,
+       "color": [
+        255,
+        250,
+        243
+       ],
+       "caps": 0,
+       "tracking": 0,
+       "align": "left",
+       "stroke": {
+        "size": 4.0,
+        "color": [
+         13,
+         12,
+         12
+        ]
+       },
+       "pixel": false
+      }
+     },
+     {
+      "name": "e_equip_1_go",
+      "role": "group",
+      "rect": [
+       316,
+       615,
+       180,
+       180
+      ]
+     },
+     {
+      "name": "e_btn_go",
+      "role": "group",
+      "rect": [
+       944,
+       725,
+       208,
+       84
+      ],
+      "children": [
+       {
+        "name": "e_btn_s3_btn",
+        "role": "btn",
+        "rect": [
+         944,
+         725,
+         208,
+         84
+        ],
+        "image": "017_e_btn_s3_btn"
+       },
+       {
+        "name": "e_btn4_txt",
+        "role": "text",
+        "rect": [
+         1006,
+         744,
+         84,
+         43
+        ],
+        "text": {
+         "content": "卸下",
+         "size": 44.0,
+         "color": [
+          255,
+          250,
+          243
+         ],
+         "caps": 2,
+         "tracking": 0,
+         "align": "center",
+         "stroke": {
+          "size": 4.0,
+          "color": [
+           8,
+           54,
+           148
+          ]
+         },
+         "pixel": false
+        }
+       }
+      ]
+     },
+     {
+      "name": "e_arrow_2_btn",
+      "role": "btn",
+      "rect": [
+       202,
+       1252,
+       36,
+       54
+      ],
+      "image": "018_e_arrow_2_btn"
+     },
+     {
+      "name": "e_arrow_3_btn",
+      "role": "btn",
+      "rect": [
+       1206,
+       1252,
+       36,
+       54
+      ],
+      "image": "019_e_arrow_3_btn"
+     },
+     {
+      "name": "e_reset_btn",
+      "role": "btn",
+      "rect": [
+       1058,
+       601,
+       94,
+       94
+      ],
+      "image": "020_e_reset_btn"
+     }
+    ]
+   }
+  }
+ ],
+ "hiddenNodes": [],
+ "renamedNodes": [],
+ "todos": []
+}

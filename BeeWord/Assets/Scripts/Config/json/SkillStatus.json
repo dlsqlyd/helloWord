@@ -1,0 +1,1523 @@
+{"data": [
+	{
+		"id": 100101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 200101,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 300101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 400101,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 500101,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 600101,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 700101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1000
+			]
+		]
+	},
+	{
+		"id": 800101,
+		"duration": 5000,
+		"effectTrigger": 3,
+		"specialTag": [
+			16
+		],
+		"fxSelfScenes": {
+			"bind": "mid",
+			"fxName": "monster_boss_10001_skill_buff"
+		},
+		"screenShake": 1
+	},
+	{
+		"id": 101010101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				433
+			]
+		]
+	},
+	{
+		"id": 101010102,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				433
+			]
+		]
+	},
+	{
+		"id": 101010103,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				433
+			]
+		]
+	},
+	{
+		"id": 101010104,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				433
+			]
+		]
+	},
+	{
+		"id": 101010105,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				693
+			]
+		]
+	},
+	{
+		"id": 101020101,
+		"effectTrigger": 1,
+		"effect": [
+			1,
+			11
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				3867
+			],
+			[
+				1500
+			]
+		],
+		"screenShake": 3
+	},
+	{
+		"id": 101020102,
+		"effectTrigger": 1,
+		"effect": [
+			1,
+			11
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				3867
+			],
+			[
+				1500
+			]
+		],
+		"screenShake": 3
+	},
+	{
+		"id": 101020103,
+		"effectTrigger": 1,
+		"effect": [
+			1,
+			11
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				3867
+			],
+			[
+				1500
+			]
+		],
+		"screenShake": 3
+	},
+	{
+		"id": 101020104,
+		"effectTrigger": 1,
+		"effect": [
+			1,
+			11
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				3867
+			],
+			[
+				1500
+			]
+		],
+		"screenShake": 3
+	},
+	{
+		"id": 101020105,
+		"effectTrigger": 1,
+		"effect": [
+			1,
+			11
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				8239
+			],
+			[
+				1500
+			]
+		],
+		"screenShake": 3
+	},
+	{
+		"id": 101030101,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1010101,
+				1010302
+			]
+		]
+	},
+	{
+		"id": 101030102,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1010101,
+				1010302
+			]
+		]
+	},
+	{
+		"id": 101030103,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1010101,
+				1010302
+			]
+		]
+	},
+	{
+		"id": 101030104,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1010101,
+				1010302
+			]
+		]
+	},
+	{
+		"id": 101030105,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1010101,
+				1010302
+			]
+		]
+	},
+	{
+		"id": 101030201,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				534
+			]
+		]
+	},
+	{
+		"id": 101030202,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				534
+			]
+		]
+	},
+	{
+		"id": 101030203,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				534
+			]
+		]
+	},
+	{
+		"id": 101030204,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				534
+			]
+		]
+	},
+	{
+		"id": 101030205,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				876
+			]
+		]
+	},
+	{
+		"id": 102010101,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102010101
+			]
+		]
+	},
+	{
+		"id": 102010102,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102010102
+			]
+		]
+	},
+	{
+		"id": 102010103,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102010103
+			]
+		]
+	},
+	{
+		"id": 102010104,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102010104
+			]
+		]
+	},
+	{
+		"id": 102010105,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102010105
+			]
+		]
+	},
+	{
+		"id": 102020101,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102020101
+			]
+		]
+	},
+	{
+		"id": 102020102,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102020102
+			]
+		]
+	},
+	{
+		"id": 102020103,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102020103
+			]
+		]
+	},
+	{
+		"id": 102020104,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102020104
+			]
+		]
+	},
+	{
+		"id": 102020105,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102020105
+			]
+		]
+	},
+	{
+		"id": 102010201,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				654
+			]
+		]
+	},
+	{
+		"id": 102010202,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				654
+			]
+		]
+	},
+	{
+		"id": 102010203,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				654
+			]
+		]
+	},
+	{
+		"id": 102010204,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				654
+			]
+		]
+	},
+	{
+		"id": 102010205,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1308
+			]
+		]
+	},
+	{
+		"id": 102020201,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				5608
+			]
+		],
+		"screenShake": 1
+	},
+	{
+		"id": 102020202,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				5608
+			]
+		],
+		"screenShake": 1
+	},
+	{
+		"id": 102020203,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				5608
+			]
+		],
+		"screenShake": 1
+	},
+	{
+		"id": 102020204,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				5608
+			]
+		],
+		"screenShake": 1
+	},
+	{
+		"id": 102020205,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				9967
+			]
+		],
+		"screenShake": 1
+	},
+	{
+		"id": 102030101,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1020101,
+				1020302
+			]
+		]
+	},
+	{
+		"id": 102030102,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1020101,
+				1020302
+			]
+		]
+	},
+	{
+		"id": 102030103,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1020101,
+				1020302
+			]
+		]
+	},
+	{
+		"id": 102030104,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1020101,
+				1020302
+			]
+		]
+	},
+	{
+		"id": 102030105,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1020101,
+				1020302
+			]
+		]
+	},
+	{
+		"id": 102030201,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102030101
+			]
+		]
+	},
+	{
+		"id": 102030202,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102030102
+			]
+		]
+	},
+	{
+		"id": 102030203,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102030103
+			]
+		]
+	},
+	{
+		"id": 102030204,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102030104
+			]
+		]
+	},
+	{
+		"id": 102030205,
+		"effectTrigger": 3,
+		"effect": [
+			8
+		],
+		"effectParam": [
+			[
+				102030105
+			]
+		]
+	},
+	{
+		"id": 102030301,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				191
+			]
+		]
+	},
+	{
+		"id": 102030302,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				191
+			]
+		]
+	},
+	{
+		"id": 102030303,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				191
+			]
+		]
+	},
+	{
+		"id": 102030304,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				191
+			]
+		]
+	},
+	{
+		"id": 102030305,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				463
+			]
+		]
+	},
+	{
+		"id": 102040201,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 1,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040202,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 1,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040203,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 1,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040204,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 1,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040205,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 1,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040301,
+		"duration": 2000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 3,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040302,
+		"duration": 2000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 3,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040303,
+		"duration": 2000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 3,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040304,
+		"duration": 2000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 3,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040305,
+		"duration": 2000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 3,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040401,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 2,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040402,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 2,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040403,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 2,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040404,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 2,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 102040405,
+		"duration": 1000,
+		"effectTrigger": 1,
+		"interval": 0,
+		"buffGroup": 10204,
+		"buffGroupLevel": 2,
+		"statusDuplicate": 0,
+		"statusNum": 1,
+		"buffType": 2,
+		"effect": [
+		],
+		"effectParam": [
+		],
+		"specialTag": [
+			26
+		],
+		"attrib": [
+			{
+				"count": -200,
+				"id": 74
+			}
+		]
+	},
+	{
+		"id": 103010101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103010102,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103010103,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103010104,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103010105,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1280
+			]
+		]
+	},
+	{
+		"id": 103020101,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				750
+			]
+		]
+	},
+	{
+		"id": 103020102,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				750
+			]
+		]
+	},
+	{
+		"id": 103020103,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				750
+			]
+		]
+	},
+	{
+		"id": 103020104,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				750
+			]
+		]
+	},
+	{
+		"id": 103020105,
+		"effectTrigger": 3,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1250
+			]
+		]
+	},
+	{
+		"id": 103040101,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1030101,
+				1030402
+			]
+		]
+	},
+	{
+		"id": 103040102,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1030101,
+				1030402
+			]
+		]
+	},
+	{
+		"id": 103040103,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1030101,
+				1030402
+			]
+		]
+	},
+	{
+		"id": 103040104,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1030101,
+				1030402
+			]
+		]
+	},
+	{
+		"id": 103040105,
+		"duration": -1,
+		"effectTrigger": 1,
+		"effect": [
+			10001
+		],
+		"effectParam": [
+			[
+				1030101,
+				1030402
+			]
+		]
+	},
+	{
+		"id": 103040201,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103040202,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103040203,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103040204,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				800
+			]
+		]
+	},
+	{
+		"id": 103040205,
+		"effectTrigger": 1,
+		"effect": [
+			1
+		],
+		"effectParam": [
+			[
+				1,
+				1,
+				1280
+			]
+		]
+	}
+]}

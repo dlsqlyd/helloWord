@@ -1,0 +1,27 @@
+{
+    "name": "DH.AssetsTool",
+    "references": [
+        "DH.Foundation",
+        "Unity.Addressables",
+        "Unity.AssetGraph",
+        "Unity.Addressables.Editor",
+        "DH.AssetsTools",
+        "Unity.AssetGraph.Editor",
+        "DH.ToolSet",
+        "Unity.ResourceManager",
+        "Unity.ScriptableBuildPipeline",
+        "Unity.ScriptableBuildPipeline.Editor",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

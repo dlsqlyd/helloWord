@@ -1,0 +1,10 @@
+# PSD → UI 工具链的 python 依赖
+#
+#   pip3 install -r Tools/Psd2UI/requirements.txt
+#
+# 只装一次。Unity 那边不关心你用的是哪个 python（系统自带 / pyenv / venv 都行），
+# 只要窗口里「Python」那一栏指到装了这些包的解释器即可。
+
+psd-tools>=1.9
+numpy
+Pillow

@@ -1,0 +1,21 @@
+//自动生成Base脚本
+using UnityEngine;
+using UnityEngine.UI;
+using SP.Framework;
+using TMPro;
+namespace Slot.Game
+{
+	public class RoleMainUIBase : BaseUI
+	{
+		public GameObject e_safeGo; //root/e_safe_go
+		public override void Init()
+		{
+			var pos = e_safeGo.transform.localPosition;
+			e_safeGo.transform.localPosition = new Vector3(pos.x, pos.y - GameUtils.GetSafeHeight(), pos.z);
+		}
+		public override void Refresh()
+		{
+		}
+
+	}
+}

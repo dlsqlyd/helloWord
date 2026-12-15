@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: skill_cn
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 20830a1cb72a8b041bb362d1b9dcab59, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 4a0adeb0ccc834840a65496a87717151: 21300000
+    - acb34901cc8f9954291a60a38ebb0e5e: 21300000
+    - de26c3911f26b984991ea0e356e69189: 21300000
+    - 2d239222515fb6544ab60d2858242d07: 21300000
+    - 3ea01cd27e674dd42976669919be3743: 21300000
+    - 0ecb3ae4676fa9148bd9ce20c81c8d2a: 21300000
+    - c148a0187c4ce2842a45b526b48feba0: 21300000
+    - 60b143e86754a1e4b87dd8b7481cfac2: 21300000
+    - a7f61df896a01b246a657172b5ae4330: 21300000
+    - 9040ea49514ebdf49b6be26424f9a7bc: 21300000
+    - c9d8dcb9f15f1d4418a3ddc4303ea16e: 21300000
+    - 4aa014e9f7085bc4090df03de3240088: 21300000
+    - a81607fa931e0b54f94f2d01f17aae5d: 21300000
+    - 3724832ba4dc1f94daf0b92d3f7815a5: 21300000
+    - 9187904c24cdaa546a8cad8ee27ff63c: 21300000
+    - 34acdf5c1ddc8d64593ffb0fed09dd4a: 21300000
+    - f4c558aca8921f448a023712da41c316: 21300000
+    - ef0567bde99ec28468b3a92691d16bf0: 21300000
+    - 674dbf4f97024a34aa6d1f0a22d86fc4: 21300000
+    - 2782de6f2aea45646b6169106abd0921: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 4a0adeb0ccc834840a65496a87717151, type: 3}
+  - {fileID: 21300000, guid: acb34901cc8f9954291a60a38ebb0e5e, type: 3}
+  - {fileID: 21300000, guid: de26c3911f26b984991ea0e356e69189, type: 3}
+  - {fileID: 21300000, guid: 2d239222515fb6544ab60d2858242d07, type: 3}
+  - {fileID: 21300000, guid: 3ea01cd27e674dd42976669919be3743, type: 3}
+  - {fileID: 21300000, guid: 0ecb3ae4676fa9148bd9ce20c81c8d2a, type: 3}
+  - {fileID: 21300000, guid: c148a0187c4ce2842a45b526b48feba0, type: 3}
+  - {fileID: 21300000, guid: 60b143e86754a1e4b87dd8b7481cfac2, type: 3}
+  - {fileID: 21300000, guid: a7f61df896a01b246a657172b5ae4330, type: 3}
+  - {fileID: 21300000, guid: 9040ea49514ebdf49b6be26424f9a7bc, type: 3}
+  - {fileID: 21300000, guid: c9d8dcb9f15f1d4418a3ddc4303ea16e, type: 3}
+  - {fileID: 21300000, guid: 4aa014e9f7085bc4090df03de3240088, type: 3}
+  - {fileID: 21300000, guid: a81607fa931e0b54f94f2d01f17aae5d, type: 3}
+  - {fileID: 21300000, guid: 3724832ba4dc1f94daf0b92d3f7815a5, type: 3}
+  - {fileID: 21300000, guid: 9187904c24cdaa546a8cad8ee27ff63c, type: 3}
+  - {fileID: 21300000, guid: 34acdf5c1ddc8d64593ffb0fed09dd4a, type: 3}
+  - {fileID: 21300000, guid: f4c558aca8921f448a023712da41c316, type: 3}
+  - {fileID: 21300000, guid: ef0567bde99ec28468b3a92691d16bf0, type: 3}
+  - {fileID: 21300000, guid: 674dbf4f97024a34aa6d1f0a22d86fc4, type: 3}
+  - {fileID: 21300000, guid: 2782de6f2aea45646b6169106abd0921, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - skill_5
+  - skill_11
+  - skill_6
+  - skill_4
+  - dodge
+  - skill_8
+  - skill_1
+  - skill_13
+  - absorb
+  - skill_3
+  - mp
+  - skill_14
+  - skill_10
+  - breach
+  - skill_9
+  - block
+  - skill_15
+  - skill_7
+  - skill_12
+  - skill_2
+  m_RenderDataMap: {}
+  m_Tag: skill_cn
+  m_IsVariant: 0

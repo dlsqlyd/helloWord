@@ -1,0 +1,93 @@
+syntax = "proto3";
+option go_package = "./pbgo";
+
+// grp 1 cmd 1
+message wsMsgInfo{
+    message Data {
+        string game = 1;
+        string bundle_id = 2;
+        string sid = 3;
+        string role_id = 4;
+        string language = 5;
+        string vip = 6;
+        string ico = 7;
+        string name = 8;
+        int32 msg_num = 9;
+        string time = 10;
+        string comment = 11;
+        string req_id = 12;
+        string msg_type = 13;
+        string id = 14;
+        repeated int32 score = 15;
+        repeated string comment_ids = 16;
+    }
+
+    string cmd = 1;
+    Data data = 2;
+    string token = 3;
+}
+
+message baseResp {
+    int32 errno = 1;
+    string errmsg = 2;
+}
+
+message CommentInfo {
+    string content = 1;
+    int32 recv_type = 2;
+    string time = 3;
+    string name = 4;
+    string ico = 5;
+    bool is_read = 6;
+    string msg_type = 7;
+    string msg_id = 8;
+}
+
+message CosTokenInfo{
+    message Cred {
+        string session_token = 1;
+        string temp_secret_id = 2;
+        string temp_secret_key = 3;
+    }
+    Cred cred = 1;
+    int64 start_time = 2;
+    int64 expired_time = 3;
+    string expiration = 4;
+    string put_url = 5;
+}
+
+message wsResp{
+    message Data {
+        int32 errno = 1;
+        string errmsg = 2;
+        repeated CommentInfo chat_msg = 3;
+        bool has_work = 4;
+        CosTokenInfo token_info = 5;
+        string welcome = 6;
+        string type = 7;
+        string question = 8;
+        string config = 9;
+        string time = 10;
+        string req_id = 11;
+        bool switch = 12;
+
+    }
+    string cmd = 1;
+    Data data = 2;
+
+}
+
+message getCommentHistoryReq {
+    string game = 1;
+    string bundle_id = 2;
+    string sid = 3;
+    string role_id = 4;
+    int32 page = 5;
+    int32 page_size = 6;
+}
+
+message getCommentHistoryResp{
+    int32 errno = 1;
+    string errmsg = 2;
+    repeated CommentInfo chat_msg = 3;
+}

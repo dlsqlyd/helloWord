@@ -1,0 +1,190 @@
+{
+ "hammingLimit": 6,
+ "autoNear": false,
+ "confidentRule": {
+  "ndiff": 0.012,
+  "cdiff": 0.03,
+  "meddiff": 10.0,
+  "hamming": 5
+ },
+ "confident": [
+  {
+   "node": "e_btn2_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_2.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  },
+  {
+   "node": "e_red_img",
+   "existing": "Assets/GameRes/ui/img/common/common_redot.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  },
+  {
+   "node": "e_btn3_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_1.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  },
+  {
+   "node": "e_titlebg_img",
+   "existing": "Assets/GameRes/ui/img/common/common_bak_title.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  },
+  {
+   "node": "e_btn_s3_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_s3.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  },
+  {
+   "node": "e_reset_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_icon_reset.png",
+   "ndiff": 0.0,
+   "cdiff": 0.0,
+   "meddiff": 0.0,
+   "hamming": 0
+  }
+ ],
+ "slice9": [
+  {
+   "node": "e_bottom_img",
+   "existing": "Assets/GameRes/ui/img/power/power_bg_img.png",
+   "w": 897,
+   "h": 1337,
+   "ew": 897,
+   "eh": 728,
+   "border": [
+    0,
+    46,
+    0,
+    130
+   ]
+  }
+ ],
+ "solid": [
+  {
+   "node": "e_black_img",
+   "existing": "Assets/GameRes/ui/img/common/common_black_70.png",
+   "rgba": [
+    0,
+    0,
+    0,
+    179
+   ],
+   "w": 1444,
+   "h": 2558,
+   "ew": 100,
+   "eh": 100
+  }
+ ],
+ "applied": [
+  {
+   "node": "e_black_img",
+   "existing": "Assets/GameRes/ui/img/common/common_black_70.png",
+   "how": "solid",
+   "hamming": null
+  },
+  {
+   "node": "e_bottom_img",
+   "existing": "Assets/GameRes/ui/img/power/power_bg_img.png",
+   "how": "9slice",
+   "hamming": null
+  },
+  {
+   "node": "e_btn2_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_2.png",
+   "how": "confident",
+   "hamming": 0
+  },
+  {
+   "node": "e_red_img",
+   "existing": "Assets/GameRes/ui/img/common/common_redot.png",
+   "how": "confident",
+   "hamming": 0
+  },
+  {
+   "node": "e_btn3_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_1.png",
+   "how": "confident",
+   "hamming": 0
+  },
+  {
+   "node": "e_lock_img",
+   "existing": "Assets/GameRes/ui/img/common/common_icon_lock.png",
+   "how": "same-art",
+   "hamming": 4
+  },
+  {
+   "node": "e_attri_bg_img",
+   "existing": "Assets/GameRes/ui/img/common/common_bak_1.png",
+   "how": "exact",
+   "hamming": 0
+  },
+  {
+   "node": "e_point_quality_1_img",
+   "existing": "Assets/GameRes/ui/img/common_quality/point_quality_1.png",
+   "how": "exact",
+   "hamming": 0
+  },
+  {
+   "node": "e_titlebg_img",
+   "existing": "Assets/GameRes/ui/img/common/common_bak_title.png",
+   "how": "confident",
+   "hamming": 0
+  },
+  {
+   "node": "e_equipbg_img",
+   "existing": "Assets/GameRes/ui/img/common_quality/equip_quality_4.png",
+   "how": "exact",
+   "hamming": 0
+  },
+  {
+   "node": "e_type1_img",
+   "existing": "Assets/GameRes/ui/icon/profession/ARC.png",
+   "how": "exact",
+   "hamming": 0
+  },
+  {
+   "node": "e_btn_s3_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_btn_s3.png",
+   "how": "confident",
+   "hamming": 0
+  },
+  {
+   "node": "e_arrow_2_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_arrow_4.png",
+   "how": "exact",
+   "hamming": 0
+  },
+  {
+   "node": "e_reset_btn",
+   "existing": "Assets/GameRes/ui/img/common/common_icon_reset.png",
+   "how": "confident",
+   "hamming": 0
+  }
+ ],
+ "sameRun": [
+  {
+   "node": "e_btn1_btn",
+   "alias": "005_e_btn3_btn"
+  },
+  {
+   "node": "e_attri_bg_img",
+   "alias": "009_e_attri_bg_img"
+  }
+ ],
+ "pending": [],
+ "reuseMapSkeleton": {}
+}

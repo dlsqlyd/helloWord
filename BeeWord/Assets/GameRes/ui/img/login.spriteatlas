@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: login
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: iPhone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 48
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: Standalone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 12
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 51
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 44c1d2f33b180194a9b25d498c56f062, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - d3389a52306f895479c54ab536c56bf9: 21300000
+    - a2071c62b9b853640af686b82ec0d08b: 21300000
+    - a8f71c5629f7884409a2d6d13bd98927: 21300000
+    - 069c8eb6fb8269d439bc08519b380e4b: 21300000
+    - 466ba488dcb6ffc46ab60db545c618df: 21300000
+    - 2ba3299aade5ea14b908b1c376a48683: 21300000
+    - 2571e93b4b87d0247929ddf351d08394: 21300000
+    - 567577ebf9f848b42a949a0d4b79724a: 21300000
+    - 9c1d397c9350b2040ae8bd5ee490df06: 21300000
+    - b034eaec64a73584eb0879f0c2f86371: 21300000
+    - 203e025dc231c438b962c35e9b6fbbec: 21300000
+    - 7b33f8cd2bf2da84e82764d1f52470b4: 21300000
+    - b00539ed900c239459821d064a940d0d: 21300000
+    - 46ec337ed18534c458153bb039fe006b: 21300000
+    - ab0386bf68e90a24cae95fa37367c672: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: d3389a52306f895479c54ab536c56bf9, type: 3}
+  - {fileID: 21300000, guid: a2071c62b9b853640af686b82ec0d08b, type: 3}
+  - {fileID: 21300000, guid: a8f71c5629f7884409a2d6d13bd98927, type: 3}
+  - {fileID: 21300000, guid: 069c8eb6fb8269d439bc08519b380e4b, type: 3}
+  - {fileID: 21300000, guid: 466ba488dcb6ffc46ab60db545c618df, type: 3}
+  - {fileID: 21300000, guid: 2ba3299aade5ea14b908b1c376a48683, type: 3}
+  - {fileID: 21300000, guid: 2571e93b4b87d0247929ddf351d08394, type: 3}
+  - {fileID: 21300000, guid: 567577ebf9f848b42a949a0d4b79724a, type: 3}
+  - {fileID: 21300000, guid: 9c1d397c9350b2040ae8bd5ee490df06, type: 3}
+  - {fileID: 21300000, guid: b034eaec64a73584eb0879f0c2f86371, type: 3}
+  - {fileID: 21300000, guid: 203e025dc231c438b962c35e9b6fbbec, type: 3}
+  - {fileID: 21300000, guid: 7b33f8cd2bf2da84e82764d1f52470b4, type: 3}
+  - {fileID: 21300000, guid: b00539ed900c239459821d064a940d0d, type: 3}
+  - {fileID: 21300000, guid: 46ec337ed18534c458153bb039fe006b, type: 3}
+  - {fileID: 21300000, guid: ab0386bf68e90a24cae95fa37367c672, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - login_status_4
+  - login_progress_2
+  - login_status_3
+  - login_status_1
+  - login_btn_logout
+  - login_16
+  - login_progress_1
+  - login_btn_server
+  - logo
+  - login_status_2
+  - login_progress1
+  - login_page2
+  - login_btn_notice
+  - doc
+  - login_page1
+  m_RenderDataMap: {}
+  m_Tag: login
+  m_IsVariant: 0

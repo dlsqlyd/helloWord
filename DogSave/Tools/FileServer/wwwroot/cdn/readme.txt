@@ -1,1 +1,0 @@
-﻿将TaoTie\Release\下打的cdn包 覆盖此文件夹下，参考YooAssets教程，教程中v1.0文件夹和TaoTie\Release\下的googleplay_android文件夹是一样的

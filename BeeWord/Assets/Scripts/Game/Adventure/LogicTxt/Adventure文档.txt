@@ -1,0 +1,29 @@
+一、目录结构（包括但不限于Cell，Obj，UI等由工具生成出来的脚本）（目前使用的文件）
+	AdventureBattleMain		--冒险主界面的UI
+	AdventureBattleTop		--冒险主界面显示关卡信息预制
+	AdventureDragEquip		--可拖动合成的装备预制
+	AdventureEquipSlot		--玩家装备栏的装备预制
+	AdventureHangup		--冒险挂机UI
+	AdventureLevelDetail		--冒险关卡详情UI
+二、MVC架构
+	关联的Model:EquipDataHub			--装备
+				MainTaskDataHub		--主线任务
+				AdventureDataHub		--冒险
+				BagDataHub				--背包
+				PlayerAdvanceDataHub	--玩家进阶升阶
+				HangUpDataHub			--挂机
+				(HandleSync实现游戏初始化时同步后端数据，同时存相关数据在前端，触发数据更新时直接更新前端存数据来使用，避免数据更新频繁时总是同步后端。装备、任务等使用EquipEntity、MainTaskEntity封装来使用。红点的打开与关闭通过数据变化而变化。提供数据操作、获取方法供View使用)
+	关联的Controller:	EquipController
+					MainTaskController
+					AdventureController
+					PlayerAdvanceController
+					HangUpController
+					(Controller实现的逻辑都是三部分：打开相关界面、发送后端协议、接收后端协议)
+	View：	AdcentureBattleMainObj	--实现：通过数据显示刷新界面相关信息，背包内装备拖拽合成，拖拽装备
+			AdventureBattleTopObj	--通过EntityWorld.GetSingletonComp<MonsterGenerateSingletonComponent>()来获取战斗相关信息，来显示界面。接收BattleEventType.BossWarning消息显示boss来袭信息
+			AdventureDragEquipObj	--拖拽时显示，放下时消失
+			AdventureEquipSlotObj	--拖拽交换逻辑，技能释放cd
+			AdventureHangupUI		--通过相关配置表及数据来显示，DataEvent.TimeContainer.AddListener(TimeEventType.Tick, HandleTimeTick);持续刷新挂机时间
+			AdventureLevelDetailUI	--根据奖励数量来判断是否用unity原生layout还是封装的scroll，SetBigSprite设置大图
+			
+					

@@ -1,0 +1,9 @@
+<linker>
+    <assembly fullname="DH.UNet">
+            <type fullname="DH.Log.TableEntity" preserve="all"/>
+            <type fullname="DH.Log.ULogClient" preserve="all"/>
+            <type fullname="DH.Log.BaseModel" preserve="all"/>
+            <type fullname="DH.Log.BIDataEntity" preserve="all"/>
+            <type fullname="DH.Log.ExtraEventValue" preserve="all"/>
+    </assembly>
+</linker>

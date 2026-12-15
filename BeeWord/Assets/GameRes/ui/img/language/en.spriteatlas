@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: en
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 7f796cf9a62ce1342b0969e94105c2f9, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 2a72eec006452ce48b0c7f3afd4c5cbc: 21300000
+    - f9c28ae079fd4484cacb4a5bf7e1fd38: 21300000
+    - f7fa9ae103589b949a6cc7a96d50d01c: 21300000
+    - 27e936b39beafa242af4104ce6bac50a: 21300000
+    - 703e4cd6580eefd4d8c456d6c0148fa4: 21300000
+    - 300a2017dbe94264ab8e2e65ff36e3fc: 21300000
+    - c5d555c7ee2a9914a956b0bf9bb24a0d: 21300000
+    - da95183890c7ca346821f19398a96898: 21300000
+    - ab891748d57b3f04fbf50e513d7c8248: 21300000
+    - 0035c958032cf1342b8eab1dfacee3d4: 21300000
+    - 6b9fa5e94318fab4f853984e77251018: 21300000
+    - 3ae14a0a9abfec84da1f9cdebc22ad6a: 21300000
+    - 88ddd50bfb6c3ef4383f4bcd3d22a468: 21300000
+    - d5a184abbd176374da3381ffb50e3db1: 21300000
+    - 38de1bbb30036ed4596ebb26f9d645b2: 21300000
+    - b4a7ffdb53bad2746a357c5220a629f6: 21300000
+    - ef3f4a0ccc92f0e479f5a303c410bd7e: 21300000
+    - d5a0276cc5555ba46b8340cc51560786: 21300000
+    - 3c948bbc663b6d44d8501d2a385efbda: 21300000
+    - 152d626f1de6dad489c2782f4a8bd8bb: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 2a72eec006452ce48b0c7f3afd4c5cbc, type: 3}
+  - {fileID: 21300000, guid: f9c28ae079fd4484cacb4a5bf7e1fd38, type: 3}
+  - {fileID: 21300000, guid: f7fa9ae103589b949a6cc7a96d50d01c, type: 3}
+  - {fileID: 21300000, guid: 27e936b39beafa242af4104ce6bac50a, type: 3}
+  - {fileID: 21300000, guid: 703e4cd6580eefd4d8c456d6c0148fa4, type: 3}
+  - {fileID: 21300000, guid: 300a2017dbe94264ab8e2e65ff36e3fc, type: 3}
+  - {fileID: 21300000, guid: c5d555c7ee2a9914a956b0bf9bb24a0d, type: 3}
+  - {fileID: 21300000, guid: da95183890c7ca346821f19398a96898, type: 3}
+  - {fileID: 21300000, guid: ab891748d57b3f04fbf50e513d7c8248, type: 3}
+  - {fileID: 21300000, guid: 0035c958032cf1342b8eab1dfacee3d4, type: 3}
+  - {fileID: 21300000, guid: 6b9fa5e94318fab4f853984e77251018, type: 3}
+  - {fileID: 21300000, guid: 3ae14a0a9abfec84da1f9cdebc22ad6a, type: 3}
+  - {fileID: 21300000, guid: 88ddd50bfb6c3ef4383f4bcd3d22a468, type: 3}
+  - {fileID: 21300000, guid: d5a184abbd176374da3381ffb50e3db1, type: 3}
+  - {fileID: 21300000, guid: 38de1bbb30036ed4596ebb26f9d645b2, type: 3}
+  - {fileID: 21300000, guid: b4a7ffdb53bad2746a357c5220a629f6, type: 3}
+  - {fileID: 21300000, guid: ef3f4a0ccc92f0e479f5a303c410bd7e, type: 3}
+  - {fileID: 21300000, guid: d5a0276cc5555ba46b8340cc51560786, type: 3}
+  - {fileID: 21300000, guid: 3c948bbc663b6d44d8501d2a385efbda, type: 3}
+  - {fileID: 21300000, guid: 152d626f1de6dad489c2782f4a8bd8bb, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - passcard_2
+  - package_diamond
+  - battle_fail
+  - shop_rarity
+  - mouthcard_1
+  - battle_victory
+  - package_weekly
+  - shop_arena
+  - upgraded_successfully
+  - rank_up_2
+  - guild_shop
+  - passcard_1
+  - bond_activation
+  - passcard_3
+  - passcard_4
+  - mouthcard_2
+  - congratulation_1
+  - package_daily
+  - first_recharge_slogan
+  - rank_up_1
+  m_RenderDataMap: {}
+  m_Tag: en
+  m_IsVariant: 0

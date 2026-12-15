@@ -1,0 +1,96 @@
+{"data": [
+	{
+		"id": 1,
+		"type": 1,
+		"qlt": "open app",
+		"name": "af_app_opened",
+		"tips2": "这个点是AF默认必须要回传的，每次app打开都会记录，但是只有首次打开算是install, 也就是激活"
+	},
+	{
+		"id": 2,
+		"type": 1,
+		"qlt": "af_purchase",
+		"name": "af_purchase",
+		"tips2": "需要上报Value，所有内购的value只通过这个事件回传，非常重要！！！"
+	},
+	{
+		"id": 3,
+		"type": 7,
+		"qlt": "retention_day_1",
+		"name": "retention_day_1",
+		"condition": 1,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 4,
+		"type": 7,
+		"qlt": "retention_day_3",
+		"name": "retention_day_3",
+		"condition": 3,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 5,
+		"type": 7,
+		"qlt": "retention_day_5",
+		"name": "retention_day_5",
+		"condition": 5,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 6,
+		"type": 7,
+		"qlt": "retention_day_7",
+		"name": "retention_day_7",
+		"condition": 7,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 7,
+		"type": 9,
+		"qlt": "lv_5",
+		"name": "lv_5",
+		"condition": 5,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 8,
+		"type": 9,
+		"qlt": "lv_10",
+		"name": "lv_10",
+		"condition": 10,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 9,
+		"type": 9,
+		"qlt": "lv_20",
+		"name": "lv_20",
+		"condition": 20,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 10,
+		"type": 9,
+		"qlt": "lv_30",
+		"name": "lv_30",
+		"condition": 30,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 11,
+		"type": 9,
+		"qlt": "lv_40",
+		"name": "lv_40",
+		"condition": 40,
+		"tips2": "事件只传一次，不传value"
+	},
+	{
+		"id": 12,
+		"type": 9,
+		"qlt": "lv_50",
+		"name": "lv_50",
+		"condition": 50,
+		"tips2": "事件只传一次，不传value"
+	}
+]}

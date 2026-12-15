@@ -1,0 +1,21 @@
+一、目录结构（包括但不限于Cell，Obj，UI等由工具生成出来的脚本）（目前使用的文件）
+	PlayerAdvanceExpBall			--经验球
+	PlayerAdvanceHangupInfo	--进阶界面挂机信息
+	PlayerAdvanceMain			--主进阶界面
+	PlayerAdvanceRankup		--进阶展示界面
+二、MVC架构
+	关联的Model:EquipDataHub			--装备
+				AdventureDataHub		--冒险
+				BagDataHub				--背包
+				PlayerAdvanceDataHub	--玩家进阶升阶
+				(HandleSync实现游戏初始化时同步后端数据，同时存相关数据在前端，触发数据更新时直接更新前端存数据来使用，避免数据更新频繁时总是同步后端。装备等使用EquipEntity封装来使用。红点的打开与关闭通过数据变化而变化。提供数据操作、获取方法供View使用)
+	关联的Controller:	EquipController
+					AdventureController
+					PlayerAdvanceController
+					(Controller实现的逻辑都是三部分：打开相关界面、发送后端协议、接收后端协议)
+	View：	PlayerAdvanceExpBall	Obj		--经验球的，控制打开、播放特效等
+			PlayerAdvanceHangupInfoUI	--主要展示相关信息，无操控
+			PlayerAdvanceMainUI			--blackSoulObjs / redSoulObjs（ 两种残魂球的对象池（最多黑 7 红 5））。模块： 残魂球管理（InitSoulObjs根据服务器数据，用对象池创建/复用球体，随机排列位置（碰撞检测避免重叠），CheckAndAddSoulNum每 tick 轮询服务器数据，数量变化时增量添加球（支持翻倍暴击等），AddBallNum实际添加球逻辑：有空位则新建球 +，RefreshBallPosition随机摆位；满了则随机选一个数量最小的球叠加数字）；经验飞行和使用道具特效（FlyExp点击球后，一个经验数字图标从球的位置飞到进度条位置，触发进度条刷新，PlayUseEffect 使用道具时（DoMove），一个光效从按钮位置飞到目标球位置）；引导手指（CheckAndShowFinger每 5 tick 检测：当黑球满 7 个或红球满 5 个时，随机选一个球显示引导手指，ShowFinger / HideFinger手指跟随球的世界坐标）；UI刷新；后端消息处理
+			PlayerAdvanceRankupUI		--展示进阶升阶等相关信息，及穿着对应装备的spine
+			
+					

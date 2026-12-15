@@ -1,0 +1,24 @@
+{
+	"dir": {
+		"export_server": "",		
+		"export_client": "../../Assets/Scripts/Config",
+	        "xls" : "../../../fa_cehua_copy"
+	},
+	"export": {
+		"server": [
+		],
+		"client":[
+			"json", "csharp","msgpack"
+		],
+		"exclude_dir": [
+		]
+	},
+	"log":  {
+		"level": "info",
+		"mode": "normal",
+		"color": true
+	},
+    "cache": false,
+    "project": "Slot",
+	"utf8": true
+}

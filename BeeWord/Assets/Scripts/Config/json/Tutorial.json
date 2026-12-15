@@ -1,0 +1,378 @@
+{"data": [
+	{
+		"id": 20260731
+	},
+	{
+		"id": 30001001,
+		"guideDescribeStr": "进入主界面，介绍背景",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"isSave": 1,
+		"delay": 0.1,
+		"triggerType": 1,
+		"guideClickAll": 1,
+		"pauseBattle": 1,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"guideTxt": 2,
+		"guider": 2,
+		"guideMask": 1,
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001002,
+		"guideDescribeStr": "引导点击挑战",
+		"guideConditionStr": "点击挑战按钮",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/bottom_node/e_bottom_node_rtf/e_challenge_btn",
+		"guideFinger": 1,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtAnchor": 1,
+		"guideTxtPos": [
+			135,
+			694
+		],
+		"guiderSpine": "hero/hero_3005",
+		"guiderLocation": 1
+	},
+	{
+		"id": 30001003,
+		"guideDescribeStr": "指引上阵一个白色英雄",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"extraParam": "2",
+		"uiPath": "prefabs/ui/match/main_match_ui.prefab",
+		"compentPath": "AllLayer/sweetLayer/gem_obj23",
+		"dragTargetCompentPath": "centerNode/guide_formation/e_formation_guide_1_rtf",
+		"guideFinger": 999,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtAnchor": 1,
+		"guideTxtPos": [
+			132,
+			390
+		],
+		"guiderSpine": "hero/hero_3005",
+		"guiderLocation": 1
+	},
+	{
+		"id": 30001004,
+		"guideDescribeStr": "手指上下滑动 指引合成第一个绿色英雄",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"extraParam": "3,25,20",
+		"uiPath": "prefabs/ui/match/main_match_ui.prefab",
+		"compentPath": "AllLayer/sweetLayer/gem_obj20",
+		"dragTargetCompentPath": "AllLayer/sweetLayer/gem_obj25",
+		"guideFinger": 6,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtAnchor": 2,
+		"guideTxtPos": [
+			0,
+			910
+		],
+		"guiderSpine": "hero/hero_3005",
+		"guiderLocation": 1
+	},
+	{
+		"id": 30001005,
+		"guideDescribeStr": "步数耗尽引导",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"guideClickAll": 1,
+		"uiPath": "prefabs/ui/match/main_match_ui.prefab",
+		"compentPath": "centerNode/e_match_remain_txt",
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guideMaskParam": [
+			500,
+			110
+		],
+		"guideKuangType": 1,
+		"guideKuangParam": [
+			550,
+			163
+		],
+		"guideTxtPos": [
+			0,
+			720
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001006,
+		"guideDescribeStr": "拖动火法上阵",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"extraParam": "2",
+		"uiPath": "prefabs/ui/match/main_match_ui.prefab",
+		"compentPath": "AllLayer/sweetLayer/gem_obj20",
+		"dragTargetCompentPath": "centerNode/guide_formation/e_formation_guide_2_rtf",
+		"guideFinger": 999,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtPos": [
+			0,
+			236
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001007,
+		"guideDescribeStr": "正式进行挑战",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"pauseBattle": 1,
+		"uiPath": "prefabs/ui/match/main_match_ui.prefab",
+		"compentPath": "bottomNode/e_challenge_btn",
+		"guideFinger": 1,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001008,
+		"guideDescribeStr": "战斗介绍-自上而下",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"delay": 0.5,
+		"guideClickAll": 1,
+		"pauseBattle": 1,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/adventure_battle_obj/e_safe_go/centerMaskPos",
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guideKuangType": 1,
+		"guideKuangParam": [
+			790,
+			240
+		],
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001009,
+		"guideDescribeStr": "战斗介绍-限时击败敌人",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"guideClickAll": 1,
+		"pauseBattle": 1,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/adventure_battle_obj/e_safe_go/e_battle_remain_time_txt",
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guideKuangType": 1,
+		"guideKuangParam": [
+			200,
+			100
+		],
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001010,
+		"guideDescribeStr": "战斗介绍-不要城墙血量耗尽",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"guideClickAll": 1,
+		"pauseBattle": 1,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/adventure_battle_obj/centerNode/wall_hp_bg",
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guideKuangType": 1,
+		"guideKuangParam": [
+			950,
+			160
+		],
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 30001011,
+		"guideDescribeStr": "战斗介绍-开始战斗",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 30001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"guideClickAll": 1,
+		"pauseBattle": 2,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 40001001,
+		"guideDescribeStr": "主动技能展示(城墙血量低于70%，暂停战斗并且上阵橙色牛头)",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 40001001,
+		"condition": [
+			[
+				1,
+				101
+			]
+		],
+		"triggerType": 13,
+		"triggerParam1": "70",
+		"extraParam": "1,105,3,5",
+		"pauseBattle": 2,
+		"resetGroup": 1,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"guideTxt": 2,
+		"guider": 2,
+		"guideMask": 1,
+		"guideTxtPos": [
+			0,
+			315
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 40002001,
+		"guideDescribeStr": "首次战斗结束引导玩家",
+		"guideConditionStr": "点击任意区域进入下一步",
+		"guideType": 2,
+		"firsId": 40002001,
+		"condition": [
+			[
+				1,
+				102
+			]
+		],
+		"isSave": 1,
+		"triggerType": 7,
+		"triggerParam1": "101",
+		"triggerParam2": "1",
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/bottom_node/e_bottom_node_rtf/e_challenge_btn",
+		"guideFinger": 1,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideTxtPos": [
+			0,
+			361
+		],
+		"guiderSpine": "hero/hero_3005"
+	},
+	{
+		"id": 40003001,
+		"guideDescribeStr": "倍速引导 第一章第四关",
+		"guideConditionStr": "点击倍速",
+		"guideType": 2,
+		"firsId": 40003001,
+		"condition": [
+			[
+				1,
+				104
+			]
+		],
+		"isSave": 1,
+		"triggerType": 4,
+		"triggerParam1": "104",
+		"pauseBattle": 2,
+		"uiPath": "prefabs/ui/main/main_ui.prefab",
+		"compentPath": "center_node/e_objs_node_rtf/adventure_battle_main_obj(Clone)/adventure_battle_obj/centerNode/e_speed_btn",
+		"guideFinger": 1,
+		"guideTxt": 1,
+		"guider": 1,
+		"guideMask": 1,
+		"guiderSpine": "hero/hero_3005"
+	}
+]}

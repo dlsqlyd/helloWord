@@ -1,0 +1,702 @@
+{"data": [
+	{
+		"id": 10,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "生命值"
+	},
+	{
+		"id": 11,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "生命成长"
+	},
+	{
+		"id": 12,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "基础生命百分比加成"
+	},
+	{
+		"id": 13,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "基础生命加成"
+	},
+	{
+		"id": 14,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "总生命百分比加成"
+	},
+	{
+		"id": 15,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "基础生命值"
+	},
+	{
+		"id": 16,
+		"attribDescribe": "角色的基础属性，表示角色承受伤害时的生存能力。生命值为0时角色死亡。",
+		"attribName": "局外生命百分比加成"
+	},
+	{
+		"id": 20,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "攻击"
+	},
+	{
+		"id": 21,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "攻击成长"
+	},
+	{
+		"id": 22,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "基础攻击百分比加成"
+	},
+	{
+		"id": 23,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "基础攻击加成"
+	},
+	{
+		"id": 24,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "总攻击百分比加成"
+	},
+	{
+		"id": 25,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "基础攻击"
+	},
+	{
+		"id": 26,
+		"attribDescribe": "角色的基础属性，决定了角色造成伤害的能力。",
+		"attribName": "局外攻击百分比加成"
+	},
+	{
+		"id": 30,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "攻击速度"
+	},
+	{
+		"id": 31,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "攻击速度成长"
+	},
+	{
+		"id": 32,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "基础攻击速度百分比加成"
+	},
+	{
+		"id": 33,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "基础攻击速度加成"
+	},
+	{
+		"id": 34,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "总攻击速度加成"
+	},
+	{
+		"id": 35,
+		"attribDescribe": "影响角色进行普通攻击的频率。",
+		"attribName": "基础攻击速度"
+	},
+	{
+		"id": 40,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "闪避"
+	},
+	{
+		"id": 41,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "闪避成长"
+	},
+	{
+		"id": 42,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "基础闪避百分比加成"
+	},
+	{
+		"id": 43,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "基础闪避加成"
+	},
+	{
+		"id": 44,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "总闪避百分比加成"
+	},
+	{
+		"id": 45,
+		"attribDescribe": "影响角色躲闪攻击的概率。当触发闪避时，该次不会受到伤害。",
+		"attribName": "基础闪避"
+	},
+	{
+		"id": 50,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "命中"
+	},
+	{
+		"id": 51,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "命中成长"
+	},
+	{
+		"id": 52,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "基础命中百分比加成"
+	},
+	{
+		"id": 53,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "基础命中加成"
+	},
+	{
+		"id": 54,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "总命中百分比加成"
+	},
+	{
+		"id": 55,
+		"attribDescribe": "影响角色命中目标的概率。数值越高命中目标的概率越高，与闪避属性互相抵消。",
+		"attribName": "基础命中"
+	},
+	{
+		"id": 60,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "冷却缩减"
+	},
+	{
+		"id": 61,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "主动技冷却缩减成长"
+	},
+	{
+		"id": 62,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "基础主动技冷却缩减百分比加成"
+	},
+	{
+		"id": 63,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "基础主动技冷却缩减加成"
+	},
+	{
+		"id": 64,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "总主动技冷却缩减百分比加成"
+	},
+	{
+		"id": 65,
+		"attribDescribe": "缩短主动技的冷却时间。",
+		"attribName": "基础主动技冷却缩减"
+	},
+	{
+		"id": 70,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "移动速度"
+	},
+	{
+		"id": 71,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "移动速度成长"
+	},
+	{
+		"id": 72,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "基础移动速度百分比加成"
+	},
+	{
+		"id": 73,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "基础移动速度加成"
+	},
+	{
+		"id": 74,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "总移动速度加成"
+	},
+	{
+		"id": 75,
+		"attribDescribe": "影响角色的移动速度。",
+		"attribName": "基础移动速度"
+	},
+	{
+		"id": 80,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "暴击"
+	},
+	{
+		"id": 81,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "暴击成长"
+	},
+	{
+		"id": 82,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "基础暴击百分比加成"
+	},
+	{
+		"id": 83,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "基础暴击加成"
+	},
+	{
+		"id": 84,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "总暴击百分比加成"
+	},
+	{
+		"id": 85,
+		"attribDescribe": "影响角色造成伤害时触发暴击的概率。",
+		"attribName": "基础暴击"
+	},
+	{
+		"id": 90,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "抗暴击"
+	},
+	{
+		"id": 91,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "抗暴击成长"
+	},
+	{
+		"id": 92,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "基础抗暴击百分比加成"
+	},
+	{
+		"id": 93,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "基础抗暴击加成"
+	},
+	{
+		"id": 94,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "总抗暴击百分比加成"
+	},
+	{
+		"id": 95,
+		"attribDescribe": "降低敌方攻击时触发暴击的概率，与敌方的暴击属性相互抵消。",
+		"attribName": "基础抗暴击"
+	},
+	{
+		"id": 100,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "暴伤倍率"
+	},
+	{
+		"id": 101,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "暴伤倍率成长"
+	},
+	{
+		"id": 102,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "基础爆伤倍率百分比加成"
+	},
+	{
+		"id": 103,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "基础暴伤倍率加成"
+	},
+	{
+		"id": 104,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "总爆伤百分比加成"
+	},
+	{
+		"id": 105,
+		"attribDescribe": "影响角色触发暴击时造成的暴击伤害。",
+		"attribName": "基础暴伤倍率"
+	},
+	{
+		"id": 110,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "暴伤抵抗"
+	},
+	{
+		"id": 111,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "暴伤抵抗成长"
+	},
+	{
+		"id": 112,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "基础暴伤抵抗百分比加成"
+	},
+	{
+		"id": 113,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "基础暴伤抵抗加成"
+	},
+	{
+		"id": 114,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "总暴伤抵抗加成"
+	},
+	{
+		"id": 115,
+		"attribDescribe": "降低角色受到的暴击伤害，与敌方的暴伤倍率属性相互抵消。",
+		"attribName": "基础暴伤抵抗"
+	},
+	{
+		"id": 120,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "最终增伤"
+	},
+	{
+		"id": 121,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "增伤成长"
+	},
+	{
+		"id": 122,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "基础增伤百分比加成"
+	},
+	{
+		"id": 123,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "基础增伤加成"
+	},
+	{
+		"id": 124,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "总增伤加成"
+	},
+	{
+		"id": 125,
+		"attribDescribe": "提高最终造成的伤害。",
+		"attribName": "基础增伤"
+	},
+	{
+		"id": 130,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "减伤（最终减伤）"
+	},
+	{
+		"id": 131,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "减伤成长"
+	},
+	{
+		"id": 132,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "基础减伤百分比加成"
+	},
+	{
+		"id": 133,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "基础减伤加成"
+	},
+	{
+		"id": 134,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "总减伤加成"
+	},
+	{
+		"id": 135,
+		"attribDescribe": "降低最终受到的伤害。",
+		"attribName": "基础减伤"
+	},
+	{
+		"id": 140,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "战士伤害加成"
+	},
+	{
+		"id": 141,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "战士伤害加成成长"
+	},
+	{
+		"id": 142,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "基础战士伤害加成百分比加成"
+	},
+	{
+		"id": 143,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "基础战士伤害加成加成"
+	},
+	{
+		"id": 144,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "总战士伤害加成百分比加成"
+	},
+	{
+		"id": 145,
+		"attribDescribe": "提高造成的战士职业伤害。",
+		"attribName": "基础战士伤害加成"
+	},
+	{
+		"id": 150,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "战士伤害减免"
+	},
+	{
+		"id": 151,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "战士伤害减免成长"
+	},
+	{
+		"id": 152,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "基础战士伤害减免百分比加成"
+	},
+	{
+		"id": 153,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "基础战士伤害减免加成"
+	},
+	{
+		"id": 154,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "总战士伤害减免百分比加成"
+	},
+	{
+		"id": 155,
+		"attribDescribe": "降低受到的战士职业伤害。",
+		"attribName": "基础战士伤害减免"
+	},
+	{
+		"id": 160,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "法师伤害加成"
+	},
+	{
+		"id": 161,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "法师伤害加成成长"
+	},
+	{
+		"id": 162,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "基础法师伤害加成百分比加成"
+	},
+	{
+		"id": 163,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "基础法师伤害加成加成"
+	},
+	{
+		"id": 164,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "总法师伤害加成百分比加成"
+	},
+	{
+		"id": 165,
+		"attribDescribe": "提高造成的法师职业伤害。",
+		"attribName": "基础法师伤害加成"
+	},
+	{
+		"id": 170,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "法师伤害减免"
+	},
+	{
+		"id": 171,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "法师伤害减免成长"
+	},
+	{
+		"id": 172,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "基础法师伤害减免百分比加成"
+	},
+	{
+		"id": 173,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "基础法师伤害减免加成"
+	},
+	{
+		"id": 174,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "总法师伤害减免百分比加成"
+	},
+	{
+		"id": 175,
+		"attribDescribe": "降低受到的法师职业伤害。",
+		"attribName": "基础法师伤害减免"
+	},
+	{
+		"id": 180,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "射手伤害加成"
+	},
+	{
+		"id": 181,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "射手伤害加成成长"
+	},
+	{
+		"id": 182,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "基础射手伤害加成百分比加成"
+	},
+	{
+		"id": 183,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "基础射手伤害加成加成"
+	},
+	{
+		"id": 184,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "总射手伤害加成百分比加成"
+	},
+	{
+		"id": 185,
+		"attribDescribe": "提高造成的射手职业伤害。",
+		"attribName": "基础射手伤害加成"
+	},
+	{
+		"id": 190,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "射手伤害减免"
+	},
+	{
+		"id": 191,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "射手伤害减免成长"
+	},
+	{
+		"id": 192,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "基础射手伤害减免百分比加成"
+	},
+	{
+		"id": 193,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "基础射手伤害减免加成"
+	},
+	{
+		"id": 194,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "总射手伤害减免百分比加成"
+	},
+	{
+		"id": 195,
+		"attribDescribe": "降低受到的射手职业伤害。",
+		"attribName": "基础射手伤害减免"
+	},
+	{
+		"id": 200,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "召唤伤害加成"
+	},
+	{
+		"id": 201,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "召唤伤害加成成长"
+	},
+	{
+		"id": 202,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "基础召唤伤害加成百分比加成"
+	},
+	{
+		"id": 203,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "基础召唤伤害加成加成"
+	},
+	{
+		"id": 204,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "总召唤伤害加成百分比加成"
+	},
+	{
+		"id": 205,
+		"attribDescribe": "提高造成的召唤职业伤害。",
+		"attribName": "基础召唤伤害加成"
+	},
+	{
+		"id": 210,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "召唤伤害减免"
+	},
+	{
+		"id": 211,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "召唤伤害减免成长"
+	},
+	{
+		"id": 212,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "基础召唤伤害减免百分比加成"
+	},
+	{
+		"id": 213,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "基础召唤伤害减免加成"
+	},
+	{
+		"id": 214,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "总召唤伤害减免百分比加成"
+	},
+	{
+		"id": 215,
+		"attribDescribe": "降低受到的召唤职业伤害。",
+		"attribName": "基础召唤伤害减免"
+	},
+	{
+		"id": 220,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "控制伤害加成"
+	},
+	{
+		"id": 221,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "控制伤害加成成长"
+	},
+	{
+		"id": 222,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "基础控制伤害加成百分比加成"
+	},
+	{
+		"id": 223,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "基础控制伤害加成加成"
+	},
+	{
+		"id": 224,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "总控制伤害加成百分比加成"
+	},
+	{
+		"id": 225,
+		"attribDescribe": "提高造成的控制职业伤害。",
+		"attribName": "基础控制伤害加成"
+	},
+	{
+		"id": 230,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "控制伤害减免"
+	},
+	{
+		"id": 231,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "控制伤害减免成长"
+	},
+	{
+		"id": 232,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "基础控制伤害减免百分比加成"
+	},
+	{
+		"id": 233,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "基础控制伤害减免加成"
+	},
+	{
+		"id": 234,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "总控制伤害减免百分比加成"
+	},
+	{
+		"id": 235,
+		"attribDescribe": "降低受到的控制职业伤害。",
+		"attribName": "基础控制伤害减免"
+	}
+]}

@@ -1,0 +1,372 @@
+{
+  "plugin_base": [
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.ubase",
+      "name": "core",
+      "parameters": []
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.ubase",
+      "name": "ulibrary",
+      "parameters": [
+        {
+          "key": "",
+          "value": "implementation 'com.dhgames.usdk.ubase.res_aod:ulibrary:1.4.0'",
+          "hidden": false,
+          "type": "207",
+          "label": "项目资源文件依赖库",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.ubase",
+      "name": "usdkforunity",
+      "parameters": []
+    }
+  ],
+  "plugin_channel": {
+    "ext": "",
+    "version": "1.4.0",
+    "group": "com.dhgames.usdk.uchannel",
+    "name": "channel_1_googlebilling",
+    "parameters": [
+      {
+        "key": "rsa_public_key",
+        "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3+yT8J/qnTPaUPilU4dWGUjypdDJo8+wUd1jUZkNPTo+0aiDHwGFIrvmSxnJIhd6reYdB66GE+M3d9Sy6qUEthhGHtSWZ7VEI/HiWBArqxoF1QDPeXfWBSAIbQBLrCZ5GwlkRzknTeV1M/rru1vqd4bIeCkfQGM4tPERa+pK9s0pOf2IYFE+0BstizzWR4FyPiTMmZpPN1f5IodhLu4G1m9V+Z3F1OhouoWDXUqV2/mN3PuCrNf+fARoWdyd/Y5+kVIIqeGeMc4DQVA9waKnJy69kfNr4INEbbbPKctKP6gBrfUuQjhlAXpAsVETSxZWbVNgqAZhu03SN6s8ZDFicwIDAQAB",
+        "hidden": false,
+        "type": "102",
+        "label": "Base64 编码 RSA 公钥",
+        "desc": "Base64 编码 RSA 公钥"
+      }
+    ]
+  },
+  "plugin_plugin": [
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.uplugin",
+      "name": "plugin_10009_bugly",
+      "parameters": [
+        {
+          "key": "usdk_bugly_appid",
+          "value": "18f602997b",
+          "hidden": false,
+          "type": "102",
+          "label": "bugly appid",
+          "desc": ""
+        },
+        {
+          "key": "upload",
+          "value": "{\"subByCmd\": true}",
+          "hidden": false,
+          "type": "208",
+          "label": "",
+          "desc": ""
+        },
+        {
+          "key": "usdk_bugly_appkey",
+          "value": "18aa9dbb-a3cc-4496-8a9b-f68e0f086c8a",
+          "hidden": false,
+          "type": "102",
+          "label": "bugly appkey",
+          "desc": ""
+        },
+        {
+          "key": "buglyqq-upload-symbol.jar",
+          "value": "/res/buglyqq-upload-symbol.jar",
+          "hidden": false,
+          "type": "301",
+          "label": "bugly符号表执行脚本",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.umodule",
+      "name": "module_evaluate",
+      "parameters": []
+    },
+    {
+      "ext": "",
+      "version": "1.4.3",
+      "group": "com.dhgames.usdk.umodule",
+      "name": "module_defence",
+      "parameters": []
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.uplugin",
+      "name": "plugin_11002_rn_aics-aod-gp",
+      "parameters": []
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.umodule",
+      "name": "module_webview",
+      "parameters": []
+    },
+    {
+      "ext": "",
+      "version": "1.4.0",
+      "group": "com.dhgames.usdk.umodule",
+      "name": "module_download",
+      "parameters": [
+        {
+          "key": "permission_install",
+          "value": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\">\n<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" />\n</manifest>",
+          "hidden": false,
+          "type": "204",
+          "label": "添加请求安装权限",
+          "desc": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\">\n<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" />\n</manifest>"
+        }
+      ]
+    },
+    {
+      "ext": "",
+      "version": "1.4.9",
+      "group": "com.dhgames.usdk.umodule",
+      "name": "module_equipment",
+      "parameters": []
+    }
+  ],
+  "plugin_function": [
+    {
+      "ext": "",
+      "version": "2.4.1",
+      "group": "com.dhgames.usdk.ufunction",
+      "name": "function_webview",
+      "parameters": [
+        {
+          "key": "project_lib",
+          "value": "implementation 'com.dhgames.usdk.ufunction.res_ih:function_webview:2.4.0'",
+          "hidden": false,
+          "type": "207",
+          "label": "项目资源文件依赖库",
+          "desc": ""
+        },
+        {
+          "key": "permission_install",
+          "value": "",
+          "hidden": false,
+          "type": "204",
+          "label": "添加请求安装权限",
+          "desc": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\">\n<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" />\n</manifest>"
+        }
+      ]
+    }
+  ],
+  "sign": {
+    "store_file": "/keystore/wa.jks",
+    "store_password": "123456",
+    "v2_signing_enabled": "true",
+    "sign_type": "2",
+    "key_alias": "waalias",
+    "key_password": "123456"
+  },
+  "common": {
+    "config": {
+      "aab": false,
+      "is_domestic": false,
+      "env": 1
+    },
+    "parameters": [
+      {
+        "key": "kotlin-gradle",
+        "value": "classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20'",
+        "hidden": true,
+        "type": "201",
+        "label": "kotlin-gradle",
+        "desc": ""
+      },
+      {
+        "key": "android->packagingOptions",
+        "value": "exclude(\"META-INF/*.kotlin_module\")",
+        "type": "107",
+        "label": "排除kotlin_module",
+        "desc": "需要添加此项"
+      },
+      {
+        "key": "targetSdkVersion",
+        "value": "35",
+        "hidden": false,
+        "type": "103",
+        "label": "targetSdkVersion",
+        "desc": ""
+      },
+      {
+        "key": "minSdkVersion",
+        "value": "24",
+        "hidden": false,
+        "type": "103",
+        "label": "minSdkVersion",
+        "desc": ""
+      },
+      {
+        "key": "maven jitpack",
+        "value": "maven { url 'https://jitpack.io' }",
+        "hidden": false,
+        "type": "202",
+        "label": "maven url1",
+        "desc": ""
+      },
+      {
+        "key": "classpath-apk-manager",
+        "value": "classpath \"com.dhgames.usdk.plugins:apk-manager:1.0.12\"",
+        "hidden": true,
+        "type": "201",
+        "label": "classpath",
+        "desc": ""
+      },
+      {
+        "key": "plugin-apk-manager",
+        "value": "apply plugin: 'com.dh.usdk.apkmanager'",
+        "hidden": true,
+        "type": "203",
+        "label": "plugin1",
+        "desc": ""
+      },
+      {
+        "key": "host_manifest",
+        "value": "    <intent-filter\n        xmlns:android=\"http://schemas.android.com/apk/res/android\" android:autoVerify=\"true\"><action android:name=\"android.intent.action.VIEW\"/>\n        <category android:name=\"android.intent.category.DEFAULT\"/>\n        <category android:name=\"android.intent.category.BROWSABLE\"/>\n        <data android:scheme=\"https\" android:host=\"${host}\"/>\n        <data android:scheme=\"${host_scheme}\"/>\n    </intent-filter>",
+        "hidden": true,
+        "type": "205",
+        "label": "manifest_host",
+        "desc": ""
+      },
+      {
+        "key": "host_scheme",
+        "value": "dhgamesaod",
+        "hidden": false,
+        "type": "102",
+        "label": "host_scheme",
+        "desc": ""
+      },
+      {
+        "key": "host",
+        "value": "aodlinks.dhgames.cn",
+        "hidden": false,
+        "type": "102",
+        "label": "host",
+        "desc": ""
+      },
+      {
+        "key": "del",
+        "value": "<manifest \n xmlns:android=\"http://schemas.android.com/apk/res/android\" xmlns:tools=\"http://schemas.android.com/tools\"> \n <uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />\n<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />\n<uses-feature android:name=\"android.hardware.location\" android:required=\"false\" />\n \n</manifest>",
+        "hidden": true,
+        "type": "206",
+        "label": "del",
+        "desc": ""
+      },
+      {
+        "key": "src/main/res&{Icon}",
+        "value": "/res/icon.png",
+        "hidden": false,
+        "type": "303",
+        "label": "icon图标",
+        "desc": "请上传512x512大小的icon图标，放至/res/icon.png"
+      },
+      {
+        "key": "src/main/res&{Background}",
+        "value": "/res/icon_bg.png",
+        "hidden": false,
+        "type": "303",
+        "label": "background",
+        "desc": "请上传512x512大小的icon背景图标，放至/res/background.png"
+      },
+      {
+        "key": "src/main/res&{Foreground}",
+        "value": "/res/icon_fg.png",
+        "hidden": false,
+        "type": "303",
+        "label": "foreground",
+        "desc": "请上传512x512大小的icon前景图标，放至/res/foreground.png"
+      },
+      {
+        "key": "urls",
+        "value": "[     {         \"env\":\"0\",         \"ugate_addr\":\"{0}:40011\",         \"vsn_addr\":\"https://login-dev.dev-dh.com\",         \"upay_addr\":\"https://pay-dev.dev-dh.com\",         \"uchat_addr\":\"{0}:40041\",       \"community_web_addr\":\"http://10.0.0.19:7770/aod/v1/index.html#/home\",         \"community_srv_addr\":\"https://community-dev.dev-dh.com:40052\",         \"community_srv_new_addr\":\"https://community-dev.dev-dh.com\",         \"community_web_new_addr\":\"https://community-web-dev.dev-dh.com\",         \"aics_ws_addr\":\"wss://aics-dev.dev-dh.com:40061/dh_ws/ws_app\",         \"aics_http_addr\":\"https://aics-dev.dev-dh.com:40061\",         \"aics_webview_addr\":\"https://aics-dev.dev-dh.com:40062\",         \"survey_webview_addr\":\"http://dh-survey-dev.dhgames.com:8991\"     },     {         \"env\":\"1\",         \"ugate_addr\":\"{0}:40011\",         \"vsn_addr\":\"https://login-vsn.dev-dh.com\",         \"upay_addr\":\"https://pay-vsn.dev-dh.com\",         \"uchat_addr\":\"{0}:40041\",         \"community_web_addr\":\"http://heroicexpeditiontalk-test.dhgames.com/v1/index.html#/home\",         \"community_srv_addr\":\"https://community-vsn.dev-dh.com:40052\",         \"community_srv_new_addr\":\"https://community-vsn.dev-dh.com\",         \"community_web_new_addr\":\"https://community-web-vsn.dev-dh.com\",         \"aics_ws_addr\":\"wss://aics-cli.dev-dh.com/dh_ws/ws_app\",         \"aics_http_addr\":\"https://aics-cli.dev-dh.com\",         \"aics_webview_addr\":\"https://dh-aics.dhgames.cn\",         \"survey_webview_addr\":\"https://survey-vsn.dev-dh.com:40071/\"     },     {         \"env\":\"2\",         \"ugate_addr\":\"{0}:40011\",         \"vsn_addr\":\"https://login-cn.dev-dh.com\",         \"upay_addr\":\"https://pay-cn.dev-dh.com\",         \"uchat_addr\":\"{0}:40041\",    \"community_web_addr\":\"https://heroicexpeditiontalk.dhgames.com/v1/index.html#/home\",         \"community_srv_addr\":\"https://community-release.dev-dh.com:40052\",         \"community_srv_new_addr\":\"https://community-cn.dev-dh.com\",         \"community_web_new_addr\":\"https://community-web-cn.dhgames.com\",         \"aics_ws_addr\":\"wss://aics-cli.dev-dh.com/dh_ws/ws_app\",         \"aics_http_addr\":\"https://aics-cli.dev-dh.com\",         \"aics_webview_addr\":\"https://dh-aics.dhgames.cn\",         \"survey_webview_addr\":\"https://dh-survey.dhgames.cn/\"     },     {         \"env\":\"3\",         \"ugate_addr\":\"{0}:40011\",         \"vsn_addr\":\"https://login-us.dev-dh.com\",         \"upay_addr\":\"https://pay-us.dev-dh.com\",         \"uchat_addr\":\"{0}:40041\",         \"community_web_addr\":\"https://heroicexpeditiontalk.dhgames.com/v1/index.html#/home\",         \"community_srv_addr\":\"https://community-release.dev-dh.com:40052\",         \"community_srv_new_addr\":\"https://community-us.dev-dh.com\",         \"community_web_new_addr\":\"https://community-web-us.dhgames.com\",         \"aics_ws_addr\":\"wss://aics-cli.dev-dh.com/dh_ws/ws_app\",         \"aics_http_addr\":\"https://aics-cli.dev-dh.com\",         \"aics_webview_addr\":\"https://dh-aics.dhgames.cn\",         \"survey_webview_addr\":\"https://dh-survey.dhgames.cn/\"     } ]",
+        "hidden": true,
+        "type": "401",
+        "label": "url 配置规则",
+        "desc": ""
+      },
+      {
+        "key": "logcontroller",
+        "value": "<manifest \n xmlns:android=\"http://schemas.android.com/apk/res/android\" xmlns:tools=\"http://schemas.android.com/tools\"> \n<queries><package android:name=\"com.dh.usdk.logcontroller\" /> </queries>\n\n</manifest>",
+        "hidden": true,
+        "type": "204",
+        "label": "日志控制标志",
+        "desc": ""
+      },
+      {
+        "key": "maven url pro",
+        "value": "maven {\n            allowInsecureProtocol = true\n            url 'http://maven.dhgames.com:8081/artifactory/dh/'\n        }",
+        "hidden": true,
+        "type": "202",
+        "label": "maven url pro",
+        "desc": ""
+      },
+      {
+        "key": "src/main/res",
+        "value": "/res/res",
+        "hidden": false,
+        "type": "301",
+        "label": "多语言配置",
+        "desc": ""
+      },
+      {
+        "key": "backup",
+        "value": "<manifest \nxmlns:android=\"http://schemas.android.com/apk/res/android\"\nxmlns:tools=\"http://schemas.android.com/tools\">\n<application\n\t\tandroid:allowBackup=\"false\"\n\t\ttools:replace=\"android:allowBackup\">\n    </application>\n</manifest>",
+        "hidden": false,
+        "type": "204",
+        "label": "android:allowBackup",
+        "desc": ""
+      },
+      {
+        "key": "aabforcecpu",
+        "value": "true",
+        "hidden": false,
+        "type": "212",
+        "label": "aabforcecpu",
+        "desc": "是否强制aab的cpu架构至 armeabi-v7a 和 arm64-v8a ，不设置默认强制"
+      },
+      {
+        "key": "apkforcecpu",
+        "value": "false",
+        "hidden": false,
+        "type": "213",
+        "label": "apkforcecpu",
+        "desc": "是否强制apk的cpu架构至 armeabi-v7a 和 arm64-v8a ，不设置默认不强制"
+      },
+      {
+        "key": "keep_wake",
+        "value": "true",
+        "hidden": false,
+        "type": "101",
+        "label": "保持屏幕唤醒",
+        "desc": ""
+      },
+      {
+        "key": "android:exported",
+        "value": "true",
+        "hidden": false,
+        "type": "105",
+        "label": "android:exported",
+        "desc": "启动Activity属性设置"
+      }
+    ]
+  },
+  "app_pack_name": "com.droidhang.fa.android.dev",
+  "orientation_portrait": "true",
+  "usdk_id": "com.droidhang.fa.android.dev"
+}

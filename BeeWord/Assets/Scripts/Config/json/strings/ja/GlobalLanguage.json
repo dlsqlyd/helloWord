@@ -1,0 +1,4413 @@
+{"data": [
+	{
+		"id": "ConfTips7"
+	},
+	{
+		"id": "ConfMatch3CodeText6",
+		"name": "剩余选择次数：{0}/{1}"
+	},
+	{
+		"id": "ConfMatch3PrefabText3",
+		"name": "商店"
+	},
+	{
+		"id": "ConfMatch3PrefabText4",
+		"name": "挑战"
+	},
+	{
+		"id": "ConfMatch3PrefabText5",
+		"name": "返回"
+	},
+	{
+		"id": "ConfMatch3PrefabText6",
+		"name": "返回冒险"
+	},
+	{
+		"id": "ConfMatch3PrefabText8",
+		"name": "取消"
+	},
+	{
+		"id": "ConfMatch3PrefabText9",
+		"name": "请输入新的命名"
+	},
+	{
+		"id": "ConfMatch3PrefabText10",
+		"name": "确定"
+	},
+	{
+		"id": "ConfHeroBtn",
+		"name": "キャラ"
+	},
+	{
+		"id": "ConfTalentTreeText1",
+		"name": "天賦"
+	},
+	{
+		"id": "ConfTalentTreeText2",
+		"name": "果樹育成"
+	},
+	{
+		"id": "ConfTalentTreeText3",
+		"name": "天賦育成"
+	},
+	{
+		"id": "ConfTalentTreeText4",
+		"name": "現在の称号：{0}"
+	},
+	{
+		"id": "ConfTalentTreeText5",
+		"name": "果樹レベル"
+	},
+	{
+		"id": "ConfTalentTreeText6",
+		"name": "Lv.{0}で称号を解禁：{1}"
+	},
+	{
+		"id": "ConfTalentTreeText7",
+		"name": "おめでとうございます！果樹が最高レベルに達しました！"
+	},
+	{
+		"id": "ConfTalentTreeText8",
+		"name": "果樹属性"
+	},
+	{
+		"id": "ConfTalentTreeText9",
+		"name": "香り"
+	},
+	{
+		"id": "ConfTalentTreeText10",
+		"name": "風味"
+	},
+	{
+		"id": "ConfTalentTreeText11",
+		"name": "色合い"
+	},
+	{
+		"id": "ConfTalentTreeText12",
+		"name": "先にアップグレードしてください"
+	},
+	{
+		"id": "ConfTalentTreeText13",
+		"name": "現在の属性は上限です。先に他の果樹属性を育成してください。"
+	},
+	{
+		"id": "ConfTalentTreeText14",
+		"name": "天賦育成"
+	},
+	{
+		"id": "ConfTalentTreeText15",
+		"name": "果樹レベル：{0}"
+	},
+	{
+		"id": "ConfTalentTreeText16",
+		"name": "所持天賦ポイント："
+	},
+	{
+		"id": "ConfTalentTreeText17",
+		"name": "使用済み天賦ポイント："
+	},
+	{
+		"id": "ConfTalentTreeText18",
+		"name": "天賦属性"
+	},
+	{
+		"id": "ConfTalentTreeText19",
+		"name": "保存"
+	},
+	{
+		"id": "ConfTalentTreeText20",
+		"name": "ヒント：果樹のレベルが1上がるごとに、天賦ポイント<color=#49B777>+{0}</color>"
+	},
+	{
+		"id": "ConfTalentTreeText21",
+		"name": "ヒント：ポイント割り当てを保存した後に属性が有効になります"
+	},
+	{
+		"id": "ConfTalentTreeText22",
+		"name": "果樹{0}で解禁"
+	},
+	{
+		"id": "ConfTalentTreeText23",
+		"name": "リセットすると、現在のキャラクターの天賦は初期状態に戻り、すべての天賦ポイントが返還されます。リセットしますか？"
+	},
+	{
+		"id": "ConfTalentTreeText24",
+		"name": "MAX"
+	},
+	{
+		"id": "ConfTalentTreeText25",
+		"name": "なし"
+	},
+	{
+		"id": "ConfTalentTreeCode1",
+		"name": "果樹はすでに最大レベルです"
+	},
+	{
+		"id": "ConfTalentTreeCode2",
+		"name": "果樹属性の育成進捗が最大に達しました"
+	},
+	{
+		"id": "ConfTalentTreeCode3",
+		"name": "濃縮果汁アイテムが不足しています"
+	},
+	{
+		"id": "ConfTalentTreeCode4",
+		"name": "天賦属性の解禁条件を満たしていません"
+	},
+	{
+		"id": "ConfTalentTreeCode5",
+		"name": "現在のキャラクターの天賦属性ではありません"
+	},
+	{
+		"id": "ConfTalentTreeCode6",
+		"name": "天賦ポイントの使用上限に達しました"
+	},
+	{
+		"id": "ConfTalent2",
+		"name": "リセット"
+	},
+	{
+		"id": "ConfSkillText1",
+		"name": "スキル"
+	},
+	{
+		"id": "ConfSkillText2",
+		"name": "絆"
+	},
+	{
+		"id": "ConfSkillText3",
+		"name": "汎用スキル"
+	},
+	{
+		"id": "ConfSkillText4",
+		"name": "他キャラクタースキル"
+	},
+	{
+		"id": "ConfSkillText5",
+		"name": "一括強化"
+	},
+	{
+		"id": "ConfSkillText6",
+		"name": "同じ派閥のスキルを一定数セットすると、絆効果が発動する。"
+	},
+	{
+		"id": "ConfSkillText7",
+		"name": "強欲"
+	},
+	{
+		"id": "ConfSkillText8",
+		"name": "憤怒"
+	},
+	{
+		"id": "ConfSkillText9",
+		"name": "傲慢"
+	},
+	{
+		"id": "ConfSkillText10",
+		"name": "嫉妬"
+	},
+	{
+		"id": "ConfSkillText11",
+		"name": "暴食"
+	},
+	{
+		"id": "ConfSkillText12",
+		"name": "{0}属性"
+	},
+	{
+		"id": "ConfSkillText13",
+		"name": "{0}戦闘内スキル"
+	},
+	{
+		"id": "ConfSkillText14",
+		"name": "属性"
+	},
+	{
+		"id": "ConfSkillText15",
+		"name": "戦闘内スキル"
+	},
+	{
+		"id": "ConfSkillText16",
+		"name": "強化"
+	},
+	{
+		"id": "ConfSkillText17",
+		"name": "未所持"
+	},
+	{
+		"id": "ConfSkillText18",
+		"name": "Lv.MAX"
+	},
+	{
+		"id": "ConfSkillText19",
+		"name": "次回効果"
+	},
+	{
+		"id": "ConfSkillText20",
+		"name": "図鑑"
+	},
+	{
+		"id": "ConfSkillText21",
+		"name": "全体属性："
+	},
+	{
+		"id": "ConfSkillText22",
+		"name": "絆効果："
+	},
+	{
+		"id": "ConfSkillText23",
+		"name": "{0}スキルの合計Lv到達：Lv.{1}（{2}/{3}）"
+	},
+	{
+		"id": "ConfSkillText24",
+		"name": "召喚"
+	},
+	{
+		"id": "ConfSkillText25",
+		"name": "あと<color=#eba43f>{0}</color>回召喚で<color=#eba43f>伝説スキル</color>確定！"
+	},
+	{
+		"id": "ConfSkillText26",
+		"name": "召喚：{0}/{1}"
+	},
+	{
+		"id": "ConfSkillText27",
+		"name": "本日の無料回数：{0}"
+	},
+	{
+		"id": "ConfSkillText28",
+		"name": "次回無料まで：{0}"
+	},
+	{
+		"id": "ConfSkillText29",
+		"name": "無料"
+	},
+	{
+		"id": "ConfSkillText30",
+		"name": "1回召喚"
+	},
+	{
+		"id": "ConfSkillText31",
+		"name": "10回召喚"
+	},
+	{
+		"id": "ConfSkillText32",
+		"name": "50回召喚"
+	},
+	{
+		"id": "ConfSkillText33",
+		"name": "召喚レベル"
+	},
+	{
+		"id": "ConfSkillText34",
+		"name": "1. 召喚ごとに1経験値を獲得し、最大になると自動的にレベルが上がります。2. 召喚レベルが上がると報酬を獲得でき、召喚確率も上昇します。"
+	},
+	{
+		"id": "ConfSkillText35",
+		"name": "現在の確率"
+	},
+	{
+		"id": "ConfSkillText36",
+		"name": "<color=#eba43f>伝説スキル</color> {0}%\n<color=#c787ea>エピックスキル</color> {1}%\n<color=#70b2e9>エリートスキル</color> {2}%\n<color=#a2ce70>レアスキル</color> {3}%"
+	},
+	{
+		"id": "ConfSkillText37",
+		"name": "次回の確率"
+	},
+	{
+		"id": "ConfSkillText38",
+		"name": "<color=#eba43f>伝説スキル</color> {0}%\n<color=#c787ea>エピックスキル</color> {1}%\n<color=#70b2e9>エリートスキル</color> {2}%\n<color=#a2ce70>レアスキル</color> {3}%"
+	},
+	{
+		"id": "ConfSkillText39",
+		"name": "獲得おめでとう！"
+	},
+	{
+		"id": "ConfSkillText40",
+		"name": "アイテム不足"
+	},
+	{
+		"id": "ConfSkillText41",
+		"name": "強化成功"
+	},
+	{
+		"id": "ConfSkillText42",
+		"name": "回数不足"
+	},
+	{
+		"id": "ConfSkillText43",
+		"name": "条件不足"
+	},
+	{
+		"id": "ConfEquipPosition1",
+		"name": "ヘルメット"
+	},
+	{
+		"id": "ConfEquipPosition2",
+		"name": "衣類"
+	},
+	{
+		"id": "ConfEquipPosition3",
+		"name": "ズボン"
+	},
+	{
+		"id": "ConfEquipPosition4",
+		"name": "ブレイサー"
+	},
+	{
+		"id": "ConfEquipPosition5",
+		"name": "靴"
+	},
+	{
+		"id": "ConfEquipPosition6",
+		"name": "首飾り"
+	},
+	{
+		"id": "ConfEquipPosition7",
+		"name": "指輪"
+	},
+	{
+		"id": "ConfEquipPosition8",
+		"name": "ブローチ"
+	},
+	{
+		"id": "ConfIdleRewardText1",
+		"name": "スコアボード"
+	},
+	{
+		"id": "ConfIdleRewardText2",
+		"name": "オートプレイ時間："
+	},
+	{
+		"id": "ConfIdleRewardText3",
+		"name": "最大{0}時間の放置報酬を獲得できます。"
+	},
+	{
+		"id": "ConfIdleRewardText4",
+		"name": "受取"
+	},
+	{
+		"id": "ConfIdleRewardText5",
+		"name": "放置報酬"
+	},
+	{
+		"id": "ConfMainChapter",
+		"name": "第{0}章"
+	},
+	{
+		"id": "ConfMainChapter1",
+		"name": "ダークムーン・サーカス"
+	},
+	{
+		"id": "ConfMainChapter2",
+		"name": "グルメパラダイス"
+	},
+	{
+		"id": "ConfMainChapter3",
+		"name": "止まった時計"
+	},
+	{
+		"id": "ConfMainChapter4",
+		"name": "歓愉の宮殿"
+	},
+	{
+		"id": "ConfMainChapter5",
+		"name": "幸運の女神殿"
+	},
+	{
+		"id": "ConfMainChapter6",
+		"name": "傲慢の回廊"
+	},
+	{
+		"id": "ConfMainChapter7",
+		"name": "鏡像の迷宮"
+	},
+	{
+		"id": "ConfMainChapter8",
+		"name": "溶岩の鍛冶場"
+	},
+	{
+		"id": "ConfMainChapter9",
+		"name": "暗黒遊園地"
+	},
+	{
+		"id": "ConfMainChapter10",
+		"name": "最終審判"
+	},
+	{
+		"id": "ConfIAdventureText1",
+		"name": "挑戦"
+	},
+	{
+		"id": "ConfIAdventureText2",
+		"name": "撃破：{0}/{1}"
+	},
+	{
+		"id": "ConfIAdventureText3",
+		"name": "ステージ"
+	},
+	{
+		"id": "ConfIAdventureText5",
+		"name": "スキルCD中"
+	},
+	{
+		"id": "ConfIAdventureText6",
+		"name": "【{0}】の絆（{1}）が発動中"
+	},
+	{
+		"id": "ConfIAdventureText7",
+		"name": "{0}が上昇："
+	},
+	{
+		"id": "ConfIAdventureText8",
+		"name": "強敵襲来！"
+	},
+	{
+		"id": "ConfIAdventureText9",
+		"name": "BOSS出現！"
+	},
+	{
+		"id": "ConfIAdventureText10",
+		"name": "BOSS特性：{0}"
+	},
+	{
+		"id": "ConfIAdventureText11",
+		"name": "废弃"
+	},
+	{
+		"id": "ConfIAdventureText12",
+		"name": "選択済みスキル"
+	},
+	{
+		"id": "ConfIAdventureText13",
+		"name": "数量：{0}"
+	},
+	{
+		"id": "ConfIAdventureText14",
+		"name": "スキル入れ替え"
+	},
+	{
+		"id": "ConfIAdventureText15",
+		"name": "入れ替えるスキルを選択してください（長押しで詳細表示）"
+	},
+	{
+		"id": "ConfIAdventureText16",
+		"name": "NEW!"
+	},
+	{
+		"id": "ConfIAdventureText17",
+		"name": "キャンセル"
+	},
+	{
+		"id": "ConfIAdventureText18",
+		"name": "確定"
+	},
+	{
+		"id": "ConfIAdventureText19",
+		"name": "Tips：入れ替えたスキルは破棄されます"
+	},
+	{
+		"id": "ConfIAdventureText20",
+		"name": "一時停止中"
+	},
+	{
+		"id": "ConfIAdventureText21",
+		"name": "今回の挑戦で獲得済み"
+	},
+	{
+		"id": "ConfIAdventureText22",
+		"name": "戦闘離脱"
+	},
+	{
+		"id": "ConfIAdventureText23",
+		"name": "挑戦を続ける"
+	},
+	{
+		"id": "ConfIAdventureText24",
+		"name": "挑戦を中止した場合、挑戦失敗と見なされます。リタイアしますか？"
+	},
+	{
+		"id": "ConfIAdventureText25",
+		"name": "無料回数：{0}"
+	},
+	{
+		"id": "ConfIAdventureText26",
+		"name": "更新"
+	},
+	{
+		"id": "ConfIAdventureText27",
+		"name": "更新：{0}/{1}"
+	},
+	{
+		"id": "ConfIAdventureText28",
+		"name": "現在提示されているスキルに満足できない場合は、再抽選機能を使用して3つの新しいスキルに入れ替えることができます。 \n再抽選には、まずステージクリア時にドロップした再抽選回数が優先的に消費されます（今回の挑戦内でのみ有効）。回数を使い切った後は、ランダム券を使用して引き続き再抽選を行えます。"
+	},
+	{
+		"id": "ConfIAdventureText29",
+		"name": "ステージクリア！"
+	},
+	{
+		"id": "ConfIAdventureText30",
+		"name": "報酬獲得"
+	},
+	{
+		"id": "ConfIAdventureText31",
+		"name": "挑戦結果"
+	},
+	{
+		"id": "ConfIAdventureText32",
+		"name": "クリアステージ：{0}/{1}"
+	},
+	{
+		"id": "ConfIAdventureText33",
+		"name": "落ち込まないで！以下の手段で強くなれます："
+	},
+	{
+		"id": "ConfIAdventureText34",
+		"name": "スキル強化"
+	},
+	{
+		"id": "ConfIAdventureText35",
+		"name": "装備を入手"
+	},
+	{
+		"id": "ConfIAdventureText36",
+		"name": "専用武器を入手"
+	},
+	{
+		"id": "ConfIAdventureText38",
+		"name": "スキル選択"
+	},
+	{
+		"id": "ConfArenaTitle",
+		"name": "闘技場集計中"
+	},
+	{
+		"id": "ConfArenaSeasonEnd",
+		"name": "シーズン終了："
+	},
+	{
+		"id": "ConfArenaRecordTitle",
+		"name": "戦績"
+	},
+	{
+		"id": "ConfArenaLineWin",
+		"name": "勝利数"
+	},
+	{
+		"id": "ConfArenaLineLose",
+		"name": "敗北数"
+	},
+	{
+		"id": "ConfArenaRecordTips",
+		"name": "Tips: 直近10回のバトルのみが記録されます。"
+	},
+	{
+		"id": "ConfArenaTicketText",
+		"name": "[アリーナチケット]購入に<color=#44d047>{0}</color>ダイヤを使用しますか？"
+	},
+	{
+		"id": "ConfArenaRewardTag1",
+		"name": "デイリー"
+	},
+	{
+		"id": "ConfArenaRewardTag2",
+		"name": "シーズン成績"
+	},
+	{
+		"id": "ConfArenaRewardTag3",
+		"name": "実績"
+	},
+	{
+		"id": "ConfArenaRewardText1",
+		"name": "ランキング"
+	},
+	{
+		"id": "ConfArenaRewardTips1",
+		"name": "Tips: 毎日の報酬は毎日00:00(UTC+0)に確定され、メールで送信されます。"
+	},
+	{
+		"id": "ConfArenaRewardText2",
+		"name": "ランク"
+	},
+	{
+		"id": "ConfArenaRewardTips2",
+		"name": "Tips:報酬はシーズン終了時にランキングに基づいて付与されます。"
+	},
+	{
+		"id": "ConfArenaRewardText3",
+		"name": "実績"
+	},
+	{
+		"id": "ConfArenaRewardTips3",
+		"name": "Tips:一度達成した実績は、シーズンごとにリセットされることはありません。"
+	},
+	{
+		"id": "ConfArenaSettleText1",
+		"name": "現在のランク"
+	},
+	{
+		"id": "ConfArenaSettleText2",
+		"name": "スコアボード"
+	},
+	{
+		"id": "ConfArenaSettleMvp",
+		"name": "MVP: {0}"
+	},
+	{
+		"id": "ConfTime2",
+		"name": "{0:00}:{1:00}:{2:00}"
+	},
+	{
+		"id": "ConfTime3",
+		"name": "{0}: {1}"
+	},
+	{
+		"id": "ConfChallenge",
+		"name": "挑戦"
+	},
+	{
+		"id": "ConfChallengeText",
+		"name": "本日の残り無料回数：{0}/{1}"
+	},
+	{
+		"id": "ConfFree",
+		"name": "無料"
+	},
+	{
+		"id": "ConfFreeTimes",
+		"name": "無料 X{0}"
+	},
+	{
+		"id": "ConfArenaTicketTitle",
+		"name": "チケット購入"
+	},
+	{
+		"id": "ConfArenaTicketBtn",
+		"name": "購入"
+	},
+	{
+		"id": "ConfArenaReward",
+		"name": "報酬プレビュー"
+	},
+	{
+		"id": "ConfArenaRewardDaily",
+		"name": "毎日報酬"
+	},
+	{
+		"id": "ConfArenaRewardSeason",
+		"name": "シーズン報酬"
+	},
+	{
+		"id": "ConfArenaRewardAchieve",
+		"name": "実績報酬"
+	},
+	{
+		"id": "ConfArenaDefenceLine",
+		"name": "防衛編成"
+	},
+	{
+		"id": "ConfArenaChallengeList",
+		"name": "挑戦リスト"
+	},
+	{
+		"id": "ConfArenaChallengeList1",
+		"name": "<color=#44d047>{0}</color>ダイヤを消費してリストを更新しますか？"
+	},
+	{
+		"id": "ConfArenaTime1",
+		"name": "{0}分前"
+	},
+	{
+		"id": "ConfArenaTime2",
+		"name": "{0}時間前"
+	},
+	{
+		"id": "ConfArenaTime3",
+		"name": "{0}日前"
+	},
+	{
+		"id": "ConfArenaCode5",
+		"name": "シーズン未開始"
+	},
+	{
+		"id": "ConfArenaCode7",
+		"name": "アリーナチケット不足"
+	},
+	{
+		"id": "ConfArenaCode1",
+		"name": "今シーズンは終了しました"
+	},
+	{
+		"id": "ConfArenaCode2",
+		"name": "闘技場集計中"
+	},
+	{
+		"id": "ConfArenaCode3",
+		"name": "対戦相手が存在しません"
+	},
+	{
+		"id": "ConfArenaCode4",
+		"name": "このプレイヤーは防衛編成を設定していません"
+	},
+	{
+		"id": "ConfArenaTicketTips1",
+		"name": "チケットの購入上限に達しました"
+	},
+	{
+		"id": "ConfArenaChallengeTips",
+		"name": "チケット不足かつ本日の購入上限に達したため、本日はこれ以上挑戦できません。"
+	},
+	{
+		"id": "ConfArenaSettlementTips",
+		"name": "集計期間中は挑戦できません"
+	},
+	{
+		"id": "ConfArenaCode6",
+		"name": "挑戦の基本情報が空です"
+	},
+	{
+		"id": "ConfArenaTips1",
+		"name": "アリーナガードのプロフィールを表示できません"
+	},
+	{
+		"id": "ConfArenaTips2",
+		"name": "編成を空にすることはできません"
+	},
+	{
+		"id": "ConfArenaTips3",
+		"name": "出撃できる英雄は最大3体までです"
+	},
+	{
+		"id": "ConfArenaTips4",
+		"name": "同じ英雄を重複して編成できません"
+	},
+	{
+		"id": "ConfArenaRobotName",
+		"name": "アリーナガード"
+	},
+	{
+		"id": "ConfArenaTips5",
+		"name": "実績条件未達成のため、報酬を受け取れません"
+	},
+	{
+		"id": "ConfArenaTips6",
+		"name": "スキルリスト"
+	},
+	{
+		"id": "ConfArenaTips7",
+		"name": "All"
+	},
+	{
+		"id": "ConfArenaTips8",
+		"name": "1〜8個のスキルを選択してください"
+	},
+	{
+		"id": "ConfArenaTips9",
+		"name": "保存完了"
+	},
+	{
+		"id": "ConfArenaTips10",
+		"name": "選択中のアクティブスキルが3個未満です。保存しますか？"
+	},
+	{
+		"id": "ConfArenaTips11",
+		"name": "履歴なし"
+	},
+	{
+		"id": "ConfArenaTips12",
+		"name": "進攻"
+	},
+	{
+		"id": "ConfArenaTips13",
+		"name": "防衛"
+	},
+	{
+		"id": "ConfArenaTips14",
+		"name": "データがありません"
+	},
+	{
+		"id": "ConfArenaTips15",
+		"name": "現在戦力："
+	},
+	{
+		"id": "ConfArenaTips16",
+		"name": "現在ポイント："
+	},
+	{
+		"id": "ConfArenaTips17",
+		"name": "アクティブスキルは最大3個までです"
+	},
+	{
+		"id": "ConfArenaTips18",
+		"name": "Tips：チケット価格は購入回数に応じて上昇し、毎日0時にリセットされます"
+	},
+	{
+		"id": "ConfCommon15",
+		"name": "更新"
+	},
+	{
+		"id": "ConfWeaponText1",
+		"name": "専用武器"
+	},
+	{
+		"id": "ConfWeaponText2",
+		"name": "専用武器育成バフ"
+	},
+	{
+		"id": "ConfWeaponText3",
+		"name": "{0}段階ボーナスプレビュー"
+	},
+	{
+		"id": "ConfWeaponText4",
+		"name": "専用武器装着属性"
+	},
+	{
+		"id": "ConfWeaponText5",
+		"name": "{0}段階"
+	},
+	{
+		"id": "ConfWeaponText6",
+		"name": "合成"
+	},
+	{
+		"id": "ConfWeaponText7",
+		"name": "アップグレード"
+	},
+	{
+		"id": "ConfWeaponText8",
+		"name": "着用"
+	},
+	{
+		"id": "ConfWeaponText9",
+		"name": "専用武器一覧"
+	},
+	{
+		"id": "ConfWeaponText10",
+		"name": "一括合成"
+	},
+	{
+		"id": "ConfWeaponText11",
+		"name": "この専用武器は装着済みです"
+	},
+	{
+		"id": "ConfWeaponText12",
+		"name": "合成可能な専用武器がありません"
+	},
+	{
+		"id": "ConfWeaponText13",
+		"name": "専用武器レベルアップ"
+	},
+	{
+		"id": "ConfWeaponText14",
+		"name": "専用武器属性"
+	},
+	{
+		"id": "ConfWeaponText15",
+		"name": "専用武器は最大レベルです"
+	},
+	{
+		"id": "ConfWeaponText16",
+		"name": "{1}段階の専用武器を{0}個消費して{3}段階を{2}個合成"
+	},
+	{
+		"id": "ConfWeaponText17",
+		"name": "所持数が不足しているため合成不可"
+	},
+	{
+		"id": "ConfWeaponText18",
+		"name": "この専用武器は未解放です"
+	},
+	{
+		"id": "ConfWeaponText19",
+		"name": "専用武器オーダー"
+	},
+	{
+		"id": "ConfWeaponText20",
+		"name": "親密度"
+	},
+	{
+		"id": "ConfWeaponText21",
+		"name": "1回注文"
+	},
+	{
+		"id": "ConfWeaponText22",
+		"name": "10回注文"
+	},
+	{
+		"id": "ConfWeaponText23",
+		"name": "50回注文"
+	},
+	{
+		"id": "ConfWeaponText24",
+		"name": "親密度一覧"
+	},
+	{
+		"id": "ConfWeaponText25",
+		"name": "親密度レベル：{0}"
+	},
+	{
+		"id": "ConfWeaponText26",
+		"name": "Tip：親密度が高いほど、高レア武器の出現率がアップ"
+	},
+	{
+		"id": "ConfWeaponText27",
+		"name": "オーダー券が不足しています"
+	},
+	{
+		"id": "ConfWeaponText28",
+		"name": "汎用パーツが不足しています"
+	},
+	{
+		"id": "ConfWeaponText29",
+		"name": "専用武器が存在しないため強化不可"
+	},
+	{
+		"id": "ConfWeaponText30",
+		"name": "専用武器の合成に成功しました"
+	},
+	{
+		"id": "ConfWeaponText31",
+		"name": "最高段階のため合成できません"
+	},
+	{
+		"id": "ConfWeaponText32",
+		"name": "{0}段階"
+	},
+	{
+		"id": "ConfWeaponText33",
+		"name": "現在の段階ボーナスプレビュー"
+	},
+	{
+		"id": "ConfCommon1",
+		"name": "ログアウトまで表示しない"
+	},
+	{
+		"id": "ConfCommon5",
+		"name": "受領済みの報酬です"
+	},
+	{
+		"id": "ConfCommon6",
+		"name": "条件が満たされていないため、報酬を受け取れません"
+	},
+	{
+		"id": "ConfCommon17",
+		"name": "装着中の装備です"
+	},
+	{
+		"id": "ConfCommon21",
+		"name": "ステータス詳細"
+	},
+	{
+		"id": "ConfAdCd",
+		"name": "広告リロード中"
+	},
+	{
+		"id": "ConfMain13",
+		"name": "Lv.{0}"
+	},
+	{
+		"id": "ConfEquipAttriUp",
+		"name": "装備基本属性上昇"
+	},
+	{
+		"id": "ConfEquipmentText1",
+		"name": "装置"
+	},
+	{
+		"id": "ConfEquipmentText2",
+		"name": "自動化"
+	},
+	{
+		"id": "ConfEquipmentText3",
+		"name": "ガチャ機アップグレード"
+	},
+	{
+		"id": "ConfEquipmentText4",
+		"name": "現在"
+	},
+	{
+		"id": "ConfEquipmentText5",
+		"name": "次のレベル"
+	},
+	{
+		"id": "ConfEquipmentText6",
+		"name": "アップグレード時間："
+	},
+	{
+		"id": "ConfEquipmentText7",
+		"name": "アップグレード"
+	},
+	{
+		"id": "ConfEquipmentText8",
+		"name": "アップグレード中："
+	},
+	{
+		"id": "ConfEquipmentText9",
+		"name": "広告"
+	},
+	{
+		"id": "ConfEquipmentText10",
+		"name": "即座に完了"
+	},
+	{
+		"id": "ConfEquipmentText11",
+		"name": "アップグレード加速"
+	},
+	{
+		"id": "ConfEquipmentText12",
+		"name": "短縮可能時間"
+	},
+	{
+		"id": "ConfEquipmentText13",
+		"name": "ガチャ機Lv.{0}到達または初回チャージギフト購入で自動化解禁"
+	},
+	{
+		"id": "ConfEquipmentText14",
+		"name": "ガチャコインがありません。ガチャを回せません"
+	},
+	{
+		"id": "ConfEquipmentText15",
+		"name": "<color=#4e9e4a>{0}</color>ダイヤを消費してガチャ機のアップグレードを即座に完了しますか？"
+	},
+	{
+		"id": "ConfEquipmentText16",
+		"name": "着用"
+	},
+	{
+		"id": "ConfEquipmentText17",
+		"name": "特殊効果"
+	},
+	{
+		"id": "ConfEquipmentText18",
+		"name": "HN以上の品質の装備には特殊効果があります"
+	},
+	{
+		"id": "ConfEquipmentText19",
+		"name": "売却"
+	},
+	{
+		"id": "ConfEquipmentText20",
+		"name": "基本的な属性"
+	},
+	{
+		"id": "ConfEquipmentText21",
+		"name": "ガチャ機レベル{0}で解放"
+	},
+	{
+		"id": "ConfEquipmentText22",
+		"name": "現在の装備の基本属性は装着中のものより高いですが、売却しますか？"
+	},
+	{
+		"id": "ConfEquipmentText23",
+		"name": "ガチャ機レベル"
+	},
+	{
+		"id": "ConfEquipmentText24",
+		"name": "現在："
+	},
+	{
+		"id": "ConfEquipmentAuto1",
+		"name": "フィルター"
+	},
+	{
+		"id": "ConfEquipmentAuto2",
+		"name": "N品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto3",
+		"name": "HN品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto4",
+		"name": "R品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto5",
+		"name": "SR品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto6",
+		"name": "SSR品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto7",
+		"name": "UR品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto8",
+		"name": "UR+品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto9",
+		"name": "EXR品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto10",
+		"name": "EXR+品質以上"
+	},
+	{
+		"id": "ConfEquipmentAuto11",
+		"name": "UTR"
+	},
+	{
+		"id": "ConfEquipmentAuto12",
+		"name": "ガチャコインの単発消費"
+	},
+	{
+		"id": "ConfEquipmentAuto13",
+		"name": "開始"
+	},
+	{
+		"id": "ConfEquipmentAuto14",
+		"name": "ヒント：自動ガチャ中、条件を満たさない装置は自動的に売却されます"
+	},
+	{
+		"id": "ConfEquipmentAuto15",
+		"name": "自動ガチャが停止しました"
+	},
+	{
+		"id": "ConfEquipmentAuto16",
+		"name": "ガチャ機上の装備を先に処理してください"
+	},
+	{
+		"id": "ConfWeaponCode1",
+		"name": "専用武器 - 無効なパラメータ"
+	},
+	{
+		"id": "ConfWeaponCode2",
+		"name": "該当キャラの専用武器情報なし"
+	},
+	{
+		"id": "ConfWeaponCode3",
+		"name": "未所持または数量不足です"
+	},
+	{
+		"id": "ConfWeaponCode4",
+		"name": "専用武器設定が存在しません"
+	},
+	{
+		"id": "ConfWeaponCode5",
+		"name": "関連するキャラがいません"
+	},
+	{
+		"id": "ConfWeaponCode6",
+		"name": "伝説の専用武器：勝利の切り札"
+	},
+	{
+		"id": "ConfWeaponCode7",
+		"name": "専用武器を{0}回オーダー"
+	},
+	{
+		"id": "ConfWeaponCode8",
+		"name": "専用武器の合計レベルが{0}に到達"
+	},
+	{
+		"id": "ConfWeaponCode9",
+		"name": "専用武器強化の消費データ異常"
+	},
+	{
+		"id": "ConfWeaponCode10",
+		"name": "専用武器の強化アイテムが不足"
+	},
+	{
+		"id": "ConfWeaponCode11",
+		"name": "専用武器合成のパラメータ無効"
+	},
+	{
+		"id": "ConfWeaponCode12",
+		"name": "専用武器の設定が存在しません"
+	},
+	{
+		"id": "ConfWeaponCode13",
+		"name": "この専用武器は合成不可です"
+	},
+	{
+		"id": "ConfWeaponCode14",
+		"name": "該当キャラの専用武器情報なし"
+	},
+	{
+		"id": "ConfWeaponCode15",
+		"name": "合成素材の専用武器が不足"
+	},
+	{
+		"id": "ConfWeaponCode16",
+		"name": "合成に使用する専用装備の数量が不足しています"
+	},
+	{
+		"id": "ConfWeaponCode17",
+		"name": "召喚設定が存在しません"
+	},
+	{
+		"id": "ConfWeaponCode18",
+		"name": "専用武器のオーダー回数無効"
+	},
+	{
+		"id": "ConfWeaponCode19",
+		"name": "本日の無料注文回数が上限に達しました"
+	},
+	{
+		"id": "ConfWeaponCode20",
+		"name": "無料注文はクールタイム中です"
+	},
+	{
+		"id": "ConfWeaponCode21",
+		"name": "本日の広告注文回数が終了しました"
+	},
+	{
+		"id": "ConfWeaponCode22",
+		"name": "オーダーに必要なアイテムが不足"
+	},
+	{
+		"id": "ConfWeaponCode23",
+		"name": "ダイヤ不足のため注文できません"
+	},
+	{
+		"id": "ConfWeaponCode24",
+		"name": "無効な注文タイプ"
+	},
+	{
+		"id": "ConfWeaponCode25",
+		"name": "オーダー報酬の配布に失敗"
+	},
+	{
+		"id": "ConfWeaponCode26",
+		"name": "オーダー設定が存在しません"
+	},
+	{
+		"id": "ConfWeaponCode27",
+		"name": "報酬の配布に失敗しました"
+	},
+	{
+		"id": "ConfSkillText44",
+		"name": "スキル設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText45",
+		"name": "このスキルは未所持です"
+	},
+	{
+		"id": "ConfSkillText46",
+		"name": "強化コストの設定が異常です"
+	},
+	{
+		"id": "ConfSkillText47",
+		"name": "無効な操作タイプです"
+	},
+	{
+		"id": "ConfSkillText48",
+		"name": "召喚設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText49",
+		"name": "召喚回数が無効です"
+	},
+	{
+		"id": "ConfSkillText50",
+		"name": "無料回数がなくなりました"
+	},
+	{
+		"id": "ConfSkillText51",
+		"name": "クールタイム中"
+	},
+	{
+		"id": "ConfSkillText52",
+		"name": "広告の視聴回数が上限に達しました"
+	},
+	{
+		"id": "ConfSkillText53",
+		"name": "無効な召喚タイプです"
+	},
+	{
+		"id": "ConfSkillText54",
+		"name": "報酬の配布に失敗しました"
+	},
+	{
+		"id": "ConfSkillText55",
+		"name": "図鑑設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText56",
+		"name": "リクエストされたレベルが無効です"
+	},
+	{
+		"id": "ConfSkillText57",
+		"name": "スキルセットの設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText58",
+		"name": "スキル合計レベルが不足しています"
+	},
+	{
+		"id": "ConfSkillText59",
+		"name": "ステージ設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText60",
+		"name": "章の最初のステージではないため、リセットできません"
+	},
+	{
+		"id": "ConfSkillText61",
+		"name": "最終ステージをクリア済みのため、再挑戦できません"
+	},
+	{
+		"id": "ConfSkillText62",
+		"name": "スタミナ不足"
+	},
+	{
+		"id": "ConfSkillText63",
+		"name": "現在スキル選択中ではないため、続行できません"
+	},
+	{
+		"id": "ConfSkillText64",
+		"name": "ステージIDが一致しません"
+	},
+	{
+		"id": "ConfSkillText65",
+		"name": "署名検証に失敗しました"
+	},
+	{
+		"id": "ConfSkillText66",
+		"name": "ステージIDが現挑戦と一致しません"
+	},
+	{
+		"id": "ConfSkillText67",
+		"name": "現在戦闘中ではありません"
+	},
+	{
+		"id": "ConfSkillText68",
+		"name": "クリア時間が短すぎます"
+	},
+	{
+		"id": "ConfSkillText69",
+		"name": "モンスター設定が存在しません"
+	},
+	{
+		"id": "ConfSkillText70",
+		"name": "ウェーブIDが範囲外です"
+	},
+	{
+		"id": "ConfSkillText71",
+		"name": "このモンスターはこのウェーブの対象外です"
+	},
+	{
+		"id": "ConfSkillText72",
+		"name": "撃破間隔が短すぎます"
+	},
+	{
+		"id": "ConfSkillText73",
+		"name": "ウェーブIDが戻りました"
+	},
+	{
+		"id": "ConfSkillText74",
+		"name": "この戦闘でのスキル使用回数が上限に達しました"
+	},
+	{
+		"id": "ConfSkillText75",
+		"name": "スキルクールタイム中"
+	},
+	{
+		"id": "ConfSkillText76",
+		"name": "現在スキル選択中ではありません"
+	},
+	{
+		"id": "ConfSkillText77",
+		"name": "選択できるスキルがありません"
+	},
+	{
+		"id": "ConfSkillText78",
+		"name": "選択位置が無効です"
+	},
+	{
+		"id": "ConfSkillText79",
+		"name": "入れ替え対象のスキルが存在しません"
+	},
+	{
+		"id": "ConfSkillText80",
+		"name": "本日のダイヤ購入回数が上限に達しました"
+	},
+	{
+		"id": "ConfSkillText81",
+		"name": "購入タイプが無効です"
+	},
+	{
+		"id": "ConfSkillText82",
+		"name": "無料更新回数が不足しています"
+	},
+	{
+		"id": "ConfSkillText83",
+		"name": "広告更新回数が不足しています"
+	},
+	{
+		"id": "ConfSkillText84",
+		"name": "更新タイプが無効です"
+	},
+	{
+		"id": "ConfSkillText85",
+		"name": "ステージIDリストが空です"
+	},
+	{
+		"id": "ConfSkillText86",
+		"name": "ステージ未クリア"
+	},
+	{
+		"id": "ConfSkillText87",
+		"name": "報酬は受取済みです"
+	},
+	{
+		"id": "ConfSkillText88",
+		"name": "このステージには章報酬がありません"
+	},
+	{
+		"id": "ConfSkillText89",
+		"name": "最大8つのスキルを選択できます。"
+	},
+	{
+		"id": "ConfActivityTitle2",
+		"name": "初回チャージ"
+	},
+	{
+		"id": "ConfTips28",
+		"name": "初回チャージ特典"
+	},
+	{
+		"id": "ConfTips29",
+		"name": "3日間連続で超お得な<color=#f0d167>2000%</color>ギフトを入手可能！"
+	},
+	{
+		"id": "ConfTips30",
+		"name": "{0}日目"
+	},
+	{
+		"id": "ConfActivityTopUPText1",
+		"name": "<color=#49b777>{0}</color>後に受け取り可能"
+	},
+	{
+		"id": "ConfFirstChargeTips",
+		"name": "3日間連続で超お得な<color=#f0d167>3000%</color>ギフトを入手可能！"
+	},
+	{
+		"id": "ConfFirstChargeTips2",
+		"name": "3日間連続で超お得な<color=#f0d167>3000%</color>ギフトを入手可能！"
+	},
+	{
+		"id": "ConfFirstChargeTips3",
+		"name": "ギフトパック購入でガチャ機の自動化を即座に解禁"
+	},
+	{
+		"id": "ConfFirstChargeTips4",
+		"name": "ガチャ機の自動化が有効になりました"
+	},
+	{
+		"id": "ConfFirstChargeTips5",
+		"name": "叙事専用武具、勝利の秘宝"
+	},
+	{
+		"id": "ConfFirstChargeTips6",
+		"name": "強力なスキル 火力全開"
+	},
+	{
+		"id": "ConfWorldBossTips1",
+		"name": "金リンゴ工房"
+	},
+	{
+		"id": "ConfWorldBossTips2",
+		"name": "リセットまでの残り時間：<color=#49B777>{0}</color>"
+	},
+	{
+		"id": "ConfWorldBossTips3",
+		"name": "アクション指導"
+	},
+	{
+		"id": "ConfWorldBossTips4",
+		"name": "順位"
+	},
+	{
+		"id": "ConfWorldBossTips5",
+		"name": "本日の累計ダメージ"
+	},
+	{
+		"id": "ConfWorldBossTips6",
+		"name": "ランキング"
+	},
+	{
+		"id": "ConfWorldBossTips7",
+		"name": "掃討"
+	},
+	{
+		"id": "ConfWorldBossTips8",
+		"name": "挑戦"
+	},
+	{
+		"id": "ConfWorldBossTips9",
+		"name": "掃討"
+	},
+	{
+		"id": "ConfWorldBossTips10",
+		"name": "残り回数：{0}"
+	},
+	{
+		"id": "ConfWorldBossTips11",
+		"name": "無料：{0}/{1}"
+	},
+	{
+		"id": "ConfWorldBossTips12",
+		"name": "自分の順位"
+	},
+	{
+		"id": "ConfWorldBossTips13",
+		"name": "報酬"
+	},
+	{
+		"id": "ConfWorldBossTips14",
+		"name": "Tips：毎日0時(UTC+0)にメールでランキング報酬を配布します"
+	},
+	{
+		"id": "ConfWorldBossTips15",
+		"name": "戦闘を離脱すると現在のダメージで報酬が精算されます。離脱しますか？"
+	},
+	{
+		"id": "ConfWorldBossTips16",
+		"name": "今回の撃破"
+	},
+	{
+		"id": "ConfWorldBossTips17",
+		"name": "Lv.{0} ボス名"
+	},
+	{
+		"id": "ConfWorldBossTips18",
+		"name": "新記録！"
+	},
+	{
+		"id": "ConfWorldBossTips19",
+		"name": "今回のダメージ"
+	},
+	{
+		"id": "ConfWorldBossTips20",
+		"name": "戦闘精算"
+	},
+	{
+		"id": "ConfWorldBossTips21",
+		"name": "ランク外"
+	},
+	{
+		"id": "ConfTitle1",
+		"name": "称号"
+	},
+	{
+		"id": "ConfTitle2",
+		"name": "現在の称号"
+	},
+	{
+		"id": "ConfTitle3",
+		"name": "昇格称号"
+	},
+	{
+		"id": "ConfTitle4",
+		"name": "名誉称号"
+	},
+	{
+		"id": "ConfTitle6",
+		"name": "入手済み"
+	},
+	{
+		"id": "ConfTitle7",
+		"name": "未入手"
+	},
+	{
+		"id": "ConfTitle8",
+		"name": "装着中"
+	},
+	{
+		"id": "ConfTitle9",
+		"name": "次のレベルの称号："
+	},
+	{
+		"id": "ConfTitle10",
+		"name": "有効期間：{0} "
+	},
+	{
+		"id": "ConfTitle11",
+		"name": "レベルアップで解禁"
+	},
+	{
+		"id": "ConfTitle12",
+		"name": "称号「{0}」を装着しています。選択した称号を装着しますか？"
+	},
+	{
+		"id": "ConfTitle13",
+		"name": "有効期間：<color=#a32518>永続</color>"
+	},
+	{
+		"id": "ConfTitle14",
+		"name": "この報酬はすでに受け取っています"
+	},
+	{
+		"id": "ConfTitle15",
+		"name": "期限切れの称号です"
+	},
+	{
+		"id": "ConfTitle23",
+		"name": "称号未着用"
+	},
+	{
+		"id": "ConfTitle24",
+		"name": "着用"
+	},
+	{
+		"id": "ConfTitle25",
+		"name": "有名への道"
+	},
+	{
+		"id": "ConfTitle26",
+		"name": "現在レベル"
+	},
+	{
+		"id": "ConfTitle27",
+		"name": "任務一覧"
+	},
+	{
+		"id": "ConfTitle28",
+		"name": "称号解禁おめでとうございます"
+	},
+	{
+		"id": "ConfTitle29",
+		"name": "現在着用中の称号はありません"
+	},
+	{
+		"id": "ConfTitle30",
+		"name": "称号に属性はありません"
+	},
+	{
+		"id": "ConfPassToken1",
+		"name": "パス"
+	},
+	{
+		"id": "ConfPassToken2",
+		"name": "成長パス"
+	},
+	{
+		"id": "ConfPassToken3",
+		"name": "キャラクターレベルを上げて、豪華な報酬を大量に解禁しましょう"
+	},
+	{
+		"id": "ConfPassToken4",
+		"name": "冒険パス"
+	},
+	{
+		"id": "ConfPassToken5",
+		"name": "冒険ステージをクリアして、豪華な報酬を大量に解禁しましょう"
+	},
+	{
+		"id": "ConfPassToken6",
+		"name": "ガチャ機パス"
+	},
+	{
+		"id": "ConfPassToken7",
+		"name": "ガチャ機のレベルを上げて、豪華な報酬を大量に解禁しましょう"
+	},
+	{
+		"id": "ConfPassToken8",
+		"name": "アリーナパス"
+	},
+	{
+		"id": "ConfPassToken9",
+		"name": "アリーナに挑戦して、豪華な報酬を大量に解禁しましょう"
+	},
+	{
+		"id": "ConfPassToken10",
+		"name": "受取"
+	},
+	{
+		"id": "ConfPassToken11",
+		"name": "続けて受取"
+	},
+	{
+		"id": "ConfPassToken12",
+		"name": "購入済み"
+	},
+	{
+		"id": "ConfPassToken13",
+		"name": "通常版"
+	},
+	{
+		"id": "ConfPassToken14",
+		"name": "豪華版"
+	},
+	{
+		"id": "ConfPassToken15",
+		"name": "{0}回"
+	},
+	{
+		"id": "ConfPassToken16",
+		"name": "パスの状態が異常です"
+	},
+	{
+		"id": "ConfPassToken17",
+		"name": "パス報酬の受け取りに失敗しました"
+	},
+	{
+		"id": "ConfMall",
+		"name": "メトロポリス商事"
+	},
+	{
+		"id": "ConfShop2",
+		"name": "ストア"
+	},
+	{
+		"id": "ConfMallShop1",
+		"name": "珍品屋"
+	},
+	{
+		"id": "ConfMallCommon1",
+		"name": "購入制限：{0}/{1}"
+	},
+	{
+		"id": "ConfMallCommon2",
+		"name": "毎日制限：{0}/{1}"
+	},
+	{
+		"id": "ConfMallCommon3",
+		"name": "受取"
+	},
+	{
+		"id": "ConfMallCommon4",
+		"name": "完売"
+	},
+	{
+		"id": "ConfMallCommon5",
+		"name": "通貨不足のため購入できません"
+	},
+	{
+		"id": "ConfMallCommon6",
+		"name": "購入回数が上限に達したため購入できません"
+	},
+	{
+		"id": "ConfMallCommon7",
+		"name": "商店の状態が変化しました"
+	},
+	{
+		"id": "ConfMallPackage1",
+		"name": "ギフトパック"
+	},
+	{
+		"id": "ConfMallPackage2",
+		"name": "毎日パック"
+	},
+	{
+		"id": "ConfMallPackage3",
+		"name": "週間パック"
+	},
+	{
+		"id": "ConfMallPackage4",
+		"name": "ダイヤパック"
+	},
+	{
+		"id": "ConfMallPackage5",
+		"name": "初回チャージ2倍"
+	},
+	{
+		"id": "ConfMallPackage6",
+		"name": "{0}%"
+	},
+	{
+		"id": "ConfMallMonthcard1",
+		"name": "公演契約"
+	},
+	{
+		"id": "ConfMallMonthcard2",
+		"name": "臨時公演契約（30日）"
+	},
+	{
+		"id": "ConfMallMonthcard3",
+		"name": "終身主演契約（無期限）"
+	},
+	{
+		"id": "ConfMallMonthcard4",
+		"name": "特典1：放置最大時間 +{0}"
+	},
+	{
+		"id": "ConfMallMonthcard5",
+		"name": "特典2：{0}+{1}%"
+	},
+	{
+		"id": "ConfMallMonthcard6",
+		"name": "特典1：広告免除特典"
+	},
+	{
+		"id": "ConfMallMonthcard7",
+		"name": "{0}%お得"
+	},
+	{
+		"id": "ConfMallMonthcard8",
+		"name": "即座に獲得"
+	},
+	{
+		"id": "ConfMallMonthcard9",
+		"name": "毎日獲得"
+	},
+	{
+		"id": "ConfMallMonthcard10",
+		"name": "本日は受取済みです。また明日お越しください~"
+	},
+	{
+		"id": "ConfMallMonthcard11",
+		"name": "特権2：プレイヤー経験値+{0}%"
+	},
+	{
+		"id": "ConfMain23",
+		"name": "0"
+	},
+	{
+		"id": "ConfMain2",
+		"name": "イベント"
+	},
+	{
+		"id": "ConfActActive1",
+		"name": "サーカス7日間ショー"
+	},
+	{
+		"id": "ConfActActive2",
+		"name": "現在："
+	},
+	{
+		"id": "ConfActActive3",
+		"name": "演目リスト"
+	},
+	{
+		"id": "ConfActActive4",
+		"name": "ツアー補給パック"
+	},
+	{
+		"id": "ConfActActive5",
+		"name": "名声報酬プレビュー"
+	},
+	{
+		"id": "ConfActActiveTask1",
+		"name": "累計{0}日間ログイン"
+	},
+	{
+		"id": "ConfActActiveTask2",
+		"name": "キャラクターがLv.{0}に達する"
+	},
+	{
+		"id": "ConfActActiveTask3",
+		"name": "メインステージ{0}をクリアする"
+	},
+	{
+		"id": "ConfActActiveTask4",
+		"name": "スタミナを{0}消費"
+	},
+	{
+		"id": "ConfActActiveTask5",
+		"name": "スキルを{0}回召喚"
+	},
+	{
+		"id": "ConfActActiveTask6",
+		"name": "スキル強化{0}回"
+	},
+	{
+		"id": "ConfActActiveTask7",
+		"name": "金リンゴ工房に{0}回挑戦"
+	},
+	{
+		"id": "ConfActActiveTask8",
+		"name": "専用武器を{0}回オーダー"
+	},
+	{
+		"id": "ConfActActiveTask9",
+		"name": "専用武器の合計レベルが{0}に到達"
+	},
+	{
+		"id": "ConfActActiveTask10",
+		"name": "ガチャコインを{0}消費"
+	},
+	{
+		"id": "ConfActActiveTask11",
+		"name": "ガチャ機レベル{0}到達"
+	},
+	{
+		"id": "ConfActActiveTask12",
+		"name": "放置報酬を{0}回受取"
+	},
+	{
+		"id": "ConfActActiveTask13",
+		"name": "果樹レベル{0}到達"
+	},
+	{
+		"id": "ConfActActiveTask14",
+		"name": "ギルド寄付{0}回"
+	},
+	{
+		"id": "ConfActActiveTask15",
+		"name": "同盟「熱狂のワークショップ」に{0}回挑戦"
+	},
+	{
+		"id": "ConfActActiveTask16",
+		"name": "闘技場で{0}回バトルする"
+	},
+	{
+		"id": "ConfActActiveTask17",
+		"name": "「金像のバベルの塔」に{0}回挑戦"
+	},
+	{
+		"id": "ConfActivityTitle3",
+		"name": "主演出席簿"
+	},
+	{
+		"id": "ConfActNoviceLogin2",
+		"name": "ファンレター"
+	},
+	{
+		"id": "ConfActNoviceLogin3",
+		"name": "ログイン報酬"
+	},
+	{
+		"id": "ConfActNoviceLogin4",
+		"name": "{0}後に受取可能"
+	},
+	{
+		"id": "ConfActNoviceText1",
+		"name": "超新星の登場！バットを振る姿、最高にかっこよかったよ！"
+	},
+	{
+		"id": "ConfActNoviceText2",
+		"name": "次は大事な演目があるって噂だけど、報酬が凄まじいって本当？"
+	},
+	{
+		"id": "ConfActNoviceText3",
+		"name": "明日の公演、絶対に来てね！じゃないと客席で泣き崩れちゃう〜"
+	},
+	{
+		"id": "ConfActNoviceText4",
+		"name": "公演も折り返しだね、お疲れ様！最後まで一緒に突き進もう！"
+	},
+	{
+		"id": "ConfActNoviceText5",
+		"name": "小果皮たちは最前列の特等席を確保済みだよ！大スター、明日のステージも楽しみ！"
+	},
+	{
+		"id": "ConfActNoviceText6",
+		"name": "明日の夜は君のオンステージ！ライトも小果皮たちの歓声も、全部君のものだよ！"
+	},
+	{
+		"id": "ConfActNoviceText7",
+		"name": "最高のステージだったよ！永遠のサーカススター！君がいればショーは終わらない！"
+	},
+	{
+		"id": "ConfActivitySevenDayText1",
+		"name": "日数不足のため、受領できません"
+	},
+	{
+		"id": "ConfActivitySevenDay7",
+		"name": "この報酬はすでに受け取っています"
+	},
+	{
+		"id": "ConfActivitySevenDay8",
+		"name": "報酬配布失敗"
+	},
+	{
+		"id": "ConfActivitySevenDay9",
+		"name": "この報酬を受け取ることができません"
+	},
+	{
+		"id": "ConfActivitySevenDay10",
+		"name": "クエスト進捗が不十分で、報酬を受け取れません"
+	},
+	{
+		"id": "ConfActivitySevenDay11",
+		"name": "ロック中のクエストです"
+	},
+	{
+		"id": "ConfActNovicePackage1",
+		"name": "新人限定ギフト"
+	},
+	{
+		"id": "ConfActNovicePackage2",
+		"name": "超得！期間限定販売！"
+	},
+	{
+		"id": "ConfMain3",
+		"name": "ダンジョン"
+	},
+	{
+		"id": "ConfCommon22",
+		"name": "報酬配布失敗"
+	},
+	{
+		"id": "ConfCommon23",
+		"name": "報酬内容が一致しません"
+	},
+	{
+		"id": "ConfServerCode62",
+		"name": "無料ギフトパッケージではありません"
+	},
+	{
+		"id": "ConfActivityEnd",
+		"name": "イベントは終了しました"
+	},
+	{
+		"id": "ConfCommon24",
+		"name": "任務が存在しないか、まだ解放されていません"
+	},
+	{
+		"id": "ConfServerCode6",
+		"name": "設定ファイルが存在しません"
+	},
+	{
+		"id": "ConfCommon25",
+		"name": "タイプ異常"
+	},
+	{
+		"id": "ConfCommon26",
+		"name": "未購入または報酬受取済み"
+	},
+	{
+		"id": "ConfCommon27",
+		"name": "報酬の受け取りに失敗しました"
+	},
+	{
+		"id": "ConfCommon28",
+		"name": "完了"
+	},
+	{
+		"id": "ConfTowerTips1",
+		"name": "黄金像バベルの塔"
+	},
+	{
+		"id": "ConfTowerTips2",
+		"name": "初級"
+	},
+	{
+		"id": "ConfTowerTips3",
+		"name": "N"
+	},
+	{
+		"id": "ConfTowerTips4",
+		"name": "上級"
+	},
+	{
+		"id": "ConfTowerTips5",
+		"name": "ナイトメア"
+	},
+	{
+		"id": "ConfTowerTips6",
+		"name": "ヘル"
+	},
+	{
+		"id": "ConfTowerTips7",
+		"name": "第{0}層"
+	},
+	{
+		"id": "ConfTowerTips8",
+		"name": "初回クリア報酬"
+	},
+	{
+		"id": "ConfTowerTips9",
+		"name": "残り回数：{0}/{1}"
+	},
+	{
+		"id": "ConfTowerTips10",
+		"name": "掃討報酬"
+	},
+	{
+		"id": "ConfTowerTips11",
+		"name": "現在の最高クリア：【{0}】{1}層。掃討により以下の報酬を累計で獲得できます："
+	},
+	{
+		"id": "ConfTowerTips12",
+		"name": "残り選択回数：{0}/{1}"
+	},
+	{
+		"id": "ConfTowerTips13",
+		"name": "クリア層数：【{0}】 {1}/{2}"
+	},
+	{
+		"id": "ConfCommonTips1",
+		"name": "アクティブスキルを1つ以上選択してください"
+	},
+	{
+		"id": "ConfShopTips20",
+		"name": "残り：{0}日"
+	},
+	{
+		"id": "ConfGuild1",
+		"name": "ギルド"
+	},
+	{
+		"id": "ConfGuild2",
+		"name": "連盟作成"
+	},
+	{
+		"id": "ConfGuild3",
+		"name": "連盟旗"
+	},
+	{
+		"id": "ConfGuild4",
+		"name": "旗"
+	},
+	{
+		"id": "ConfGuild5",
+		"name": "柄"
+	},
+	{
+		"id": "ConfGuild6",
+		"name": "連盟名"
+	},
+	{
+		"id": "ConfGuild7",
+		"name": "3～18文字で入力してください"
+	},
+	{
+		"id": "ConfGuild8",
+		"name": "連盟告知"
+	},
+	{
+		"id": "ConfGuild9",
+		"name": "告知は連盟メンバーのみ閲覧可能です。300文字以内で入力してください。"
+	},
+	{
+		"id": "ConfGuild10",
+		"name": "加入方法"
+	},
+	{
+		"id": "ConfGuild11",
+		"name": "審査不要"
+	},
+	{
+		"id": "ConfGuild12",
+		"name": "審査必要"
+	},
+	{
+		"id": "ConfGuild13",
+		"name": "作成"
+	},
+	{
+		"id": "ConfGuild14",
+		"name": "参加"
+	},
+	{
+		"id": "ConfGuild15",
+		"name": "連盟加入"
+	},
+	{
+		"id": "ConfGuild16",
+		"name": "連盟IDを入力してください"
+	},
+	{
+		"id": "ConfGuild17",
+		"name": "該当する連盟が見つかりません"
+	},
+	{
+		"id": "ConfGuild18",
+		"name": "申請"
+	},
+	{
+		"id": "ConfGuild19",
+		"name": "参加"
+	},
+	{
+		"id": "ConfGuild20",
+		"name": "申請を取り消す"
+	},
+	{
+		"id": "ConfGuild21",
+		"name": "連盟ショップ"
+	},
+	{
+		"id": "ConfGuild22",
+		"name": "メンバー管理"
+	},
+	{
+		"id": "ConfGuild23",
+		"name": "寄付"
+	},
+	{
+		"id": "ConfGuild24",
+		"name": "進捗+{0}"
+	},
+	{
+		"id": "ConfGuild25",
+		"name": "寄付進捗"
+	},
+	{
+		"id": "ConfGuild26",
+		"name": "報酬"
+	},
+	{
+		"id": "ConfGuild27",
+		"name": "熱狂ワークショップ"
+	},
+	{
+		"id": "ConfGuild28",
+		"name": "名称"
+	},
+	{
+		"id": "ConfGuild29",
+		"name": "ID"
+	},
+	{
+		"id": "ConfGuild30",
+		"name": "お知らせ"
+	},
+	{
+		"id": "ConfGuild31",
+		"name": "メンバーリスト（{0}/{1}）"
+	},
+	{
+		"id": "ConfGuild32",
+		"name": "名称"
+	},
+	{
+		"id": "ConfGuild33",
+		"name": "今日の貢献"
+	},
+	{
+		"id": "ConfGuild34",
+		"name": "今週の貢献"
+	},
+	{
+		"id": "ConfGuild35",
+		"name": "状態"
+	},
+	{
+		"id": "ConfGuild36",
+		"name": "<color=#44d047>オンライン</color>"
+	},
+	{
+		"id": "ConfGuild37",
+		"name": "{0}分前"
+	},
+	{
+		"id": "ConfGuild38",
+		"name": "{0}時間前"
+	},
+	{
+		"id": "ConfGuild39",
+		"name": "{0}日前"
+	},
+	{
+		"id": "ConfGuild40",
+		"name": "連盟名を変更"
+	},
+	{
+		"id": "ConfGuild41",
+		"name": "連盟名を入力してください"
+	},
+	{
+		"id": "ConfGuild42",
+		"name": "連盟から追放"
+	},
+	{
+		"id": "ConfGuild43",
+		"name": "副盟主に任命"
+	},
+	{
+		"id": "ConfGuild44",
+		"name": "盟主を譲渡"
+	},
+	{
+		"id": "ConfGuild45",
+		"name": "免職"
+	},
+	{
+		"id": "ConfGuild46",
+		"name": "Tip"
+	},
+	{
+		"id": "ConfGuild47",
+		"name": "一度譲渡すると取り消すことはできません。盟主の権限を{0}に譲渡しますか？"
+	},
+	{
+		"id": "ConfGuild48",
+		"name": "本当に{0}を連盟から脱退させますか？"
+	},
+	{
+		"id": "ConfGuild49",
+		"name": "メンバー"
+	},
+	{
+		"id": "ConfGuild50",
+		"name": "ログ"
+	},
+	{
+		"id": "ConfGuild51",
+		"name": "審査"
+	},
+	{
+		"id": "ConfGuild52",
+		"name": "<color=#903c0f>{0}</color>が連盟に加入しました。"
+	},
+	{
+		"id": "ConfGuild53",
+		"name": "祝！当連盟がレベル{0}に到達しました！"
+	},
+	{
+		"id": "ConfGuild54",
+		"name": "盟主 <color=#903c0f>{0}</color> がギルド名を「{1}」から「{2}」に変更しました"
+	},
+	{
+		"id": "ConfGuild55",
+		"name": "盟主 <color=#903c0f>{0}</color> が連盟旗を変更しました"
+	},
+	{
+		"id": "ConfGuild56",
+		"name": "<color=#903c0f>{0}</color>が連盟に加入しました。"
+	},
+	{
+		"id": "ConfGuild57",
+		"name": "<color=#903c0f>{0}</color> が連盟を脱退しました。"
+	},
+	{
+		"id": "ConfGuild58",
+		"name": "<color=#903c0f>{0}</color> が連盟から追放されました。"
+	},
+	{
+		"id": "ConfGuild59",
+		"name": "<color=#903c0f>{0}</color> が副盟主に任命されました。"
+	},
+	{
+		"id": "ConfGuild60",
+		"name": "<color=#903c0f>{0}</color> が盟主に任命されました。"
+	},
+	{
+		"id": "ConfGuild61",
+		"name": "加入申請"
+	},
+	{
+		"id": "ConfGuild62",
+		"name": "一括拒否"
+	},
+	{
+		"id": "ConfGuild63",
+		"name": "一括許可"
+	},
+	{
+		"id": "ConfGuild64",
+		"name": "部位破壊の進捗"
+	},
+	{
+		"id": "ConfGuild65",
+		"name": "破壊済み"
+	},
+	{
+		"id": "ConfGuild66",
+		"name": "Lv.{0} ボス名"
+	},
+	{
+		"id": "ConfGuild67",
+		"name": "連盟ランキング"
+	},
+	{
+		"id": "ConfGuild68",
+		"name": "ランキング"
+	},
+	{
+		"id": "ConfGuild69",
+		"name": "個人報酬"
+	},
+	{
+		"id": "ConfGuild70",
+		"name": "毎日報酬"
+	},
+	{
+		"id": "ConfGuild71",
+		"name": "BOSSレベル"
+	},
+	{
+		"id": "ConfGuild72",
+		"name": "報酬"
+	},
+	{
+		"id": "ConfGuild73",
+		"name": "Tips：毎日0時に、前日のBOSSレベルに応じた報酬がメールで届きます。"
+	},
+	{
+		"id": "ConfGuild74",
+		"name": "連盟内順位"
+	},
+	{
+		"id": "ConfGuild75",
+		"name": "本日の累計ダメージ"
+	},
+	{
+		"id": "ConfGuild76",
+		"name": "Tips：連盟内順位は確認用であり、ランキング報酬はありません。"
+	},
+	{
+		"id": "ConfGuild77",
+		"name": "連盟ランキング"
+	},
+	{
+		"id": "ConfGuild78",
+		"name": "合計ダメージ"
+	},
+	{
+		"id": "ConfGuild79",
+		"name": "マイ連盟"
+	},
+	{
+		"id": "ConfGuild80",
+		"name": "Tips：毎週月曜日の0時にランキング報酬がメールで届きます。"
+	},
+	{
+		"id": "ConfGuild81",
+		"name": "連盟ランキング報酬"
+	},
+	{
+		"id": "ConfGuild82",
+		"name": "解散操作は取り消せません。本当に連盟を解散しますか？"
+	},
+	{
+		"id": "ConfGuild83",
+		"name": "連盟内に他のメンバーがいるため、解散できません。"
+	},
+	{
+		"id": "ConfGuild84",
+		"name": "連盟を脱退すると、貢献値はリセットされます（貢献コインは保持されます）。また、連盟ショップも利用できなくなります。本当に連盟を脱退しますか？"
+	},
+	{
+		"id": "ConfGuild85",
+		"name": "申請なし"
+	},
+	{
+		"id": "ConfGuild86",
+		"name": "解散"
+	},
+	{
+		"id": "ConfGuild87",
+		"name": "お知らせなし"
+	},
+	{
+		"id": "ConfGuild88",
+		"name": "連盟名の長さが正しくありません"
+	},
+	{
+		"id": "ConfGuild89",
+		"name": "公告の長さが制限を超えています"
+	},
+	{
+		"id": "ConfGuild90",
+		"name": "名称に禁止用語が含まれています"
+	},
+	{
+		"id": "ConfGuild91",
+		"name": "プレイヤーは既に連盟に加入しています"
+	},
+	{
+		"id": "ConfGuild92",
+		"name": "連盟名が重複しています"
+	},
+	{
+		"id": "ConfGuild93",
+		"name": "連盟が存在しません"
+	},
+	{
+		"id": "ConfGuild94",
+		"name": "サーバー統合SIDが一致しません"
+	},
+	{
+		"id": "ConfGuild95",
+		"name": "この連盟は加入申請が必要です。画面を更新してからやり直してください。"
+	},
+	{
+		"id": "ConfGuild96",
+		"name": "キャラクターデータが存在しません"
+	},
+	{
+		"id": "ConfGuild97",
+		"name": "連盟の人数が上限に達しています"
+	},
+	{
+		"id": "ConfGuild98",
+		"name": "権限が不足しています"
+	},
+	{
+		"id": "ConfGuild99",
+		"name": "既に申請リストに含まれています"
+	},
+	{
+		"id": "ConfGuild100",
+		"name": "プレイヤーは申請リストに存在しません"
+	},
+	{
+		"id": "ConfGuild101",
+		"name": "プレイヤーは連盟に所属していません"
+	},
+	{
+		"id": "ConfGuild102",
+		"name": "盟主を追放することはできません"
+	},
+	{
+		"id": "ConfGuild103",
+		"name": "このプレイヤーは本連盟のメンバーではありません"
+	},
+	{
+		"id": "ConfGuild104",
+		"name": "本連盟のメンバーではありません"
+	},
+	{
+		"id": "ConfGuild105",
+		"name": "自分自身を任命することはできません"
+	},
+	{
+		"id": "ConfGuild106",
+		"name": "盟主を任命することはできません"
+	},
+	{
+		"id": "ConfGuild107",
+		"name": "このプレイヤーは副盟主ではありません"
+	},
+	{
+		"id": "ConfGuild108",
+		"name": "このプレイヤーは既に副盟主です"
+	},
+	{
+		"id": "ConfGuild109",
+		"name": "副盟主の数が上限に達しています"
+	},
+	{
+		"id": "ConfGuild110",
+		"name": "未知の役職タイプです"
+	},
+	{
+		"id": "ConfGuild111",
+		"name": "データの読み込みに失敗しました"
+	},
+	{
+		"id": "ConfGuild112",
+		"name": "商品設定が存在しないか、連盟ショップタイプではありません"
+	},
+	{
+		"id": "ConfGuild113",
+		"name": "商品が販売されていません"
+	},
+	{
+		"id": "ConfGuild114",
+		"name": "連盟に加入していません"
+	},
+	{
+		"id": "ConfGuild115",
+		"name": "寄付数量が無効です"
+	},
+	{
+		"id": "ConfGuild116",
+		"name": "寄付タイプが無効か、報酬の配布に失敗しました"
+	},
+	{
+		"id": "ConfGuild117",
+		"name": "寄付の進行度が不足しています"
+	},
+	{
+		"id": "ConfGuild118",
+		"name": "受取済みです"
+	},
+	{
+		"id": "ConfGuild119",
+		"name": "進行度の設定が存在しません"
+	},
+	{
+		"id": "ConfGuild120",
+		"name": "署名検証に失敗しました"
+	},
+	{
+		"id": "ConfGuild121",
+		"name": "精算する挑戦がないか、挑戦の有効期限が切れています"
+	},
+	{
+		"id": "ConfGuild122",
+		"name": "連盟ランキングの更新に失敗しました"
+	},
+	{
+		"id": "ConfGuild123",
+		"name": "個人ランキングの更新に失敗しました"
+	},
+	{
+		"id": "ConfGuild124",
+		"name": "<color=#903c0f>{0}</color> が連盟を設立しました。"
+	},
+	{
+		"id": "ConfGuild125",
+		"name": "連盟寄付"
+	},
+	{
+		"id": "ConfGuild126",
+		"name": "炉の火を絶やすな！連盟燃料またはダイヤを寄付して報酬を獲得しよう。進捗が目標に達すれば、追加物資もアンロックできるぞ。"
+	},
+	{
+		"id": "ConfGuild127",
+		"name": "この連盟は申請なしで加入できます。画面を更新してからやり直してください。"
+	},
+	{
+		"id": "ConfGuild128",
+		"name": "同盟ランキングの書き込みに失敗しました"
+	},
+	{
+		"id": "ConfGuild129",
+		"name": "個人ランキングの書き込みに失敗しました"
+	},
+	{
+		"id": "ConfGuild130",
+		"name": "当日23:55以降は挑戦できません"
+	},
+	{
+		"id": "ConfGuild131",
+		"name": "挑戦タイプが無効です"
+	},
+	{
+		"id": "ConfStage",
+		"name": "第{0}波"
+	},
+	{
+		"id": "ConfShopTips12",
+		"name": "受領済み"
+	},
+	{
+		"id": "ConfShopTips13",
+		"name": "受領を継続"
+	},
+	{
+		"id": "ConfShopTips26",
+		"name": "角闘士ショップ"
+	},
+	{
+		"id": "ConfTaskDaily1",
+		"name": "毎日"
+	},
+	{
+		"id": "ConfTaskDaily2",
+		"name": "クエストリスト"
+	},
+	{
+		"id": "ConfTaskDaily3",
+		"name": "デイリー任務の状態が更新されました"
+	},
+	{
+		"id": "ConfTaskText1",
+		"name": "装備を{0}個売却"
+	},
+	{
+		"id": "ConfTaskText2",
+		"name": "アリーナに{0}回挑戦"
+	},
+	{
+		"id": "ConfTaskText3",
+		"name": "金リンゴ工房に{0}回挑戦"
+	},
+	{
+		"id": "ConfTaskText4",
+		"name": "連盟に1回寄付"
+	},
+	{
+		"id": "ConfTaskText5",
+		"name": "「金像のバベルの塔」に{0}回挑戦"
+	},
+	{
+		"id": "ConfTaskText6",
+		"name": "メイン冒険でモンスターを{0}体撃破"
+	},
+	{
+		"id": "ConfTaskText7",
+		"name": "スキルを{0}回召喚"
+	},
+	{
+		"id": "ConfTaskText8",
+		"name": "専用武器を{0}回オーダー"
+	},
+	{
+		"id": "ConfTaskText9",
+		"name": "放置報酬を{0}回受け取る"
+	},
+	{
+		"id": "ConfTaskText10",
+		"name": "スタミナを{0}消費"
+	},
+	{
+		"id": "ConfTaskText11",
+		"name": "任意のショップで商品を{0}回購入"
+	},
+	{
+		"id": "ConfCommon29",
+		"name": "進捗："
+	},
+	{
+		"id": "ConfFunction1",
+		"name": "新機能開放"
+	},
+	{
+		"id": "ConfSignDone1",
+		"name": "出席済み"
+	},
+	{
+		"id": "ConfWorldBossTips22",
+		"name": "編成の検証に失敗しました"
+	},
+	{
+		"id": "ConfWorldBossTips23",
+		"name": "無料回数の設定が不足しています"
+	},
+	{
+		"id": "ConfWorldBossTips24",
+		"name": "広告回数の設定が不足しています"
+	},
+	{
+		"id": "ConfWorldBossTips25",
+		"name": "不正な挑戦タイプです"
+	},
+	{
+		"id": "ConfWorldBossTips26",
+		"name": "署名検証に失敗しました"
+	},
+	{
+		"id": "ConfWorldBossTips27",
+		"name": "不正なダメージ値です"
+	},
+	{
+		"id": "ConfWorldBossTips28",
+		"name": "挑戦中ではありません"
+	},
+	{
+		"id": "ConfWorldBossTips29",
+		"name": "日付変更の検証に失敗しました"
+	},
+	{
+		"id": "ConfWorldBossTips30",
+		"name": "挑戦記録がありません"
+	},
+	{
+		"id": "ConfTowerTips14",
+		"name": "掃討不可。1層をクリアしていません"
+	},
+	{
+		"id": "ConfTowerTips15",
+		"name": "選択可能なスキルがないため、更新できません"
+	},
+	{
+		"id": "ConfTowerTips16",
+		"name": "全難易度クリア"
+	},
+	{
+		"id": "ConfTaskCommon1",
+		"name": "任務IDが一致しません"
+	},
+	{
+		"id": "ConfTaskCommon2",
+		"name": "報酬は受け取り済みです"
+	},
+	{
+		"id": "ConfTaskCommon3",
+		"name": "任務の進捗が不足しています"
+	},
+	{
+		"id": "ConfTaskCommon4",
+		"name": "報酬の配布に失敗しました"
+	},
+	{
+		"id": "ConfTaskCommon5",
+		"name": "該当する任務が存在しません"
+	},
+	{
+		"id": "ConfTaskCommon6",
+		"name": "任務設定の異常"
+	},
+	{
+		"id": "ConfTaskCommon7",
+		"name": "進捗の異常"
+	},
+	{
+		"id": "ConfTaskCommon8",
+		"name": "活躍ポイントが不足しています"
+	},
+	{
+		"id": "ConfTitleCode1",
+		"name": "称号を所持していません"
+	},
+	{
+		"id": "ConfTitleCode2",
+		"name": "称号設定の異常"
+	},
+	{
+		"id": "ConfTitleCode3",
+		"name": "スターへの道は最大Lv.です"
+	},
+	{
+		"id": "ConfTitleCode4",
+		"name": "演芸経験値が不足しています"
+	},
+	{
+		"id": "ConfRandomChest1",
+		"name": "Tip：開始後、以下の報酬からランダムで1つ獲得できます"
+	},
+	{
+		"id": "ConfTips31",
+		"name": "名称に変更はありません"
+	},
+	{
+		"id": "ConfTips32",
+		"name": "連盟公告を入力してください"
+	},
+	{
+		"id": "ConfTips33",
+		"name": "全層クリア済みです"
+	},
+	{
+		"id": "ConfTips34",
+		"name": "毎週限定：{0}/{1}"
+	},
+	{
+		"id": "ConfTips35",
+		"name": "報酬進捗：{0}/{1}"
+	},
+	{
+		"id": "ConfTips36",
+		"name": "未達成"
+	},
+	{
+		"id": "ConfNext",
+		"name": "次へ >"
+	},
+	{
+		"id": "ConfMonsterTraits101",
+		"name": "能力均衡"
+	},
+	{
+		"id": "ConfMonsterTraits201",
+		"name": "攻撃：高  攻撃速度：高"
+	},
+	{
+		"id": "ConfMonsterTraits301",
+		"name": "会心：高"
+	},
+	{
+		"id": "ConfMonsterTraits401",
+		"name": "火属性ダメ：高   回復禁止：回復効果が90%低下"
+	},
+	{
+		"id": "ConfMonsterTraits501",
+		"name": "HP：高   防御：高"
+	},
+	{
+		"id": "ConfMonsterTraits601",
+		"name": "HP回復：高"
+	},
+	{
+		"id": "ConfMonsterTraits701",
+		"name": "全元素ダメ耐性：高"
+	},
+	{
+		"id": "ConfMonsterTraits801",
+		"name": "超高ダメージ！"
+	},
+	{
+		"id": "ConfMonsterTraits901",
+		"name": "回避：高"
+	},
+	{
+		"id": "ConfMonsterTraits1001",
+		"name": "最強の王者！"
+	},
+	{
+		"id": "ConfTips37",
+		"name": "残り：{0}"
+	},
+	{
+		"id": "ConfTips38",
+		"name": "商品を購入する"
+	},
+	{
+		"id": "ConfTips39",
+		"name": "戦闘データに異常があります。再挑戦してください"
+	},
+	{
+		"id": "ConfTips40",
+		"name": "戦闘検証に失敗しました。再挑戦してください"
+	},
+	{
+		"id": "ConfTips41",
+		"name": "バージョンが一致しません。クライアントを更新してください"
+	},
+	{
+		"id": "ConfEventEndTime",
+		"name": "終了まであと：<color=#49B777>{0}</color>"
+	},
+	{
+		"id": "ConfTips42",
+		"name": "冒険ステージ{0}クリアで新しいスロットが開放"
+	},
+	{
+		"id": "ConfTips43",
+		"name": "編成キャッシュが空か、戦闘モードが一致しません"
+	},
+	{
+		"id": "ConfTips44",
+		"name": "ステージIDが現在のステージと一致しません"
+	},
+	{
+		"id": "ConfTips45",
+		"name": "編成の検証に失敗しました"
+	},
+	{
+		"id": "ConfTips46",
+		"name": "ステージクリア報酬の配布に失敗しました"
+	},
+	{
+		"id": "ConfTips47",
+		"name": "モンスター特性"
+	},
+	{
+		"id": "ConfTips48",
+		"name": "冒険"
+	},
+	{
+		"id": "ConfTips49",
+		"name": "メイン任務を{0}個クリアすると解放"
+	},
+	{
+		"id": "ConfTips50",
+		"name": "まだスキルがセットされていないスロットがあります。このまま続行しますか？"
+	},
+	{
+		"id": "ConfTips51",
+		"name": "広告を読み込み中..."
+	},
+	{
+		"id": "ConfTips52",
+		"name": "戦力+"
+	},
+	{
+		"id": "ConfMonsterTraits1020",
+		"name": "攻撃力アップ！\n攻撃速度アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1021",
+		"name": "火属性ダメージアップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1030",
+		"name": "会心アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1031",
+		"name": "会心アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1040",
+		"name": "攻撃速度アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1041",
+		"name": "攻撃力アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1050",
+		"name": "HPアップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1051",
+		"name": "HPアップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1060",
+		"name": "吸血アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1061",
+		"name": "HP回復アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1070",
+		"name": "全元素耐性アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1071",
+		"name": "全元素耐性アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1080",
+		"name": "攻撃力アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1081",
+		"name": "攻撃力アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1090",
+		"name": "回避アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1091",
+		"name": "回避アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1100",
+		"name": "攻撃力アップ！\n命中アップ！"
+	},
+	{
+		"id": "ConfMonsterTraits1101",
+		"name": "攻撃力アップ！\n命中アップ！"
+	},
+	{
+		"id": "ConfGetWay"
+	},
+	{
+		"id": "ConfEquipment1"
+	},
+	{
+		"id": "ConfEquipment2"
+	},
+	{
+		"id": "ConfEquipment3"
+	},
+	{
+		"id": "ConfEquipment4"
+	},
+	{
+		"id": "ConfEquipment5"
+	},
+	{
+		"id": "ConfEquipment6"
+	},
+	{
+		"id": "ConfEquipment7"
+	},
+	{
+		"id": "ConfEquipment8"
+	},
+	{
+		"id": "ConfEquipment9"
+	},
+	{
+		"id": "ConfEquipment10"
+	},
+	{
+		"id": "ConfEquipment11"
+	},
+	{
+		"id": "ConfEquipment12"
+	},
+	{
+		"id": "ConfEquipment13"
+	},
+	{
+		"id": "ConfEquipment14"
+	},
+	{
+		"id": "ConfEquipment15"
+	},
+	{
+		"id": "ConfEquipment16"
+	},
+	{
+		"id": "ConfEquipment17"
+	},
+	{
+		"id": "ConfEquipment18"
+	},
+	{
+		"id": "ConfEquipment19"
+	},
+	{
+		"id": "ConfEquipment20"
+	},
+	{
+		"id": "ConfEquipment21"
+	},
+	{
+		"id": "ConfEquipment22"
+	},
+	{
+		"id": "ConfEquipment23"
+	},
+	{
+		"id": "ConfEquipment24"
+	},
+	{
+		"id": "ConfEquipment25"
+	},
+	{
+		"id": "ConfEquipment26"
+	},
+	{
+		"id": "ConfEquipment27"
+	},
+	{
+		"id": "ConfEquipment28"
+	},
+	{
+		"id": "ConfEquipment29"
+	},
+	{
+		"id": "ConfEquipment30"
+	},
+	{
+		"id": "ConfEquipment31"
+	},
+	{
+		"id": "ConfEquipment32"
+	},
+	{
+		"id": "ConfEquipment33"
+	},
+	{
+		"id": "ConfEquipment34"
+	},
+	{
+		"id": "ConfEquipment35"
+	},
+	{
+		"id": "ConfEquipment36"
+	},
+	{
+		"id": "ConfEquipment37"
+	},
+	{
+		"id": "ConfEquipment38"
+	},
+	{
+		"id": "ConfEquipmentCode1"
+	},
+	{
+		"id": "ConfEquipmentCode2"
+	},
+	{
+		"id": "ConfEquipmentCode3"
+	},
+	{
+		"id": "ConfEquipmentCode4"
+	},
+	{
+		"id": "ConfEquipmentCode5"
+	},
+	{
+		"id": "ConfEquipmentCode6"
+	},
+	{
+		"id": "ConfEquipmentCode7"
+	},
+	{
+		"id": "ConfEquipmentCode8"
+	},
+	{
+		"id": "ConfEquipmentCode9"
+	},
+	{
+		"id": "ConfEquipmentCode10"
+	},
+	{
+		"id": "ConfEquipmentCode11"
+	},
+	{
+		"id": "ConfEquipmentCode12"
+	},
+	{
+		"id": "ConfEquipmentCode13"
+	},
+	{
+		"id": "ConfEquipmentCode14"
+	},
+	{
+		"id": "ConfEquipmentCode15"
+	},
+	{
+		"id": "ConfEquipmentCode16"
+	},
+	{
+		"id": "ConfLv"
+	},
+	{
+		"id": "SkillLabel1"
+	},
+	{
+		"id": "SkillLabel2"
+	},
+	{
+		"id": "SkillLabel3"
+	},
+	{
+		"id": "SkillLabel4"
+	},
+	{
+		"id": "SkillLabel5"
+	},
+	{
+		"id": "SkillLabel6"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips1"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips2"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips3"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips4"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips5"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips6"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips7"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips8"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips9"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips10"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips11"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips12"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips13"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips14"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips15"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips16"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips17"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips18"
+	},
+	{
+		"id": "ConfPlayerAdvanceTips19"
+	},
+	{
+		"id": "ConfItem8",
+		"name": "入手方法"
+	},
+	{
+		"id": "ConfPower",
+		"name": "戦力+"
+	},
+	{
+		"id": "ConfServerCode27"
+	},
+	{
+		"id": "ConfServerCode28"
+	},
+	{
+		"id": "ConfServerCode29"
+	},
+	{
+		"id": "ConfServerCode32"
+	},
+	{
+		"id": "ConfServerCode33"
+	},
+	{
+		"id": "ConfServerCode35"
+	},
+	{
+		"id": "ConfServerCode36"
+	},
+	{
+		"id": "ConfServerCode38"
+	},
+	{
+		"id": "ConfServerCode39"
+	},
+	{
+		"id": "ConfServerCode40"
+	},
+	{
+		"id": "ConfServerCode42"
+	},
+	{
+		"id": "ConfServerCode44"
+	},
+	{
+		"id": "ConfServerCode45"
+	},
+	{
+		"id": "ConfServerCode47"
+	},
+	{
+		"id": "ConfBattle13",
+		"name": "MISS"
+	},
+	{
+		"id": "ConfBattle14",
+		"name": "受け流し"
+	},
+	{
+		"id": "ConfBattle15",
+		"name": "ブロック"
+	},
+	{
+		"id": "ConfBattle16",
+		"name": "ブロック貫通"
+	},
+	{
+		"id": "ConfBattle17",
+		"name": "EP+"
+	},
+	{
+		"id": "ConfBattle18",
+		"name": "吸収"
+	},
+	{
+		"id": "ConfTaskMainCode1"
+	},
+	{
+		"id": "ConfTaskMainCode2"
+	},
+	{
+		"id": "ConfTaskMainCode3"
+	},
+	{
+		"id": "ConfTaskMainCode4"
+	},
+	{
+		"id": "ConfTaskMainCode5"
+	},
+	{
+		"id": "ConfTaskMainCode6"
+	},
+	{
+		"id": "ConfTaskMainCode7"
+	},
+	{
+		"id": "ConfLoginServer",
+		"name": "サーバー"
+	},
+	{
+		"id": "ConSettingBtn10",
+		"name": "お知らせ"
+	},
+	{
+		"id": "ConSettingBtn5",
+		"name": "ログアウト"
+	},
+	{
+		"id": "ConfStart",
+		"name": "ゲーム開始"
+	},
+	{
+		"id": "ConfServer_tips1",
+		"name": "作成済みキャラクター"
+	},
+	{
+		"id": "ConfServer_tips2",
+		"name": "全サーバー"
+	},
+	{
+		"id": "ConfLogin1",
+		"name": "メンテナンス"
+	},
+	{
+		"id": "ConfLogin2",
+		"name": "正常"
+	},
+	{
+		"id": "ConfLogin3",
+		"name": "やや混雑"
+	},
+	{
+		"id": "ConfLogin4",
+		"name": "混雑"
+	},
+	{
+		"id": "ConfOk",
+		"name": "OK"
+	},
+	{
+		"id": "ConfCancel",
+		"name": "キャンセル"
+	},
+	{
+		"id": "ConfLoginText",
+		"name": "月隠の密林に邪悪な魔法使いが現れ、大量の水エレメントとツリースピリットを生み出したという。"
+	},
+	{
+		"id": "ConfLoginText2",
+		"name": "レンジャーのエモン・ブルーフェザーは月隠の密林の先住民の長である。"
+	},
+	{
+		"id": "ConfLoginText3",
+		"name": "モルカン・アイアンフーフは、ずっと神器級の大斧を手に入れることを切望してきた。"
+	},
+	{
+		"id": "ConfIAdventureText4",
+		"name": "冒険ステージ{0}のクリアで解放"
+	},
+	{
+		"id": "ConfItem9",
+		"name": "所持：{0}"
+	},
+	{
+		"id": "ConfIAdventureText37",
+		"name": "タップして閉じる"
+	},
+	{
+		"id": "ConfServerCode41",
+		"name": "手数が足りません"
+	},
+	{
+		"id": "ConfTips",
+		"name": "ヒント"
+	},
+	{
+		"id": "ConfTips1",
+		"name": "ヒーロー"
+	},
+	{
+		"id": "ConfTips2",
+		"name": "ホーム"
+	},
+	{
+		"id": "ConfTips3",
+		"name": "冒険"
+	},
+	{
+		"id": "ConfTips5",
+		"name": "同盟"
+	},
+	{
+		"id": "ConfTips6",
+		"name": "ショップ"
+	},
+	{
+		"id": "ConfTips8",
+		"name": "近日公開"
+	},
+	{
+		"id": "ConfText1",
+		"name": "設定"
+	},
+	{
+		"id": "ConSettingTips1",
+		"name": "冒険者情報"
+	},
+	{
+		"id": "ConSettingTips2",
+		"name": "ID："
+	},
+	{
+		"id": "ConSettingTips3",
+		"name": "サーバー"
+	},
+	{
+		"id": "ConfSettingTips3",
+		"name": "3～18文字の名前を入力してください"
+	},
+	{
+		"id": "ConSettingTips7",
+		"name": "機能設定"
+	},
+	{
+		"id": "ConSettingTips8",
+		"name": "BGM"
+	},
+	{
+		"id": "ConSettingTips9",
+		"name": "効果音"
+	},
+	{
+		"id": "ConSettingTips10",
+		"name": "言語切り替え"
+	},
+	{
+		"id": "ConSettingTips11",
+		"name": "サポート"
+	},
+	{
+		"id": "ConSettingTips12",
+		"name": "メール"
+	},
+	{
+		"id": "ConSettingTips13",
+		"name": "プライバシーポリシー"
+	},
+	{
+		"id": "ConSettingTips14",
+		"name": "利用規約"
+	},
+	{
+		"id": "ConSettingTips15",
+		"name": "アイコン選択"
+	},
+	{
+		"id": "ConSettingTips16",
+		"name": "名前変更"
+	},
+	{
+		"id": "ConSettingTips17",
+		"name": "変更"
+	},
+	{
+		"id": "ConSettingTips18",
+		"name": "初回無料"
+	},
+	{
+		"id": "ConSettingTips19",
+		"name": "アカウントからログアウトしてログイン画面に戻りますか？"
+	},
+	{
+		"id": "ConSettingTips20",
+		"name": "簡体字中国語"
+	},
+	{
+		"id": "ConSettingTips21",
+		"name": "英語"
+	},
+	{
+		"id": "ConSettingTips22",
+		"name": "この従者を獲得するとアイコンが解放される"
+	},
+	{
+		"id": "ConSettingTips23",
+		"name": "その他"
+	},
+	{
+		"id": "ConSettingTips24",
+		"name": "日本語"
+	},
+	{
+		"id": "ConSettingTips25",
+		"name": "韓国語"
+	},
+	{
+		"id": "ConSettingTips26",
+		"name": "繁体字中国語"
+	},
+	{
+		"id": "ConSettingTips27",
+		"name": "フィルター切り替え"
+	},
+	{
+		"id": "ConSettingTips28",
+		"name": "オン"
+	},
+	{
+		"id": "ConSettingTips29",
+		"name": "オフ"
+	},
+	{
+		"id": "ConSettingTips30",
+		"name": "同盟："
+	},
+	{
+		"id": "ConfHerolist29",
+		"name": "新しい名前を入力してください"
+	},
+	{
+		"id": "ConfChat1",
+		"name": "現在チャット履歴はありません～"
+	},
+	{
+		"id": "ConfChat2",
+		"name": "通報"
+	},
+	{
+		"id": "ConfChat3",
+		"name": "迷惑広告"
+	},
+	{
+		"id": "ConfChat4",
+		"name": "暴言・誹謗"
+	},
+	{
+		"id": "ConfChat5",
+		"name": "悪意のある連投"
+	},
+	{
+		"id": "ConfChat6",
+		"name": "違法情報"
+	},
+	{
+		"id": "ConfChat7",
+		"name": "低俗・わいせつ"
+	},
+	{
+		"id": "ConfChat8",
+		"name": "その他の理由"
+	},
+	{
+		"id": "ConfChat9",
+		"name": "通報が完了しました"
+	},
+	{
+		"id": "ConfChat10",
+		"name": "コピーしました"
+	},
+	{
+		"id": "ConfChat11",
+		"name": "あなたはミュートされました"
+	},
+	{
+		"id": "ConfChat12",
+		"name": "入力してください"
+	},
+	{
+		"id": "ConfChat13",
+		"name": "データ送信がタイムアウトしました"
+	},
+	{
+		"id": "ConfChat14",
+		"name": "ErrFail エラー"
+	},
+	{
+		"id": "ConfChat15",
+		"name": "パラメータエラー"
+	},
+	{
+		"id": "ConfChat16",
+		"name": "サーバーが混雑しています"
+	},
+	{
+		"id": "ConfChat17",
+		"name": "内部エラー"
+	},
+	{
+		"id": "ConfChat18",
+		"name": "リクエスト解析エラー"
+	},
+	{
+		"id": "ConfChat19",
+		"name": "チャットのログインでロジックサーバーへの接続に失敗しました"
+	},
+	{
+		"id": "ConfChat20",
+		"name": "入ろうとしたチャットチャンネルが存在しません"
+	},
+	{
+		"id": "ConfChat21",
+		"name": "入ろうとしたチャットチャンネルは満員で参加できません"
+	},
+	{
+		"id": "ConfChat22",
+		"name": "不正なテキスト"
+	},
+	{
+		"id": "ConfChat23",
+		"name": "{0}秒後に送信できます"
+	},
+	{
+		"id": "ConfChat24",
+		"name": "送信内容を空にはできません"
+	},
+	{
+		"id": "ConfChat25",
+		"name": "通報理由を選択してください"
+	},
+	{
+		"id": "ConfChat26",
+		"name": "送信"
+	},
+	{
+		"id": "ConfChat27",
+		"name": "ワールドチャンネル"
+	},
+	{
+		"id": "ConfChat28",
+		"name": "同盟チャンネル"
+	},
+	{
+		"id": "ConfChat29",
+		"name": "このチャンネルに参加していないためチャットできません"
+	},
+	{
+		"id": "ConfChat30",
+		"name": "ブロック"
+	},
+	{
+		"id": "ConfChat31",
+		"name": "個別チャット"
+	},
+	{
+		"id": "ConfChat32",
+		"name": "ブロック解除"
+	},
+	{
+		"id": "ConfChat33",
+		"name": "ワールド"
+	},
+	{
+		"id": "ConfChat34",
+		"name": "協力ルーム"
+	},
+	{
+		"id": "ConfChat35",
+		"name": "ブロックリスト"
+	},
+	{
+		"id": "ConfChat36",
+		"name": "すでに戦闘中のため、他のルームに参加できません"
+	},
+	{
+		"id": "ConfChat37",
+		"name": "協力"
+	},
+	{
+		"id": "ConfChat38",
+		"name": "個別チャットできません。相手をブロックしています"
+	},
+	{
+		"id": "ConfChat39",
+		"name": "個別チャットできません。相手があなたをブロックしています"
+	},
+	{
+		"id": "ConfChat40",
+		"name": "システムメンテナンス中です。ご不便をおかけして申し訳ありません。"
+	},
+	{
+		"id": "ConfChat41",
+		"name": "チャットサーバーが切断されました。チャット画面を開き直してください。"
+	},
+	{
+		"id": "ConfChat42",
+		"name": "ブロック済み"
+	},
+	{
+		"id": "ConfChat43",
+		"name": "ブロック解除済み"
+	},
+	{
+		"id": "ConfChat44",
+		"name": "現在ブロックしているプレイヤーはいません～"
+	},
+	{
+		"id": "ConfChat45",
+		"name": "同盟"
+	},
+	{
+		"id": "ConfMainChapterName1",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName2",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName3",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName4",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName5",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName6",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName7",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName8",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName9",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfMainChapterName10",
+		"name": "神秘のジャングル"
+	},
+	{
+		"id": "ConfIAdventurePowerText1",
+		"name": "{0}後に+10"
+	},
+	{
+		"id": "ConfIAdventurePowerText2",
+		"name": "スタミナ回復"
+	},
+	{
+		"id": "ConfIAdventurePowerText3",
+		"name": "使用するとスタミナを{0}回復する"
+	},
+	{
+		"id": "ConfIAdventurePowerText4",
+		"name": "ダイヤでスタミナ{0}を購入"
+	},
+	{
+		"id": "ConfIAdventurePowerText5",
+		"name": "デイリーパックへ移動して購入"
+	},
+	{
+		"id": "ConfIAdventurePowerText6",
+		"name": "使用"
+	},
+	{
+		"id": "ConfIAdventurePowerText7",
+		"name": "購入"
+	},
+	{
+		"id": "ConfIAdventurePowerText8",
+		"name": "移動"
+	},
+	{
+		"id": "ConfIAdventurePowerText9",
+		"name": "売り切れ"
+	},
+	{
+		"id": "ConfIAdventurePowerText10",
+		"name": "{0}後に+1"
+	},
+	{
+		"id": "ConfCommon3",
+		"name": "アイテムが足りない"
+	},
+	{
+		"id": "ConfCommon4",
+		"name": "ダイヤが足りない"
+	},
+	{
+		"id": "ConfMatch3CodeText1",
+		"name": "残り手数：{0}"
+	},
+	{
+		"id": "ConfMatch3CodeText2",
+		"name": "挑戦をやめる"
+	},
+	{
+		"id": "ConfMatch3CodeText3",
+		"name": "ゲームを続ける"
+	},
+	{
+		"id": "ConfMatch3CodeText4",
+		"name": "ゲームを終了"
+	},
+	{
+		"id": "ConfMatch3CodeText5",
+		"name": "戦闘をやめると敗北扱いとなり、スタミナは返還されません。\nゲームを終了しますか？"
+	},
+	{
+		"id": "ConfMatch3CodeText7",
+		"name": "ウェーブ：{0}/{1}"
+	},
+	{
+		"id": "ConfMatch3CodeText8",
+		"name": "基本"
+	},
+	{
+		"id": "ConfMatch3CodeText9",
+		"name": "必殺"
+	},
+	{
+		"id": "ConfMatch3CodeText10",
+		"name": "パッシブ"
+	},
+	{
+		"id": "ConfMatch3CodeText11",
+		"name": "スキル範囲内にターゲットがいません"
+	},
+	{
+		"id": "ConfMatch3CodeText12",
+		"name": "戦闘するには英雄を最低1体出撃させる必要があります"
+	},
+	{
+		"id": "ConfMatch3CodeText13",
+		"name": "スタミナが足りない"
+	},
+	{
+		"id": "ConfMatch3CodeText14",
+		"name": "自動"
+	},
+	{
+		"id": "ConfMatch3CodeText15",
+		"name": "手動"
+	},
+	{
+		"id": "ConfMatch3CodeText16",
+		"name": "{0}-{1}で解放"
+	},
+	{
+		"id": "ConfMatch3PrefabText1",
+		"name": "挑戦"
+	},
+	{
+		"id": "ConfMatch3PrefabText2",
+		"name": "合成できるコマがなく、自動更新中"
+	},
+	{
+		"id": "ConfMatch3PrefabText7",
+		"name": "BOSSスキル"
+	},
+	{
+		"id": "ConfMatch3PrefabText11",
+		"name": "基 本 属 性"
+	},
+	{
+		"id": "ConfMatch3PrefabText12",
+		"name": "そ の 他 の 属 性"
+	},
+	{
+		"id": "ConfMatch3PrefabText13",
+		"name": "ス キ ル"
+	},
+	{
+		"id": "ConfMainChapterTips1",
+		"name": "ステージ報酬"
+	},
+	{
+		"id": "ConfMainChapterTips2",
+		"name": "放置産出"
+	},
+	{
+		"id": "ConfMainChapterTips3",
+		"name": "クリア報酬"
+	},
+	{
+		"id": "ConfMainChapterTips4",
+		"name": "放置報酬"
+	},
+	{
+		"id": "ConfMainChapterTips5",
+		"name": "累計時間："
+	},
+	{
+		"id": "ConfMainChapterTips6",
+		"name": "最大{0}時間分の放置報酬を獲得できる"
+	},
+	{
+		"id": "ConfMainChapterTips7",
+		"name": "報酬"
+	},
+	{
+		"id": "ConfMainChapterTips8",
+		"name": "受け取る"
+	},
+	{
+		"id": "ConfMainChapterTips9",
+		"name": "強敵来襲！"
+	},
+	{
+		"id": "ConfMainChapterTips10",
+		"name": "BOSS来襲！"
+	},
+	{
+		"id": "ConfMainChapterTips11",
+		"name": "ステージクリア"
+	},
+	{
+		"id": "ConfMainChapterTips12",
+		"name": "敗北"
+	},
+	{
+		"id": "ConfMainChapterTips13",
+		"name": "{0}秒後に自動で閉じます"
+	},
+	{
+		"id": "ConfMainChapterTips14",
+		"name": "落ち込まないで。以下の方法で強くなれます："
+	},
+	{
+		"id": "ConfMainChapterTips15",
+		"name": "方法1"
+	},
+	{
+		"id": "ConfMainChapterTips16",
+		"name": "方法2"
+	},
+	{
+		"id": "ConfMainChapterTips17",
+		"name": "方法3"
+	},
+	{
+		"id": "ConfRecharge1",
+		"name": "初期化に失敗しました。初期化が成功するまで待ってから支払いを行ってください。"
+	},
+	{
+		"id": "ConfRecharge2",
+		"name": "支払い未完了の商品があります。支払い完了までお待ちください"
+	},
+	{
+		"id": "ConfQuit",
+		"name": "ゲームを終了しますか？"
+	},
+	{
+		"id": "ConfRecharge4",
+		"name": "他に支払い中の商品があります"
+	},
+	{
+		"id": "ConfRecharge3",
+		"name": "ユーザーが支払いを取り消しました"
+	},
+	{
+		"id": "ConfRecharge5",
+		"name": "決済注文の作成に失敗しました"
+	},
+	{
+		"id": "ConfRecharge6",
+		"name": "このクエストはまだ開始時間に達していません"
+	},
+	{
+		"id": "ConfRecharge7",
+		"name": "注文IDの検証に失敗しました"
+	},
+	{
+		"id": "ConfRecharge8",
+		"name": "無効な注文情報です"
+	},
+	{
+		"id": "ConfRecharge9",
+		"name": "QQ決済に失敗しました"
+	},
+	{
+		"id": "ConfRecharge10",
+		"name": "支払い初期化失敗"
+	},
+	{
+		"id": "ConfLogin6",
+		"name": "<color=#46d9ff><u><link>ユーザー規約</link></u></color>と<color=#46d9ff><u><link>プライバシーポリシー</link></u></color>をよく読んだうえで同意します。"
+	},
+	{
+		"id": "ConfLogin7",
+		"name": "アカウント"
+	},
+	{
+		"id": "ConfLogin8",
+		"name": "ゲームを開始するには、サービス規約に同意してください"
+	},
+	{
+		"id": "ConfLogin9",
+		"name": "ロード中…"
+	},
+	{
+		"id": "ConfLogin10",
+		"name": "現在、キャラクターはありません"
+	},
+	{
+		"id": "ConfNetworkTips1",
+		"name": "ネットワーク接続が切断されました。再度ログインしてください"
+	},
+	{
+		"id": "ConfNetworkTips2",
+		"name": "強制的にログアウトされました"
+	},
+	{
+		"id": "ConfNetworkTips3",
+		"name": "あなたのアカウントはすでに他のデバイスにログインしています"
+	},
+	{
+		"id": "ConfIOS1",
+		"name": "ログアウト"
+	},
+	{
+		"id": "ConfIOS2",
+		"name": "ログアウトしてログインページに戻りますか？"
+	},
+	{
+		"id": "ConfTime1",
+		"name": "{0}日{1}時間{2}分"
+	},
+	{
+		"id": "ConfTimeDay",
+		"name": "{0}日"
+	},
+	{
+		"id": "ConfTimeHour",
+		"name": "{0}時間"
+	},
+	{
+		"id": "ConfTimeMin",
+		"name": "{0}分"
+	},
+	{
+		"id": "ConfTimeSec",
+		"name": "{0}秒"
+	},
+	{
+		"id": "ConfMailTips7",
+		"name": "たった今"
+	},
+	{
+		"id": "ConfMailTips8",
+		"name": "{0}分前"
+	},
+	{
+		"id": "ConfMailTips9",
+		"name": "{0}時間前"
+	},
+	{
+		"id": "ConfMailTips10",
+		"name": "{0}日前"
+	},
+	{
+		"id": "ConfMailTips11",
+		"name": "報酬"
+	},
+	{
+		"id": "ConfTips4",
+		"name": "説明"
+	},
+	{
+		"id": "ConfMail",
+		"name": "メール"
+	},
+	{
+		"id": "ConfMailTips1",
+		"name": "一括受領"
+	},
+	{
+		"id": "ConfMailTips2",
+		"name": "既読を削除"
+	},
+	{
+		"id": "ConfMailTips3",
+		"name": "メールはありません"
+	},
+	{
+		"id": "ConfMailTips4",
+		"name": "削除可能なメールがありません"
+	},
+	{
+		"id": "ConfMailTips5",
+		"name": "受領可能なメールがありません"
+	},
+	{
+		"id": "ConfMailTips6",
+		"name": "削除"
+	},
+	{
+		"id": "ConfServerCode16",
+		"name": "ログイントークンが不正です"
+	},
+	{
+		"id": "ConfServerCode17",
+		"name": "ログイントークンが期限切れです"
+	},
+	{
+		"id": "ConfServerCode18",
+		"name": "サーバーメンテナンス"
+	},
+	{
+		"id": "ConfServerCode19",
+		"name": "キャラクター名が重複しています"
+	},
+	{
+		"id": "ConfServerCode20",
+		"name": "キャラクター名が不正です"
+	},
+	{
+		"id": "ConfServerCode21",
+		"name": "キャラクター作成がイーグルアイによってブロックされました"
+	},
+	{
+		"id": "ConfServerCode22",
+		"name": "キャラクターのロジックサーバーへのログインに失敗しました"
+	},
+	{
+		"id": "ConfServerCode23",
+		"name": "キャラクターのログインがイーグルアイによってブロックされました"
+	},
+	{
+		"id": "ConfServerCode24",
+		"name": "メッセージ送信失敗"
+	},
+	{
+		"id": "ConfServerCode25",
+		"name": "サーバー情報が存在しません"
+	},
+	{
+		"id": "ConfServerCode26",
+		"name": "登録済みのサーバーです"
+	},
+	{
+		"id": "ConfServerCode56",
+		"name": "名前は既に存在しています"
+	},
+	{
+		"id": "ConfEquipTip1"
+	},
+	{
+		"id": "ConfEquipTip2"
+	},
+	{
+		"id": "ConfEquipTip3"
+	},
+	{
+		"id": "ConfEquipTip4"
+	},
+	{
+		"id": "ConfEquipTip5"
+	},
+	{
+		"id": "ConfEquipTip6"
+	},
+	{
+		"id": "ConfEquipTip7"
+	},
+	{
+		"id": "ConfEquipTip8"
+	},
+	{
+		"id": "ConfEquipTip9"
+	},
+	{
+		"id": "ConfEquipTip10"
+	},
+	{
+		"id": "ConfEquipTip11"
+	},
+	{
+		"id": "ConfEquipTip12"
+	},
+	{
+		"id": "ConfEquipTip13"
+	},
+	{
+		"id": "ConfEquipTip14"
+	},
+	{
+		"id": "ConfEquipTip15"
+	},
+	{
+		"id": "ConfEquipTip16"
+	},
+	{
+		"id": "ConfEquipTip17"
+	},
+	{
+		"id": "ConfEquipTip18"
+	},
+	{
+		"id": "ConfEquipTip19"
+	},
+	{
+		"id": "ConfEquipTip20"
+	},
+	{
+		"id": "ConfEquipTip21"
+	},
+	{
+		"id": "ConfEquipTip22"
+	},
+	{
+		"id": "ConfEquipTip23"
+	},
+	{
+		"id": "ConfEquipTip24"
+	},
+	{
+		"id": "ConfEquipTip25"
+	},
+	{
+		"id": "ConfEquipTip26"
+	},
+	{
+		"id": "ConfHeroClass1"
+	},
+	{
+		"id": "ConfHeroClass2"
+	},
+	{
+		"id": "ConfHeroClass3"
+	},
+	{
+		"id": "ConfEquipServerCode1"
+	},
+	{
+		"id": "ConfEquipServerCode2"
+	},
+	{
+		"id": "ConfEquipServerCode3"
+	},
+	{
+		"id": "ConfEquipServerCode4"
+	},
+	{
+		"id": "ConfEquipServerCode5"
+	},
+	{
+		"id": "ConfEquipServerCode6"
+	},
+	{
+		"id": "ConfEquipServerCode7"
+	},
+	{
+		"id": "ConfEquipServerCode8"
+	},
+	{
+		"id": "ConfEquipServerCode9"
+	},
+	{
+		"id": "ConfEquipServerCode10"
+	},
+	{
+		"id": "ConfEquipServerCode11"
+	},
+	{
+		"id": "ConfEquipServerCode12"
+	},
+	{
+		"id": "ConfEquipServerCode13"
+	},
+	{
+		"id": "ConfEquipServerCode14"
+	},
+	{
+		"id": "ConfEquipServerCode15"
+	},
+	{
+		"id": "ConfEquipServerCode16"
+	},
+	{
+		"id": "ConfEquipServerCode17"
+	},
+	{
+		"id": "ConfQuality1",
+		"name": "N"
+	},
+	{
+		"id": "ConfQuality2",
+		"name": "HN"
+	},
+	{
+		"id": "ConfQuality3",
+		"name": "R"
+	},
+	{
+		"id": "ConfQuality4",
+		"name": "SR"
+	},
+	{
+		"id": "ConfQuality5",
+		"name": "SSR"
+	},
+	{
+		"id": "ConfQuality6",
+		"name": "UR"
+	},
+	{
+		"id": "ConfQuality7",
+		"name": "UR+"
+	},
+	{
+		"id": "ConfQuality8",
+		"name": "EXR"
+	},
+	{
+		"id": "ConfQuality9",
+		"name": "EXR+"
+	},
+	{
+		"id": "ConfQuality10",
+		"name": "UTR"
+	}
+]}

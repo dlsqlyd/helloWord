@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 019e30cc1cd194baf899983ef9daeb2f, type: 3}
+  m_Name: StartupLauncherConfig
+  m_EditorClassIdentifier: 
+  CanvsRoot: 
+  EnableHybridCLR: 1
+  EnabledEncryptGlobalMetadata: 0
+  PreLoadDllList:
+  - DH.UChat
+  - Slot.Proto
+  - Slot.Config
+  - SP.Framework
+  - Slot.Data
+  - Slot.Game
+  StartDllName: Assembly-CSharp
+  StartTypeName: StartGame
+  StartMethodName: Main
+  AutoDestroyStartupDlg: 0
+  UseAsyncAwait: 0
+  EnableRelease: 0
+  GameCode: 1054
+  GameName: fa
+  UserAgreement: https://www.dhgames.cn/other/register-{0}.html
+  PrivacyAgreement: https://www.dhgames.cn/other/privacy-{0}.html
+  AgreementSupportLanguages:
+  - en
+  - cn
+  StartupMainUIPath: Startup/StartupMainDlg
+  UserAgreementUIPath: Startup/UserAgreementDlg
+  MessageBoxUIPath: Startup/MessageDlg
+  AttUIPath: Startup/AttDlg
+  StartupLanguageConfigPath: Startup/Config/bson/{0}/StartupLanguage
+  LocalizationConfigPath: Startup/Localization/LocalizationConfig
+  xxteaPassword: 239rigbzvnmsdb87rgihbonmfdvo290

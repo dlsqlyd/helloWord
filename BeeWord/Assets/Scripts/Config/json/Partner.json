@@ -1,0 +1,1014 @@
+{"data": [
+	{
+		"id": 100201,
+		"class": 1,
+		"qlt": 2,
+		"attrbInherit": [
+			500,
+			500,
+			500
+		],
+		"attriRebackAdd": [
+			20,
+			20,
+			20
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1002012,
+			1002013,
+			1002014
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1002012,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100201",
+		"headPartner": "hero_head_100201"
+	},
+	{
+		"id": 100202,
+		"class": 1,
+		"qlt": 2,
+		"attrbInherit": [
+			500,
+			500,
+			500
+		],
+		"attriRebackAdd": [
+			20,
+			20,
+			20
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1002022,
+			1002023,
+			1002024
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1002022,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100202",
+		"headPartner": "hero_head_100202"
+	},
+	{
+		"id": 100301,
+		"class": 1,
+		"qlt": 3,
+		"attrbInherit": [
+			620,
+			620,
+			620
+		],
+		"attriRebackAdd": [
+			30,
+			30,
+			30
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1003012,
+			1003013,
+			1003014
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1003012,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100301",
+		"headPartner": "hero_head_100301"
+	},
+	{
+		"id": 100302,
+		"class": 1,
+		"qlt": 3,
+		"attrbInherit": [
+			620,
+			620,
+			620
+		],
+		"attriRebackAdd": [
+			30,
+			30,
+			30
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1003022,
+			1003023,
+			1003024
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1003022,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100302",
+		"headPartner": "hero_head_100302"
+	},
+	{
+		"id": 100401,
+		"class": 1,
+		"qlt": 4,
+		"attrbInherit": [
+			800,
+			850,
+			800
+		],
+		"attriRebackAdd": [
+			40,
+			40,
+			40
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1004011,
+			1004012,
+			1004013
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1004012,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100401",
+		"headPartner": "hero_head_100401"
+	},
+	{
+		"id": 100402,
+		"class": 1,
+		"qlt": 4,
+		"attrbInherit": [
+			900,
+			750,
+			800
+		],
+		"attriRebackAdd": [
+			40,
+			40,
+			40
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 30,
+		"skillGroup": [
+			1004021,
+			1004022,
+			1004023
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"partnerSkillRange": {
+			"skill": 1004022,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100402",
+		"headPartner": "hero_head_100402"
+	},
+	{
+		"id": 100501,
+		"class": 1,
+		"qlt": 5,
+		"attrbInherit": [
+			950,
+			1000,
+			1000
+		],
+		"attriRebackAdd": [
+			60,
+			60,
+			60
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1005011,
+			1005012,
+			1005013
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1005014,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1005012,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100501",
+		"headPartner": "hero_head_100501"
+	},
+	{
+		"id": 100502,
+		"class": 1,
+		"qlt": 5,
+		"attrbInherit": [
+			1050,
+			950,
+			1000
+		],
+		"attriRebackAdd": [
+			60,
+			60,
+			60
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1005021,
+			1005022,
+			1005023
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1005024,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1005022,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100502",
+		"headPartner": "hero_head_100502"
+	},
+	{
+		"id": 100503,
+		"class": 2,
+		"qlt": 5,
+		"attrbInherit": [
+			1000,
+			1050,
+			1000
+		],
+		"attriRebackAdd": [
+			60,
+			60,
+			60
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1005031,
+			1005032,
+			1005033
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1005034,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1005032,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100503",
+		"headPartner": "hero_head_100503"
+	},
+	{
+		"id": 100504,
+		"class": 2,
+		"qlt": 5,
+		"attrbInherit": [
+			1100,
+			1000,
+			1000
+		],
+		"attriRebackAdd": [
+			60,
+			60,
+			60
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1005041,
+			1005042,
+			1005043
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1005044,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1005042,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100504",
+		"headPartner": "hero_head_100504"
+	},
+	{
+		"id": 100601,
+		"class": 1,
+		"qlt": 6,
+		"attrbInherit": [
+			1100,
+			1200,
+			1100
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006011,
+			1006012,
+			1006013
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006014,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006012,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100601",
+		"headPartner": "hero_head_100601"
+	},
+	{
+		"id": 100602,
+		"class": 1,
+		"qlt": 6,
+		"attrbInherit": [
+			1250,
+			950,
+			1200
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006021,
+			1006022,
+			1006023
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006024,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006022,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100602",
+		"headPartner": "hero_head_100602"
+	},
+	{
+		"id": 100603,
+		"class": 2,
+		"qlt": 6,
+		"attrbInherit": [
+			1050,
+			1250,
+			1050
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006031,
+			1006032,
+			1006033
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006034,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006032,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100603",
+		"headPartner": "hero_head_100603"
+	},
+	{
+		"id": 100604,
+		"class": 2,
+		"qlt": 6,
+		"attrbInherit": [
+			1150,
+			1150,
+			1150
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006041,
+			1006042,
+			1006043
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006044,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006042,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100604",
+		"headPartner": "hero_head_100604"
+	},
+	{
+		"id": 100605,
+		"class": 1,
+		"qlt": 6,
+		"attrbInherit": [
+			1350,
+			800,
+			1350
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006051,
+			1006052,
+			1006053
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006054,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006052,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 1600,
+		"collisionRadius": 800,
+		"model": "partner_100605",
+		"headPartner": "hero_head_100605"
+	},
+	{
+		"id": 100606,
+		"class": 2,
+		"qlt": 6,
+		"attrbInherit": [
+			1000,
+			1300,
+			1100
+		],
+		"attriRebackAdd": [
+			80,
+			80,
+			80
+		],
+		"attriRebackAddMax": [
+			100,
+			100,
+			100
+		],
+		"starMax": 20,
+		"skillGroup": [
+			1006061,
+			1006062,
+			1006063
+		],
+		"partnerSkillLv": [
+			[
+				1,
+				20,
+				40,
+				60,
+				100
+			],
+			[
+				1,
+				15,
+				35,
+				70,
+				120
+			],
+			[
+				1,
+				10,
+				50,
+				80,
+				140
+			]
+		],
+		"skillTranscendGroup": 1006064,
+		"partnerSkillTranscendLv": [
+			1,
+			10,
+			15,
+			20,
+			30
+		],
+		"partnerSkillRange": {
+			"skill": 1006062,
+			"skillLevel": 1
+		},
+		"reviveTime": 20000,
+		"patrolRadius": 7000,
+		"collisionRadius": 800,
+		"model": "partner_100606",
+		"headPartner": "hero_head_100606",
+		"modelCoordinate": [
+			0,
+			-52
+		]
+	}
+]}

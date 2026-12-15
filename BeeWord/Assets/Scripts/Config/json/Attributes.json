@@ -1,0 +1,1028 @@
+{"data": [
+	{
+		"id": 10,
+		"panelDisplay": 1,
+		"attrib": "Hp",
+		"attribType": 1,
+		"isCalculate": 0,
+		"icon": "atr_hp",
+		"formulaType": 9
+	},
+	{
+		"id": 11,
+		"attrib": "HpGrowth",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 12,
+		"attrib": "HpBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 13,
+		"attrib": "HpB",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 14,
+		"attrib": "HpTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 15,
+		"attrib": "HpBasic",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 16,
+		"attrib": "HpAD",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_hp"
+	},
+	{
+		"id": 20,
+		"panelDisplay": 1,
+		"attrib": "AdDmg",
+		"attribType": 1,
+		"isCalculate": 0,
+		"icon": "atr_addmg",
+		"formulaType": 9
+	},
+	{
+		"id": 21,
+		"attrib": "AdDmgGrowth",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 22,
+		"attrib": "AdDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 23,
+		"attrib": "AdDmgB",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 24,
+		"attrib": "AdDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 25,
+		"attrib": "AdDmgBasic",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 26,
+		"attrib": "AdDmgAD",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_addmg"
+	},
+	{
+		"id": 30,
+		"panelDisplay": 1,
+		"attrib": "AtkSpd",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atr_atkspd",
+		"formulaType": 9
+	},
+	{
+		"id": 31,
+		"attrib": "AtkSpdGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_atkspd"
+	},
+	{
+		"id": 32,
+		"attrib": "AtkSpdBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_atkspd"
+	},
+	{
+		"id": 33,
+		"attrib": "AtkSpdB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_atkspd"
+	},
+	{
+		"id": 34,
+		"attrib": "AtkSpdTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_atkspd"
+	},
+	{
+		"id": 35,
+		"attrib": "AtkSpdBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atr_atkspd"
+	},
+	{
+		"id": 40,
+		"panelDisplay": 1,
+		"attrib": "Miss",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_miss",
+		"formulaType": 9
+	},
+	{
+		"id": 41,
+		"attrib": "MissGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_miss"
+	},
+	{
+		"id": 42,
+		"attrib": "MissBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_miss"
+	},
+	{
+		"id": 43,
+		"attrib": "MissB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_miss"
+	},
+	{
+		"id": 44,
+		"attrib": "MissTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_miss"
+	},
+	{
+		"id": 45,
+		"attrib": "MissBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_miss"
+	},
+	{
+		"id": 50,
+		"panelDisplay": 1,
+		"attrib": "Hit",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_hit",
+		"formulaType": 9
+	},
+	{
+		"id": 51,
+		"attrib": "HitGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_hit"
+	},
+	{
+		"id": 52,
+		"attrib": "HitBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_hit"
+	},
+	{
+		"id": 53,
+		"attrib": "HitB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_hit"
+	},
+	{
+		"id": 54,
+		"attrib": "HitTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_hit"
+	},
+	{
+		"id": 55,
+		"attrib": "HitBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_hit"
+	},
+	{
+		"id": 60,
+		"panelDisplay": 1,
+		"attrib": "ActSpeed",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_actspeed",
+		"formulaType": 9
+	},
+	{
+		"id": 61,
+		"attrib": "ActSpeedGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_actspeed"
+	},
+	{
+		"id": 62,
+		"attrib": "ActSpeedBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_actspeed"
+	},
+	{
+		"id": 63,
+		"attrib": "ActSpeedB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_actspeed"
+	},
+	{
+		"id": 64,
+		"attrib": "ActSpeedTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_actspeed"
+	},
+	{
+		"id": 65,
+		"attrib": "ActSpeedBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_actspeed"
+	},
+	{
+		"id": 70,
+		"panelDisplay": 1,
+		"attrib": "MoveSpd",
+		"attribType": 1,
+		"isCalculate": 0,
+		"icon": "atri_movespd",
+		"formulaType": 9
+	},
+	{
+		"id": 71,
+		"attrib": "MoveSpdGrowth",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atri_movespd"
+	},
+	{
+		"id": 72,
+		"attrib": "MoveSpdBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_movespd"
+	},
+	{
+		"id": 73,
+		"attrib": "MoveSpdB",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atri_movespd"
+	},
+	{
+		"id": 74,
+		"attrib": "MoveSpdTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_movespd"
+	},
+	{
+		"id": 75,
+		"attrib": "MoveSpdBasic",
+		"attribType": 1,
+		"isCalculate": 1,
+		"icon": "atri_movespd"
+	},
+	{
+		"id": 80,
+		"panelDisplay": 1,
+		"attrib": "AdCrit",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_adcrit",
+		"formulaType": 9
+	},
+	{
+		"id": 81,
+		"attrib": "AdCritGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcrit"
+	},
+	{
+		"id": 82,
+		"attrib": "AdCritBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcrit"
+	},
+	{
+		"id": 83,
+		"attrib": "AdCritB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcrit"
+	},
+	{
+		"id": 84,
+		"attrib": "AdCritTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcrit"
+	},
+	{
+		"id": 85,
+		"attrib": "AdCritBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcrit"
+	},
+	{
+		"id": 90,
+		"panelDisplay": 1,
+		"attrib": "AdCritRes",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_adcritres",
+		"formulaType": 9
+	},
+	{
+		"id": 91,
+		"attrib": "AdCritResGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcritres"
+	},
+	{
+		"id": 92,
+		"attrib": "AdCritResBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcritres"
+	},
+	{
+		"id": 93,
+		"attrib": "AdCritResB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcritres"
+	},
+	{
+		"id": 94,
+		"attrib": "AdCritResTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcritres"
+	},
+	{
+		"id": 95,
+		"attrib": "AdCritResBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_adcritres"
+	},
+	{
+		"id": 100,
+		"panelDisplay": 1,
+		"attrib": "CritDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_critdmg",
+		"formulaType": 9
+	},
+	{
+		"id": 101,
+		"attrib": "CritDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmg"
+	},
+	{
+		"id": 102,
+		"attrib": "CritDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmg"
+	},
+	{
+		"id": 103,
+		"attrib": "CritDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmg"
+	},
+	{
+		"id": 104,
+		"attrib": "CritDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmg"
+	},
+	{
+		"id": 105,
+		"attrib": "CritDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmg"
+	},
+	{
+		"id": 110,
+		"panelDisplay": 1,
+		"attrib": "CritDmgRes",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_critdmgres",
+		"formulaType": 9
+	},
+	{
+		"id": 111,
+		"attrib": "CritDmgResGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmgres"
+	},
+	{
+		"id": 112,
+		"attrib": "CritDmgResBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmgres"
+	},
+	{
+		"id": 113,
+		"attrib": "CritDmgResB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmgres"
+	},
+	{
+		"id": 114,
+		"attrib": "CritDmgResTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmgres"
+	},
+	{
+		"id": 115,
+		"attrib": "CritDmgResBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_critdmgres"
+	},
+	{
+		"id": 120,
+		"panelDisplay": 1,
+		"attrib": "AdDmgPer",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_addmgper",
+		"formulaType": 9
+	},
+	{
+		"id": 121,
+		"attrib": "AdDmgPerGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgper"
+	},
+	{
+		"id": 122,
+		"attrib": "AdDmgPerBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgper"
+	},
+	{
+		"id": 123,
+		"attrib": "AdDmgPerB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgper"
+	},
+	{
+		"id": 124,
+		"attrib": "AdDmgPerTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgper"
+	},
+	{
+		"id": 125,
+		"attrib": "AdDmgPerBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgper"
+	},
+	{
+		"id": 130,
+		"panelDisplay": 1,
+		"attrib": "AdDmgResist",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_addmgresist",
+		"formulaType": 9
+	},
+	{
+		"id": 131,
+		"attrib": "AdDmgResistGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgresist"
+	},
+	{
+		"id": 132,
+		"attrib": "AdDmgResistBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgresist"
+	},
+	{
+		"id": 133,
+		"attrib": "AdDmgResistB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgresist"
+	},
+	{
+		"id": 134,
+		"attrib": "AdDmgResistTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgresist"
+	},
+	{
+		"id": 135,
+		"attrib": "AdDmgResistBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_addmgresist"
+	},
+	{
+		"id": 140,
+		"panelDisplay": 1,
+		"attrib": "WarDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_wardmg",
+		"formulaType": 9
+	},
+	{
+		"id": 141,
+		"attrib": "WarDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmg"
+	},
+	{
+		"id": 142,
+		"attrib": "WarDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmg"
+	},
+	{
+		"id": 143,
+		"attrib": "WarDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmg"
+	},
+	{
+		"id": 144,
+		"attrib": "WarDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmg"
+	},
+	{
+		"id": 145,
+		"attrib": "WarDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmg"
+	},
+	{
+		"id": 150,
+		"panelDisplay": 1,
+		"attrib": "WarDmgRe",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_wardmgre",
+		"formulaType": 9
+	},
+	{
+		"id": 151,
+		"attrib": "WarDmgReGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmgre"
+	},
+	{
+		"id": 152,
+		"attrib": "WarDmgReBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmgre"
+	},
+	{
+		"id": 153,
+		"attrib": "WarDmgReB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmgre"
+	},
+	{
+		"id": 154,
+		"attrib": "WarDmgReTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmgre"
+	},
+	{
+		"id": 155,
+		"attrib": "WarDmgReBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_wardmgre"
+	},
+	{
+		"id": 160,
+		"panelDisplay": 1,
+		"attrib": "MagDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_magdmg",
+		"formulaType": 9
+	},
+	{
+		"id": 161,
+		"attrib": "MagDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmg"
+	},
+	{
+		"id": 162,
+		"attrib": "MagDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmg"
+	},
+	{
+		"id": 163,
+		"attrib": "MagDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmg"
+	},
+	{
+		"id": 164,
+		"attrib": "MagDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmg"
+	},
+	{
+		"id": 165,
+		"attrib": "MagDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmg"
+	},
+	{
+		"id": 170,
+		"panelDisplay": 1,
+		"attrib": "MagDmgRe",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_magdmgre",
+		"formulaType": 9
+	},
+	{
+		"id": 171,
+		"attrib": "MagDmgReGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmgre"
+	},
+	{
+		"id": 172,
+		"attrib": "MagDmgReBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmgre"
+	},
+	{
+		"id": 173,
+		"attrib": "MagDmgReB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmgre"
+	},
+	{
+		"id": 174,
+		"attrib": "MagDmgReTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmgre"
+	},
+	{
+		"id": 175,
+		"attrib": "MagDmgReBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_magdmgre"
+	},
+	{
+		"id": 180,
+		"panelDisplay": 1,
+		"attrib": "ArcDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_arcdmg",
+		"formulaType": 9
+	},
+	{
+		"id": 181,
+		"attrib": "ArcDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmg"
+	},
+	{
+		"id": 182,
+		"attrib": "ArcDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmg"
+	},
+	{
+		"id": 183,
+		"attrib": "ArcDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmg"
+	},
+	{
+		"id": 184,
+		"attrib": "ArcDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmg"
+	},
+	{
+		"id": 185,
+		"attrib": "ArcDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmg"
+	},
+	{
+		"id": 190,
+		"panelDisplay": 1,
+		"attrib": "ArcDmgRe",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_arcdmgre",
+		"formulaType": 9
+	},
+	{
+		"id": 191,
+		"attrib": "ArcDmgReGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmgre"
+	},
+	{
+		"id": 192,
+		"attrib": "ArcDmgReBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmgre"
+	},
+	{
+		"id": 193,
+		"attrib": "ArcDmgReB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmgre"
+	},
+	{
+		"id": 194,
+		"attrib": "ArcDmgReTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmgre"
+	},
+	{
+		"id": 195,
+		"attrib": "ArcDmgReBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_arcdmgre"
+	},
+	{
+		"id": 200,
+		"panelDisplay": 1,
+		"attrib": "SmnDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_smndmg",
+		"formulaType": 9
+	},
+	{
+		"id": 201,
+		"attrib": "SmnDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmg"
+	},
+	{
+		"id": 202,
+		"attrib": "SmnDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmg"
+	},
+	{
+		"id": 203,
+		"attrib": "SmnDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmg"
+	},
+	{
+		"id": 204,
+		"attrib": "SmnDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmg"
+	},
+	{
+		"id": 205,
+		"attrib": "SmnDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmg"
+	},
+	{
+		"id": 210,
+		"panelDisplay": 1,
+		"attrib": "SmnDmgRe",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_smndmgre",
+		"formulaType": 9
+	},
+	{
+		"id": 211,
+		"attrib": "SmnDmgReGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmgre"
+	},
+	{
+		"id": 212,
+		"attrib": "SmnDmgReBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmgre"
+	},
+	{
+		"id": 213,
+		"attrib": "SmnDmgReB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmgre"
+	},
+	{
+		"id": 214,
+		"attrib": "SmnDmgReTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmgre"
+	},
+	{
+		"id": 215,
+		"attrib": "SmnDmgReBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_smndmgre"
+	},
+	{
+		"id": 220,
+		"panelDisplay": 1,
+		"attrib": "CcDmg",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_ccdmg",
+		"formulaType": 9
+	},
+	{
+		"id": 221,
+		"attrib": "CcDmgGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmg"
+	},
+	{
+		"id": 222,
+		"attrib": "CcDmgBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmg"
+	},
+	{
+		"id": 223,
+		"attrib": "CcDmgB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmg"
+	},
+	{
+		"id": 224,
+		"attrib": "CcDmgTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmg"
+	},
+	{
+		"id": 225,
+		"attrib": "CcDmgBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmg"
+	},
+	{
+		"id": 230,
+		"panelDisplay": 1,
+		"attrib": "CcDmgRe",
+		"attribType": 2,
+		"isCalculate": 0,
+		"icon": "atri_ccdmgre",
+		"formulaType": 9
+	},
+	{
+		"id": 231,
+		"attrib": "CcDmgReGrowth",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmgre"
+	},
+	{
+		"id": 232,
+		"attrib": "CcDmgReBP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmgre"
+	},
+	{
+		"id": 233,
+		"attrib": "CcDmgReB",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmgre"
+	},
+	{
+		"id": 234,
+		"attrib": "CcDmgReTP",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmgre"
+	},
+	{
+		"id": 235,
+		"attrib": "CcDmgReBasic",
+		"attribType": 2,
+		"isCalculate": 1,
+		"icon": "atri_ccdmgre"
+	}
+]}

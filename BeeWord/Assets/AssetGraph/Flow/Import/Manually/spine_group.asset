@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eec4882d68a9346b3b5f8ecf1e38a534, type: 3}
+  m_Name: spine_group
+  m_EditorClassIdentifier: 
+  m_allNodes:
+  - m_name: "\u6587\u4EF6\u5939\u8FC7\u6EE4\u52A0\u8F7D\u5668"
+    m_id: 78f0ca6a-6390-48d2-9e65-d74128add94d
+    m_x: 72
+    m_y: 48
+    m_nodeInstance:
+      m_className: DH.Asset.Editor.CustomNode.CustomFileLoaderBySearch, DH.AssetsTool,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      m_instanceData: B64|eyJsb2FkUGF0aCI6eyJtX3ZhbHVlcyI6W3sidGFyZ2V0R3JvdXAiOjAsInZhbHVlIjoiR2FtZVJlcy9zcGluZXMifV19LCJsb2FkUGF0aEd1aWQiOnsibV92YWx1ZXMiOlt7InRhcmdldEdyb3VwIjowLCJ2YWx1ZSI6ImY3NWVmYzIwMjg1ZjI0MTBlOWIxYTkzOTdmNzM2Njc5In1dfSwic2VhcmNoUGF0dGVybnMiOlt7ImZpbHRlclBhdHRlcm4iOiJtb25zdGVyIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfSx7ImZpbHRlclBhdHRlcm4iOiJzcHJpdGUiLCJleHRlbnNpb24iOiIiLCJpc0ZvbGRlciI6dHJ1ZSwiZGVwdGgiOjF9LHsiZmlsdGVyUGF0dGVybiI6InVpIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfSx7ImZpbHRlclBhdHRlcm4iOiJ3aW5nIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfSx7ImZpbHRlclBhdHRlcm4iOiJyb2xlIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfSx7ImZpbHRlclBhdHRlcm4iOiJoZXJvIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfSx7ImZpbHRlclBhdHRlcm4iOiJwYXJ0bmVyIiwiZXh0ZW5zaW9uIjoiIiwiaXNGb2xkZXIiOnRydWUsImRlcHRoIjoxfV0sInJlc3BvbmRUb0Fzc2V0Q2hhbmdlIjpmYWxzZX0=
+    m_inputPoints: []
+    m_outputPoints:
+    - id: 7d30aa60-ce34-4c6e-b593-230ceb07ad23
+      label: +
+      parentId: 78f0ca6a-6390-48d2-9e65-d74128add94d
+      isInput: 0
+      buttonRect:
+        serializedVersion: 2
+        x: 139
+        y: 33.5
+        width: 10
+        height: 23
+  - m_name: SpineGroup
+    m_id: e4fa26eb-b9c4-4179-9a1d-d280b1a0a85c
+    m_x: 528
+    m_y: 48
+    m_nodeInstance:
+      m_className: DH.Asset.Editor.CustomNode.SetAddressableGroup, DH.AssetsTool,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      m_instanceData: B64|eyJpc0FkZHJlc3NhYmxlIjp0cnVlLCJpc0FsbExvd2VyQ2FzZSI6ZmFsc2UsIm1hdGNoUGF0dGVybiI6IiIsImFkZHJlc3NQYXR0ZXJuIjoiJDEiLCJncm91cE5hbWUiOiJzcGluZSIsImluY2x1ZGVBZGRyZXNzSW5DYXRhbG9nIjp0cnVlLCJpbmNsdWRlR3VpZEluQ2F0YWxvZyI6ZmFsc2UsImluY2x1ZGVMYWJlbHNJbkNhdGFsb2ciOmZhbHNlLCJpbmNsdWRlSW5CdWlsZCI6dHJ1ZSwiYnVuZGxlTW9kZSI6MX0=
+    m_inputPoints:
+    - id: dede9585-7daf-4f8e-bf8b-a50a781d73a2
+      label: '-'
+      parentId: e4fa26eb-b9c4-4179-9a1d-d280b1a0a85c
+      isInput: 1
+      buttonRect:
+        serializedVersion: 2
+        x: 0
+        y: 30.5
+        width: 21
+        height: 29
+    m_outputPoints:
+    - id: 77b15ced-43b7-4890-8804-729fe0e58955
+      label: +
+      parentId: e4fa26eb-b9c4-4179-9a1d-d280b1a0a85c
+      isInput: 0
+      buttonRect:
+        serializedVersion: 2
+        x: 111
+        y: 33.5
+        width: 10
+        height: 23
+  m_allConnections:
+  - m_id: e584912e-2e32-4a21-8386-7aa9572d747d
+    m_fromNodeId: 78f0ca6a-6390-48d2-9e65-d74128add94d
+    m_fromNodeConnectionPointId: 7d30aa60-ce34-4c6e-b593-230ceb07ad23
+    m_toNodeId: e4fa26eb-b9c4-4179-9a1d-d280b1a0a85c
+    m_toNodeConnectionPoiontId: dede9585-7daf-4f8e-bf8b-a50a781d73a2
+    m_label: +
+  m_lastModified: 133100330398640700
+  m_version: 2
+  m_graphDescription: 
+  m_useAsAssetPostprocessor: 0
+  m_graphExecOrderPriority: 0
