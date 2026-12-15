@@ -1,8 +1,4 @@
-<<<<<<< Updated upstream
-import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
-=======
-import { Color, Graphics, instantiate, _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
->>>>>>> Stashed changes
+import {Color, Graphics, instantiate, _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -1717,13 +1713,10 @@ export class GameMainObj extends Component {
     }
 
     /**
-<<<<<<< Updated upstream
      * 同色消除时在狗狗头顶播放表扬特效。
      * 从已就绪的表扬特效中随机选择，画面和人声使用同一个名字。
-=======
      * 同色消除时头顶飘字：wow / nice / perfect / good / well done 五选一。
      * `PraiseFx` 是 uiGameMainView.prefab 里的独立节点，自带 5 个 .anim clip。
->>>>>>> Stashed changes
      */
     private PlayPraise(worldPos: Vec3): void
     {
