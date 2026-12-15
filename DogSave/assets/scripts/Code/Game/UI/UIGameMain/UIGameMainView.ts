@@ -1,12 +1,11 @@
 import { Label, Node, find, math, RichText, Tween, tween } from "cc";
-import { UIFit } from "../../../Module/UI/UIFit";
+import type { GameMainObj } from "./GameMainObj";
+import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { LoopGridView } from "../../../../ThirdParty/SuperScrollView/GridView/LoopGridView";
 import { LoopGridViewItem } from "../../../../ThirdParty/SuperScrollView/GridView/LoopGridViewItem";
 import { LoopListView2 } from "../../../../ThirdParty/SuperScrollView/ListView/LoopListView2";
 import { LoopListViewItem2 } from "../../../../ThirdParty/SuperScrollView/ListView/LoopListViewItem2";
-import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
-import { IOnWidthPaddingChange } from "../../../Module/UI/IOnWidthPaddingChange";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIEmptyView } from "../../../Module/UIComponent/UIEmptyView";
 import { UIImage } from "../../../Module/UIComponent/UIImage";
@@ -18,7 +17,7 @@ import { MenuPara, UIMenu } from "../UICommon/UIMenu";
 
 
 @UIView("UIGameMainView")
-export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable, IOnWidthPaddingChange{
+export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable{
 
     public static readonly PrefabPath:string = "ui/uigamemain/prefabs/uiGameMainView";
 
@@ -27,8 +26,17 @@ export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable, 
         return UIGameMainView;
     }
 
-    get isOnWidthPaddingChange(){
-        return true;
+    private board: GameMainObj;
+
+    public onCreate(): void
+    {
+        this.board = this.node.getComponent<GameMainObj>("GameMainObj");
+    }
+
+    // 安全边距由关卡布局统一计算，根节点不再叠加旧版的宽度补偿。
+    public onLayout(): void
+    {
+        this.board.layoutBoard();
     }
 
     // public image: UIImage;
@@ -47,15 +55,6 @@ export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable, 
         [2, "网格列表"],
         [3, "无限循环滚动列表"],
     ]);
-
-    public onCreate()
-    {
-        UIFit.fitBg(this.node, "bg/background");
-        // let tempNode = find("bg/TopNode/levelBg/level_txt", this.node);
-        // this.levelText = tempNode.getComponent<Label>(Label);
-        // this.levelText.string = "第XX关";
-    }
-
 
     public onEnable()
     {

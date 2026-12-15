@@ -1,3 +1,4 @@
+import { UIFit } from "../../../Module/UI/UIFit";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { GameObjectPoolManager } from "../../../Module/Resource/GameObjectPoolManager";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
@@ -61,6 +62,13 @@ export class UIToast extends UIBaseView implements IOnCreate, IOnEnable<string|I
         this._pop.resetPose();
     }
 
+    public onLayout(): void {
+        const area = UIFit.layout(this.node);
+        const x = (area.left + area.right) / 2;
+        const y = area.centerY + area.height * 0.12;
+        this._pop.setHomePosition(x, y);
+    }
+
     public onEnable(content: string|I18NKey,time: number | null) {
         this._closing = false;
         if(typeof content == "string") {
@@ -69,6 +77,7 @@ export class UIToast extends UIBaseView implements IOnCreate, IOnEnable<string|I
             this.text.setI18NKey(content);
         }
         this.text.forceUpdateRenderData();
+        this.onLayout();
         this._pop.playShow();
         this.onEnableAsync(time);
     }

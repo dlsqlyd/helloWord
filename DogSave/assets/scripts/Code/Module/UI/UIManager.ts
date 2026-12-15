@@ -1,4 +1,4 @@
-import { Camera, find, Node, _decorator, view, Vec2, Layers } from 'cc';
+import { Camera, find, Game, game, Node, _decorator, screen, view, Vec2, Layers } from 'cc';
 import { IManager } from "../../../Mono/Core/Manager/IManager"
 import { ManagerProvider } from "../../../Mono/Core/Manager/ManagerProvider"
 import { LinkedList } from "../../../Mono/Core/Object/LinkedList"
@@ -117,10 +117,13 @@ export class UIManager implements IManager {
         this.boxes = new Map<UIBaseView, UIWindow>();
         this.initLayer();
         view.on('canvas-resize', this.canvasResize, this);
+        game.on(Game.EVENT_SHOW, this.canvasResize, this);
         // Messager.Instance.AddListener<int, int>(0, MessageId.OnKeyInput, OnKeyInput);
     }
 
     public destroy() {
+        view.off('canvas-resize', this.canvasResize, this);
+        game.off(Game.EVENT_SHOW, this.canvasResize, this);
         // Messager.Instance.RemoveListener<int, int>(0, MessageId.OnKeyInput, OnKeyInput);
         UIManager._instance = null;
         this.onDestroyAsync();
@@ -187,6 +190,8 @@ export class UIManager implements IManager {
     }
 
     public canvasResize(){
+        // 原生窗口最小化期间可能短暂上报 0，等恢复有效尺寸后再换算坐标。
+        if (screen.windowSize.width <= 0 || screen.windowSize.height <= 0) return;
         var safeArea = SystemInfoHelper.safeArea;
         let width = SystemInfoHelper.screenWidth;
         let height = SystemInfoHelper.screenHeight;
@@ -203,6 +208,16 @@ export class UIManager implements IManager {
         this.uiCamera.node.setPosition(this.resolution.x/2, this.resolution.y/2, 1000);
         for (const element of this.layers) {
             element[1].resetResolution(this.resolution)
+        }
+        this.layoutOpenViews();
+    }
+
+    private layoutOpenViews(): void {
+        for (const group of [this.windows.values(), this.boxes.values()]) {
+            for (const entry of group) {
+                if (entry.active && entry.loadingState === UIWindowLoadingState.LoadOver && entry.view.node?.isValid)
+                    entry.view.onLayout?.();
+            }
         }
     }
 
@@ -783,6 +798,7 @@ export class UIManager implements IManager {
         this.innerAddWindowToStack(target);
         var view = target.view;
         view.setActive(true, p1, p2, p3, p4);
+        view.onLayout?.();
         if (isFirst && (layerName == UILayerNames.BackgroundLayer || layerName == UILayerNames.GameBackgroundLayer))
         {
             //如果是背景layer，则销毁所有的normal层或BackgroundLayer

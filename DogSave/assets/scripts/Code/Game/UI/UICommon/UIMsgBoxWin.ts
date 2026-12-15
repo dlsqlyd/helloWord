@@ -1,3 +1,4 @@
+import { UIFit } from "../../../Module/UI/UIFit";
 import { BlockInputEvents, Node, UITransform, view } from "cc";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -109,6 +110,19 @@ export class UIMsgBoxWin extends UIBaseView implements IOnCreate,IOnEnable<MsgBo
         this._pop.applyStartPose();
     }
 
+    public onLayout(): void {
+        const area = UIFit.layout(this.node);
+        const x = (area.left + area.right) / 2;
+        const y = area.centerY;
+        this._pop.setHomePosition(x, y);
+        if (this._blocker) {
+            const size = view.getVisibleSize();
+            const scale = this._pop.style.fromScale;
+            this._blocker.getComponent(UITransform).setContentSize(size.width / scale, (size.height + 200) / scale);
+            this._blocker.setPosition(-x, -y);
+        }
+    }
+
     public onEnable(a: MsgBoxPara){
         this.para = a;
         this._closing = false;
@@ -121,6 +135,7 @@ export class UIMsgBoxWin extends UIBaseView implements IOnCreate,IOnEnable<MsgBo
         this.confirmText.setText(a.confirmText);
         this.cancelText.setText(a.cancelText);
 
+        this.onLayout();
         this._pop.playShow();
     }
 

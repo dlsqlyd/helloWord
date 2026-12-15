@@ -421,6 +421,14 @@ public class AdMobBridge {
     // Banner
     // =====================================================================
 
+    // 关卡首次布局发生在广告加载之前，直接使用与实际广告相同的尺寸。
+    private static final AdSize BANNER_SIZE = AdSize.BANNER;
+
+    public static int getBannerHeightPx() {
+        final Activity activity = sActivity;
+        return activity == null ? 0 : BANNER_SIZE.getHeightInPixels(activity);
+    }
+
     private static void showBanner() {
         if (sActivity == null || sBannerId.length() == 0) return;
         sBannerWanted = true;
@@ -431,7 +439,7 @@ public class AdMobBridge {
                     if (sBanner == null) {
                         AdView view = new AdView(sActivity);
                         view.setAdUnitId(sBannerId);
-                        view.setAdSize(AdSize.BANNER);
+                        view.setAdSize(BANNER_SIZE);
 
                         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                             FrameLayout.LayoutParams.WRAP_CONTENT,

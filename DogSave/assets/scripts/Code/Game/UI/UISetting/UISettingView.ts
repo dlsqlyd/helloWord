@@ -1,4 +1,4 @@
-import { Button, Node, sys, Tween, tween, Vec3 } from "cc";
+import { Button, Node, sys, Tween, tween, UITransform, Vec3 } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -112,7 +112,6 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
 
     public onCreate()
     {
-        UIFit.fitBg(this.node, "mask");
         this._pop = new PopupAnim(this.node, {
             // 返回钮和 9 行都晚底板一拍弹出来，顺便在弹出那 0.42 秒里被禁掉（见 PopupAnim 的注释）
             extraTargets: () => this.popTargets(),
@@ -138,6 +137,29 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
 
         // 赶在第一次渲染之前把起始姿态摆好，见文件头的时序约束
         this._pop.applyStartPose();
+    }
+
+    public onLayout(): void
+    {
+        UIFit.fitBg(this.node, "mask");
+        const panel = this.node.getChildByName("panel");
+        const area = UIFit.header(this.node, panel.getChildByName("btn_back"), panel.getChildByName("title"));
+        const blocks = ["panel_music", "panel_system", "panel_legal"]
+            .map(name => panel.getChildByName(name).getComponent(UITransform));
+        const top = area.headerY - 74;
+        const available = top - area.bottom;
+        const total = blocks.reduce((sum, item) => sum + item.height, 0);
+        const width = Math.max(...blocks.map(item => item.width));
+        const scale = Math.min(1.05, (area.right - area.left) / width, Math.max(1, available - 100) / total);
+        const space = available - total * scale;
+        let y = top - space * 0.23;
+        for (const block of blocks)
+        {
+            const height = block.height * scale;
+            block.node.setScale(scale, scale, 1);
+            block.node.setPosition((area.left + area.right) / 2, y - height / 2);
+            y -= height + space * 0.2;
+        }
     }
 
     public onEnable()

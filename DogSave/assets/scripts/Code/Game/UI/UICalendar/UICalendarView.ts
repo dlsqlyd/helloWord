@@ -152,6 +152,7 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
     private _arrowNext: Button = null;
     private _btnBack: Button = null;
     private _btnStart: Button = null;
+    private _calendarParts: { node: Node, x: number, y: number }[];
 
     /** 星期表头 7 个 Label 的静态文案绑定（预制体由 gen_prefab.py 生成，不能塞组件） */
     private _i18n: I18nLabelBinder = null;
@@ -219,12 +220,16 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
 
     public onCreate()
     {
-        UIFit.fitBg(this.node, "bg");
         this._monthLabel = this.findLabel(UICalendarView.PATH_MONTH);
         this._arrowPrev = this.findButton(UICalendarView.PATH_ARROW_PREV);
         this._arrowNext = this.findButton(UICalendarView.PATH_ARROW_NEXT);
         this._btnBack = this.findButton(UICalendarView.PATH_BACK);
         this._btnStart = this.findButton(UICalendarView.PATH_START);
+        // 保留预制体原始坐标，反复调整窗口大小时不累积位移或缩放。
+        this._calendarParts = ["month_label", "banner", "panel"].map(name => {
+            const node = this.findNode("content/" + name);
+            return { node, x: node.position.x, y: node.position.y };
+        });
 
         this._cellNodes = [];
         this._cellButtons = [];
@@ -326,6 +331,37 @@ export class UICalendarView extends UIBaseView implements IOnCreate, IOnEnable, 
         this._i18n?.enable();
         this.render();
         this.bindButtons();
+    }
+
+    public onLayout(): void
+    {
+        UIFit.fitBg(this.node, "bg");
+        const title = this.findNode("content/title_plaque");
+        const { left, right, headerY, playY, bottom, margin } = UIFit.header(this.node, this._btnBack.node, title);
+        UIFit.header(this.node, this._btnRoomBack.node, this.findNode("trophy_room/title"));
+        const width = right - left;
+        const center = (left + right) / 2;
+        const bodyTop = headerY - title.getComponent(UITransform).height / 2 - margin;
+        this._room.layout(left, right, bodyTop, bottom);
+
+        const play = this._btnStart.node;
+        play.setPosition(center, playY);
+        const bodyBottom = playY + play.getComponent(UITransform).height / 2 + margin;
+        const available = Math.max(1, bodyTop - bodyBottom);
+
+        // 日期、横幅和月份等比缩放。宽度计入两侧翻页按钮的完整热区，保留与日期格的间隔。
+        const [month, , panel] = this._calendarParts;
+        const arrow = this._arrowPrev.node;
+        const boardWidth = 2 * Math.abs(arrow.position.x) + arrow.getComponent(UITransform).width;
+        const top = month.y + month.node.getComponent(UITransform).height / 2;
+        const height = top - panel.y + panel.node.getComponent(UITransform).height / 2;
+        const scale = Math.min(1, width / boardWidth, available / height);
+        const boardTop = bodyTop - (available - height * scale) * 0.4;
+        for (const part of this._calendarParts)
+        {
+            part.node.setScale(scale, scale, 1);
+            part.node.setPosition(center + part.x * scale, boardTop - (top - part.y) * scale);
+        }
     }
 
     public onDisable()

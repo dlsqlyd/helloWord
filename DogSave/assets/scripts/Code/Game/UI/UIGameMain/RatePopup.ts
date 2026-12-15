@@ -4,6 +4,7 @@ import {
     Node,
     Prefab,
     UIOpacity,
+    UITransform,
     instantiate,
     native,
     sys,
@@ -14,6 +15,7 @@ import { CacheManager } from "../../../Module/Player/CacheManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { ResourceManager } from "../../../Module/Resource/ResourceManager";
+import { UIFit } from "../../../Module/UI/UIFit";
 
 /**
  * 引导评价弹窗（第 4 关过关后，叠在结算界面上出现）。
@@ -75,9 +77,31 @@ export class RatePopup
         root.setPosition(0, 0, 0);
 
         RatePopup._root = root;
+        RatePopup.onLayout(parent);
         RatePopup.bindButtons(root);
         RatePopup.applyI18N(root);
         RatePopup.playShow(root);
+    }
+
+    /** 异步打开和结算页尺寸变化时共用。动画单独控制 card 的缩放。 */
+    public static onLayout(parent: Node): void
+    {
+        const root = RatePopup._root;
+        if (!root?.isValid || root.parent !== parent) return;
+
+        const area = UIFit.layout(parent);
+        const sx = parent.scale.x;
+        // 卡片宽 760，顶部徽章延伸到 y=455，预留 1.06 倍回弹空间。
+        const scale = Math.min(1, (area.right - area.left) * sx / (760 * 1.06),
+            area.height / (2 * 455 * 1.06));
+        root.setScale(scale / sx, scale, 1);
+        root.getChildByName("card").setPosition(
+            (area.left + area.right) * sx / (2 * scale), area.centerY / scale, 0);
+
+        // 遮罩和拦截点击的区域跟随整屏背景，避免长屏两端露出底层按钮。
+        const screen = parent.getChildByName("bg").getComponent(UITransform);
+        root.getComponent(UITransform).setContentSize(screen.width / scale, screen.height / scale);
+        root.getChildByName("bg").getComponent(UITransform).setContentSize(screen.width / scale, screen.height / scale);
     }
 
     // -----------------------------------------------------------------------

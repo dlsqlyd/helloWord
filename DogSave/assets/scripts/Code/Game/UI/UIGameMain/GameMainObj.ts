@@ -1,4 +1,4 @@
-import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, view, Widget } from 'cc';
+import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -9,6 +9,7 @@ import { SoundManager } from '../../../Module/Resource/SoundManager';
 import { AdsManager } from '../../Ads/AdsManager';
 import { load } from '../../../../../../extensions/taowu-editor/source/main';
 import { UIManager } from '../../../Module/UI/UIManager';
+import { UIFit } from '../../../Module/UI/UIFit';
 import { UIGameResultView } from './UIGameResultView';
 import { I18NKey } from '../../../Module/Const/I18NKey';
 import { I18NManager } from '../../../Module/I18N/I18NManager';
@@ -77,18 +78,85 @@ export class GameMainObj extends Component {
     /** 「+20 秒」一次加多少秒 */
     private static readonly ADD_TIME_SECONDS: number = 20;
 
-    /** 货架板中心 |X|（设计稿 08：板内端离中缝 33.1、板宽 540） */
-    private static readonly SHELF_X: number = 301.8;
-
-    /**
-     * 第 `row` 行货架板中心的真实 Y（设计稿 08）。
-     * 3 行时照搬设计稿量出来的三行（121.1 / -30.0 / -178.0）；
-     * 其余行数以设计稿中轴 -30.0 对称外扩，行距取设计稿两段的均值 149.55。
-     */
-    private static chairRowY(row: number, rows: number): number
+    /** 只调整各组的几何位置。切换屏幕尺寸时不要重新铺狗、复位选中态或重启计时。 */
+    public layoutBoard(): void
     {
-        if (rows === 3) return [121.1, -30.0, -177.0][row];
-        return -30.0 + ((rows - 1) / 2 - row) * 149.55;
+        const bg = this.node.getChildByName("bg");
+        const top = bg.getChildByName("TopNode");
+        const bottom = bg.getChildByName("bottomNode");
+        const board = bg.getChildByName("centerNode");
+        const flying = bg.getChildByName("AnimDog");
+        // 子节点强制刷新对齐时也会递归重排已禁用的父 Widget，需同时清除固定的对齐边。
+        for (const node of [top, bottom, board])
+        {
+            const widget = node.getComponent(Widget);
+            if (widget != null) {
+                widget.enabled = false;
+                widget.isAlignTop = false;
+                widget.isAlignBottom = false;
+                widget.isAlignHorizontalCenter = false;
+            }
+        }
+
+        const area = UIFit.layout(this.node);
+        const centerX = (area.left + area.right) / 2;
+        // 数量角标的下沿距 bottomNode 原点 325。底部整组固定在广告安全线，不随排数移动。
+        const trayAnchorY = UIFit.gameToolsBottom(area.safeBottom) + 325;
+        top.setPosition(centerX, area.headerY, 0);
+        const back = top.getChildByName("Button").getComponent(UITransform);
+        const timer = top.getChildByName("timeBg");
+        back.setContentSize(124, 126);
+        back.node.setPosition(area.left - centerX + back.width / 2, 0, 0);
+        timer.setPosition(area.right - centerX - timer.getComponent(UITransform).width / 2, 0, 0);
+        // 活动名称较长，预留两端爪印的位置，避免和文字叠在一起。
+        const title = top.getChildByName("levelBg").getComponent(UITransform);
+        const event = GameDataManager.instance.gameMode !== BattleMode.Main;
+        title.setContentSize(event ? 446 : 340, event ? 105 : 96);
+        this.levelText.node.getComponent(UITransform).width = event ? 300 : 250;
+        bottom.setPosition(centerX, trayAnchorY, 0);
+        // 原图与托盘对齐时 bottomNode 在 -543.33，移动地垫时保留这段距离。
+        UIFit.fitBg(this.node, "bg/background", trayAnchorY + 543.33);
+
+        const chairs = GameDataManager.instance?.curLevelConfig?.chairs;
+        if (!chairs?.length) return;
+        const count = Math.min(chairs.length, this.chairNodes.length);
+        const rows = Math.ceil(count / 2);
+        // 行序由关卡表定义。不能用当前可见的椅子数，消除后剩余的狗应留在原位。
+        const rowOrder = [3, 1, 0, 2, 4].filter(p => p < rows);
+        const width = area.right - area.left;
+        // 外侧狗离架心最多 220，两侧各 540 宽的触摸区需要留缝。
+        const shelfX = Math.max(275, Math.min(301.8, width / 2 - 220));
+        // 狗屋底边距顶栏 286，提示上沿距 bottomNode 140。给最上排悬浮留出空间。
+        const ceiling = area.headerY - 286;
+        const floor = trayAnchorY + 140;
+        const available = ceiling - floor;
+        if (width <= 0 || available <= 0) return;
+        // 选中时狗头最高约在架心上方 156，给悬浮和上排托架留缝。短屏仅缩放托架和触摸区。
+        const above = 170, below = 65;
+        const pitch = Math.max(176, Math.min(188, available / (rows + 1)));
+        const boardHeight = (rows - 1) * pitch + above + below;
+        const scale = Math.min(1, width / (2 * (shelfX + 220)), available / boardHeight);
+        const boardY = (ceiling + floor - (above - below) * scale) / 2;
+        for (const group of [board, flying])
+        {
+            group.setPosition(centerX, boardY, 0);
+            group.setScale(scale, scale, 1);
+        }
+        for (let i = 0; i < count; i++)
+        {
+            const row = rowOrder.indexOf(i >> 1);
+            const y = ((rows - 1) / 2 - row) * pitch;
+            this.chairNodes[i].node.setPosition(i % 2 === 0 ? -shelfX : shelfX, y, 0);
+        }
+
+        // 选中的狗由独立动画层绘制。换屏后只对齐仍被选中的拷贝，不干预正在飞行的动画。
+        for (const chair of this.chairNodes)
+            for (const dog of chair.sortDog)
+                if (dog.AnimDog != null)
+                    dog.AnimDog.node.setWorldPosition(dog.node.worldPosition);
+        for (const room of this.roomNodes)
+            if (room.AnimDog != null)
+                room.AnimDog.node.setWorldPosition(room.dogIcon.node.worldPosition);
     }
 
     /** 重排动画进行中 —— 期间不接受重复点击，也不让盘面被点 */
@@ -105,37 +173,6 @@ export class GameMainObj extends Component {
     start() {
         GameDataManager.instance.gameMainObj = this;
 
-        // 瘦长屏（高/宽 > 2.1）适配：顶部栏整体上移 100。
-        // 20:9（2.222）、21:9（2.333）这类机器，物理顶部比设计稿多出一截被刘海/挖孔/状态栏吃掉，
-        // 返回键和关卡牌会被顶到边上去，所以按屏比往上让位。
-        // ⚠️ 用 getFrameSize() 取**物理像素**算比例：fitHeight 下 getVisibleSize() 返回的是
-        //    设计尺寸，宽高比已经被适配策略改写过，拿它判断会漏掉瘦屏。
-        // ⚠️ start() 一个组件只跑一次，位置不会来回叠加；UI 复用时这里的改动会保留。
-        // ⚠️ 不能直接 setPosition：TopNode 上挂着 Widget（对齐 bg 顶边，_top=180，窗口尺寸变化时会
-        //    重新对齐），直接改坐标会在下一次窗口 resize 时被抹掉。所以改 Widget 的 _top。
-        // const frame = view.getFrameSize();
-        // if (frame.width > 0 && frame.height / frame.width > 2.1) {
-        //     const topNode = find("bg/TopNode", this.node);
-        //     if (topNode != null) {
-        //         const w = topNode.getComponent(Widget);
-        //         if (w != null) {
-        //             w.top = w.top - 100;
-        //             w.updateAlignment();
-        //         } else {
-        //             const p = topNode.position;
-        //             topNode.setPosition(p.x, p.y + 100, p.z);
-        //         }
-        //     }
-        //     // 角饰跟着让位：顶栏上移 100 之后，返回键会压到左上角的骨头装饰上（540×1170 实测重叠
-        //     // 约 7 像素）。把两个角饰也往上挪 26，让它们和顶栏之间留出空隙。
-        //     for (const decorName of ["bg/decor-bone", "bg/decor-paw"]) {
-        //         const decor = find(decorName, this.node);
-        //         if (decor != null) {
-        //             const p = decor.position;
-        //             decor.setPosition(p.x, p.y + 26, p.z);
-        //         }
-        //     }
-        // }
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
         // 而它依赖 `DogNode._dogfaceCache`。⚠️ 这里只是**兜底** —— 真正的预热在
         // `LoginScene.onPrepare()`（被 await），因为铺盘面和这里的预热在同一个同步 tick，
@@ -166,24 +203,14 @@ export class GameMainObj extends Component {
             if (AdsManager.instance != null) AdsManager.instance.OnGameEnter();
         }, 0.6);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
-        // 椅子版式（设计稿 08）：左右两列、自上而下排行。
-        // ⚠️ 行序沿用预制体里原来的摆放（chairNodes[6,7] 最上、[2,3] 次之、[0,1] 居中…），
-        //    只换几何尺寸 —— 关卡表里每根椅子的狗是按那套上下顺序设计的，换序等于改盘面。
-        const chairCount: number = Math.min(cfg.chairs.length, this.chairNodes.length);
-        const rowCount: number = Math.ceil(chairCount / 2);
-        const centerNode: Node = this.node.getChildByPath("bg/centerNode");
-        const centerTopY: number = centerNode != null ? centerNode.position.y : 828.67;
-        const rowOrder: number[] = [3, 1, 0, 2, 4].filter(p => p < rowCount);
+        // 连续换关会复用同一界面，按新关卡的行数重算布局。
+        this.layoutBoard();
         for (let i = 0; i < this.chairNodes.length; i++)
         {
             let chairNode:ChairNode = this.chairNodes[i];
             if (i < cfg.chairs.length)
             {
                 chairNode.node.active = true;
-                const row: number = rowOrder.indexOf(i >> 1);
-                chairNode.node.setPosition(
-                    i % 2 === 0 ? -GameMainObj.SHELF_X : GameMainObj.SHELF_X,
-                    GameMainObj.chairRowY(row, rowCount) - centerTopY, 0);
                 chairNode.InitFlipSlot();
                 chairNode.RefreshAllSlot(cfg.chairs[i].dogs, i);
             }

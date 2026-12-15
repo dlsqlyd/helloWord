@@ -1,3 +1,4 @@
+import { UILoadingView } from "../UILoading/UILoadingView";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
@@ -23,6 +24,10 @@ export class UIUpdateView extends UIBaseView implements IOnCreate, IOnEnable<Voi
 
     public onCreate() {
         this.slider = this.addComponent(UISlider, "loadingscreen/Slider");
+    }
+
+    public onLayout(): void {
+        UILoadingView.layoutScreen(this.node);
     }
 
     public onEnable(func: VoidFunction) {

@@ -12,8 +12,9 @@ export class TrophyRoom
 {
     private static readonly YEAR_HEIGHT = 1496;
     private static readonly FOOTER_HEIGHT = 215;
-    private readonly viewHeight: number;
-    private readonly trackHeight: number;
+    private viewHeight: number;
+    private trackHeight: number;
+    private contentHeight = 0;
 
     private readonly viewport: Node;
     private readonly scroll: ScrollView;
@@ -21,6 +22,7 @@ export class TrophyRoom
     private readonly template: Node;
     private readonly normal: SpriteFrame;
     private readonly gold: SpriteFrame;
+    private readonly track: Node;
     private readonly thumb: Node;
     private readonly footer: Node;
     private readonly years = new Map<number, {root: Node, cards: AwardCard[]}>();
@@ -80,26 +82,45 @@ export class TrophyRoom
         this.text(this.footer, "Complete every daily challenge", 31, 54);
         this.text(this.footer, "in a month to earn its trophy.", -30, 54);
 
-        const track = this.makeNode(this.root, "scroll_track", 10, this.trackHeight);
-        track.setPosition(594, this.viewport.position.y);
-        const base = track.addComponent(Graphics);
-        base.fillColor = new Color(210, 145, 71, 60);
-        base.roundRect(-5, -this.trackHeight / 2, 10, this.trackHeight, 5);
-        base.fill();
-        this.thumb = this.makeNode(track, "thumb", 10, 1);
+        this.track = this.makeNode(this.root, "scroll_track", 10, this.trackHeight);
+        this.track.addComponent(Graphics);
+        this.thumb = this.makeNode(this.track, "thumb", 10, 1);
         this.thumb.addComponent(Graphics);
         this.viewport.on(ScrollView.EventType.SCROLLING, this.updateThumb, this);
     }
 
     public get isOpen(): boolean { return this.root.active; }
 
+    public layout(left: number, right: number, top: number, bottom: number): void
+    {
+        const offset = this.isOpen ? this.scroll.getScrollOffset().y : 0;
+        const size = this.viewport.getComponent(UITransform);
+        const scale = Math.min(1, (right - left) / size.width);
+        const x = (left + right) / 2;
+        const y = (top + bottom) / 2;
+        this.viewHeight = Math.max(1, (top - bottom) / scale);
+        this.viewport.setScale(scale, scale, 1);
+        this.viewport.setPosition(x, y);
+        size.setContentSize(size.width, this.viewHeight);
+
+        this.trackHeight = Math.max(10, this.viewHeight - 100);
+        this.track.setScale(scale, scale, 1);
+        this.track.setPosition(x + 594 * scale, y);
+        this.track.getComponent(UITransform).setContentSize(10, this.trackHeight);
+        const base = this.track.getComponent(Graphics);
+        base.clear();
+        base.fillColor = new Color(210, 145, 71, 60);
+        base.roundRect(-5, -this.trackHeight / 2, 10, this.trackHeight, 5);
+        base.fill();
+        if (this.isOpen) this.layoutList(offset);
+    }
+
     public open(selectedYear: number, today: Date, done: Set<string>): void
     {
         const latest = CalendarMath.fromIndex(CalendarMath.indexOfDate(today)).year;
         const count = latest - CalendarMath.START_YEAR + 1;
         for (const [year, section] of this.years) section.root.active = year <= latest;
-        const height = count * TrophyRoom.YEAR_HEIGHT + TrophyRoom.FOOTER_HEIGHT;
-        this.list.getComponent(UITransform).setContentSize(this.viewport.getComponent(UITransform).width, height);
+        this.contentHeight = count * TrophyRoom.YEAR_HEIGHT + TrophyRoom.FOOTER_HEIGHT;
 
         // 最新年份排在前面。每次从日历进入时按同一份完成记录刷新两态。
         for (let year = latest; year >= CalendarMath.START_YEAR; --year)
@@ -112,18 +133,31 @@ export class TrophyRoom
                 award.spriteFrame = this.trophies[index][lit ? 1 : 0].getComponent(Sprite).spriteFrame;
             });
         }
+        this.calendar.active = false;
+        this.root.active = true;
+        this.layoutList((latest - selectedYear) * TrophyRoom.YEAR_HEIGHT);
+    }
+
+    private layoutList(offset: number): void
+    {
+        // 单年能完整放下时，说明文字贴近安全区下沿。其余情况跟随最后一排奖杯滚动。
+        this.scroll.stopAutoScroll();
+        const height = Math.max(this.contentHeight, this.viewHeight);
+        const maxOffset = height - this.viewHeight;
+        this.list.getComponent(UITransform).setContentSize(this.viewport.getComponent(UITransform).width, height);
+        this.list.setPosition(0, this.viewHeight / 2);
         this.footer.setPosition(0, -height + TrophyRoom.FOOTER_HEIGHT / 2);
-        this.thumbHeight = Math.max(100, this.trackHeight * this.viewHeight / height);
+        this.track.active = maxOffset > 0;
+        if (!this.track.active) return;
+
+        this.thumbHeight = Math.min(this.trackHeight, Math.max(100, this.trackHeight * this.viewHeight / height));
         const bar = this.thumb.getComponent(Graphics);
         bar.clear();
         bar.fillColor = new Color(207, 128, 44, 185);
         bar.roundRect(-5, -this.thumbHeight / 2, 10, this.thumbHeight, 5);
         bar.fill();
 
-        this.calendar.active = false;
-        this.root.active = true;
-        this.scroll.stopAutoScroll();
-        this.scroll.scrollToOffset(new Vec2(0, (latest - selectedYear) * TrophyRoom.YEAR_HEIGHT), 0);
+        this.scroll.scrollToOffset(new Vec2(0, Math.max(0, Math.min(maxOffset, offset))), 0);
         this.updateThumb();
     }
 

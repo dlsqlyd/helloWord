@@ -2,6 +2,8 @@
 import { UIManager } from "./UIManager";
 
 export abstract class UIBaseView extends UIBaseContainer {
+    /** 在界面启用、窗口尺寸变化和应用回到前台时，按最新安全区重新排版。 */
+    public onLayout?(): void;
 
     public get canBack(): boolean{
         return false;

@@ -170,7 +170,6 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
 
     public onCreate()
     {
-        UIFit.fitBg(this.node, "bg");
         this.clipPuzzleGrid();
         this._lblProgress = this.findLabel(UIPuzzleView.PATH_LBL_PROGRESS);
         this._lblDay = this.findLabel(UIPuzzleView.PATH_LBL_DAY);
@@ -210,6 +209,36 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         }
     }
 
+    public onLayout(): void
+    {
+        UIFit.fitBg(this.node, "bg");
+        const title = this.findNode("content/title");
+        const area = UIFit.header(this.node, this.findNode("content/btn_back"), title);
+        const center = (area.left + area.right) / 2;
+        const play = this.findNode("content/btn_start");
+        play.setPosition(center, area.playY);
+
+        // 棋盘与格子等比缩放，时间和进度紧邻棋盘上沿。保留原设计的内框偏移。
+        const top = area.headerY - title.getComponent(UITransform).height / 2 - area.margin;
+        const bottom = area.playY + play.getComponent(UITransform).height / 2 + area.margin;
+        const board = this.findNode("content/board");
+        const frame = board.getComponent(UITransform);
+        const metaHeight = 120;
+        const height = frame.height + metaHeight;
+        const scale = Math.min(1.05, (area.right - area.left) / 1060, Math.max(1, top - bottom) / height);
+        const y = top - (top - bottom - height * scale) * 0.4 - (metaHeight + frame.height / 2) * scale;
+        const place = (name: string, dx: number, dy: number, size = 1) => {
+            const node = this.findNode("content/" + name);
+            node.setScale(size * scale, size * scale, 1);
+            node.setPosition(center + dx * scale, y + dy * scale);
+        };
+        place("board", 0, 0);
+        place("grid", -11.6, -18.3);
+        place("dog", -5.8, -25);
+        place("countdown", -275.8, 470, 0.72);
+        place("badge", 372.2, 470, 0.58);
+    }
+
     /** 整块拼图共用外框内沿，切换贴图和解锁弹跳时保持圆角边界。 */
     private clipPuzzleGrid(): void
     {
@@ -221,8 +250,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         // 外框和格子是同级节点，中心有偏移。底部的立体边比顶部厚。
         const width = frame.width - 2 * 27;
         const height = frame.height - 2 * 24;
-        const x = board.position.x - grid.position.x - width / 2;
-        const y = board.position.y - grid.position.y - height / 2 + 4;
+        const x = (board.position.x - grid.position.x) / grid.scale.x - width / 2;
+        const y = (board.position.y - grid.position.y) / grid.scale.y - height / 2 + 4;
         const mask = grid.getComponent(Mask) ?? grid.addComponent(Mask);
         mask.type = Mask.Type.GRAPHICS_STENCIL;
         const shape = grid.getComponent(Graphics);

@@ -1,4 +1,4 @@
-import { Button, Label, Node } from "cc";
+import { Button, Label, Node, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -99,7 +99,6 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     public onCreate()
     {
-        UIFit.fitBg(this.node, "bg");
         this._coinLabel = this.findLabel(UIGateView.PATH_COIN);
         this._levelLabel = this.findLabel(UIGateView.PATH_LEVEL);
         this._progressLabel = this.findLabel(UIGateView.PATH_PROGRESS);
@@ -146,6 +145,40 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         this.unbindButtons();
         this._i18n?.disable();
         this._openingGame = false;
+    }
+
+    public onLayout(): void
+    {
+        UIFit.fitBg(this.node, "bg");
+        const { left, right, headerY, playY } = UIFit.layout(this.node);
+        const gear = this.findNode(UIGateView.PATH_BTN_GEAR);
+        const coin = this.findNode("content/coin_bar");
+        const badge = coin.getChildByName("coin_badge");
+        const daily = this.findNode("content/card_daily");
+        const puzzle = this.findNode("content/card_puzzle");
+        const play = this.findNode(UIGateView.PATH_BTN_PLAY);
+        const gearSize = gear.getComponent(UITransform);
+        coin.setPosition(left - badge.position.x + badge.getComponent(UITransform).width / 2, headerY);
+        gear.setPosition(right - gearSize.width / 2, headerY);
+
+        // 广告与手势区之外再留出触控间隔，不额外绘制广告底板。
+        const playHeight = play.getComponent(UITransform).height;
+        play.setPosition((left + right) / 2, playY);
+
+        // 两张活动卡共用一条水平线，空白按约 1:2 分配，让活动略偏上。
+        const headerBottom = headerY - gearSize.height / 2;
+        const playTop = playY + playHeight / 2;
+        const cardHeight = daily.getComponent(UITransform).height;
+        const gap = Math.max(0, headerBottom - playTop - cardHeight);
+        const cardY = headerBottom - gap * 0.35 - cardHeight / 2;
+        daily.setPosition(daily.position.x, cardY);
+        puzzle.setPosition(puzzle.position.x, cardY);
+
+        // 爪印跟随活动卡和 PLAY 间的留白，避免贴到按钮边缘。
+        const pawRight = this.findNode("deco_paw_1");
+        const pawLeft = this.findNode("deco_paw_2");
+        pawRight.setPosition(pawRight.position.x, playTop + gap * 0.46);
+        pawLeft.setPosition(pawLeft.position.x, playTop + gap * 0.19);
     }
 
     // -----------------------------------------------------------------------

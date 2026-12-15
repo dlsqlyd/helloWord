@@ -1,4 +1,4 @@
-import { Color, Node, Sprite, UITransform } from "cc";
+import { Color, native, Node, screen, Sprite, sys, UITransform, view } from "cc";
 import { UIManager } from "./UIManager";
 
 /**
@@ -11,8 +11,75 @@ import { UIManager } from "./UIManager";
  */
 export class UIFit
 {
+    /** 按 1080 设计宽度为底部常驻 Banner 和控件四周留白，不绘制广告底板。 */
+    private static readonly BANNER_SPACE = 170;
+    private static readonly EDGE_GAP = 44;
+
+    /** SHOW_ALL 的安全区可超出设计稿范围。使用非对称边距，转为页面中心坐标。 */
+    public static layout(root: Node)
+    {
+        const safe = sys.getSafeAreaRect(false);
+        const visible = view.getVisibleSize();
+        const cx = visible.width / 2;
+        const cy = visible.height / 2;
+        const margin = UIFit.EDGE_GAP;
+        const sx = root.scale.x || 1;
+        const top = safe.yMax - cy - margin;
+        const safeBottom = safe.yMin - cy;
+        const bottom = safeBottom + UIFit.BANNER_SPACE + margin;
+        const left = (safe.xMin - cx + margin) / sx;
+        const right = (safe.xMax - cx - margin) / sx;
+        const headerY = top - 73.45;
+        const playY = bottom - margin + safe.height * 0.075 + 120.65;
+        return { top, bottom, safeBottom, left, right, height: top - bottom, headerY, playY,
+            centerY: (top + bottom) / 2, margin };
+    }
+
+    /** 关卡的道具角标与广告之间只保留 8dp，其他页面沿用各自的按钮间距。 */
+    public static gameToolsBottom(safeBottom: number): number
+    {
+        const scale = view.getScaleY();
+        const bannerDp = 50;
+        const gapDp = 8;
+        if (sys.isNative && sys.platform === sys.Platform.ANDROID)
+        {
+            try
+            {
+                const px = native.reflection.callStaticMethod(
+                    "com/cocos/game/AdMobBridge", "getBannerHeightPx", "()I");
+                if (px > 0)
+                {
+                    // 广告和安全区都从窗口底边算起，取更高的边界，避免叠加两次。
+                    const adTop = (px - screen.windowSize.height / 2) / scale;
+                    return Math.max(safeBottom, adTop) + (px / bannerDp) * gapDp / scale;
+                }
+            }
+            catch {
+                // 兼容只热更新了脚本、尚未更新原生广告接口的包。
+            }
+            return safeBottom + UIFit.BANNER_SPACE * (1 + gapDp / bannerDp);
+        }
+
+        // 网页试玩按标准 Banner 模拟，底部手势区单独保留。
+        return safeBottom + (bannerDp + gapDp) * screen.devicePixelRatio / scale;
+    }
+
+    /** 子页的返回键贴安全区左侧，标题在余下空间内居中。 */
+    public static header(root: Node, back: Node, title: Node)
+    {
+        const area = UIFit.layout(root);
+        const { left, right, headerY } = area;
+        const backWidth = back.getComponent(UITransform).width;
+        const space = backWidth + 16;
+        const scale = Math.min(1, (right - left - space) / title.getComponent(UITransform).width);
+        back.setPosition(left + backWidth / 2, headerY);
+        title.setScale(scale, scale, 1);
+        title.setPosition((left + right + space) / 2, headerY);
+        return area;
+    }
+
     /** 普通页面整图铺满。关卡页要让地垫与暂存位对齐，只延展墙顶和地板。 */
-    public static fitBg(root: Node, path: string): void
+    public static fitBg(root: Node, path: string, boardOffsetY = 0): void
     {
         if (root == null) return;
         const bg = root.getChildByPath(path);
@@ -32,10 +99,11 @@ export class UIFit
         const isBoard = path === "bg/background";
         ut.setContentSize(width, isBoard ? 1920 : Math.max(h, 1920));
 
-        const extra = isBoard ? (h - 1920) / 2 : 0;
+        if (isBoard) bg.setPosition(0, boardOffsetY, 0);
         const frame = bg.getComponent(Sprite)?.spriteFrame;
         for (const isTop of [true, false])
         {
+            const extra = isBoard ? (h - 1920) / 2 + (isTop ? -boardOffsetY : boardOffsetY) : 0;
             const edge = bg.getChildByName(isTop ? "bg_top_fill" : "bg_bottom_fill");
             if (edge == null) continue;
             edge.active = extra > 0.5 && frame != null;

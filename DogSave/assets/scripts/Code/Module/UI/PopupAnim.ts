@@ -138,6 +138,16 @@ export class PopupAnim
         this._style = this._opts.style || new PopupAnimStyle();
     }
 
+    /** 让弹出和收起共用更新后的终点，重复布局时不打断入场动画。 */
+    public setHomePosition(x: number, y: number): void
+    {
+        this.resolve();
+        const home = this._panelHome;
+        if (!home || (x === home.x && y === home.y)) return;
+        home.set(x, y, home.z);
+        this._panel.setPosition(home);
+    }
+
     public get style(): PopupAnimStyle
     {
         return this._style;

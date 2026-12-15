@@ -1,10 +1,9 @@
-import { Button, Label, Node, ParticleSystem2D } from "cc";
+import { Button, Label, Node, ParticleSystem2D, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
-import { IOnWidthPaddingChange } from "../../../Module/UI/IOnWidthPaddingChange";
 import { PopupAnim } from "../../../Module/UI/PopupAnim";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { MenuPara } from "../UICommon/UIMenu";
@@ -15,6 +14,7 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { AdsManager } from "../../Ads/AdsManager";
+import { RatePopup } from "./RatePopup";
 
 /**
  * 胜利 / 失败是两张不同尺寸的设计稿（275×549 / 277×578）。
@@ -59,7 +59,7 @@ export class ResultPara
 }
 
 @UIView("UIGameResultView")
-export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable<ResultPara>, IOnDisable, IOnWidthPaddingChange {
+export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable<ResultPara>, IOnDisable {
 
     public static readonly PrefabPath:string = "ui/uiresult/prefabs/uiGameResultView";
 
@@ -105,10 +105,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         return UIGameResultView;
     }
 
-    get isOnWidthPaddingChange(){
-        return true;
-    }
-
     public onCreate()
     {
         UIFit.fitBg(this.node, "bg");
@@ -147,6 +143,53 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
         // 4) 最后才播动画
         this.playShow();
+    }
+
+    public onLayout(): void
+    {
+        // 背景正在播放 PopupAnim 时只更新铺满尺寸，保留当前的弹出进度。
+        const panel = this.panelNode();
+        const progress = panel?.scale.y ?? 1;
+        UIFit.fitBg(this.node, "bg");
+        if (panel && progress !== 1) panel.setScale(panel.scale.x * progress, progress, 1);
+
+        const area = UIFit.layout(this.node);
+        const centerX = (area.left + area.right) / 2;
+        const win = this.isWinShown();
+        const group = this.node.getChildByName(win ? "win_node" : "fail_node");
+        const puppy = group.getChildByName(win ? "Sprite-009" : "Sprite-010");
+        // 预制体在 1640 高时能留出狗狗上下的空隙，1030 宽可容纳按钮的 1.08 倍回弹。
+        // 缩放整组，保留按钮自身的动画、狗狗和周围星星及爪印的相对位置。
+        const scale = Math.min(1, area.height / 1640, (area.right - area.left) / 1030);
+        const puppyY = area.centerY + area.height * (win ? 0.01 : 0.055);
+        const originY = puppyY - puppy.position.y * scale;
+        group.setScale(scale, scale, 1);
+        group.setPosition(centerX, originY, 0);
+
+        let top = (area.top - area.height * 0.025 - originY) / scale;
+        for (const name of ["titlebg", "levelBg"])
+        {
+            const item = group.getChildByName(name);
+            if (!item?.active) continue;
+            const height = item.getComponent(UITransform).height;
+            item.setPosition(item.position.x, top - height / 2, 0);
+            top -= height + 18;
+        }
+
+        // 从 Main Menu 向上排，日常挑战胜利时只有一个按钮，放在主页 Play 的高度。
+        const actions = this.activeButtonNodes().reverse();
+        let bottom = (area.bottom + area.height * 0.032 - originY) / scale;
+        for (const button of actions)
+        {
+            const height = button.getComponent(UITransform).height;
+            const y = actions.length === 1 ? (area.playY - originY) / scale : bottom + height / 2;
+            button.setPosition(button.position.x, y, 0);
+            bottom += height + 36;
+        }
+
+        // 发射器在预制体内位于设计屏顶部上方 20。
+        this.node.getChildByName("Confetti")?.setPosition(centerX, area.top + area.margin - 960, 0);
+        RatePopup.onLayout(this.node);
     }
 
     public onDisable()
@@ -232,6 +275,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         UIFit.fitBg(this.node, "bg");
         // 底板（整屏背景）刚被换了缩放，弹窗动画的设计态缩放要跟着更新
         if (this._pop != null) this._pop.refreshHomeScale();
+        if (this.activeSelf) this.onLayout();
 
         // 礼花跟着结果走：弹窗已经开着、结果才定下来（"先弹窗后算账"）时也要跟上，
         // 否则会出现"输了还在撒花"或者"赢了没花"。
