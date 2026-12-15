@@ -193,7 +193,7 @@ export class GameMainObj extends Component {
 
 
         let levelId = GameDataManager.instance.curFightLevelId;
-        let lockIndex = (levelId < 5 || levelId % 5 == 0) ? 2 : 1;
+        let lockIndex = (levelId < 2 || levelId % 5 == 0) ? 2 : 1;
         for (let i = 0; i < this.doorNodes.length; i++)
         {
             let doorNode:DoorNode = this.doorNodes[i];

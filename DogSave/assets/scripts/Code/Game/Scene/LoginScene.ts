@@ -16,6 +16,7 @@ import { LangType } from "../../Module/Const/LangType";
 import { GameDataManager, BattleMode } from "../GameDataManager";
 import { CacheManager } from "../../Module/Player/CacheManager";
 import { CacheKeys } from "../../Module/Const/CacheKeys";
+import { RatePopup } from "../UI/UIGameMain/RatePopup";
 
 export class LoginScene implements IScene
 {
@@ -155,13 +156,18 @@ export class LoginScene implements IScene
                 } catch (e) { console.warn("[dbg] override chairs failed", e); }
                 await UIManager.instance.openWindow(UIGameMainView, UIGameMainView.PrefabPath);
             }
-            else if (dbg === "win" || dbg === "fail") {
-                const p: any = { isWin: dbg === "win", level: 6 };
+            else if (dbg === "win" || dbg === "fail" || dbg === "rate") {
+                const p: any = { isWin: dbg !== "fail", level: 6 };
                 // 调试预览：设计稿上的关卡牌是 "Level 6"，这里把当前关卡号对齐过去
                 try { GameDataManager.instance.curFightLevelId = 6; } catch (e) { console.warn("[dbg] set level failed", e); }
                 const view: any = await UIManager.instance.openBox(UIGameResultView, UIGameResultView.PrefabPath, p);
                 // 调试预览：设计稿是静态图，没有礼花，关掉才能做像素级对照
                 try { if (view != null && view.applyConfetti != null) view.applyConfetti(false); } catch (e) { console.warn("[dbg] confetti off failed", e); }
+                // 调试预览：?ui=rate 在结算界面上叠一层「引导评价」弹窗
+                if (dbg === "rate" && view != null && view.node != null)
+                {
+                    try { await RatePopup.show(view.node, true); } catch (e) { console.warn("[dbg] rate popup failed", e); }
+                }
             } else {
                 await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
             }
