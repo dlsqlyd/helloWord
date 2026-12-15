@@ -1338,12 +1338,12 @@ export class DogNode extends Component {
         const dirY = newpos.y - this.node.position.y;
         const start = this.node.position.clone();
         const distance = Math.hypot(dirX, dirY);
-        const time = Math.min(0.42, 0.21 + distance / 3400);
+        const time = Math.min(0.42, 0.21 + distance / 3400) * (inward ? 1.1 : 1);
         // 同列只做横向拱起，纵向保持单调；跨列和狗窝来路沿用原弧线。
         const height = Math.min(112, 36 + distance * 0.14);
         const lift = inward ? 0 : height;
         const side = inward
-            ? inward * Math.min(145, 55 + Math.abs(dirY) * 0.18)
+            ? inward * Math.min(116, 44 + Math.abs(dirY) * 0.144)
             : Math.abs(dirX) < Math.abs(dirY) ? Math.sign(dirY) * height * 0.65 : 0;
         const recycleGen = this._recycleGen;
         tween(this.node).delay(delay)
