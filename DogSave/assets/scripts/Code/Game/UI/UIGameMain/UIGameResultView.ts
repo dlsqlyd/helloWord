@@ -412,6 +412,12 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         await this.closeSelf();
         await UIManager.instance.destroyWindow<UIGameMainView>(UIGameMainView);
+        // 拼图活动里，关卡界面是**压在拼图界面上面**开的（见 UIPuzzleView.onClickStart）。
+        // 只关关卡窗口的话，回主页时拼图界面还盖在大门上面，玩家看到的就是"没退回大门"。
+        // 按名字销毁，不走静态 import —— UIPuzzleView / UIGameMainView / 本文件之间
+        // 已经是一圈循环依赖，多一条边只会让打包时的循环告警更多。
+        // 不是拼图模式时这个窗口不存在，destroyWindow 内部直接 return，是空操作。
+        await UIManager.instance.destroyWindow("UIPuzzleView");
         await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
      }
 
