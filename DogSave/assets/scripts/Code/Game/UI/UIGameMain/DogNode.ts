@@ -1,3 +1,4 @@
+import { SoundManager } from '../../../Module/Resource/SoundManager';
 import { _decorator, Animation, AnimationClip, AnimationState, Button, Component, game, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, Vec2, Vec3, tween } from 'cc';
 import { ImageLoaderManager } from '../../../Module/Resource/ImageLoaderManager';
 import { ResourceManager } from '../../../Module/Resource/ResourceManager';
@@ -1223,28 +1224,30 @@ export class DogNode extends Component {
      * 而本节点（DogNode 根节点）没有旋转，所以局部系 == 世界系，直接按世界方向算即可。
      */
     public PlayTrail(dirX: number, dirY: number) {
-        const len = Math.hypot(dirX, dirY);
-        // 原地不动时（len≈0）给个默认朝向，别把 angle 留成占位值
-        const ux = len > 1e-6 ? dirX / len : 1;
-        const uy = len > 1e-6 ? dirY / len : 0;
-        const backX = -ux * TRAIL_BACK_OFFSET;
-        const backY = -uy * TRAIL_BACK_OFFSET;
+        this.aimTrail(dirX, dirY);
+        for (const fx of [this._trailStreak, this._trailSpark, this._trailStar]) {
+            if (fx?.isValid) fx.resetSystem();
+        }
+    }
 
-        if (this._trailStreak && this._trailStreak.isValid) {
-            this._trailStreak.angle = Math.atan2(uy, ux) * 180 / Math.PI;
-            this._trailStreak.sourcePos.set(backX, backY);
-            this._trailStreak.resetSystem();
+    // 转向时不重置已经发出的粒子。
+    private aimTrail(dirX: number, dirY: number) {
+        const len = Math.hypot(dirX, dirY) || 1;
+        const back = -TRAIL_BACK_OFFSET / len;
+        if (this._trailStreak?.isValid) {
+            this._trailStreak.angle = Math.atan2(dirY, dirX) * 180 / Math.PI;
+            this._trailStreak.sourcePos.set(dirX * back, dirY * back);
         }
-        if (this._trailSpark && this._trailSpark.isValid) {
-            // 火星不需要方向（圆点），跟着一起开就行
-            this._trailSpark.resetSystem();
-        }
-        if (this._trailStar && this._trailStar.isValid) {
-            // 星星也要往后挪：它渲染在狗**身后**，发射点若压在狗身上，
-            // 刚出生那一下会被狗的身体整个盖掉，看起来就像没开。
-            this._trailStar.sourcePos.set(backX, backY);
-            this._trailStar.resetSystem();
-        }
+        if (this._trailStar?.isValid) this._trailStar.sourcePos.set(dirX * back, dirY * back);
+    }
+
+    // 同帧的同类声音只播一次，起飞和落地分别计时。
+    private static lastCue = { dog_lift: -Infinity, dog_touch: -Infinity };
+    private flightCue(name: 'dog_lift' | 'dog_touch') {
+        const now = game.totalTime;
+        if (now - DogNode.lastCue[name] < 55) return;
+        DogNode.lastCue[name] = now;
+        SoundManager.instance?.playSound('audio/sound/' + name);
     }
 
     /**
@@ -1322,7 +1325,7 @@ export class DogNode extends Component {
     }
 
     //飞到选中的椅子
-    public FlyToNear(targetDog:DogNode, callback: () => void)
+    public FlyToNear(targetDog:DogNode, callback: () => void, delay = 0)
     {
         this.StopAnim();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDog.node.parent, targetDog.node.position);
@@ -1333,21 +1336,35 @@ export class DogNode extends Component {
         // 但那样要依赖"call 一定在第一帧 to 之前执行"这个实现细节，不如现在就取。
         const dirX = newpos.x - this.node.position.x;
         const dirY = newpos.y - this.node.position.y;
-        let dis = Vec3.distance(out, newpos);
-        let time = dis / 4000;
-        console.log("time : " + time);
-        const recycleGen: number = this._recycleGen;
-        tween(this.node)
-        .call(() => this.PlayTrail(dirX, dirY))
+        const start = this.node.position.clone();
+        const distance = Math.hypot(dirX, dirY);
+        const time = Math.min(0.42, 0.21 + distance / 3400);
+        const lift = Math.min(112, 36 + distance * 0.14);
+        // 纵向相邻的两把椅子也要有侧弧，避免沿直线上下折返。
+        const side = Math.abs(dirX) < Math.abs(dirY) ? (dirY > 0 ? 1 : -1) * lift * 0.65 : 0;
+        const recycleGen = this._recycleGen;
+        tween(this.node).delay(delay)
+        .call(() => {
+            this.flightCue('dog_lift');
+            this.PlayTrail(dirX + 4 * side, dirY + 4 * lift);
+        })
         .to(time, { position: newpos }, {
-            easing: 'sineInOut',
+            onUpdate: (_, ratio) => {
+                if (recycleGen !== this._recycleGen) return;
+                const t = (1 - Math.cos(Math.PI * ratio)) / 2;
+                const arc = 4 * t * (1 - t);
+                this.node.setPosition(start.x + dirX * t + side * arc,
+                    start.y + dirY * t + lift * arc, start.z + (newpos.z - start.z) * t);
+                this.aimTrail(dirX + (4 - 8 * t) * side, dirY + (4 - 8 * t) * lift);
+            },
             onComplete: async (target?: object) => {
-                console.log('完成FlyToNear', target);
+                this.flightCue('dog_touch');
                 // 飞行途中被回收 ⇒ 整个收尾都不做（`callback()` 里那句
                 // `PutAnimEndDog(this)` 会把已经在用的节点再还一次）。
                 if (recycleGen !== this._recycleGen) return;
                 this.AnimDog = null;
                 await targetDog.CreateDog(this.DogColor , -1);
+                if (recycleGen !== this._recycleGen) return;
                 // ⚠️ `CreateDog` 内部没有 await，这个 await 只跨一个微任务，
                 // 期间被回收的概率极低；真撞上也要**照常收尾** ——
                 // `callback()` 里还要解 `isCanClick` 的锁，`PutAnimEndDog`
@@ -1377,12 +1394,15 @@ export class DogNode extends Component {
         const dirY = newpos.y - this.node.position.y;
         const recycleGen: number = this._recycleGen;
         tween(this.node)
-        .call(() => this.PlayTrail(dirX, dirY))
+        .call(() => {
+            this.flightCue('dog_lift');
+            this.PlayTrail(dirX, dirY);
+        })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
-                console.log('完成FlyToNear', target);
                 if (recycleGen !== this._recycleGen) return;
+                this.flightCue('dog_touch');
                 this.AnimDog = null;
                 roomNode.CreateWithColor(this.DogColor);
                 roomNode.dogIcon.node.active = true;
@@ -1428,11 +1448,14 @@ export class DogNode extends Component {
         tween(this.node).delay(delay)
         // 拖尾要等 delay 走完再开。FlyToCar 里这批狗是错开 0.1s 起飞的，
         // 若在函数入口就开，还没轮到起飞的狗会在原地先堆出一坨粒子。
-        .call(() => this.PlayTrail(dirX, dirY))
+        .call(() => {
+            this.flightCue('dog_lift');
+            this.PlayTrail(dirX, dirY);
+        })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
-                console.log('完成FlyToNear', target);
+                this.flightCue('dog_touch');
                 // 落地即隐藏 —— 隐藏**之前**把表情收干净（见 keepFrameAction 的说明）。
                 if (keepFrameAction) { this._idleToken++; this._stopFrameActions(); }
                 this.node.active = false;
@@ -1454,11 +1477,14 @@ export class DogNode extends Component {
         const dirX = newpos.x - this.node.position.x;
         const dirY = newpos.y - this.node.position.y;
         tween(this.node)
-        .call(() => this.PlayTrail(dirX, dirY))
+        .call(() => {
+            this.flightCue('dog_lift');
+            this.PlayTrail(dirX, dirY);
+        })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
-                console.log('完成FlyToRoom', target);
+                this.flightCue('dog_touch');
                 this.node.active = false;
                 this.AnimDog = null;
                 targetRoom.PlayReciveAnim();

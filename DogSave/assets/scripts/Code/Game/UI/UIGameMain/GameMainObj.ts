@@ -1432,7 +1432,10 @@ export class GameMainObj extends Component {
         let landed: number = 0;
         const onLanded = () => {
             landed++;
-            if (landed >= flying) GameDataManager.instance.isCanClick = true;
+            if (landed === flying) {
+                GameDataManager.instance.isCanClick = true;
+                callback();
+            }
         };
 
         for (let i = 0; i < sendNode.length; i++)
@@ -1458,11 +1461,7 @@ export class GameMainObj extends Component {
                         // 它可能马上发起下一批飞行并把 `isCanClick` 置回 false。
                         // 反过来写的话，这一句会在飞行途中把输入又打开。
                         onLanded();
-                        if (i == 0)
-                        {
-                            callback();
-                        }
-                    });
+                    }, (flying - 1) * 0.075);
                 }
                 else
                 {
