@@ -204,7 +204,7 @@ export class UIManager implements IManager {
             this.resolution = new Vec2(Define.DesignScreenWidth, height/flagx);
         }
 
-        this.setWidthPadding(safeArea.xMin);
+        this._widthPadding = safeArea.xMin;
         this.uiCamera.node.setPosition(this.resolution.x/2, this.resolution.y/2, 1000);
         for (const element of this.layers) {
             element[1].resetResolution(this.resolution)
@@ -215,8 +215,13 @@ export class UIManager implements IManager {
     private layoutOpenViews(): void {
         for (const group of [this.windows.values(), this.boxes.values()]) {
             for (const entry of group) {
-                if (entry.active && entry.loadingState === UIWindowLoadingState.LoadOver && entry.view.node?.isValid)
-                    entry.view.onLayout?.();
+                // 弹窗实例保存在 boxes，不能用层栈里的每个键去 windows 查找。
+                // 前台恢复期间只更新已加载且仍存活的视图，避免中断引擎恢复。
+                const target = entry.view;
+                if (!entry.active || entry.loadingState !== UIWindowLoadingState.LoadOver || !target?.node?.isValid)
+                    continue;
+                if ((target as any).isOnWidthPaddingChange) this.onWidthPaddingChange(target);
+                target.onLayout?.();
             }
         }
     }
@@ -838,25 +843,6 @@ export class UIManager implements IManager {
         }
     }
 
-
-    /**
-     * 修改边缘宽度
-     * @param value 
-     */
-    private setWidthPadding(value: number){
-        this._widthPadding = value;
-        for (const layer of this.windowStack.values()) {
-            if (layer != null)
-            {
-                for (let node = layer.first; null != node; node = node.next)
-                {
-                    var target = this.getWindow(node.value);
-                    if (!!((target.view as any).isOnWidthPaddingChange))
-                        this.onWidthPaddingChange(target.view);
-                }
-            }
-        }
-    }
 
     private onWidthPaddingChange(target: UIBaseView)
     {

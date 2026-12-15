@@ -1,4 +1,4 @@
-import {Color, Graphics, instantiate, _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -46,10 +46,12 @@ export class GameMainObj extends Component {
     /** 第三个道具：金色锤子（预制体里的 `bg/bottomNode/golden_Button`） */
     @property(Button)
     public goldenHammerBtn: Button;
+    @property(Button)
+    public undoBtn: Button;
 
     /**
-     * 三个道具按钮右下角的**数量**文案（预制体里 `reset_Button/count_txt`、
-     * `add_Button/count_txt`、`golden_Button/count_txt`）。
+     * 四个道具按钮右下角的**数量**文案（预制体里 `reset_Button/count_txt`、
+     * `add_Button/count_txt`、`golden_Button/count_txt`、`undo_Button/count_txt`）。
      *
      * 这几块原来是烘在 PNG 里的「+」角标 —— 加号换成数量之后就不能再烘了，
      * 数量是运行时数据（`GameDataManager.GetItemNum(ItemID)`），
@@ -61,6 +63,8 @@ export class GameMainObj extends Component {
     public addtimeCountText: Label;
     @property(Label)
     public goldenHammerCountText: Label;
+    @property(Label)
+    public undoCountText: Label;
 
     @property(ChairNode)
     public chairNodes:ChairNode[] = [];
@@ -379,8 +383,10 @@ export class GameMainObj extends Component {
         //    onResetClickEvent）。传 undefined 进去，Cocos 不会报错，只是这个按钮
         //    一辈子不响应：点上去连点击音都没有。改成真正的处理函数。
         this.resetBtn.node.off(Button.EventType.CLICK, this.onResetClickEvent, this);
-        this.BindUndoButton();
         this.resetBtn.node.on(Button.EventType.CLICK, this.onResetClickEvent, this);
+
+        this.undoBtn.node.off(Button.EventType.CLICK, this.onUndoClick, this);
+        this.undoBtn.node.on(Button.EventType.CLICK, this.onUndoClick, this);
 
         this.addtimeBtn.node.off(Button.EventType.CLICK, this.onAddTimeClickEvent, this);
         this.addtimeBtn.node.on(Button.EventType.CLICK, this.onAddTimeClickEvent, this);
@@ -514,51 +520,6 @@ export class GameMainObj extends Component {
     }
 
     // ------------------------------------------------------------ 道具（数量 / 扣减）
-    private undoCountText: Label = null;
-
-    private BindUndoButton(): void {
-        const template = this.resetBtn.node;
-        const bar = template.parent;
-        let undo = bar.getChildByName("undo_Button");
-        if (!undo) {
-            undo = instantiate(template);
-            undo.name = "undo_Button";
-            bar.addChild(undo);
-            // 保留同款方形底板，双倒带键与退出箭头区分。
-            const icon = undo.getChildByName("icon");
-            icon.getComponent(Sprite).enabled = false;
-            const rewind = new Node("Rewind");
-            rewind.layer = icon.layer;
-            icon.addChild(rewind);
-            const pen = rewind.addComponent(Graphics);
-            pen.lineJoin = Graphics.LineJoin.ROUND;
-            for (const x of [-19, 15]) {
-                for (const dy of [-4, 0]) {
-                    pen.moveTo(x - 19, dy);
-                    pen.lineTo(x + 13, 23 + dy);
-                    pen.lineTo(x + 13, -23 + dy);
-                    pen.close();
-                    pen.lineWidth = 10;
-                    pen.strokeColor = new Color(88, 48, 40);
-                    pen.stroke();
-                    pen.fillColor = dy ? new Color(14, 126, 155) : new Color(71, 229, 240);
-                    pen.fill();
-                }
-                pen.lineWidth = 3;
-                pen.strokeColor = new Color(221, 255, 255);
-                pen.moveTo(x - 9, 1);
-                pen.lineTo(x + 8, 13);
-                pen.stroke();
-            }
-        }
-        const buttons = [template, bar.getChildByName("golden_Button"), this.addtimeBtn.node, undo].filter(Boolean);
-        buttons.forEach((button, i) => button.setPosition(
-            (i - (buttons.length - 1) / 2) * 173, button.position.y, button.position.z));
-        this.undoCountText = undo.getChildByName("count_txt").getComponent(Label);
-        undo.off(Button.EventType.CLICK, this.onUndoClick, this);
-        undo.on(Button.EventType.CLICK, this.onUndoClick, this);
-    }
-
     private onUndoClick(): void {
         SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
         const gdm = GameDataManager.instance;

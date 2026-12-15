@@ -552,8 +552,7 @@ export class GameDataManager implements IManager {
      *   4) **优先抱锤子的狗的颜色**：门等锤子色 ⇒ 玩家为了送狗必然去消锤子狗
      *      ⇒ 锤子飞出去砸冰晶 ⇒ 被挡住的狗跟着放开。这是这玩法的正循环。
      *
-     * 每一层都有兜底（下一层空了就退回上一层），**绝不会返回 0**：
-     * 返回 `None` 的门谁都匹配不上，玩家就再也飞不走任何一根椅子了。
+     * 其它门已占用的颜色必须排除。没有剩余候选时返回 None，门上不显示狗狗。
      */
     public PickDoorColor(exclude: number[]): number
     {
@@ -589,7 +588,7 @@ export class GameDataManager implements IManager {
             if (exclude != null && exclude.indexOf(usable[i]) >= 0) continue;
             candidates.push(usable[i]);
         }
-        if (candidates.length <= 0) candidates = usable;
+        if (candidates.length === 0) return DogColor.None;
 
         // 4) 优先锤子色
         let preferred: number[] = [];
@@ -1428,7 +1427,7 @@ export class GameDataManager implements IManager {
         // 关卡号取 curFightLevelId：点「下一关」之前它一直是这一关的号（+1 发生在 OnResultButton 里）。
         // 延 0.25s 再弹：结算底板自己有一条「放大过冲 → 回落」的入场动画，两条同时起步会打架，
         // 错开一拍看起来才是"结算弹出来、评价跟着推上来"。
-        if (isWin && this.curFightLevelId === GameDataManager.RATE_POPUP_LEVEL && resultView != null)
+        if (isWin && this.curFightLevelId == GameDataManager.RATE_POPUP_LEVEL && resultView != null)
         {
             const resultNode = resultView.node;
             if (this.gameMainObj != null)

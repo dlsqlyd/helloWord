@@ -66,7 +66,7 @@ export class UILoadingView extends UIBaseView implements IOnCreate, IOnEnable, I
         this.progress = 0;
         // 首屏绘制完成后再撤下网页占位，避免把未渲染的画布露出来。
         const boot = typeof document !== "undefined" && document.getElementById?.("dog-boot");
-        if (boot) director.once(Director.EVENT_AFTER_DRAW, () => boot.remove());
+        if (boot && typeof boot.remove === "function") director.once(Director.EVENT_AFTER_DRAW, () => boot.remove());
     }
 
     public update() {
