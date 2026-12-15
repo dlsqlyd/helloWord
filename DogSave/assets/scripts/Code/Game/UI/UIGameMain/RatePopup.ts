@@ -13,6 +13,7 @@ import {
 } from "cc";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
+import { LangType } from "../../../Module/Const/LangType";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { ResourceManager } from "../../../Module/Resource/ResourceManager";
 import { UIFit } from "../../../Module/UI/UIFit";
@@ -23,7 +24,7 @@ import { UIFit } from "../../../Module/UI/UIFit";
  * 界面本体是预制体 `assets/assetsPackage/ui/uiresult/prefabs/uiRatePopup.prefab`
  * —— 在编辑器里可以直接打开调布局、改配色、换图。这个类只做四件事：
  *   1) 加载 + 实例化，挂到结算界面根节点下面；
- *   2) 按当前语言刷新四行文案（prefab 里写死的中文只当编辑器预览用）；
+ *   2) 按当前语言刷新标题和两个按钮的文案；
  *   3) 播入场 / 收起动画；
  *   4) 按钮回调 —— 五星走 Google Play 评价接口，1-4 星和关闭钮都只是收起。
  *
@@ -53,9 +54,10 @@ export class RatePopup
      * 弹出评价引导。
      *
      * @param parent 挂到哪个节点下（传结算界面的根节点）
-     * @param force  忽略"只弹一次"，调试用
+     * @param force  仅预览，不读取或写入正式游戏的弹窗次数
+     * @param language  预览时可以单独指定弹窗语言
      */
-    public static async show(parent: Node, force: boolean = false): Promise<void>
+    public static async show(parent: Node, force = false, language = I18NManager.instance?.curLangType): Promise<void>
     {
         if (parent == null || !parent.isValid) return;
         if (!force && RatePopup.hasShown) return;
@@ -68,7 +70,7 @@ export class RatePopup
             return;
         }
 
-        CacheManager.instance.setInt(RatePopup.KEY_SHOWN, 1);
+        if (!force) CacheManager.instance.setInt(RatePopup.KEY_SHOWN, 1);
 
         const root = instantiate(prefab);
         root.name = "RatePopup";
@@ -79,7 +81,7 @@ export class RatePopup
         RatePopup._root = root;
         RatePopup.onLayout(parent);
         RatePopup.bindButtons(root);
-        RatePopup.applyI18N(root);
+        RatePopup.applyI18N(root, language);
         RatePopup.playShow(root);
     }
 
@@ -91,12 +93,17 @@ export class RatePopup
 
         const area = UIFit.layout(parent);
         const sx = parent.scale.x;
-        // 卡片宽 760，顶部徽章延伸到 y=455，预留 1.06 倍回弹空间。
-        const scale = Math.min(1, (area.right - area.left) * sx / (760 * 1.06),
-            area.height / (2 * 455 * 1.06));
+        // 连同突出卡片上沿的徽章一起居中，为入场回弹留出空间。
+        const card = root.getChildByName("card");
+        const panel = card.getComponent(UITransform);
+        const medal = card.getChildByName("medal");
+        const top = Math.max(panel.height / 2, medal.position.y + medal.getComponent(UITransform).height / 2);
+        const height = top + panel.height / 2;
+        const scale = Math.min(1, (area.right - area.left) * sx / (panel.width * 1.06),
+            area.height / (height * 1.06));
         root.setScale(scale / sx, scale, 1);
-        root.getChildByName("card").setPosition(
-            (area.left + area.right) * sx / (2 * scale), area.centerY / scale, 0);
+        card.setPosition((area.left + area.right) * sx / (2 * scale),
+            area.centerY / scale - (top - panel.height / 2) / 2, 0);
 
         // 遮罩和拦截点击的区域跟随整屏背景，避免长屏两端露出底层按钮。
         const screen = parent.getChildByName("bg").getComponent(UITransform);
@@ -142,20 +149,23 @@ export class RatePopup
     // 文案
     // -----------------------------------------------------------------------
 
-    private static applyI18N(root: Node): void
+    private static applyI18N(root: Node, language: LangType): void
     {
-        RatePopup.setLabel(RatePopup.child(root, "card/title"), I18NKey.Rate_Title, "感谢评价我们");
-        RatePopup.setLabel(RatePopup.child(root, "card/desc"), I18NKey.Rate_Desc, "如果玩得开心，给个五星鼓励吧～");
-        RatePopup.setLabel(RatePopup.child(root, "card/btn_5star/txt"), I18NKey.Rate_Btn_Star5, "5 星");
-        RatePopup.setLabel(RatePopup.child(root, "card/btn_low/txt"), I18NKey.Rate_Btn_Star14, "1-4 星");
-    }
-
-    private static setLabel(node: Node, key: I18NKey, fallback: string): void
-    {
-        if (node == null) return;
-        const lb = node.getComponent(Label);
-        if (lb == null) return;
-        lb.string = RatePopup.text(key, fallback);
+        const set = (path: string, key: I18NKey, chinese: string, english: string) => {
+            const label = root.getChildByPath("card/" + path)?.getComponent(Label);
+            if (!label) return;
+            if (language === LangType.Chinese) {
+                // 预制体的英文字体不含中文字形。
+                label.useSystemFont = true;
+                label.isBold = true;
+                label.string = chinese;
+            } else {
+                label.string = RatePopup.text(key, english);
+            }
+        };
+        set("title", I18NKey.Rate_Title, "请评价我们！", "Please Rate Us!");
+        set("btn_low/txt", I18NKey.Rate_Btn_Star14, "1-4 星", "1-4 stars");
+        set("btn_5star/txt", I18NKey.Rate_Btn_Star5, "5 星", "5 stars");
     }
 
     /** 取文案；表里还没这一条时退回默认值，不至于弹个空标签 */

@@ -6,7 +6,6 @@ import { IOnEnable } from "../../../Module/UI/IOnEnable";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIManager } from "../../../Module/UI/UIManager";
 import { CacheManager } from "../../../Module/Player/CacheManager";
-import { CacheKeys } from "../../../Module/Const/CacheKeys";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { UISettingView } from "../UISetting/UISettingView";
 import { UICalendarView } from "../UICalendar/UICalendarView";
@@ -16,7 +15,6 @@ import { PuzzleProgress } from "../UIPuzzle/PuzzleProgress";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
-import { UIToast } from "../UICommon/UIToast";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
 
 // ---------------------------------------------------------------------------
@@ -40,12 +38,8 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 //
 //   齿轮         -> 设置界面（UISettingView，真接通）
 //   开始游戏     -> 关卡界面（UIGameMainView，真接通；不关大门，关卡关掉后回到这里）
-//   加号         -> 商店：**工程里没有商店**，弹提示
-//   开始(红卡)   -> 日历界面（UICalendarView，真接通；日历的返回键回到大门）
-//   参与(黄卡)   -> 拼图活动（UIPuzzleView，真接通；拼图的返回键回到大门）
-//
-//   金币数字读 CacheKeys.Coin（缺省 0，工程里还没有钱包）；拼图进度读
-//   CacheKeys.PuzzleUnlocked（`GameDataManager.UnlockPuzzlePiece()` 在过关时写）。
+//   每日挑战     -> 日历界面（UICalendarView）
+//   拼图活动     -> 拼图界面（UIPuzzleView），进度与关卡共用存档。
 export class GateProgress
 {
     public done: number = 0;
@@ -59,17 +53,14 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
     public static readonly PrefabPath: string = "ui/uigate/prefabs/uiGateView";
 
     /** 预制体里的节点路径。改预制体要同步改这里（路径错了会静默失效，只留一条 Log） */
-    private static readonly PATH_COIN: string = "content/coin_bar/Text";
     private static readonly PATH_LEVEL: string = "content/btn_play/Text";
     private static readonly PATH_PROGRESS: string = "content/card_puzzle/pill_prog/Text";
 
     private static readonly PATH_BTN_GEAR: string = "content/gear";
-    private static readonly PATH_BTN_PLUS: string = "content/coin_bar/btn_plus";
     private static readonly PATH_BTN_START: string = "content/card_daily/btn_start";
     private static readonly PATH_BTN_JOIN: string = "content/card_puzzle/btn_join";
     private static readonly PATH_BTN_PLAY: string = "content/btn_play";
 
-    private _coinLabel: Label = null;
     private _levelLabel: Label = null;
     private _progressLabel: Label = null;
 
@@ -99,7 +90,6 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     public onCreate()
     {
-        this._coinLabel = this.findLabel(UIGateView.PATH_COIN);
         this._levelLabel = this.findLabel(UIGateView.PATH_LEVEL);
         this._progressLabel = this.findLabel(UIGateView.PATH_PROGRESS);
 
@@ -114,14 +104,12 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
         this._buttons = [
             this.findButton(UIGateView.PATH_BTN_GEAR),
-            this.findButton(UIGateView.PATH_BTN_PLUS),
             this.findButton(UIGateView.PATH_BTN_START),
             this.findButton(UIGateView.PATH_BTN_JOIN),
             this.findButton(UIGateView.PATH_BTN_PLAY),
         ];
         this._handlers = [
             () => this.onClickGear(),
-            () => this.onClickShop(),
             () => this.onClickDaily(),
             () => this.onClickPuzzle(),
             () => this.onClickPlay(),
@@ -134,7 +122,6 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
         // 先刷数据再挂按钮：反过来的话，刷新期间玩家点一下会读到上一关的关卡号
         this._i18n?.enable();
-        this.refreshCoin();
         this.refreshProgress();
 
         this.bindButtons();
@@ -152,13 +139,10 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         UIFit.fitBg(this.node, "bg");
         const { left, right, headerY, playY } = UIFit.layout(this.node);
         const gear = this.findNode(UIGateView.PATH_BTN_GEAR);
-        const coin = this.findNode("content/coin_bar");
-        const badge = coin.getChildByName("coin_badge");
         const daily = this.findNode("content/card_daily");
         const puzzle = this.findNode("content/card_puzzle");
         const play = this.findNode(UIGateView.PATH_BTN_PLAY);
         const gearSize = gear.getComponent(UITransform);
-        coin.setPosition(left - badge.position.x + badge.getComponent(UITransform).width / 2, headerY);
         gear.setPosition(right - gearSize.width / 2, headerY);
 
         // 广告与手势区之外再留出触控间隔，不额外绘制广告底板。
@@ -174,7 +158,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         daily.setPosition(daily.position.x, cardY);
         puzzle.setPosition(puzzle.position.x, cardY);
 
-        // 爪印跟随活动卡和 PLAY 间的留白，避免贴到按钮边缘。
+        // 爪印跟随活动卡和关卡按钮间的留白，避免贴到按钮边缘。
         const pawRight = this.findNode("deco_paw_1");
         const pawLeft = this.findNode("deco_paw_2");
         pawRight.setPosition(pawRight.position.x, playTop + gap * 0.46);
@@ -185,24 +169,15 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
     // 对外
     // -----------------------------------------------------------------------
 
-    /**
-     * 刷新金币。钱包还没有，所以现在只会读到缺省值 0；
-     * 预制体里写死的 520 是效果图示例值，进游戏就被这行覆盖。
-     */
-    public refreshCoin(): void
-    {
-        if (this._coinLabel == null) return;
-        this._coinLabel.string = `${CacheManager.instance.getInt(CacheKeys.Coin, 0)}`;
-    }
-
     /** 首页开始按钮显示主线存档，避免把活动关卡号带回首页。 */
     public refreshLevel(): void
     {
         if (this._levelLabel == null) return;
         const level = Math.max(1, CacheManager.instance.getInt("FightLevelId", 1));
-        const play = I18NManager.instance?.t(I18NKey.Gate_Btn_Play);
-        const title = play && play !== String(I18NKey.Gate_Btn_Play) ? play.toUpperCase() : "PLAY";
-        this._levelLabel.string = title + " " + level;
+        const title = I18NManager.instance?.tf(I18NKey.Game_Level_Format, level);
+        this._levelLabel.string = title && title !== String(I18NKey.Game_Level_Format)
+            ? title.toUpperCase()
+            : `LEVEL ${level}`;
     }
 
     /**
@@ -263,34 +238,24 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     private onClickGear(): void
     {
+        if (this._openingGame) return;
         if (SoundManager.instance != null) 
                     SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         // 设置界面是**弹窗**，会叠在大门上面；关掉它就回到大门，不用管这里
         UIManager.instance.openWindow(UISettingView, UISettingView.PrefabPath);
     }
 
-    private onClickShop(): void
-    {
-        if (SoundManager.instance != null) 
-            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        // 工程里没有商店，也没有钱包 —— 别让按钮点了没反应
-        UIToast.showToast(I18NManager.instance.t(I18NKey.Gate_Toast_Shop));
-    }
-
     private onClickDaily(): void
     {
+        if (this._openingGame) return;
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        // 每日挑战**日历**已经做好了（UICalendarView），所以这里真的打开它。
-        // 但"每日挑战"这套**玩法**仍然不存在：没有每日任务表、没有次数、没有领奖，
-        // 日历里点「开始今日挑战」走的是普通关卡。
-        // ⚠️ 不想让大门的这张卡通向日历的话，把下面这行换回
-        //    `UIToast.showToast("每日挑战还没做");` 即可，就一行。
         UIManager.instance.openWindow(UICalendarView, UICalendarView.PrefabPath);
     }
 
     private onClickPuzzle(): void
     {
+        if (this._openingGame) return;
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         // 真打开拼图界面。刚解锁的那片带过去弹一下 —— ConsumeLastUnlockedPiece()
@@ -304,21 +269,26 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
     private async onClickPlay(): Promise<void>
     {
-        if (SoundManager.instance != null) 
-            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         if (this._openingGame) return;
+        SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
         this._openingGame = true;
+        // 快速进入时不闪字，慢网下给出明确反馈。
+        const feedback = setTimeout(() => {
+            if (this._openingGame && this._levelLabel?.isValid) this._levelLabel.string = "LOADING...";
+        }, 120);
         try
         {
             // ⚠️ 不关大门：关卡界面关掉之后要能回到这里。
             //    如果以后关卡界面改成"关掉即退出到登录"，这里要跟着改。
-            GameDataManager.instance.SetGameMode(BattleMode.Main);
-            await UIManager.instance.openWindow(UIGameMainView, UIGameMainView.PrefabPath);
-            GameDataManager.instance.OnResultButton(false);
+            await GameDataManager.instance.SetGameMode(BattleMode.Main);
+            const view = await UIManager.instance.openWindow(UIGameMainView, UIGameMainView.PrefabPath);
+            if (view) GameDataManager.instance.OnResultButton(false);
         }
         finally
         {
+            clearTimeout(feedback);
             this._openingGame = false;
+            if (this._levelLabel?.isValid) this.refreshLevel();
         }
     }
 

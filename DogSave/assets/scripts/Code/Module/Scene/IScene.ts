@@ -24,6 +24,9 @@ export interface IScene
      */
     onEnter(): Promise<void>;
 
+    /** 上个场景的资源回收后，允许与新场景并行加载。 */
+    onAfterCleanup?(): void;
+
     /**
      * 设置进度
      * @param value 

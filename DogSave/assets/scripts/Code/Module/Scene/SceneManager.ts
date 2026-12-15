@@ -123,6 +123,7 @@ export class SceneManager implements IManager{
             await scene.setProgress(slidValue);
         }
 
+        scene.onAfterCleanup?.();
         var loadingScene = await this.getScene<LoadingScene>(LoadingScene);
         var loadingSceneAssets:SceneAsset = await ResourceManager.instance.loadSceneAsync(loadingScene.getScenePath());
         director.runScene(loadingSceneAssets);
@@ -132,11 +133,13 @@ export class SceneManager implements IManager{
         Log.info("LoadSceneAsync Over");
         slidValue += 0.01;
         await scene.setProgress(slidValue);
-        try {
-            sys.garbageCollect()
-            sys.garbageCollect()
-        } catch (e: any) {
-            Log.info('Manual GC not supported:', e?.message);
+        if (this._currentScene != null) {
+            try {
+                sys.garbageCollect()
+                sys.garbageCollect()
+            } catch (e: any) {
+                Log.info('Manual GC not supported:', e?.message);
+            }
         }
 
 
@@ -160,9 +163,8 @@ export class SceneManager implements IManager{
 
         slidValue = 1;
         await scene.setProgress(slidValue);
-        Log.info("等久点，跳的太快");
-        //等久点，跳的太快
-        await TimerManager.instance.waitAsync(500);
+        // 首次启动时资源就绪即显示首页，保留后续场景切换的停留时间。
+        if (this._currentScene != null) await TimerManager.instance.waitAsync(500);
         Log.info("加载目标场景完成 Start");
         this._currentScene = scene;
         await scene.onSwitchSceneEnd();

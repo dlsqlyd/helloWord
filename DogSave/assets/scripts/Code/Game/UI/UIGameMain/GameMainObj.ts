@@ -1,10 +1,11 @@
-import { _decorator, Animation, Button, Component, find, Label, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
 import { DogColor, DogNode, DogState, DOG_SFX_HAPPY } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
 import { RoomNode, RoomState } from './RoomNode';
+import { ResourceManager } from '../../../Module/Resource/ResourceManager';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
 import { AdsManager } from '../../Ads/AdsManager';
 import { load } from '../../../../../../extensions/taowu-editor/source/main';
@@ -78,6 +79,24 @@ export class GameMainObj extends Component {
     /** 「+20 秒」一次加多少秒 */
     private static readonly ADD_TIME_SECONDS: number = 20;
 
+    // 以系统安全区宽度为基准。槽位按可见耳朵定位，忽略贴图两侧的透明边。
+    private static readonly SHELF_GAP_RATIO = 0.091;
+    private static readonly ROW_PITCH_RATIO = 0.196;
+    private static readonly SHELF_DESIGN_WIDTH = 398;
+    private static readonly INNER_SLOT_INSET = 37;
+    // 各狗型从中心到左、右轮廓的距离，允许耳尖和脚边略微出屏。
+    private static readonly EDGE_INSETS: Partial<Record<DogColor, [number, number]>> = {
+        [DogColor.Orange]: [29, 32],
+        [DogColor.Pink]: [36, 35],
+        [DogColor.Blue]: [29, 32],
+        [DogColor.Green]: [42, 42],
+        [DogColor.Purple]: [32, 32],
+        [DogColor.Yellow]: [32, 35],
+        [DogColor.Mint]: [29, 32],
+        [DogColor.Grey]: [46, 44],
+    };
+    private shelfWidth = GameMainObj.SHELF_DESIGN_WIDTH;
+
     /** 只调整各组的几何位置。切换屏幕尺寸时不要重新铺狗、复位选中态或重启计时。 */
     public layoutBoard(): void
     {
@@ -123,19 +142,30 @@ export class GameMainObj extends Component {
         const rows = Math.ceil(count / 2);
         // 行序由关卡表定义。不能用当前可见的椅子数，消除后剩余的狗应留在原位。
         const rowOrder = [3, 1, 0, 2, 4].filter(p => p < rows);
-        const width = area.right - area.left;
-        // 外侧狗离架心最多 220，两侧各 540 宽的触摸区需要留缝。
-        const shelfX = Math.max(275, Math.min(301.8, width / 2 - 220));
-        // 狗屋底边距顶栏 286，提示上沿距 bottomNode 140。给最上排悬浮留出空间。
+        const safeWidth = area.right - area.left + 2 * area.margin / (this.node.scale.x || 1);
+        // 狗屋底边距顶栏 286，货架区与底部操作区保留 140 的距离。给最上排悬浮留出空间。
         const ceiling = area.headerY - 286;
         const floor = trayAnchorY + 140;
         const available = ceiling - floor;
-        if (width <= 0 || available <= 0) return;
-        // 选中时狗头最高约在架心上方 156，给悬浮和上排托架留缝。短屏仅缩放托架和触摸区。
-        const above = 170, below = 65;
-        const pitch = Math.max(176, Math.min(188, available / (rows + 1)));
-        const boardHeight = (rows - 1) * pitch + above + below;
-        const scale = Math.min(1, width / (2 * (shelfX + 220)), available / boardHeight);
+        if (safeWidth <= 0 || available <= 0) return;
+
+        const gap = safeWidth * GameMainObj.SHELF_GAP_RATIO;
+        const shelfWidth = (safeWidth - gap) / 2;
+        // 短屏先压缩行间留白，行距达到悬浮下限后再等比缩小狗，板面仍铺满两侧。
+        const above = 162, below = 54, minPitch = 168;
+        const scale = Math.min(shelfWidth / GameMainObj.SHELF_DESIGN_WIDTH,
+            available / (above + below + (rows - 1) * minPitch));
+        const pitch = Math.min(safeWidth * GameMainObj.ROW_PITCH_RATIO / scale,
+            (available / scale - above - below) / Math.max(1, rows - 1));
+        this.shelfWidth = shelfWidth / scale;
+        const shelfX = (shelfWidth + gap) / (2 * scale);
+        const screenWidth = (UIManager.instance?.resolution?.x ?? 1080) / (this.node.scale.x || 1);
+        const sideInset = (screenWidth - safeWidth) / 2;
+        // 板面只横向拉长，抵消狗狗放大带来的厚度变化。
+        const plateHeight = 54 / Math.max(1, scale);
+        // 触摸区向中缝延伸，左右、上下各留出防误触间隙。
+        const innerReach = gap / (2 * scale) - 8;
+        const touchHeight = Math.max(minPitch, pitch) - 10;
         const boardY = (ceiling + floor - (above - below) * scale) / 2;
         for (const group of [board, flying])
         {
@@ -146,7 +176,20 @@ export class GameMainObj extends Component {
         {
             const row = rowOrder.indexOf(i >> 1);
             const y = ((rows - 1) / 2 - row) * pitch;
-            this.chairNodes[i].node.setPosition(i % 2 === 0 ? -shelfX : shelfX, y, 0);
+            const left = i % 2 === 0;
+            // 仅将板面伸出屏幕以遮住外侧圆角，左右安全区可能不对称。
+            const bleed = this.shelfWidth * 0.06 + Math.max(0, sideInset + (left ? centerX : -centerX)) / scale;
+            const chair = this.chairNodes[i];
+            const inward = left ? 1 : -1;
+            chair.node.setPosition(left ? -shelfX : shelfX, y, 0);
+            // 固定预制体板面上沿（-9.5 + 54 / 2），保证脚掌落在板上。
+            chair.bg.setPosition(-inward * bleed / 2, 17.5 - plateHeight / 2, 0);
+            chair.bg.getComponent(UITransform).setContentSize(this.shelfWidth + bleed, plateHeight);
+            // 触摸区覆盖板面和悬浮的耳朵，避免点到上一排。
+            const touch = chair.touchNode;
+            touch.setPosition(inward * innerReach / 2, 60, touch.position.z);
+            touch.getComponent(UITransform).setContentSize(this.shelfWidth + innerReach, touchHeight);
+            this.layoutShelfSlots(i);
         }
 
         // 选中的狗由独立动画层绘制。换屏后只对齐仍被选中的拷贝，不干预正在飞行的动画。
@@ -159,6 +202,32 @@ export class GameMainObj extends Component {
                 room.AnimDog.node.setWorldPosition(room.dogIcon.node.worldPosition);
     }
 
+    /** 外侧按第一只狗的轮廓贴边，内侧位置固定，中间槽位均分剩余宽度。 */
+    private layoutShelfSlots(chairId: number): void
+    {
+        const gdm = GameDataManager.instance;
+        const chair = this.chairNodes[chairId];
+        const color = gdm.curLevelConfig.chairs[chairId].dogs[0];
+        const left = chairId % 2 === 0;
+        const inward = left ? 1 : -1;
+        const inset = gdm.IsSlotCrystal(chairId, 0) ? 48
+            : (GameMainObj.EDGE_INSETS[color]?.[left ? 0 : 1] ?? 37);
+        const slots = chair.node.getChildByName("layout");
+        // 关卡预制体会重新启用 Layout，防止帧末用固定间距覆盖槽位。
+        const layout = slots.getComponent(Layout);
+        if (layout) layout.enabled = false;
+        // 从屏幕边向中缝排，左右镜像。保持原有节点顺序和移动规则。
+        const span = this.shelfWidth - inset - GameMainObj.INNER_SLOT_INSET;
+        const step = span / Math.max(1, slots.children.length - 1);
+        for (let i = 0; i < slots.children.length; i++)
+        {
+            const slot = slots.children[i];
+            const index = left ? i : slots.children.length - 1 - i;
+            const dx = inward * (inset + index * step - this.shelfWidth / 2);
+            slot.setPosition(dx - slots.position.x, slot.position.y, slot.position.z);
+        }
+    }
+
     /** 重排动画进行中 —— 期间不接受重复点击，也不让盘面被点 */
     private _isShuffling: boolean = false;
 
@@ -169,6 +238,35 @@ export class GameMainObj extends Component {
      * 而且清锁的时机不一样：重排靠 scheduleOnce，这个靠动画结束回调。
      */
     private _isHammering: boolean = false;
+
+    // Nice 随棋盘加载，其余表扬特效等首帧绘制后再补齐，反复开局只加载一次。
+    protected onLoad(): void {
+        this.scheduleOnce(() => this.loadPraiseClips(), 0.25);
+    }
+
+    private readonly extraPraise: AnimationClip[] = [];
+
+    private loadPraiseClips(): void {
+        const anim = this.node.getChildByName('PraiseFx')?.getComponent(Animation);
+        if (!anim) return;
+        const resources = ResourceManager.instance;
+        for (const name of ['praise_wow', 'praise_perfect', 'praise_good', 'praise_well_done']) {
+            if (anim.clips.some(clip => clip?.name === name)) continue;
+            void resources.loadAsync(AnimationClip, 'ui/uigamemain/animations/fx/' + name).then(clip => {
+                if (!clip) return;
+                if (!this.isValid || !anim.isValid) {
+                    resources.releaseAsset(clip);
+                    return;
+                }
+                this.extraPraise.push(clip);
+                anim.addClip(clip);
+            }).catch(err => console.warn('[GameMainObj] Praise load failed', name, err));
+        }
+    }
+
+    protected onDestroy(): void {
+        for (const clip of this.extraPraise) ResourceManager.instance?.releaseAsset(clip);
+    }
 
     start() {
         GameDataManager.instance.gameMainObj = this;
@@ -193,8 +291,6 @@ export class GameMainObj extends Component {
         else if (GameDataManager.instance.gameMode == BattleMode.Puzzle)
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Puzzle) : "拼图挑战";
         GameMainObj.fitText(this.levelText, 48, 35, 0.845);
-
-        this.refreshTips();
 
         // 首次进入游戏：banner 常驻 + 弹一次插屏。
         // 每次 start() 都会 schedule，但 AdsManager 里只认进程内第一次，重复调用只补 banner。
@@ -565,6 +661,10 @@ export class GameMainObj extends Component {
                 const delay: number = i * 0.03 + j * 0.02;
                 if (delay > maxDelay) maxDelay = delay;
                 dog.PlayShuffleSwap(dogs[j], delay);
+                // 在最外侧狗缩小换色时更新间距，避免展开后跳位。
+                if (j === 0) this.scheduleOnce(() => {
+                    if (gdm.curLevelConfig === cfg) this.layoutShelfSlots(i);
+                }, delay + 0.10);
             }
         }
 
@@ -828,43 +928,6 @@ export class GameMainObj extends Component {
     }
 
     /**
-     * 关卡底部的操作提示（`bg/bottomNode/tips/Label`）。
-     *
-     * 这句是**静态文案**，但预制体里没有挂 I18NText（预制体由资源包拆出来，没手改过），
-     * 所以在这里按路径找一次、按当前语言写一次。start() 每关都会被重调，
-     * 顺手也就把"中途切语言"的情况补上了。
-     */
-    public refreshTips(): void
-    {
-        if (this._tipsLabel == null)
-        {
-            const node = this.node != null ? this.node.getChildByPath("bg/bottomNode/tips/Label") : null;
-            this._tipsLabel = node != null ? node.getComponent(Label) : null;
-
-            // NONE 模式下节点尺寸跟着文字走（引擎会把节点宽高改成文字的实测尺寸），
-            // 框宽给足只是为了不触发换行 / 缩字。
-            if (this._tipsLabel != null)
-            {
-                const ut = this._tipsLabel.node.getComponent(UITransform);
-                if (ut != null) ut.width = 1000;
-                this._tipsLabel.overflow = Label.Overflow.NONE;
-            }
-        }
-        if (this._tipsLabel == null) return;
-
-        const i18n = I18NManager.instance;
-        if (i18n == null) return;
-        const text = i18n.t(I18NKey.Game_Tips_Match);
-        if (text != null && text !== String(I18NKey.Game_Tips_Match))
-        {
-            this._tipsLabel.string = text;
-            GameMainObj.fitText(this._tipsLabel, 33, 30, 0.803);
-        }
-    }
-
-    private _tipsLabel: Label = null;
-
-    /**
      * 按语言把一处文字的**字号 / 行高 / 横向压缩**摆到设计稿 08 的版式上。
      *
      * 设计稿那套英文字体比 Baloo2 窄 15~22%，而引擎的 TTF 标签在画布模式下
@@ -929,6 +992,8 @@ export class GameMainObj extends Component {
             const chairNode: ChairNode = this.chairNodes[i];
             if (chairNode == null) continue;
             const chairId: number = chairNode.chairId;
+            // 开局结冰和破冰都会改变外侧轮廓，空板保留原位直到下一只落板。
+            if (gdm.curLevelConfig.chairs[i]?.dogs[0] > 0) this.layoutShelfSlots(i);
             for (let j = 0; j < chairNode.sortDog.length; j++)
             {
                 const dog: DogNode = chairNode.sortDog[j];
@@ -1366,6 +1431,7 @@ export class GameMainObj extends Component {
         GameDataManager.instance.isCanClick = false;
         let roomNode = this.GetRoomNode(roomId);
         let toChairNode:ChairNode = this.GetChairNodeByChairId(toChairId); 
+        this.layoutShelfSlots(toChairId);
 
         let reciveNode:DogNode[] = [];
         for (let i = 0; i < toChairNode.sortDog.length; i++)
@@ -1399,6 +1465,8 @@ export class GameMainObj extends Component {
         GameDataManager.instance.isCanClick = false;
         let fromChairNode:ChairNode = this.GetChairNodeByChairId(fromChairId);   
         let toChairNode:ChairNode = this.GetChairNodeByChairId(toChairId); 
+        // 数据已更新，先确定空板第一只狗的落点再开始飞行。
+        this.layoutShelfSlots(toChairId);
         // 用椅子中心判断列，避免同一批狗因起落槽位不同而走不同方向。
         const fromX = fromChairNode.node.position.x;
         const toX = toChairNode.node.position.x;
@@ -1520,23 +1588,22 @@ export class GameMainObj extends Component {
     }
 
     /**
-     * 同色消除时头顶飘字：wow / nice / perfect / well done 四选一。
-     * `PraiseFx` 是 uiGameMainView.prefab 里的独立节点，自带 4 个 .anim clip。
+     * 同色消除时在狗狗头顶播放表扬特效。
+     * 从已就绪的表扬特效中随机选择，画面和人声使用同一个名字。
      */
     private PlayPraise(worldPos: Vec3): void
     {
         // 飘字不是每次都出：竞品也不是每消一椅都飘，连着消的时候尤其会跳。
         // 20% 概率整段跳过（连人声一起跳），剩下的 80% 正常播。
         if (Math.random() < 0.2) return;
-        const names: string[] = ['praise_wow', 'praise_nice', 'praise_perfect', 'praise_good', 'praise_well_done'];
+        const n = this.node.getChildByName('PraiseFx');
+        const anim = n?.getComponent(Animation);
+        const names = anim?.clips.filter(clip => clip != null).map(clip => clip.name) || [];
+        if (names.length === 0) names.push('praise_nice');
         const pick: string = names[Math.floor(Math.random() * names.length)];
-        // 人声先播，且不放在「特效节点存在」的检查之后：
-        // 节点/动画任何一处缺失都不该让音效一起哑掉。
+        // 特效暂不可用时仍播放人声。
         SoundManager.instance.playSound('audio/sound/' + pick.replace('praise_', ''));
-        const n: Node = this.node.getChildByName('PraiseFx');
-        if (n == null) return;
-        const anim: Animation = n.getComponent(Animation);
-        if (anim == null) return;
+        if (!anim || !anim.clips.length) return;
         for (let i = 0; i < names.length; i++)
         {
             const st = anim.getState(names[i]);

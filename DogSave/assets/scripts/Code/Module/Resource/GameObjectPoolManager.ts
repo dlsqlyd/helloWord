@@ -429,8 +429,9 @@ export class GameObjectPoolManager implements IManager {
         for (let i = 0; i < diffCount; i++)
         {
             var inst = instantiate(go);
-            inst.setParent(this.cacheTransRoot);
+            // 预热时先停用，再挂到常驻节点，避免提前触发关卡的 onEnable。
             inst.active = false;
+            inst.setParent(this.cacheTransRoot);
             cachedInst[cachedInst.length] = inst;
             this.instPathCache.set(inst, path);
             if(i == 0) {

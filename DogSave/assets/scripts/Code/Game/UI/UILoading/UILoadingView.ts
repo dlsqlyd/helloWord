@@ -4,7 +4,7 @@ import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UISlider } from "../../../Module/UIComponent/UISlider";
-import { game, Node, Sprite, UITransform } from "cc";
+import { director, Director, game, Node, Sprite, UITransform } from "cc";
 
 @UIView("UILoadingView")
 export class UILoadingView extends UIBaseView implements IOnCreate, IOnEnable, IUpdate{
@@ -64,6 +64,9 @@ export class UILoadingView extends UIBaseView implements IOnCreate, IOnEnable, I
 
     public onEnable() {
         this.progress = 0;
+        // 首屏绘制完成后再撤下网页占位，避免把未渲染的画布露出来。
+        const boot = typeof document !== "undefined" && document.getElementById?.("dog-boot");
+        if (boot) director.once(Director.EVENT_AFTER_DRAW, () => boot.remove());
     }
 
     public update() {

@@ -1,4 +1,6 @@
-import { profiler } from "cc";
+import { find, Label, profiler } from "cc";
+import { HTML5 } from "cc/env";
+import { GameObjectPoolManager } from "../../Module/Resource/GameObjectPoolManager";
 import { IScene } from "../../Module/Scene/IScene";
 import { UILayerNames } from "../../Module/UI/UILayerNames";
 import { UIManager } from "../../Module/UI/UIManager";
@@ -21,6 +23,7 @@ import { RatePopup } from "../UI/UIGameMain/RatePopup";
 export class LoginScene implements IScene
 {
     private win: UILoadingView;
+    private homeReady: Promise<void> | null = null;
     private dontDestroyWindow: Array<new()=>void> = [UILoadingView];
 
     public getName(): string
@@ -69,6 +72,50 @@ export class LoginScene implements IScene
         this.win.setProgress(0);
     }
 
+    public onAfterCleanup(): void {
+        this.homeReady = null;
+        const preview = /[?&]ui=([^&#]+)/.exec((globalThis as any).location?.search || "");
+        if (preview && preview[1] !== "gate") return;
+        // 两个窗口都只创建停用的实例，打开时对象池会复用未完成的请求。
+        const pool = GameObjectPoolManager.instance;
+        this.homeReady = pool.preLoadGameObjectAsync(UIGateView.PrefabPath, 1)
+            .then(() => this.waitForHomeFont())
+            .catch(err => console.warn("[LoginScene] Home preload failed", err));
+        void pool.preLoadGameObjectAsync(UIGameMainView.PrefabPath, 1)
+            .catch(err => console.warn("[LoginScene] Level preload failed", err));
+    }
+
+    // Web 端 Cocos 在字体请求超时后仍会交付预制体。已有预制体不代表可以用原字体绘字。
+    private async waitForHomeFont(): Promise<void> {
+        if (!HTML5 || typeof document === "undefined" || !document.fonts?.load) return;
+        const name = "Baloo2-ExtraBold";
+        const font = `40px "${name}_LABEL"`; // Cocos 3.8 的 Web 字体名
+        if (document.fonts.check(font)) return;
+
+        // 优先在首页第一次排版前等到字体，慢网下也不无限阻塞进入游戏。
+        let timeout: ReturnType<typeof setTimeout>;
+        const ready = document.fonts.load(font);
+        try {
+            const loaded = await Promise.race([
+                ready,
+                new Promise<null>(resolve => { timeout = setTimeout(() => resolve(null), 1500); }),
+            ]);
+            if (loaded === null) {
+                // 字体晚到时，已经绘制的 Label 不会自动刷新，玩家也可能已进入活动。
+                void ready.then(faces => {
+                    if (!faces.length) return;
+                    const labels = find("Global/UI")?.getComponentsInChildren(Label) || [];
+                    for (const label of labels) {
+                        if (label.enabledInHierarchy && label.font?.name === name)
+                            label.markForUpdateRenderData();
+                    }
+                }).catch(err => console.warn("[LoginScene] Late font load failed", err));
+            }
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
     /**
      * 设置进度
      * @param value 
@@ -89,7 +136,7 @@ export class LoginScene implements IScene
         //    —— 铺盘面和预热在同一个同步 tick，实测第一关会打出几十条「同步换色失败」。
         //    `onPrepare` 是场景管理器**会 await** 的预加载钩子，在这里 await 掉，
         //    进游戏时缓存就是满的。
-        await DogNode.PrewarmDogfaces();
+        await Promise.all([DogNode.PrewarmDogfaces(), this.homeReady]);
     }
 
     /**
@@ -166,16 +213,17 @@ export class LoginScene implements IScene
                 // 调试预览：?ui=rate 在结算界面上叠一层「引导评价」弹窗
                 if (dbg === "rate" && view != null && view.node != null)
                 {
-                    try { await RatePopup.show(view.node, true); } catch (e) { console.warn("[dbg] rate popup failed", e); }
+                    try {
+                        await RatePopup.show(view.node, true, dbgLang === "zh" ? LangType.Chinese : LangType.English);
+                    } catch (e) { console.warn("[dbg] rate popup failed", e); }
                 }
             } else {
                 await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
             }
         } else {
             if (dbg === "gate") {
-                // 调试预览：把首页数据对齐设计稿（金币 520 / Level 6 / 拼图 3/16）
+                // 调试预览：把首页数据对齐设计稿（Level 6 / 拼图 3/16）
                 try { CacheManager.instance.setString(CacheKeys.PuzzleUnlocked, "0,1,4"); } catch (e) { console.warn("[dbg] set puzzle cache failed", e); }
-                try { CacheManager.instance.setInt(CacheKeys.Coin, 520); } catch (e) { console.warn("[dbg] set coin failed", e); }
                 try { CacheManager.instance.setInt("FightLevelId", 6); } catch (e) { console.warn("[dbg] set level failed", e); }
             }
             await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
