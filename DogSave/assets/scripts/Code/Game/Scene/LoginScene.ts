@@ -203,6 +203,17 @@ export class LoginScene implements IScene
                 } catch (e) { console.warn("[dbg] override chairs failed", e); }
                 await UIManager.instance.openWindow(UIGameMainView, UIGameMainView.PrefabPath);
             }
+            else if (dbg === "puzzlewin") {
+                // 调试预览：复现「大门 → 拼图 → 结算」这条栈，用来验证结算页的
+                // MAIN MENU 会退回到拼图界面（而不是被大门盖住）。只在带 ?ui=puzzlewin 的
+                // Web 预览里走到，原生包没有 location.search，永不命中。
+                try { CacheManager.instance.setString(CacheKeys.PuzzleUnlocked, "0,1,4"); } catch (e) { console.warn("[dbg] set puzzle cache failed", e); }
+                await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+                await UIManager.instance.openWindow(UIPuzzleView, UIPuzzleView.PrefabPath);
+                const p: any = { isWin: true, level: 6 };
+                const view: any = await UIManager.instance.openBox(UIGameResultView, UIGameResultView.PrefabPath, p);
+                try { if (view != null && view.applyConfetti != null) view.applyConfetti(false); } catch (e) { console.warn("[dbg] confetti off failed", e); }
+            }
             else if (dbg === "win" || dbg === "fail" || dbg === "rate") {
                 const p: any = { isWin: dbg !== "fail", level: 6 };
                 // 调试预览：设计稿上的关卡牌是 "Level 6"，这里把当前关卡号对齐过去

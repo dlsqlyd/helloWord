@@ -412,14 +412,32 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         await this.closeSelf();
         await UIManager.instance.destroyWindow<UIGameMainView>(UIGameMainView);
-        // 拼图活动里，关卡界面是**压在拼图界面上面**开的（见 UIPuzzleView.onClickStart）。
-        // 只关关卡窗口的话，回主页时拼图界面还盖在大门上面，玩家看到的就是"没退回大门"。
-        // 按名字销毁，不走静态 import —— UIPuzzleView / UIGameMainView / 本文件之间
-        // 已经是一圈循环依赖，多一条边只会让打包时的循环告警更多。
-        // 不是拼图模式时这个窗口不存在，destroyWindow 内部直接 return，是空操作。
-        await UIManager.instance.destroyWindow("UIPuzzleView");
-        await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+
+        // 回哪里，取决于这一局是**从哪儿进的**：
+        //  · 普通关卡（大门 / 每日挑战）：大门一直在栈底，重开一次大门就能回到它；
+        //  · 拼图活动：关卡界面是压在拼图界面上面开的（见 UIPuzzleView.onClickStart），
+        //    这时候重开大门会把大门顶到最上层、把拼图界面盖住，玩家就"没退回拼图界面"了。
+        //    正确做法是重新激活拼图窗口本身：openWindow 走已有窗口，会把节点顶到最前
+        //    并再跑一次 onEnable -> refresh()，正好把刚解锁的格子刷出来。
+        // 按名字操作，不走静态 import —— UIPuzzleView / UIGameMainView / 本文件
+        // 之间已经是一圈循环依赖，多一条边只会让打包时的循环告警更多。
+        const puzzleWin = UIManager.instance.getWindow(UIGameResultView.PUZZLE_UI_NAME, 1);
+        if (puzzleWin != null)
+        {
+            // openWindow 的泛型要从类推断，这里只有名字，所以单独放宽一次签名
+            const openByName = UIManager.instance.openWindow as unknown as
+                (ui: string, path: string) => Promise<void>;
+            await openByName.call(UIManager.instance, UIGameResultView.PUZZLE_UI_NAME, UIGameResultView.PUZZLE_PREFAB_PATH);
+        }
+        else
+        {
+            await UIManager.instance.openWindow(UIGateView, UIGateView.PrefabPath);
+        }
      }
+
+    /** 拼图界面在 UIManager 里的注册名 / 预制体路径。这里只用来"回到拼图界面"，不 import 那个类 */
+    private static readonly PUZZLE_UI_NAME: string = "UIPuzzleView";
+    private static readonly PUZZLE_PREFAB_PATH: string = "ui/uipuzzle/prefabs/uiPuzzleView";
 
     /** 「复活」：同样要过一次激励广告，看完才补时继续本关 */
     private onClickRevive() { 
