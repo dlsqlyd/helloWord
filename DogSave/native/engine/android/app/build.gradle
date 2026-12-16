@@ -1,6 +1,16 @@
 import org.apache.tools.ant.taskdefs.condition.Os
 import groovy.json.JsonSlurper
 
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.google.gms:google-services:4.4.2'
+    }
+}
+
 apply plugin: 'com.android.application'
 
 // 版本号唯一真源：工程根目录 version.json（由 Tools/version.py 维护）
@@ -118,6 +128,9 @@ dependencies {
     implementation fileTree(dir: "${COCOS_ENGINE_PATH}/cocos/platform/android/java/libs", include: ['*.jar'])
     implementation project(':libservice')
     implementation project(':libcocos')
+    // Firebase（google-services.json：project dogsort / com.goods.dog.sort.color）
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-analytics'
     // Google Play 应用内评价（第 4 关过关后弹「引导评价」用，见 InAppReviewLauncher.java）
     // 文档要求 Play Core >= 1.8.0，这里用 review 的独立构件，不用整个 play-core
     implementation 'com.google.android.play:review:2.0.1'
@@ -129,3 +142,5 @@ dependencies {
         implementation "org.jetbrains.kotlin:kotlin-stdlib:1.4.10"
     }
 }
+
+apply plugin: 'com.google.gms.google-services'
