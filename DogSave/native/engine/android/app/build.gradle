@@ -29,9 +29,11 @@ COCOS_ENGINE_PATH = COCOS_ENGINE_PATH.replace("\\", "/")
 
 buildDir = "${RES_PATH}/proj/build/${project.name ==~ /^[_a-zA-Z0-9-]+$/ ? project.name : 'CocosGame'}"
 android {
-    compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
-    buildToolsVersion PROP_BUILD_TOOLS_VERSION
+    // Google Play 要求 targetSdk >= 36（Cocos 生成的 PROP_* 还是 34/33，这里覆盖）
+    compileSdkVersion Math.max(36, PROP_COMPILE_SDK_VERSION.toInteger())
+    buildToolsVersion "36.0.0"
     ndkPath PROP_NDK_PATH
+    ndkVersion "23.1.7779620"
     namespace APPLICATION_ID
 
     compileOptions {
@@ -43,7 +45,7 @@ android {
         applicationId APPLICATION_ID
         // Google Play 要求 minSdk >= 24（Cocos 生成的 PROP_MIN_SDK_VERSION 仍是 21，这里兜底覆盖）
         minSdkVersion Math.max(24, PROP_MIN_SDK_VERSION.toInteger())
-        targetSdkVersion PROP_TARGET_SDK_VERSION
+        targetSdkVersion Math.max(36, PROP_TARGET_SDK_VERSION.toInteger())
         versionCode appVersionCode
         versionName appVersionName
 
