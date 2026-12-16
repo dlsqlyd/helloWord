@@ -1572,14 +1572,18 @@ export class GameMainObj extends Component {
         {
             // 同 PlayEndHoverByRoomId：FlyToNear 要飞 dis/2500 秒，这期间字段必须已经
             // 是 null，否则重入时旧回调会把**新领的那只**还给池子。
+            const finishFlight = GameDataManager.instance.BeginChairFlight(toChairId);
             roomNode.AnimDog = null;
             animDog.FlyToNear(reciveNode[0], ()=>{
                 this.PutAnimEndDog(animDog);
+                if (!finishFlight()) return;
                 GameDataManager.instance.isCanClick = true;
                 roomNode.CreateWithColor(DogColor.None);
                 this.RefreshCrystalOverlays();
                 GameDataManager.instance.CheckDogFlyToCar();
             });   
+        } else {
+            GameDataManager.instance.isCanClick = true;
         }
     }
 
@@ -1587,6 +1591,7 @@ export class GameMainObj extends Component {
     FlyToSameColorChair(fromChairId:number, toChairId:number, callback: () => void)
     {
         GameDataManager.instance.isCanClick = false;
+        const finishFlight = GameDataManager.instance.BeginChairFlight(toChairId);
         let fromChairNode:ChairNode = this.GetChairNodeByChairId(fromChairId);   
         let toChairNode:ChairNode = this.GetChairNodeByChairId(toChairId); 
         // 数据已更新，先确定空板第一只狗的落点再开始飞行。
@@ -1597,7 +1602,7 @@ export class GameMainObj extends Component {
         const inward = fromX * toX > 0 ? -Math.sign(fromX) : 0;
         let toColor = 0;
         let reciveNum = 0;
-        let sendNum = 0
+        const sourceDogs = GameDataManager.instance.curLevelConfig.chairs[fromChairId].dogs;
         for (let i = toChairNode.sortDog.length - 1; i >= 0; i--)
         {
             if (toChairNode.sortDog[i].DogColor > DogColor.None)
@@ -1638,24 +1643,19 @@ export class GameMainObj extends Component {
                 if (toColor == fromChairNode.sortDog[i].DogColor)
                 {
                     sendNode.push(fromChairNode.sortDog[i])
-                    sendNum++;
+
                 }
                 else
                     break;
             }
         }
 
-        // 一批狗是**先后落地**的（每只按自己的距离飞）。原先每落一只就 `isCanClick = true`，
-        // 于是第 1 只落地后玩家就能继续点 —— 而目标椅剩下的槽位在**视图**里还是空的
-        // （`DogColor` 要等各自落地那一下才写成新色），数据却已经填好了。
-        // 这时再走一步：`FlyToSameColorChair` 的 `toColor` 读视图、`ChangeChairDogColor`
-        // 读数据，两边算出来的颜色可能不同 ⇒ 飞过去的那批狗和模型对不上（串色）。
-        // 统一改成"整批落地才放开输入"。
+        // 最后一只落地才解锁目标椅。其他椅子可以同时搬动。
         let flying: number = 0;
         let landed: number = 0;
         const onLanded = () => {
             landed++;
-            if (landed === flying) {
+            if (landed === flying && finishFlight()) {
                 GameDataManager.instance.isCanClick = true;
                 callback();
             }
@@ -1664,6 +1664,12 @@ export class GameMainObj extends Component {
         for (let i = 0; i < sendNode.length; i++)
         {
             let animDog:DogNode = sendNode[i].AnimDog;
+            // 连续操作可能用完动画池。只补画数据中已经搬走的狗，冰晶下面的狗仍留在原位。
+            if (!animDog && i < reciveNode.length && !sourceDogs[fromChairNode.sortDog.indexOf(sendNode[i])])
+            {
+                reciveNode[i].CreateDog(sendNode[i].DogColor, -1);
+                sendNode[i].CreateDog(DogColor.None, -1);
+            }
             if (animDog != null)
             {
                 // 先摘字段再进动画（FlyToNear 要飞 dis/2500 秒）。顺带把两个分支的归还
@@ -1672,17 +1678,15 @@ export class GameMainObj extends Component {
                 sendNode[i].AnimDog = null;
                 if (i < reciveNode.length)
                 {
+                    // 起飞时就腾出源槽位，落地回调不能清掉后来移入这里的狗。
+                    sendNode[i].DogColor = DogColor.None;
+                    sendNode[i].DogState = DogState.None;
                     flying++;
                     animDog.FlyToNear(reciveNode[i], ()=>{
                         this.PutAnimEndDog(animDog);
-                        sendNode[i].DogColor = DogColor.None;
-                        sendNode[i].DogState = DogState.None;
                         // 落地的这只狗刚被 CreateDog 清过覆盖层（见 DogNode.CreateDog）——
                         // 它要是抱锤子的那只，锤子得马上补回来，否则会空手到下次重画
                         this.RefreshCrystalOverlays();
-                        // ⚠️ 先放开输入，再回调：`callback` 是 `CheckDogFlyToCar`，
-                        // 它可能马上发起下一批飞行并把 `isCanClick` 置回 false。
-                        // 反过来写的话，这一句会在飞行途中把输入又打开。
                         onLanded();
                     }, (flying - 1) * 0.075, inward);
                 }
@@ -1693,8 +1697,11 @@ export class GameMainObj extends Component {
                 }
             }
         }
-        // 一只都没飞（数据说能搬、视图里却没有 AnimDog）⇒ 别把输入锁死
-        if (flying === 0) GameDataManager.instance.isCanClick = true;
+        if (flying === 0 && finishFlight()) {
+            GameDataManager.instance.isCanClick = true;
+            this.RefreshCrystalOverlays();
+            callback();
+        }
     }
 
     IsHaveFlyAllDog() : boolean
@@ -1859,7 +1866,7 @@ export class GameMainObj extends Component {
         let toDoor:DoorNode = null;
         for (let i = this.doorNodes.length - 1; i >= 0; i--)
         {
-            if (this.doorNodes[i].waitDogColor == color)
+            if (this.doorNodes[i].doorState === DoorState.Idle && this.doorNodes[i].waitDogColor == color)
             {
                 toDoor = this.doorNodes[i];
                 break;
@@ -1867,6 +1874,14 @@ export class GameMainObj extends Component {
         }
         if (toDoor == null)
             return false;
+        const gdm = GameDataManager.instance;
+        const level = gdm.curLevelConfig;
+        const finishFlight = gdm.BeginChairFlight(chairId);
+        // 其他批次落地时，这把椅子可能刚被玩家选中。
+        if (gdm.curSelectChairIdx === chairId) {
+            gdm.ClearSelectChairId();
+            this.PlayEndHover(chairId);
+        }
         // 狗狗要飞向卡车了 —— 高兴地叫一声。
         //
         // 位置很关键：必须在 `toDoor == null` 的早退**之后**。
@@ -1894,6 +1909,7 @@ export class GameMainObj extends Component {
             chairNode.sortDog[i].PlayFlyOutSmile();
         }
         this.scheduleOnce(() => {
+            if (gdm.curLevelConfig !== level) return;
             for (let i = chairNode.sortDog.length - 1; i >= 0; i--)
             {
                 // keepFrameAction=true：smile 是一段 1.67s 的序列帧，只播 0.3s 就被
@@ -1920,6 +1936,7 @@ export class GameMainObj extends Component {
         // 副作用（有意为之）：`ChairNode.RefreshAllSlot()` 换关时那句"把 bg/touchNode 放回来"
         // 现在是空转 —— 它们从来没被关过。留着不动，幂等。
         this.scheduleOnce(() => {
+            if (gdm.curLevelConfig !== level) return;
             chairNode.node.active = false;
             // ⚠️ 先把自己上一轮的颜色清掉再抽：`GetRandomDoorColor` 会把
             //    "Idle / Open 的门正在等的颜色"当成要避开的颜色，而此刻这扇门
@@ -1930,6 +1947,8 @@ export class GameMainObj extends Component {
             GameDataManager.instance.isCanClick = true;
         }, 1);
         this.scheduleOnce(() => {
+            if (gdm.curLevelConfig !== level) return;
+            if (!finishFlight()) return;
             GameDataManager.instance.isCanClick = true;
             callback();
         }, 2.0);
@@ -1971,6 +1990,11 @@ export class GameMainObj extends Component {
             }
         }
 
+        if (!sendNode[0]?.AnimDog) {
+            GameDataManager.instance.isCanClick = true;
+            return;
+        }
+
         for (let i = 0; i < sendNode.length; i++)
         {
             let animDog:DogNode = sendNode[i].AnimDog;
@@ -1980,8 +2004,10 @@ export class GameMainObj extends Component {
                 sendNode[i].AnimDog = null;
                 if (i == 0)
                 {
+                    const finishFlight = GameDataManager.instance.BeginChairFlight(fromChairId);
                     animDog._FlyToRoom(roomNode, ()=>{
                         this.PutAnimEndDog(animDog);
+                        if (!finishFlight()) return;
                         GameDataManager.instance.isCanClick = true;
                         sendNode[i].DogColor = DogColor.None;
                         sendNode[i].DogState = DogState.None;

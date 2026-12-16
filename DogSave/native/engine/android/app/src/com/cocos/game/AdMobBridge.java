@@ -1,9 +1,9 @@
 package com.cocos.game;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Handler;
+import android.os.SystemClock;
+import android.view.SurfaceView;
 import android.os.Looper;
 import android.util.Log;
 import android.view.Gravity;
@@ -24,7 +24,6 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
-import com.google.android.gms.ads.rewarded.RewardItem;
 import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 
@@ -45,8 +44,7 @@ import org.json.JSONObject;
  * 同时全屏广告之间也互斥（激励正在播的时候不许弹插屏），用 `sFullScreenShowing` 挡。
  *
  * ---------------- 生命周期 ----------------
- * App Open 由 `AppActivity.onResume` 驱动：从后台回到前台时，如果开屏已加载、且没有别的
- * 全屏广告在播、也不是刚从别的全屏广告关掉（1 秒内），就展示一次。
+ * 每次真实的后台返回都尝试开屏。全屏广告导致的暂停不触发下一条广告。
  *
  * 所有 AdMob 调用都切到 UI 线程；所有回调都切回引擎线程再发事件。
  */
@@ -55,17 +53,24 @@ public class AdMobBridge {
     private static final String TAG = "AdMobBridge";
     private static final String CHANNEL = "admob";
 
-    /** 全屏广告关闭后 1 秒内不再弹开屏，避免"插屏关掉 → 开屏立刻顶上" */
-    private static final long APP_OPEN_COOLDOWN_MS = 1000L;
-
-    /** 开屏最短间隔：30 分钟内只弹一次（关掉后立刻切回来不再骚扰） */
-    private static final long APP_OPEN_MIN_INTERVAL_MS = 30 * 60 * 1000L;
-    /** 后台停留不足 20 秒就切回来，不弹开屏（快速来回切不打扰） */
-    private static final long APP_OPEN_MIN_BACKGROUND_MS = 20 * 1000L;
     /** onResume 之后延迟这么久再弹，等窗口拿到焦点、SurfaceView 恢复干净 */
     private static final long APP_OPEN_RESUME_DELAY_MS = 800L;
 
-    private static Activity sActivity;
+    private static volatile AppActivity sActivity;
+    private static boolean sResumed;
+    private static boolean sGameThreadReady;
+    private static int sResumeGeneration;
+    private static boolean sInitializing;
+    private static long sAppOpenLoadedAt;
+    private static final long APP_OPEN_MAX_AGE_MS = 4 * 60 * 60 * 1000L;
+    private static final long RESUME_WINDOW_MS = 3000L;
+    private static final Handler sMainHandler = new Handler(Looper.getMainLooper());
+    private static final JsbBridgeWrapper.OnScriptEventListener LISTENER = json -> {
+        final AppActivity owner = sActivity;
+        sMainHandler.post(() -> {
+            if (owner != null && owner == sActivity) handle(json);
+        });
+    };
 
     // 广告位 id（由 JS 侧 init 传进来，集中放在 AdMobConfig.ts，改 id 不用重新编 Java）
     private static String sRewardedId = "";
@@ -87,13 +92,7 @@ public class AdMobBridge {
     private static boolean sBannerWanted = false;
     /** 当前是否有全屏广告正在展示 */
     private static boolean sFullScreenShowing = false;
-    private static long sLastFullScreenClosedAt = 0L;
-    /** 上次展示开屏的时间（持久化，杀进程重进也认） */
-    private static long sLastAppOpenShownAt = 0L;
-    /** 进入后台的时间点，用来判断在后台待了多久 */
-    private static long sBackgroundEnteredAt = 0L;
-
-    private static final Handler sMainHandler = new Handler(Looper.getMainLooper());
+    private static boolean sWasInBackground;
     private static Runnable sPendingAppOpen;
 
     // =====================================================================
@@ -101,100 +100,107 @@ public class AdMobBridge {
     // =====================================================================
 
     /** AppActivity.onCreate 调一次。注册 JS 频道。 */
-    public static void attach(final Activity activity) {
+    public static void attach(AppActivity activity) {
+        if (sActivity == activity) return;
+        if (sActivity != null) detach(sActivity);
         sActivity = activity;
-        loadAppOpenTimestamp();
-        try {
-            JsbBridgeWrapper.getInstance().addScriptEventListener(CHANNEL, new JsbBridgeWrapper.OnScriptEventListener() {
-                @Override
-                public void onScriptEvent(String arg) {
-                    handle(arg);
-                }
-            });
-        } catch (Throwable t) {
-            Log.e(TAG, "attach failed", t);
+        JsbBridgeWrapper.getInstance().addScriptEventListener(CHANNEL, LISTENER);
+    }
+
+    public static void detach(AppActivity activity) {
+        if (activity != sActivity) return;
+        JsbBridgeWrapper.getInstance().removeScriptEventListener(CHANNEL, LISTENER);
+        cancelPendingAppOpen();
+        sResumed = sFullScreenShowing = sBannerWanted = false;
+        sWasInBackground = false;
+        sRewarded = null;
+        sInterstitial = null;
+        sAppOpen = null;
+        sLoadingRewarded = sLoadingInterstitial = sLoadingAppOpen = false;
+        sInitializing = false;
+        sActivity = null;
+        if (sBanner != null) {
+            sBanner.destroy();
+            sBanner = null;
         }
     }
 
-    /**
-     * AppActivity.onResume 调。从后台回来时尝试展示开屏。
-     *
-     * ⚠️ 这里**绝对不能同步 show**：在 onResume 里直接把 AdActivity 拉到前台，会让宿主
-     *    的 SurfaceView 卡在"恢复了一半"的状态（引擎画不出东西，整屏黑、只剩 banner）。
-     *    所以一律 post 延迟到窗口真正拿到焦点之后再弹，并且加了三道闸：
-     *    · 后台停留 ≥ 20 秒（快速来回切不弹）
-     *    · 距上次开屏 ≥ 30 分钟（持久化，杀进程也认）
-     *    · 弹之前再确认一次有焦点、没有别的全屏广告在播
-     */
-    public static void onResume() {
-        if (sActivity == null) return;
-        long backgroundMs = (sBackgroundEnteredAt == 0L)
-            ? Long.MAX_VALUE : System.currentTimeMillis() - sBackgroundEnteredAt;
-        sBackgroundEnteredAt = 0L;
+    public static void onResume(AppActivity activity) {
+        if (activity != sActivity) return;
+        sResumed = true;
+        sGameThreadReady = false;
+        final int generation = ++sResumeGeneration;
+        // 窗口拿到焦点时游戏线程可能仍在恢复，先确认本轮能执行 Cocos 任务。
+        CocosHelper.runOnGameThread(() -> sMainHandler.post(() -> {
+            if (sResumed && activity == sActivity && generation == sResumeGeneration) {
+                sGameThreadReady = true;
+            }
+        }));
+        boolean fromBackground = sWasInBackground;
+        sWasInBackground = false;
+        if (sBanner != null) sBanner.resume();
+        if (sFullScreenShowing) return;
+        if (sSdkInited) preload();
+        // 即使 SDK 还在初始化，也给本次回前台留出等待素材的窗口。
+        if (fromBackground) scheduleAppOpenShow();
+    }
 
-        if (sAppOpen == null) {
-            // 没货就先补一次，下次回来才有得弹
-            loadAppOpen();
+    public static void onPause(AppActivity activity) {
+        if (activity != sActivity) return;
+        sResumed = false;
+        cancelPendingAppOpen();
+        if (sBanner != null) sBanner.pause();
+    }
+
+    public static void onStop(AppActivity activity) {
+        if (activity != sActivity) return;
+        sWasInBackground = !sFullScreenShowing;
+    }
+
+    private static boolean canPresent() {
+        if (!sResumed || sFullScreenShowing || sActivity == null || sActivity.isFinishing()
+                || sActivity.isDestroyed() || !sActivity.hasWindowFocus()) return false;
+        SurfaceView surface = sActivity.getSurfaceView();
+        return surface != null && surface.isShown() && surface.getHolder().getSurface().isValid();
+    }
+
+    private static void scheduleAppOpenShow() {
+        cancelPendingAppOpen();
+        if (!sResumed || sFullScreenShowing) {
+            emit("appopen_closed", "{\"showed\":false}");
             return;
         }
-        if (backgroundMs < APP_OPEN_MIN_BACKGROUND_MS) return;
-        if (System.currentTimeMillis() - sLastAppOpenShownAt < APP_OPEN_MIN_INTERVAL_MS) return;
-        scheduleAppOpenShow(APP_OPEN_RESUME_DELAY_MS);
-    }
-
-    /** AppActivity.onPause 调。记下进入后台的时刻，顺便取消还没弹出去的开屏。 */
-    public static void onPause() {
-        sBackgroundEnteredAt = System.currentTimeMillis();
-        cancelPendingAppOpen();
-    }
-
-    /** 延迟弹开屏，弹之前再复核一遍状态，避免在窗口还没恢复时抢焦点。 */
-    private static void scheduleAppOpenShow(long delayMs) {
-        cancelPendingAppOpen();
+        loadAppOpen();
+        final long deadline = SystemClock.elapsedRealtime() + RESUME_WINDOW_MS;
         sPendingAppOpen = new Runnable() {
-            @Override
-            public void run() {
+            @Override public void run() {
+                if (sPendingAppOpen != this) return;
+                long now = SystemClock.elapsedRealtime();
+                if (!sResumed || sFullScreenShowing || now >= deadline) {
+                    Log.d(TAG, "appopen cancelled: ready=" + sGameThreadReady
+                            + " window=" + canPresent() + " loaded=" + (sAppOpen != null));
+                    cancelPendingAppOpen();
+                    return;
+                }
+                // 只在本次恢复窗口内等焦点、Surface 和素材，不能在游戏中途迟到弹出。
+                if (!sGameThreadReady || !canPresent() || sAppOpen == null) {
+                    sMainHandler.postDelayed(this, 150L);
+                    return;
+                }
                 sPendingAppOpen = null;
-                if (sActivity == null || sActivity.isFinishing()) return;
-                if (!sActivity.hasWindowFocus()) return;
-                if (sFullScreenShowing || sAppOpen == null) return;
-                if (System.currentTimeMillis() - sLastFullScreenClosedAt < APP_OPEN_COOLDOWN_MS) return;
                 showAppOpenNow();
             }
         };
-        sMainHandler.postDelayed(sPendingAppOpen, delayMs);
+        sMainHandler.postDelayed(sPendingAppOpen, APP_OPEN_RESUME_DELAY_MS);
     }
 
     private static void cancelPendingAppOpen() {
-        if (sPendingAppOpen != null) {
-            sMainHandler.removeCallbacks(sPendingAppOpen);
-            sPendingAppOpen = null;
-        }
+        if (sPendingAppOpen == null) return;
+        sMainHandler.removeCallbacks(sPendingAppOpen);
+        sPendingAppOpen = null;
+        emit("appopen_closed", "{\"showed\":false}");
     }
 
-    // ---------------- 开屏时间的持久化 ----------------
-
-    private static void loadAppOpenTimestamp() {
-        if (sLastAppOpenShownAt != 0L || sActivity == null) return;
-        try {
-            SharedPreferences sp = sActivity.getSharedPreferences("admob", Context.MODE_PRIVATE);
-            sLastAppOpenShownAt = sp.getLong("lastAppOpenShownAt", 0L);
-        } catch (Throwable t) {
-            Log.e(TAG, "load app open timestamp failed", t);
-        }
-    }
-
-    private static void saveAppOpenTimestamp() {
-        if (sActivity == null) return;
-        try {
-            SharedPreferences sp = sActivity.getSharedPreferences("admob", Context.MODE_PRIVATE);
-            sp.edit().putLong("lastAppOpenShownAt", sLastAppOpenShownAt).apply();
-        } catch (Throwable t) {
-            Log.e(TAG, "save app open timestamp failed", t);
-        }
-    }
-
-    // =====================================================================
     // JS 指令分发
     // =====================================================================
 
@@ -222,7 +228,7 @@ public class AdMobBridge {
             } else if ("loadAppOpen".equals(action)) {
                 loadAppOpen();
             } else if ("showAppOpen".equals(action)) {
-                scheduleAppOpenShow(APP_OPEN_RESUME_DELAY_MS);
+                scheduleAppOpenShow();
             } else if ("showBanner".equals(action)) {
                 showBanner();
             } else if ("hideBanner".equals(action)) {
@@ -238,268 +244,216 @@ public class AdMobBridge {
     // =====================================================================
 
     private static void initSdk() {
-        if (sActivity == null) return;
-        if (sSdkInited) return;
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    MobileAds.initialize(sActivity, initializationStatus -> {
-                        sSdkInited = true;
-                        emit("sdk_ready", "{}");
-                        // 初始化完就把开屏和激励的货备上，进游戏时才有东西可用
-                        loadAppOpen();
-                        loadRewarded();
-                    });
-                } catch (Throwable t) {
-                    Log.e(TAG, "MobileAds.initialize failed", t);
-                    emit("sdk_fail", "{\"msg\":\"" + escape(String.valueOf(t)) + "\"}");
-                }
-            }
-        });
+        final AppActivity owner = sActivity;
+        if (owner == null || sInitializing) return;
+        if (sSdkInited) {
+            preload();
+            return;
+        }
+        sInitializing = true;
+        try {
+            MobileAds.initialize(owner, status -> sMainHandler.post(() -> {
+                if (owner != sActivity) return;
+                sInitializing = false;
+                sSdkInited = true;
+                emit("sdk_ready", "{}");
+                preload();
+                if (sBannerWanted) showBanner();
+            }));
+        } catch (RuntimeException e) {
+            sInitializing = false;
+            Log.e(TAG, "MobileAds.initialize failed", e);
+            emit("sdk_fail", "{\"msg\":" + JSONObject.quote(e.toString()) + "}");
+        }
     }
 
-    // =====================================================================
-    // 激励视频
-    // =====================================================================
+    private static void preload() {
+        loadRewarded();
+        loadInterstitial();
+        loadAppOpen();
+    }
 
     private static void loadRewarded() {
-        if (sActivity == null || sRewardedId.length() == 0) return;
-        if (sLoadingRewarded || sRewarded != null) return;
+        if (!sSdkInited) {
+            initSdk();
+            return;
+        }
+        final AppActivity owner = sActivity;
+        if (owner == null || sLoadingRewarded) return;
+        // SDK 可能在脚本注册 load 回调之前就已缓存好下一条。
+        if (sRewarded != null) {
+            emit("rewarded_loaded", "{}");
+            return;
+        }
         sLoadingRewarded = true;
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    RewardedAd.load(sActivity, sRewardedId, new AdRequest.Builder().build(),
-                        new RewardedAdLoadCallback() {
-                            @Override
-                            public void onAdLoaded(RewardedAd ad) {
-                                sLoadingRewarded = false;
-                                sRewarded = ad;
-                                emit("rewarded_loaded", "{}");
-                            }
-
-                            @Override
-                            public void onAdFailedToLoad(LoadAdError err) {
-                                sLoadingRewarded = false;
-                                sRewarded = null;
-                                emit("rewarded_failed", "{\"code\":" + err.getCode()
-                                    + ",\"msg\":\"" + escape(err.getMessage()) + "\"}");
-                            }
-                        });
-                } catch (Throwable t) {
+        try {
+            RewardedAd.load(owner, sRewardedId, new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
+                @Override public void onAdLoaded(RewardedAd ad) {
+                    if (owner != sActivity) return;
                     sLoadingRewarded = false;
-                    emit("rewarded_failed", "{\"msg\":\"" + escape(String.valueOf(t)) + "\"}");
+                    sRewarded = ad;
+                    emit("rewarded_loaded", "{}");
                 }
-            }
-        });
+                @Override public void onAdFailedToLoad(LoadAdError error) {
+                    if (owner != sActivity) return;
+                    sLoadingRewarded = false;
+                    loadFailed("rewarded", error.getCode(), error.getMessage());
+                }
+            });
+        } catch (RuntimeException e) {
+            sLoadingRewarded = false;
+            loadFailed("rewarded", -1, e.toString());
+        }
+    }
+
+    private static void loadInterstitial() {
+        final AppActivity owner = sActivity;
+        if (owner == null || !sSdkInited || sLoadingInterstitial || sInterstitial != null) return;
+        sLoadingInterstitial = true;
+        try {
+            InterstitialAd.load(owner, sInterstitialId, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
+                @Override public void onAdLoaded(InterstitialAd ad) {
+                    if (owner != sActivity) return;
+                    sLoadingInterstitial = false;
+                    sInterstitial = ad;
+                    emit("interstitial_loaded", "{}");
+                }
+                @Override public void onAdFailedToLoad(LoadAdError error) {
+                    if (owner != sActivity) return;
+                    sLoadingInterstitial = false;
+                    loadFailed("interstitial", error.getCode(), error.getMessage());
+                }
+            });
+        } catch (RuntimeException e) {
+            sLoadingInterstitial = false;
+            loadFailed("interstitial", -1, e.toString());
+        }
+    }
+
+    private static void loadAppOpen() {
+        final AppActivity owner = sActivity;
+        if (owner == null || !sSdkInited || sLoadingAppOpen) return;
+        if (sAppOpen != null && SystemClock.elapsedRealtime() - sAppOpenLoadedAt < APP_OPEN_MAX_AGE_MS) return;
+        sAppOpen = null;
+        sLoadingAppOpen = true;
+        try {
+            AppOpenAd.load(owner, sAppOpenId, new AdRequest.Builder().build(), new AppOpenAd.AppOpenAdLoadCallback() {
+                @Override public void onAdLoaded(AppOpenAd ad) {
+                    if (owner != sActivity) return;
+                    sLoadingAppOpen = false;
+                    sAppOpen = ad;
+                    sAppOpenLoadedAt = SystemClock.elapsedRealtime();
+                    emit("appopen_loaded", "{}");
+                }
+                @Override public void onAdFailedToLoad(LoadAdError error) {
+                    if (owner != sActivity) return;
+                    sLoadingAppOpen = false;
+                    loadFailed("appopen", error.getCode(), error.getMessage());
+                }
+            });
+        } catch (RuntimeException e) {
+            sLoadingAppOpen = false;
+            loadFailed("appopen", -1, e.toString());
+        }
+    }
+
+    private static void loadFailed(String format, int code, String message) {
+        Log.w(TAG, format + " load failed " + code + ": " + message);
+        emit(format + "_failed", "{\"code\":" + code + ",\"msg\":" + JSONObject.quote(message) + "}");
     }
 
     private static void showRewarded() {
-        if (sActivity == null) return;
-        if (sRewarded == null) {
+        final RewardedAd ad = sRewarded;
+        if (ad == null || !canPresent()) {
+            Log.d(TAG, "rewarded skipped: loaded=" + (ad != null) + " window=" + canPresent());
             emit("rewarded_closed", "{\"showed\":false}");
-            loadRewarded();
+            if (ad == null) loadRewarded();
             return;
         }
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                final RewardedAd ad = sRewarded;
-                sRewarded = null;   // 一次性：播完必须重新 load
-                enterFullScreen();
-
-                ad.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        emit("rewarded_shown", "{}");
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(AdError err) {
-                        exitFullScreen();
-                        emit("rewarded_closed", "{\"showed\":false}");
-                        loadRewarded();
-                    }
-
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        exitFullScreen();
-                        emit("rewarded_closed", "{\"showed\":true}");
-                        loadRewarded();
-                    }
-                });
-
-                ad.show(sActivity, new com.google.android.gms.ads.OnUserEarnedRewardListener() {
-                    @Override
-                    public void onUserEarnedReward(RewardItem item) {
-                        emit("rewarded_earned", "{\"amount\":" + item.getAmount() + "}");
-                    }
-                });
-            }
-        });
-    }
-
-    // =====================================================================
-    // 插屏
-    // =====================================================================
-
-    private static void loadInterstitial() {
-        if (sActivity == null || sInterstitialId.length() == 0) return;
-        if (sLoadingInterstitial || sInterstitial != null) return;
-        sLoadingInterstitial = true;
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    InterstitialAd.load(sActivity, sInterstitialId, new AdRequest.Builder().build(),
-                        new InterstitialAdLoadCallback() {
-                            @Override
-                            public void onAdLoaded(InterstitialAd ad) {
-                                sLoadingInterstitial = false;
-                                sInterstitial = ad;
-                                emit("interstitial_loaded", "{}");
-                            }
-
-                            @Override
-                            public void onAdFailedToLoad(LoadAdError err) {
-                                sLoadingInterstitial = false;
-                                sInterstitial = null;
-                                emit("interstitial_failed", "{\"code\":" + err.getCode()
-                                    + ",\"msg\":\"" + escape(err.getMessage()) + "\"}");
-                            }
-                        });
-                } catch (Throwable t) {
-                    sLoadingInterstitial = false;
-                    emit("interstitial_failed", "{\"msg\":\"" + escape(String.valueOf(t)) + "\"}");
-                }
-            }
-        });
+        sRewarded = null;
+        Presentation session = new Presentation("rewarded", AdMobBridge::loadRewarded);
+        try {
+            ad.setFullScreenContentCallback(session);
+            ad.show(sActivity, item -> {
+                if (session.active()) emit("rewarded_earned", "{\"amount\":" + item.getAmount() + "}");
+            });
+        } catch (RuntimeException e) {
+            session.failed(e.toString());
+        }
     }
 
     private static void showInterstitial() {
-        if (sActivity == null) return;
-        if (sInterstitial == null) {
+        final InterstitialAd ad = sInterstitial;
+        if (ad == null || !canPresent()) {
+            Log.d(TAG, "interstitial skipped: loaded=" + (ad != null) + " window=" + canPresent());
             emit("interstitial_closed", "{\"showed\":false}");
-            loadInterstitial();
+            if (ad == null) loadInterstitial();
             return;
         }
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                final InterstitialAd ad = sInterstitial;
-                sInterstitial = null;
-                enterFullScreen();
-
-                ad.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        emit("interstitial_shown", "{}");
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(AdError err) {
-                        exitFullScreen();
-                        emit("interstitial_closed", "{\"showed\":false}");
-                        loadInterstitial();
-                    }
-
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        exitFullScreen();
-                        emit("interstitial_closed", "{\"showed\":true}");
-                        loadInterstitial();
-                    }
-                });
-
-                ad.show(sActivity);
-            }
-        });
-    }
-
-    // =====================================================================
-    // 开屏
-    // =====================================================================
-
-    private static void loadAppOpen() {
-        if (sActivity == null || sAppOpenId.length() == 0) return;
-        if (sLoadingAppOpen || sAppOpen != null) return;
-        sLoadingAppOpen = true;
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    AppOpenAd.load(sActivity, sAppOpenId, new AdRequest.Builder().build(),
-                        AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
-                        new AppOpenAd.AppOpenAdLoadCallback() {
-                            @Override
-                            public void onAdLoaded(AppOpenAd ad) {
-                                sLoadingAppOpen = false;
-                                sAppOpen = ad;
-                                emit("appopen_loaded", "{}");
-                            }
-
-                            @Override
-                            public void onAdFailedToLoad(LoadAdError err) {
-                                sLoadingAppOpen = false;
-                                sAppOpen = null;
-                                emit("appopen_failed", "{\"code\":" + err.getCode()
-                                    + ",\"msg\":\"" + escape(err.getMessage()) + "\"}");
-                            }
-                        });
-                } catch (Throwable t) {
-                    sLoadingAppOpen = false;
-                    emit("appopen_failed", "{\"msg\":\"" + escape(String.valueOf(t)) + "\"}");
-                }
-            }
-        });
+        sInterstitial = null;
+        Presentation session = new Presentation("interstitial", AdMobBridge::loadInterstitial);
+        try {
+            ad.setFullScreenContentCallback(session);
+            ad.show(sActivity);
+        } catch (RuntimeException e) {
+            session.failed(e.toString());
+        }
     }
 
     private static void showAppOpenNow() {
-        if (sActivity == null) return;
-        if (sAppOpen == null) {
-            emit("appopen_closed", "{\"showed\":false}");
-            return;
+        final AppOpenAd ad = sAppOpen;
+        sAppOpen = null;
+        Presentation session = new Presentation("appopen", AdMobBridge::loadAppOpen);
+        try {
+            ad.setFullScreenContentCallback(session);
+            ad.show(sActivity);
+        } catch (RuntimeException e) {
+            session.failed(e.toString());
         }
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                final AppOpenAd ad = sAppOpen;
-                sAppOpen = null;    // 开屏也是一次性的
-                enterFullScreen();
-
-                ad.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        sLastAppOpenShownAt = System.currentTimeMillis();
-                        saveAppOpenTimestamp();
-                        emit("appopen_shown", "{}");
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(AdError err) {
-                        exitFullScreen();
-                        emit("appopen_closed", "{\"showed\":false}");
-                        loadAppOpen();
-                    }
-
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        exitFullScreen();
-                        emit("appopen_closed", "{\"showed\":true}");
-                        loadAppOpen();
-                    }
-                });
-
-                ad.show(sActivity);
-            }
-        });
     }
 
-    // =====================================================================
-    // Banner
-    // =====================================================================
+    // 只在主线程消费缓存、进入全屏、结束并补货，防止两种广告同时占用 Activity。
+    private static final class Presentation extends FullScreenContentCallback {
+        final AppActivity owner = sActivity;
+        final String format;
+        final Runnable reload;
+        boolean finished;
+
+        Presentation(String format, Runnable reload) {
+            this.format = format;
+            this.reload = reload;
+            cancelPendingAppOpen();
+            enterFullScreen();
+        }
+
+        boolean active() { return !finished && owner == sActivity; }
+
+        @Override public void onAdShowedFullScreenContent() {
+            if (!active()) return;
+            emit(format + "_shown", "{}");
+        }
+
+        @Override public void onAdFailedToShowFullScreenContent(AdError err) {
+            failed(err.toString());
+        }
+
+        void failed(String reason) {
+            Log.w(TAG, format + " show failed: " + reason);
+            close(false);
+        }
+
+        @Override public void onAdDismissedFullScreenContent() {
+            close(true);
+        }
+
+        private void close(boolean showed) {
+            if (!active()) return;
+            finished = true;
+            exitFullScreen();
+            emit(format + "_closed", "{\"showed\":" + showed + "}");
+            reload.run();
+        }
+    }
 
     // 关卡首次布局发生在广告加载之前，直接使用与实际广告相同的尺寸。
     private static final AdSize BANNER_SIZE = AdSize.BANNER;
@@ -512,6 +466,7 @@ public class AdMobBridge {
     private static void showBanner() {
         if (sActivity == null || sBannerId.length() == 0) return;
         sBannerWanted = true;
+        if (!sSdkInited) return;
         sActivity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -570,7 +525,6 @@ public class AdMobBridge {
 
     private static void exitFullScreen() {
         sFullScreenShowing = false;
-        sLastFullScreenClosedAt = System.currentTimeMillis();
         if (sBannerWanted) {
             showBanner();
         }
@@ -581,10 +535,13 @@ public class AdMobBridge {
     // =====================================================================
 
     private static void emit(final String event, final String extraJson) {
+        final AppActivity owner = sActivity;
+        if (owner == null) return;
         CocosHelper.runOnGameThread(new Runnable() {
             @Override
             public void run() {
                 try {
+                    if (owner != sActivity) return;
                     JSONObject o = (extraJson == null || extraJson.length() == 0)
                         ? new JSONObject() : new JSONObject(extraJson);
                     o.put("event", event);

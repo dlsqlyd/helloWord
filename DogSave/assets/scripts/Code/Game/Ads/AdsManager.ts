@@ -63,7 +63,7 @@ const REWARD_FALLBACK_TIMEOUT_MS = 30 * 1000;
  * ⚠️ 保留下来、但**值得产品/服务端确认**的原码行为（我没有擅自改）：
  *   · `onReportLookAdStart` 在**免广告特权判断之前**就发出去了 ⇒ 买了月卡的玩家
  *     每次点按钮也会上报一条"要看广告"。
- *   · 30 秒兜底会**直接给奖励**，等于"开广告后立刻关掉、卡满 30 秒"能薅到奖励。
+ *   · 非 AdMob 渠道的 30 秒兜底会**直接给奖励**，等于"开广告后立刻关掉、卡满 30 秒"能薅到奖励。
  *   · 所有广告位都没准备好时原码把提示**注释掉了** ⇒ 点了没反应（静默失败）。
  *   · `isOpenAds` 原码恒为 `true`、且只在微信分支被检查（原生分支不检查）。
  *     这里统一检查；因为恒为 true，两种写法行为一致。
@@ -197,6 +197,11 @@ export class AdsManager implements IManager
         this._showing.clear();
         this._showStartAt.clear();
 
+        this._fullScreen = false;
+        const admob = this._adMobBridge();
+        if (admob) {
+            admob.onRewardedPreloaded = () => this._status.set(admob.unitIds[0], AdsStatus.Loaded);
+        }
         this._bridge.init();
         Log.debug(`[Ads] 初始化：bridge=${this._bridge.name} 可用=${this._bridge.available} 广告位=${this._unitIds.length} 个`);
 
@@ -382,6 +387,7 @@ export class AdsManager implements IManager
      */
     private _tryShow(unitId: string, buttonId: string, cb: () => void): boolean
     {
+        if (this.isFullScreenShowing) return false;
         Log.debug(`[Ads] 尝试播放 ${unitId}`);
 
         if (this._status.get(unitId) !== AdsStatus.Loaded)
@@ -400,6 +406,7 @@ export class AdsManager implements IManager
         const observer: IAdsShowObserver = {
             onEarnedReward: () =>
             {
+                if (this._showing.get(unitId) !== observer) return;
                 this._showing.delete(unitId);
                 cb();
             },
@@ -421,16 +428,15 @@ export class AdsManager implements IManager
     /**
      * 广告关闭。对应原码 `OnShowAdResult` 的 `onAdClosed` 分支 + `OnShowAdsFinish`。
      *
-     * 这里的 30 秒兜底是原码最"有性格"的一段：广告都关了却一直没等到
-     * `onEarnedReward`，原码选择**手动发奖励**，只补一条错误上报。
-     * 保持原样 —— 这是"宁可多发、不可少发"的取舍，不是笔误。
+     * 非 AdMob 渠道保留原来的超时兜底。
      */
     private _onAdClosed(unitId: string): void
     {
         const observer = this._showing.get(unitId);
         const startAt = this._showStartAt.get(unitId);
 
-        if (observer != null && startAt != null
+        // AdMob 只认 SDK 的 earned 回调，切后台或展示失败不能按时长发奖。
+        if (!this._adMobBridge() && observer != null && startAt != null
             && TimeInfo.instance.clientNow() - startAt > REWARD_FALLBACK_TIMEOUT_MS)
         {
             const msg = `[Ads] ${unitId} 超过 ${REWARD_FALLBACK_TIMEOUT_MS / 1000} 秒没有收到 onEarnedReward，手动给奖励`;
@@ -462,7 +468,7 @@ export class AdsManager implements IManager
     /** 是否有全屏广告正在展示（激励 / 插屏 / 开屏） */
     public get isFullScreenShowing(): boolean
     {
-        return this._fullScreen;
+        return this._fullScreen || !!this._adMobBridge()?.appOpenShowing;
     }
 
     /**
@@ -514,7 +520,7 @@ export class AdsManager implements IManager
         if (this.hasAdFreePrivilege()) return false;
 
         // 全屏互斥：激励/开屏正在播的时候绝不能再叠一个插屏（合规红线）
-        if (this._fullScreen)
+        if (this.isFullScreenShowing)
         {
             Log.debug(`[Ads] 已有全屏广告在播，跳过插屏（${reason}）`);
             return false;
@@ -541,7 +547,7 @@ export class AdsManager implements IManager
     public showAppOpen(): void
     {
         const b = this._adMobBridge();
-        if (b == null || this._fullScreen) return;
+        if (b == null || this.isFullScreenShowing) return;
         this._fullScreen = true;
         b.showAppOpen((showed: boolean) => {
             this._fullScreen = false;

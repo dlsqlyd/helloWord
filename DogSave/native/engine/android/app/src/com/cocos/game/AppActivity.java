@@ -64,13 +64,13 @@ public class AppActivity extends CocosActivity {
         super.onResume();
         SDKWrapper.shared().onResume();
         // 从后台切回前台 → 有机会展示开屏广告
-        AdMobBridge.onResume();
+        AdMobBridge.onResume(this);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        AdMobBridge.onPause();
+        AdMobBridge.onPause(this);
         SDKWrapper.shared().onPause();
     }
 
@@ -81,6 +81,7 @@ public class AppActivity extends CocosActivity {
         if (sInstance == this) {
             sInstance = null;
         }
+        AdMobBridge.detach(this);
         super.onDestroy();
         // Workaround in https://stackoverflow.com/questions/16283079/re-launch-of-activity-on-home-button-but-only-the-first-time/16447508
         if (!isTaskRoot()) {
@@ -109,6 +110,7 @@ public class AppActivity extends CocosActivity {
 
     @Override
     protected void onStop() {
+        AdMobBridge.onStop(this);
         super.onStop();
         SDKWrapper.shared().onStop();
     }

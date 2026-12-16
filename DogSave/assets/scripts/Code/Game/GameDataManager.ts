@@ -165,9 +165,26 @@ export class GameDataManager implements IManager {
     public gameMainObj:GameMainObj;
     private clickEnabled = true;
     private undoing = false;
-    // 之前的开门延时回调也会解锁点击，不能让它打断回退。
-    public get isCanClick(): boolean { return this.clickEnabled && !this.undoing; }
+    // 各批狗可能交错落地。道具和撤销仍需等全部动画结束，点椅子只检查自己的 ID。
+    private busyChairIds = new Set<number>();
+    public get isCanClick(): boolean {
+        return this.clickEnabled && !this.undoing && this.busyChairIds.size === 0;
+    }
     public set isCanClick(value: boolean) { this.clickEnabled = value; }
+
+    public CanClickChair(chairId: number): boolean {
+        if (this.levelState !== LevelState.Playing || this.undoing) return false;
+        // 飞行期间只拦截本次涉及的椅子。没有飞行记录时仍遵守洗牌等全局锁。
+        return this.isCanClick || (this.busyChairIds.size > 0 && !this.busyChairIds.has(chairId));
+    }
+
+    public BeginChairFlight(chairId: number): () => boolean {
+        const ids = this.busyChairIds;
+        ids.add(chairId);
+        // 换关后，旧动画不能释放新关同 ID 的椅子。
+        return () => ids === this.busyChairIds && ids.delete(chairId);
+    }
+
     public itemdict: Map<number, number> = new Map<number, number>();
 
     /**
@@ -446,6 +463,8 @@ export class GameDataManager implements IManager {
     /** 开一关：重置倒计时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
     public StartLevel(): void
     {
+        this.busyChairIds = new Set<number>();
+        this.clickEnabled = true;
         this.undoing = false;
         this.moveHistory.length = 0;
         this.curTime = this.curLevelConfig != null ? this.curLevelConfig.time : 0;
@@ -1500,7 +1519,7 @@ export class GameDataManager implements IManager {
     public SetSelectChairId(chairId:number)
     {
         // 结算弹窗弹出后盘面必须冻住（否则还能继续搬狗、搬完再弹一次结算）。见 LevelState
-        if (this.levelState != LevelState.Playing) return;
+        if (!this.CanClickChair(chairId)) return;
         if (this.curSelectRoomIdx > 0)
         {
             let roomNode:RoomNode = this.gameMainObj.GetRoomNode(this.curSelectRoomIdx);
@@ -1677,6 +1696,8 @@ export class GameDataManager implements IManager {
         let flew: boolean = false;
         for (let i = 0; i < this.curLevelConfig.chairs.length; i++)
         {
+            // 数据先于动画写入，其他批次落地时不能提前消除仍在接狗的椅子。
+            if (this.busyChairIds.has(i)) continue;
             let chairData:LevelChairData = this.curLevelConfig.chairs[i];
             let defaultColor:number = chairData.dogs[0];
             let isSameColor = true;

@@ -386,7 +386,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     private onClickReplay() { 
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        AdsManager.instance.showRewardAds("result_replay", () => this.onResultButton(false));
+        this.onResultButton(false);
     }
 
     /**

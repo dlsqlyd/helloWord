@@ -41,6 +41,11 @@ export class AdsBridgeAdMob implements IAdsBridge
     private _appOpenCb: ((showed: boolean) => void) = null;
 
     private _inited: boolean = false;
+    private _loadTimer: ReturnType<typeof setTimeout> = null;
+    // 前台恢复时，原生可能主动补货，此时没有正在等待的 load 回调。
+    public onRewardedPreloaded: (() => void) = null;
+    private _appOpenShowing = false;
+    public get appOpenShowing(): boolean { return this._appOpenShowing; }
 
     // =====================================================================
     // 生命周期
@@ -74,10 +79,13 @@ export class AdsBridgeAdMob implements IAdsBridge
 
     public destroy(): void
     {
+        clearTimeout(this._loadTimer);
+        this._appOpenShowing = false;
         this._pendingLoad = null;
         this._rewardObserver = null;
         this._interstitialCb = null;
         this._appOpenCb = null;
+        this.onRewardedPreloaded = null;
         this._inited = false;
     }
 
@@ -89,6 +97,12 @@ export class AdsBridgeAdMob implements IAdsBridge
     {
         if (!this.available) return;
         this._pendingLoad = onDone;
+        clearTimeout(this._loadTimer);
+        // 丢失回调时允许下一次点击重新查询原生缓存。
+        this._loadTimer = setTimeout(() => {
+            Log.warning("[Ads] 激励加载回调超时");
+            this.flushLoad(false, AdsErrorKind.Other, -1);
+        }, 60000);
         this.send({ action: "loadRewarded" });
     }
 
@@ -160,6 +174,7 @@ export class AdsBridgeAdMob implements IAdsBridge
 
     private onNative(event: string, data: string): void
     {
+        if (!this._inited || event !== "admob") return;
         let obj: any = null;
         try
         {
@@ -167,25 +182,35 @@ export class AdsBridgeAdMob implements IAdsBridge
         }
         catch (e)
         {
-            obj = {};
+            Log.warning("[Ads] 无法解析 AdMob 回调");
+            return;
         }
 
-        switch (event)
+        // sendToScript 的第一个参数是频道，具体事件在 JSON 中。
+        if (!obj || typeof obj.event !== "string") return;
+        Log.debug("[Ads] AdMob " + obj.event);
+        switch (obj.event)
         {
             case "sdk_ready":
                 Log.debug("[Ads] AdMob SDK 就绪");
                 break;
 
             case "sdk_fail":
+                this.flushLoad(false, AdsErrorKind.Other, -1);
                 Log.error("[Ads] AdMob SDK 初始化失败: " + (obj.msg || ""));
                 break;
 
             // ---------------- 激励 ----------------
             case "rewarded_loaded":
-                this.flushLoad(true, AdsErrorKind.None, 0);
+                if (this._pendingLoad) this.flushLoad(true, AdsErrorKind.None, 0);
+                else if (!this._rewardObserver) this.onRewardedPreloaded?.();
                 break;
 
             case "rewarded_failed":
+            case "interstitial_failed":
+            case "appopen_failed":
+                Log.warning("[Ads] " + obj.event + " code=" + obj.code + " " + (obj.msg || ""));
+                if (obj.event !== "rewarded_failed") break;
                 this.flushLoad(false, this.kindOf(obj), obj.code | 0);
                 break;
 
@@ -197,9 +222,7 @@ export class AdsBridgeAdMob implements IAdsBridge
             {
                 const ob = this._rewardObserver;
                 this._rewardObserver = null;
-                // 原生这边 `onEarnedReward` 和 `onClosed` 是分开来的，closed 只表示"关掉了"，
-                // 是否发奖励由 earned 决定 —— 所以这里传 true 不会误发（和 IAdsBridge 的约定一致）
-                ob?.onClosed(true);
+                ob?.onClosed(!!obj.showed);
                 break;
             }
 
@@ -216,11 +239,15 @@ export class AdsBridgeAdMob implements IAdsBridge
             }
 
             // ---------------- 开屏 ----------------
+            case "appopen_shown":
+                this._appOpenShowing = true;
+                break;
             case "appopen_loaded":
                 break;
 
             case "appopen_closed":
             {
+                this._appOpenShowing = false;
                 const cb = this._appOpenCb;
                 this._appOpenCb = null;
                 cb?.(!!obj.showed);
@@ -243,6 +270,7 @@ export class AdsBridgeAdMob implements IAdsBridge
 
     private flushLoad(ok: boolean, kind: AdsErrorKind, rawCode: number): void
     {
+        clearTimeout(this._loadTimer);
         const cb = this._pendingLoad;
         this._pendingLoad = null;
         cb?.(ok, kind, rawCode);
@@ -262,6 +290,13 @@ export class AdsBridgeAdMob implements IAdsBridge
         }
         catch (e)
         {
+            const failedEvent = {
+                loadRewarded: "rewarded_failed",
+                showRewarded: "rewarded_closed",
+                showInterstitial: "interstitial_closed",
+                showAppOpen: "appopen_closed",
+            }[payload.action];
+            if (failedEvent) this.onNative("admob", JSON.stringify({ event: failedEvent, showed: false, code: -1 }));
             Log.error("[Ads] 发送原生指令失败: " + JSON.stringify(payload) + " " + e);
         }
     }
