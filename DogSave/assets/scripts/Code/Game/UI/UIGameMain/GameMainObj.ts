@@ -653,25 +653,25 @@ export class GameMainObj extends Component {
             this.goldenHammerCountText.string = String(gdm.GetItemNum(ItemID.GoldenHammerItem));
     }
 
-    /**
-     * 数量够不够用。不够就弹「道具不足」并返回 false ——
-     * 调用方拿到 false 直接 return，别再往下走。
-     */
-    /**
-     * 道具数量为 0 时的统一出口：看一次激励广告，**看完**才补发 1 个，然后重入原按钮流程。
-     *
-     * 重入（而不是把后续逻辑塞进回调）是有意的：广告播的那几十秒里盘面可能已经结束、
-     * 狗可能已经飞走，`onXxxClickEvent` 开头那串状态检查需要原样再跑一遍。
-     * 重入时数量已经是 1，会走普通路径，不会二次弹广告。
-     */
+    /** 先入账，广告关闭后再给玩家 0.2 秒看清盘面，然后重走按钮的状态检查。 */
     private GrantItemByAd(id: ItemID, adId: string, retry: () => void): void
     {
-        AdsManager.instance.showRewardAds(adId, () => {
-            const gdm: GameDataManager = GameDataManager.instance;
-            if (gdm == null) return;
-            gdm.AddItemNum(id, 1);
-            this.RefreshItemCount();
+        const gdm = GameDataManager.instance;
+        if (!gdm) return;
+        const level = gdm.curLevelConfig;
+        const useItem = () => {
+            if (!this.isValid || !this.node.activeInHierarchy || GameDataManager.instance !== gdm ||
+                gdm.curLevelConfig !== level || gdm.levelState !== LevelState.Playing ||
+                gdm.GetItemNum(id) <= 0) return;
             retry();
+        };
+        AdsManager.instance.showRewardAds(adId, () => {
+            gdm.AddItemNum(id, 1);
+            if (this.isValid) this.RefreshItemCount();
+        }, played => {
+            if (!this.isValid) return;
+            if (played) this.scheduleOnce(useItem, 0.2);
+            else useItem();
         });
     }
 

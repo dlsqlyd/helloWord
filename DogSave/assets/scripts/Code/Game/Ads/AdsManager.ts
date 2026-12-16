@@ -267,8 +267,9 @@ export class AdsManager implements IManager
      *
      * @param buttonId 激励点位（自定义字符串，原样透传给 SDK / 服务端）
      * @param rewardCallback 看完之后的发奖励回调。**没看完不会调**。
+     * @param afterReward 发奖后的界面操作。实际播放时等广告关闭，免广告时直接执行。
      */
-    public showRewardAds(buttonId: string, rewardCallback: () => void): void
+    public showRewardAds(buttonId: string, rewardCallback: () => void, afterReward?: (played: boolean) => void): void
     {
         // ⚠️ 原码第一行就是 `SendLookAd()` —— 在免广告判断**之前**。
         //    保持原样（见类注释里那条"值得确认"）。
@@ -278,12 +279,14 @@ export class AdsManager implements IManager
         if (this.hasAdFreePrivilege())
         {
             rewardCallback?.();
+            afterReward?.(false);
             return;
         }
 
         if (!this.isOpenAds)
         {
             rewardCallback?.();
+            afterReward?.(false);
             return;
         }
 
@@ -291,6 +294,7 @@ export class AdsManager implements IManager
         {
             Log.warning("[Ads] 没有可用的广告 SDK，直接发奖励");
             rewardCallback?.();
+            afterReward?.(false);
             return;
         }
 
@@ -311,7 +315,7 @@ export class AdsManager implements IManager
             this._unitIds.shift();
             this._unitIds.push(unitId);
 
-            if (this._tryShow(unitId, buttonId, cb))
+            if (this._tryShow(unitId, buttonId, cb, afterReward))
             {
                 return;                       // 已经播出去了，结果稍后回调
             }
@@ -385,7 +389,7 @@ export class AdsManager implements IManager
      *
      * 对应原码 `private bool ShowRewardAds(adsId, buttonId, rewardCallback)`。
      */
-    private _tryShow(unitId: string, buttonId: string, cb: () => void): boolean
+    private _tryShow(unitId: string, buttonId: string, cb: () => void, afterReward?: (played: boolean) => void): boolean
     {
         if (this.isFullScreenShowing) return false;
         Log.debug(`[Ads] 尝试播放 ${unitId}`);
@@ -403,16 +407,22 @@ export class AdsManager implements IManager
 
         // ⚠️ 先删后调（见类注释第 4 条）：奖励回调里万一又触发同一个广告位，
         //    不会把新注册的 observer 误删掉。
+        let earned = false;
+        let closed = false;
         const observer: IAdsShowObserver = {
             onEarnedReward: () =>
             {
                 if (this._showing.get(unitId) !== observer) return;
                 this._showing.delete(unitId);
+                earned = true;
                 cb();
             },
             onClosed: (_isEnded: boolean) =>
             {
+                if (closed) return;
+                closed = true;
                 this._onAdClosed(unitId);
+                if (earned) afterReward?.(true);
             },
         };
 
@@ -481,7 +491,7 @@ export class AdsManager implements IManager
 
         if (this._enterInterstitialShown) return;
         this._enterInterstitialShown = true;
-        this.showInterstitialNow("进入游戏");
+        // this.showInterstitialNow("进入游戏");
     }
 
     /**

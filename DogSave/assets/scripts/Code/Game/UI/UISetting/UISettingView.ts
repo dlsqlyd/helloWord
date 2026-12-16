@@ -4,6 +4,7 @@ import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
 import { PopupAnim } from "../../../Module/UI/PopupAnim";
+import { UIManager } from "../../../Module/UI/UIManager";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { CacheManager } from "../../../Module/Player/CacheManager";
@@ -94,6 +95,15 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
 {
     public static readonly PrefabPath: string = "ui/uisetting/prefabs/uiSettingView";
 
+    /** 三个内容面板的节点名（预制体里的直接子节点，见 uiSettingView.prefab 的 panel） */
+    private static readonly BLOCK_NAMES: string[] = ["panel_music", "panel_system", "panel_legal"];
+
+    /**
+     * 预制体里摆好的面板姿态（位置 + 缩放），只记第一次 —— 节点会被对象池复用，
+     * 第二次借出来的姿态可能是上一次动态排版写过的，不能再当"预制体值"。
+     */
+    private static _prefabPose: Map<string, { x: number; y: number; sx: number; sy: number }> = null;
+
     private _pop: PopupAnim = null;
 
     /** 收起动画只允许触发一次：双击不能让 closeSelf() 跑两遍 */
@@ -120,6 +130,9 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
 
         this._rows = this.resolveRows();
 
+        // 先记下预制体摆好的面板位置/缩放，再进任何布局 —— 有面板隐藏时 onLayout 会严格按它摆回去
+        this.capturePrefabPose();
+
         // 行文字是左对齐、锚点在左边（x=0），所以加宽只往右长，不会把文字推离图标。
         // 540 = 从文字左边缘到右侧箭头左边缘的可用宽度（行宽 926，图标右边缘 -260，箭头左边缘 341）。
         this._i18n = new I18nLabelBinder(this.node, [
@@ -144,8 +157,35 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         UIFit.fitBg(this.node, "mask");
         const panel = this.node.getChildByName("panel");
         const area = UIFit.header(this.node, panel.getChildByName("btn_back"), panel.getChildByName("title"));
-        const blocks = ["panel_music", "panel_system", "panel_legal"]
-            .map(name => panel.getChildByName(name).getComponent(UITransform));
+
+        // 有面板在预制体里被隐藏时（比如 panel_system._active = false），
+        // **不再按三块的总高度重排**，而是把显示中的面板严格摆回预制体里的位置/缩放。
+        // 重排会把 panel_music 顶到标题下面、panel_legal 压到底部，中间还留出隐藏面板那一格，和预制体对不上。
+        const nodes: Node[] = [];
+        for (const name of UISettingView.BLOCK_NAMES)
+        {
+            const node = panel.getChildByName(name);
+            if (node != null) nodes.push(node);
+        }
+        const shown: Node[] = [];
+        for (const node of nodes)
+        {
+            if (node.active) shown.push(node);
+        }
+        if (shown.length < nodes.length)
+        {
+            this.restorePrefabPose(shown);
+            return;
+        }
+
+        const blocks: UITransform[] = [];
+        for (const node of shown)
+        {
+            const ut = node.getComponent(UITransform);
+            if (ut != null) blocks.push(ut);
+        }
+        if (blocks.length === 0) return;
+
         const top = area.headerY - 74;
         const available = top - area.bottom;
         const total = blocks.reduce((sum, item) => sum + item.height, 0);
@@ -159,6 +199,46 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
             block.node.setScale(scale, scale, 1);
             block.node.setPosition((area.left + area.right) / 2, y - height / 2);
             y -= height + space * 0.2;
+        }
+    }
+
+    /** 第一次 onCreate 时（节点刚从预制体/对象池借出、还没被任何布局动过）记下三块面板的预制体姿态 */
+    private capturePrefabPose(): void
+    {
+        if (UISettingView._prefabPose != null) return;
+        const panel = this.node != null ? this.node.getChildByName("panel") : null;
+        if (panel == null) return;
+
+        const pose = new Map<string, { x: number; y: number; sx: number; sy: number }>();
+        for (const name of UISettingView.BLOCK_NAMES)
+        {
+            const node = panel.getChildByName(name);
+            if (node == null) continue;
+            pose.set(name, { x: node.position.x, y: node.position.y, sx: node.scale.x, sy: node.scale.y });
+        }
+        UISettingView._prefabPose = pose;
+    }
+
+    /** 把显示中的面板摆回预制体里的位置和缩放（对象池复用节点也能保证和预制体一致） */
+    private restorePrefabPose(nodes: Node[]): void
+    {
+        const pose = UISettingView._prefabPose;
+        if (pose == null) return;
+
+        // 预制体的坐标是按 1080x1920 画布摆的（画布中心即 y=0）。
+        // 瘦长屏（高/宽 > 1920/1080）时页面分辨率高度会大于 1920，屏幕比画布多出来的高度
+        // 一半在顶、一半在底；把面板整组往下挪"多出来的那一半"，保持和预制体一致的顶距。
+        // 16:9 及更宽的屏 offset = 0，坐标和预制体完全一致。
+        const height = UIManager.instance != null && UIManager.instance.resolution != null
+            ? UIManager.instance.resolution.y : 1920;
+        const extraTop = Math.max(0, height - 1920) / 2;
+
+        for (const node of nodes)
+        {
+            const home = pose.get(node.name);
+            if (home == null) continue;
+            node.setScale(home.sx, home.sy, node.scale.z);
+            node.setPosition(home.x, home.y + extraTop, node.position.z);
         }
     }
 
@@ -506,7 +586,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         return null;
     }
 
-    /** 晚一拍弹出、动画期间禁用的节点：返回钮 + 9 行 */
+    /** 晚一拍弹出、动画期间禁用的节点：返回钮 + 当前显示的面板里的行 */
     private popTargets(): Node[]
     {
         const result: Node[] = [];
@@ -515,8 +595,25 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         const rows = this.rowViews();
         for (let i = 0; i < rows.length; i++)
         {
-            if (rows[i].node != null) result.push(rows[i].node);
+            const node = rows[i].node;
+            // 隐藏面板（panel_system）里的行不参与弹出动画：它们本来就不显示，
+            // 拉进来只会往隐藏节点上写缩放、还白白参与"动画期间禁用按钮"。
+            // 注意不能用 node.activeInHierarchy —— playShow 是在 onEnable 里调的，
+            // 那时页面根节点自己还没 active，整棵树都会判成不可见。
+            if (node != null && this.isShown(node)) result.push(node);
         }
         return result;
+    }
+
+    /** 节点自身及到本页面根节点之间的所有祖先都处于激活状态（不检查根节点自己） */
+    private isShown(node: Node): boolean
+    {
+        let cur: Node = node;
+        while (cur != null && cur !== this.node)
+        {
+            if (!cur.active) return false;
+            cur = cur.parent;
+        }
+        return true;
     }
 }
