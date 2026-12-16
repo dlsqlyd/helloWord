@@ -1081,6 +1081,9 @@ export class GameDataManager implements IManager {
     public TickLevel(deltaTime: number): void
     {
         if (this.levelState != LevelState.Playing) return;
+        // 激励、插屏和开屏共用全屏状态。奖励到账时广告可能还没关闭，等关闭后再计时。
+        // 预加载与常驻 Banner 不占用全屏，倒计时照常进行。
+        if (AdsManager.instance?.isFullScreenShowing) return;
         this.curTime -= deltaTime;
         if (this.curTime <= 0)
         {
