@@ -1188,7 +1188,7 @@ export class GameDataManager implements IManager {
     }
 
     /** 结算一关。重复调用只生效一次（状态已经离开 Playing 就直接返回） */
-    public FinishLevel(isWin: boolean): void
+    public FinishLevel(isWin: boolean, options: { skipInterstitial?: boolean } = {}): void
     {
         if (this.levelState != LevelState.Playing) return;
         this.isCanClick = true;
@@ -1235,7 +1235,7 @@ export class GameDataManager implements IManager {
 
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
-        this.ShowResult(isWin);
+        this.ShowResult(isWin, options.skipInterstitial === true);
         this.gameMainObj.unscheduleAllCallbacks();
 
         // 赢了就解锁一片拼图。放在 ShowResult 之后是**故意的**：
@@ -1438,7 +1438,7 @@ export class GameDataManager implements IManager {
         if (this.gameMainObj != null) this.gameMainObj.RefreshTimeText();
     }
 
-    private async ShowResult(isWin: boolean): Promise<void>
+    private async ShowResult(isWin: boolean, skipInterstitial: boolean): Promise<void>
     {
         let para: ResultPara = new ResultPara();
         para.isWin = isWin;
@@ -1453,7 +1453,7 @@ export class GameDataManager implements IManager {
 
         // 每关结束的插屏广告：从配置的起始关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
         // 放在结算界面打开之后 —— 先让玩家看到结算，广告关掉后回到的也是结算界面。
-        if (AdsManager.instance != null && this.mainClearedLevel >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
+        if (!skipInterstitial && AdsManager.instance != null && this.mainClearedLevel >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
         {
             AdsManager.instance.OnLevelEnd(this.curFightLevelId);
         }

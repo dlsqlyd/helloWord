@@ -549,8 +549,7 @@ export class GameMainObj extends Component {
         console.log('onClickEvent setting');
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        // await UIManager.instance.openBox(UIGameResultView,UIGameResultView.PrefabPath);
-        GameDataManager.instance.FinishLevel(false);
+        GameDataManager.instance.FinishLevel(false, { skipInterstitial: true });
     }
 
     // ------------------------------------------------------------ 道具（数量 / 扣减）
