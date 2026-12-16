@@ -65,11 +65,11 @@ export class AdsBridgeAdMob implements IAdsBridge
             this.send({
                 action: "init",
                 rewarded: AdMobConfig.REWARDED,
-                interstitial: AdMobConfig.INTERSTITIAL,
+                interstitials: AdMobConfig.INTERSTITIALS,
                 appopen: AdMobConfig.APP_OPEN,
                 banner: AdMobConfig.BANNER,
             });
-            Log.debug("[Ads] AdMob 桥接已初始化（测试广告位）");
+            Log.debug("[Ads] AdMob 桥接已初始化");
         }
         catch (e)
         {

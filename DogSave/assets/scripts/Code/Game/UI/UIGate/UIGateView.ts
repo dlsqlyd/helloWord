@@ -1,3 +1,5 @@
+import { LevelRules } from "../../LevelRules";
+import { UIToast } from "../UICommon/UIToast";
 import { Button, Label, Node, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
@@ -245,11 +247,20 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         UIManager.instance.openWindow(UISettingView, UISettingView.PrefabPath);
     }
 
+    private isLocked(level: number, key: I18NKey, name: string): boolean
+    {
+        if (GameDataManager.instance.mainClearedLevel >= level) return false;
+        const text = I18NManager.instance?.t(key) || "通过第{0}关后解锁" + name;
+        UIToast.showToast(text.replace("{0}", String(level)));
+        return true;
+    }
+
     private onClickDaily(): void
     {
         if (this._openingGame) return;
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        if (this.isLocked(LevelRules.DAILY_AFTER, I18NKey.Gate_DailyLocked, "每日挑战")) return;
         UIManager.instance.openWindow(UICalendarView, UICalendarView.PrefabPath);
     }
 
@@ -258,6 +269,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         if (this._openingGame) return;
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        if (this.isLocked(LevelRules.PUZZLE_AFTER, I18NKey.Gate_PuzzleLocked, "拼图")) return;
         // 真打开拼图界面。刚解锁的那片带过去弹一下 —— ConsumeLastUnlockedPiece()
         // 会顺手把提示位清掉，所以同一片只高亮一次（来回开关不会一直闪）。
         const para = new UIPuzzlePara();

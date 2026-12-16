@@ -1,3 +1,4 @@
+import { LevelRules } from "../../LevelRules";
 import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
@@ -334,12 +335,7 @@ export class GameMainObj extends Component {
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Puzzle) : "拼图挑战";
         GameMainObj.fitText(this.levelText, 48, 35, 0.845);
 
-        // 首次进入游戏：banner 常驻 + 弹一次插屏。
-        // 每次 start() 都会 schedule，但 AdsManager 里只认进程内第一次，重复调用只补 banner。
-        // 延 0.6s 是为了让铺盘动画先跑完，广告别盖在"空椅子"上。
-        this.scheduleOnce(() => {
-            if (AdsManager.instance != null) AdsManager.instance.OnGameEnter();
-        }, 0.6);
+        AdsManager.instance?.OnGameEnter(GameDataManager.instance.mainClearedLevel);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
         // 连续换关会复用同一界面，按新关卡的行数重算布局。
         this.layoutBoard();
@@ -358,7 +354,7 @@ export class GameMainObj extends Component {
 
 
         let levelId = GameDataManager.instance.curFightLevelId;
-        let lockIndex = (levelId < 2 || levelId % 5 == 0) ? 2 : 1;
+        let lockIndex = (levelId < LevelRules.LOCK_START_LEVEL || levelId % LevelRules.LOCK_INTERVAL == 0) ? 2 : 1;
         for (let i = 0; i < this.doorNodes.length; i++)
         {
             let doorNode:DoorNode = this.doorNodes[i];

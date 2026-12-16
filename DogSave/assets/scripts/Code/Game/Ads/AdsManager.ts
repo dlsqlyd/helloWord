@@ -1,3 +1,4 @@
+import { LevelRules } from "../LevelRules";
 import { IManager } from '../../../Mono/Core/Manager/IManager';
 import { Log } from '../../../Mono/Module/Log/Log';
 import { TimeInfo } from '../../../Mono/Module/Timer/TimeInfo';
@@ -170,17 +171,11 @@ export class AdsManager implements IManager
     /** 插屏两次点击之间的最小间隔 */
     public static readonly INTERSTITIAL_CD_MS: number = 3 * 60 * 1000;
 
-    /** 从第几关开始，每关结束弹插屏 */
-    public static readonly INTERSTITIAL_FROM_LEVEL: number = 5;
-
     /** 当前是否有全屏广告（激励 / 插屏 / 开屏）正在展示。插屏靠它避开激励 */
     private _fullScreen: boolean = false;
 
     /** 上一次**真正播出来的**插屏时间（毫秒）。没播出来的不算，不然白白吃 3 分钟 CD */
     private _lastInterstitialAt: number = 0;
-
-    /** "首次进入游戏"的插屏只弹一次 */
-    private _enterInterstitialShown: boolean = false;
 
     // ═══════════════════════════════════════════════════════════════════
     //  IManager
@@ -191,6 +186,7 @@ export class AdsManager implements IManager
         AdsManager._instance = this;
         this.isOpenAds = true;
 
+        this._startupRequested = false;
         this._bridge = AdsManager._createBridge();
         this._unitIds = this._bridge.unitIds.slice();
         this._status.clear();
@@ -201,15 +197,21 @@ export class AdsManager implements IManager
         const admob = this._adMobBridge();
         if (admob) {
             admob.onRewardedPreloaded = () => this._status.set(admob.unitIds[0], AdsStatus.Loaded);
+        } else {
+            this._bridge.init();
+            this.preloadAll();
         }
-        this._bridge.init();
-        Log.debug(`[Ads] 初始化：bridge=${this._bridge.name} 可用=${this._bridge.available} 广告位=${this._unitIds.length} 个`);
+    }
 
-        // 原码把预加载单独暴露成 `InitLoadRewardAds()`，由登录/入口流程调。
-        // DogSave 里没有那个调用点，所以在 init 里直接预加载一次。
-        this.preloadAll();
+    private _startupRequested = false;
 
-        // AdMob：banner 进游戏就加载。之后由原生侧常驻，只在全屏广告期间临时隐藏。
+    public OnLoadingEnter(): void
+    {
+        const admob = this._adMobBridge();
+        if (!admob || this._startupRequested) return;
+        this._startupRequested = true;
+        // 原生 SDK 就绪后预加载激励和开屏，并处理 banner 请求。
+        admob.init();
         this.showBanner();
     }
 
@@ -366,6 +368,7 @@ export class AdsManager implements IManager
 
             this._status.delete(unitId);
 
+            if (this._adMobBridge()) return;
             // 失败提示。对应微信侧 `OnError` 的两个分支（1004 → "无合适的广告"）。
             // ⚠️ 原码在**后台预加载失败**时也会弹这个 toast（例如刚进游戏、玩家还没点
             //    任何按钮）。保持原样，但这是接 SDK 之后第一个该盯的观感问题。
@@ -466,8 +469,8 @@ export class AdsManager implements IManager
         this._showStartAt.delete(unitId);
         this._fullScreen = false;
 
-        // 立刻补货，下一次点按钮就能播（原码同）
-        this._load(unitId);
+        // AdMob 在原生关闭回调中补货。
+        if (!this._adMobBridge()) this._load(unitId);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -481,17 +484,10 @@ export class AdsManager implements IManager
         return this._fullScreen || !!this._adMobBridge()?.appOpenShowing;
     }
 
-    /**
-     * 「首次进入游戏」：banner 常驻 + 弹一次插屏。
-     * 由主游戏界面进来时调一次；重复调用只认第一次。
-     */
-    public OnGameEnter(): void
+    public OnGameEnter(cleared: number): void
     {
-        this.showBanner();
-
-        if (this._enterInterstitialShown) return;
-        this._enterInterstitialShown = true;
-        // this.showInterstitialNow("进入游戏");
+        if (cleared >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
+            this._adMobBridge()?.loadInterstitial();
     }
 
     /**
@@ -502,7 +498,7 @@ export class AdsManager implements IManager
      */
     public OnLevelEnd(levelId: number): void
     {
-        if (levelId < AdsManager.INTERSTITIAL_FROM_LEVEL)
+        if (levelId < LevelRules.INTERSTITIAL_FROM_LEVEL)
         {
             return;
         }

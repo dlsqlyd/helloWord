@@ -145,4 +145,6 @@ export enum I18NKey
     Rate_Btn_Star5 = 102,
     Rate_Btn_Star14 = 103,
     Game_Toast_NoUndo = 104,
+    Gate_DailyLocked = 105,
+    Gate_PuzzleLocked = 106,
 }

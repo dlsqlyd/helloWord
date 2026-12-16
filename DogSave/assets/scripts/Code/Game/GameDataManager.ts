@@ -1,3 +1,4 @@
+import { LevelRules } from "./LevelRules";
 import { Camera, find, Mat4, Node, UITransform, Vec3, _decorator, view, Vec2, Layers, game } from 'cc';
 import { IManager } from "../../Mono/Core/Manager/IManager"
 import { JsonType } from '../../Mono/Helper/JsonHelper';
@@ -152,7 +153,7 @@ export enum ItemID {
 const BOMB_CHANCE: number = 0.25;
 
 /** 从第几关开始投炸弹。原来写死 11；设成 1 表示从第 1 关就可能出现。 */
-const BOMB_MIN_LEVEL: number = 30;
+const BOMB_MIN_LEVEL = LevelRules.BOMB_MIN_LEVEL;
 
 export class GameDataManager implements IManager {
     private static _instance: GameDataManager;
@@ -213,7 +214,7 @@ export class GameDataManager implements IManager {
 
     // ---------------------------------------------------------------- 冰晶玩法
     /** 从第几关开始出现冰晶 / 锤子（想调整玩法登场节奏改这里） */
-    public static readonly CRYSTAL_START_LEVEL: number = 20;
+    public static readonly CRYSTAL_START_LEVEL = LevelRules.CRYSTAL_START_LEVEL;
 
     /** 本关的配对。每关开局由 `GenerateCrystalPairs()` 重算 */
     public crystalPairs: CrystalPair[] = [];
@@ -1175,12 +1176,21 @@ export class GameDataManager implements IManager {
         return moved;
     }
 
+    /** 兼容只记录下一关的旧存档。 */
+    public get mainClearedLevel(): number
+    {
+        const cache = CacheManager.instance;
+        return Math.max(cache.getInt("MainClearedLevel", 0), cache.getInt("FightLevelId", 1) - 1);
+    }
+
     /** 结算一关。重复调用只生效一次（状态已经离开 Playing 就直接返回） */
     public FinishLevel(isWin: boolean): void
     {
         if (this.levelState != LevelState.Playing) return;
         this.isCanClick = true;
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
+        if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
+            CacheManager.instance.setInt("MainClearedLevel", this.curFightLevelId);
 
         // 过关 / 失败音效。
         // 挂在这里而不是 ShowResult 里：FinishLevel 是**所有**关卡出口（超时 / 清盘 /
@@ -1392,7 +1402,7 @@ export class GameDataManager implements IManager {
     public static readonly REVIVE_EXTRA_SECONDS: number = 30;
 
     /** 打完第几关弹出「引导评价」。改这一行就能换关，不用翻 ShowResult */
-    public static readonly RATE_POPUP_LEVEL: number = 4;
+    public static readonly RATE_POPUP_LEVEL = LevelRules.RATE_POPUP_LEVEL;
 
     /**
      * 复活：把**同一盘棋继续下去**，只补时间，不重铺。
@@ -1434,9 +1444,9 @@ export class GameDataManager implements IManager {
             : (isWin ? "恭喜过关" : "挑战失败");
         const resultView = await UIManager.instance.openBox<UIGameResultView, ResultPara>(UIGameResultView, UIGameResultView.PrefabPath, para);
 
-        // 每关结束的插屏广告：从第 5 关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
+        // 每关结束的插屏广告：从配置的起始关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
         // 放在结算界面打开之后 —— 先让玩家看到结算，广告关掉后回到的也是结算界面。
-        if (AdsManager.instance != null)
+        if (AdsManager.instance != null && this.mainClearedLevel >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
         {
             AdsManager.instance.OnLevelEnd(this.curFightLevelId);
         }
@@ -1446,7 +1456,7 @@ export class GameDataManager implements IManager {
         // 关卡号取 curFightLevelId：点「下一关」之前它一直是这一关的号（+1 发生在 OnResultButton 里）。
         // 延 0.25s 再弹：结算底板自己有一条「放大过冲 → 回落」的入场动画，两条同时起步会打架，
         // 错开一拍看起来才是"结算弹出来、评价跟着推上来"。
-        if (isWin && this.curFightLevelId == GameDataManager.RATE_POPUP_LEVEL && resultView != null)
+        if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId == GameDataManager.RATE_POPUP_LEVEL && resultView != null)
         {
             const resultNode = resultView.node;
             if (this.gameMainObj != null)

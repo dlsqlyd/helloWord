@@ -1,3 +1,4 @@
+import { AdsManager } from "../../Ads/AdsManager";
 import { IUpdate } from "../../../../Mono/Module/Update/IUpdate";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
@@ -63,6 +64,7 @@ export class UILoadingView extends UIBaseView implements IOnCreate, IOnEnable, I
     }
 
     public onEnable() {
+        AdsManager.instance?.OnLoadingEnter();
         this.progress = 0;
         // 首屏绘制完成后再撤下网页占位，避免把未渲染的画布露出来。
         const boot = typeof document !== "undefined" && document.getElementById?.("dog-boot");

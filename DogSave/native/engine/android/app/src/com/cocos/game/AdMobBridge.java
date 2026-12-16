@@ -74,7 +74,61 @@ public class AdMobBridge {
 
     // 广告位 id（由 JS 侧 init 传进来，集中放在 AdMobConfig.ts，改 id 不用重新编 Java）
     private static String sRewardedId = "";
-    private static String sInterstitialId = "";
+    private static String[] sInterstitialIds;
+    private static boolean sInterstitialRequested;
+    private static boolean sBannerLoading, sBannerReady;
+    private static final String COUNT_KEY = "interstitialShown";
+
+    private static int slotIndex(long shown) {
+        return shown == 0 ? 0 : shown < 5 ? 1 : 2;
+    }
+
+    // 所有状态和计时都在 Android 主线程。主动播放可以提前执行等待中的重试。
+    private static final class Retry implements Runnable {
+        private static final long[] DELAYS = {30000L, 60000L, 60000L};
+        private final Runnable load;
+        private int attempts;
+        private boolean waiting, exhausted;
+
+        Retry(Runnable load) { this.load = load; }
+
+        void request() {
+            if (!waiting && !exhausted) load.run();
+        }
+
+        void now() {
+            sMainHandler.removeCallbacks(this);
+            waiting = false;
+            load.run();
+        }
+
+        void failed() {
+            if (waiting || exhausted) return;
+            if (attempts >= DELAYS.length) {
+                exhausted = true;
+                return;
+            }
+            waiting = true;
+            sMainHandler.postDelayed(this, DELAYS[attempts++]);
+        }
+
+        @Override public void run() {
+            waiting = false;
+            request();
+        }
+
+        void reset() {
+            sMainHandler.removeCallbacks(this);
+            attempts = 0;
+            waiting = exhausted = false;
+        }
+    }
+
+    private static final Retry SDK = new Retry(AdMobBridge::initSdk);
+    private static final Retry REWARD = new Retry(AdMobBridge::loadRewarded);
+    private static final Retry INTER = new Retry(AdMobBridge::loadInterstitial);
+    private static final Retry OPEN = new Retry(AdMobBridge::loadAppOpen);
+    private static final Retry BANNER = new Retry(AdMobBridge::showBanner);
     private static String sAppOpenId = "";
     private static String sBannerId = "";
 
@@ -112,12 +166,19 @@ public class AdMobBridge {
         JsbBridgeWrapper.getInstance().removeScriptEventListener(CHANNEL, LISTENER);
         cancelPendingAppOpen();
         sResumed = sFullScreenShowing = sBannerWanted = false;
+        sInterstitialRequested = sBannerLoading = sBannerReady = false;
+        SDK.reset();
+        REWARD.reset();
+        INTER.reset();
+        OPEN.reset();
+        BANNER.reset();
         sWasInBackground = false;
         sRewarded = null;
         sInterstitial = null;
         sAppOpen = null;
         sLoadingRewarded = sLoadingInterstitial = sLoadingAppOpen = false;
-        sInitializing = false;
+        sInitializing = sSdkInited = false;
+        sAppOpenId = "";
         sActivity = null;
         if (sBanner != null) {
             sBanner.destroy();
@@ -140,7 +201,7 @@ public class AdMobBridge {
         sWasInBackground = false;
         if (sBanner != null) sBanner.resume();
         if (sFullScreenShowing) return;
-        if (sSdkInited) preload();
+
         // 即使 SDK 还在初始化，也给本次回前台留出等待素材的窗口。
         if (fromBackground) scheduleAppOpenShow();
     }
@@ -170,7 +231,8 @@ public class AdMobBridge {
             emit("appopen_closed", "{\"showed\":false}");
             return;
         }
-        loadAppOpen();
+        if (sSdkInited) OPEN.now();
+        else if (sAppOpenId.length() > 0) SDK.now();
         final long deadline = SystemClock.elapsedRealtime() + RESUME_WINDOW_MS;
         sPendingAppOpen = new Runnable() {
             @Override public void run() {
@@ -213,24 +275,28 @@ public class AdMobBridge {
 
             if ("init".equals(action)) {
                 sRewardedId = o.optString("rewarded", "");
-                sInterstitialId = o.optString("interstitial", "");
+                org.json.JSONArray ids = o.getJSONArray("interstitials");
+                sInterstitialIds = new String[]{ids.getString(0), ids.getString(1), ids.getString(2)};
                 sAppOpenId = o.optString("appopen", "");
                 sBannerId = o.optString("banner", "");
-                initSdk();
+                SDK.request();
             } else if ("loadRewarded".equals(action)) {
-                loadRewarded();
+                REWARD.now();
             } else if ("showRewarded".equals(action)) {
                 showRewarded();
             } else if ("loadInterstitial".equals(action)) {
-                loadInterstitial();
+                if (sSdkInited) INTER.request();
+                else sInterstitialRequested = true;
             } else if ("showInterstitial".equals(action)) {
                 showInterstitial();
             } else if ("loadAppOpen".equals(action)) {
-                loadAppOpen();
+                OPEN.request();
             } else if ("showAppOpen".equals(action)) {
                 scheduleAppOpenShow();
             } else if ("showBanner".equals(action)) {
-                showBanner();
+                sBannerWanted = true;
+                if (sSdkInited) BANNER.now();
+                else if (!sInitializing && sBannerId.length() > 0) SDK.request();
             } else if ("hideBanner".equals(action)) {
                 hideBanner(true);
             }
@@ -255,6 +321,7 @@ public class AdMobBridge {
             MobileAds.initialize(owner, status -> sMainHandler.post(() -> {
                 if (owner != sActivity) return;
                 sInitializing = false;
+                SDK.reset();
                 sSdkInited = true;
                 emit("sdk_ready", "{}");
                 preload();
@@ -262,20 +329,24 @@ public class AdMobBridge {
             }));
         } catch (RuntimeException e) {
             sInitializing = false;
+            SDK.failed();
             Log.e(TAG, "MobileAds.initialize failed", e);
             emit("sdk_fail", "{\"msg\":" + JSONObject.quote(e.toString()) + "}");
         }
     }
 
     private static void preload() {
-        loadRewarded();
-        loadInterstitial();
-        loadAppOpen();
+        REWARD.request();
+        OPEN.request();
+        if (sInterstitialRequested) {
+            sInterstitialRequested = false;
+            INTER.request();
+        }
     }
 
     private static void loadRewarded() {
         if (!sSdkInited) {
-            initSdk();
+            SDK.now();
             return;
         }
         final AppActivity owner = sActivity;
@@ -292,17 +363,18 @@ public class AdMobBridge {
                     if (owner != sActivity) return;
                     sLoadingRewarded = false;
                     sRewarded = ad;
+                    REWARD.reset();
                     emit("rewarded_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
                     if (owner != sActivity) return;
                     sLoadingRewarded = false;
-                    loadFailed("rewarded", error.getCode(), error.getMessage());
+                    loadFailed(REWARD, "rewarded", error.getCode(), error.getMessage());
                 }
             });
         } catch (RuntimeException e) {
             sLoadingRewarded = false;
-            loadFailed("rewarded", -1, e.toString());
+            loadFailed(REWARD, "rewarded", -1, e.toString());
         }
     }
 
@@ -311,22 +383,24 @@ public class AdMobBridge {
         if (owner == null || !sSdkInited || sLoadingInterstitial || sInterstitial != null) return;
         sLoadingInterstitial = true;
         try {
-            InterstitialAd.load(owner, sInterstitialId, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
+            long shown = owner.getSharedPreferences("admob", 0).getLong(COUNT_KEY, 0L);
+            InterstitialAd.load(owner, sInterstitialIds[slotIndex(shown)], new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
                 @Override public void onAdLoaded(InterstitialAd ad) {
                     if (owner != sActivity) return;
                     sLoadingInterstitial = false;
                     sInterstitial = ad;
+                    INTER.reset();
                     emit("interstitial_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
                     if (owner != sActivity) return;
                     sLoadingInterstitial = false;
-                    loadFailed("interstitial", error.getCode(), error.getMessage());
+                    loadFailed(INTER, "interstitial", error.getCode(), error.getMessage());
                 }
             });
         } catch (RuntimeException e) {
             sLoadingInterstitial = false;
-            loadFailed("interstitial", -1, e.toString());
+            loadFailed(INTER, "interstitial", -1, e.toString());
         }
     }
 
@@ -343,21 +417,23 @@ public class AdMobBridge {
                     sLoadingAppOpen = false;
                     sAppOpen = ad;
                     sAppOpenLoadedAt = SystemClock.elapsedRealtime();
+                    OPEN.reset();
                     emit("appopen_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
                     if (owner != sActivity) return;
                     sLoadingAppOpen = false;
-                    loadFailed("appopen", error.getCode(), error.getMessage());
+                    loadFailed(OPEN, "appopen", error.getCode(), error.getMessage());
                 }
             });
         } catch (RuntimeException e) {
             sLoadingAppOpen = false;
-            loadFailed("appopen", -1, e.toString());
+            loadFailed(OPEN, "appopen", -1, e.toString());
         }
     }
 
-    private static void loadFailed(String format, int code, String message) {
+    private static void loadFailed(Retry retry, String format, int code, String message) {
+        retry.failed();
         Log.w(TAG, format + " load failed " + code + ": " + message);
         emit(format + "_failed", "{\"code\":" + code + ",\"msg\":" + JSONObject.quote(message) + "}");
     }
@@ -367,7 +443,7 @@ public class AdMobBridge {
         if (ad == null || !canPresent()) {
             Log.d(TAG, "rewarded skipped: loaded=" + (ad != null) + " window=" + canPresent());
             emit("rewarded_closed", "{\"showed\":false}");
-            if (ad == null) loadRewarded();
+            if (ad == null) REWARD.now();
             return;
         }
         sRewarded = null;
@@ -387,11 +463,17 @@ public class AdMobBridge {
         if (ad == null || !canPresent()) {
             Log.d(TAG, "interstitial skipped: loaded=" + (ad != null) + " window=" + canPresent());
             emit("interstitial_closed", "{\"showed\":false}");
-            if (ad == null) loadInterstitial();
+            if (ad == null) {
+                if (sSdkInited) INTER.now();
+                else {
+                    sInterstitialRequested = true;
+                    SDK.now();
+                }
+            }
             return;
         }
         sInterstitial = null;
-        Presentation session = new Presentation("interstitial", AdMobBridge::loadInterstitial);
+        Presentation session = new Presentation("interstitial", null);
         try {
             ad.setFullScreenContentCallback(session);
             ad.show(sActivity);
@@ -417,7 +499,7 @@ public class AdMobBridge {
         final AppActivity owner = sActivity;
         final String format;
         final Runnable reload;
-        boolean finished;
+        boolean finished, counted;
 
         Presentation(String format, Runnable reload) {
             this.format = format;
@@ -430,6 +512,11 @@ public class AdMobBridge {
 
         @Override public void onAdShowedFullScreenContent() {
             if (!active()) return;
+            if ("interstitial".equals(format) && !counted) {
+                counted = true;
+                android.content.SharedPreferences prefs = owner.getSharedPreferences("admob", 0);
+                prefs.edit().putLong(COUNT_KEY, prefs.getLong(COUNT_KEY, 0L) + 1L).apply();
+            }
             emit(format + "_shown", "{}");
         }
 
@@ -451,7 +538,7 @@ public class AdMobBridge {
             finished = true;
             exitFullScreen();
             emit(format + "_closed", "{\"showed\":" + showed + "}");
-            reload.run();
+            if (reload != null) reload.run();
         }
     }
 
@@ -465,37 +552,49 @@ public class AdMobBridge {
 
     private static void showBanner() {
         if (sActivity == null || sBannerId.length() == 0) return;
-        sBannerWanted = true;
-        if (!sSdkInited) return;
-        sActivity.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    if (sBanner == null) {
-                        AdView view = new AdView(sActivity);
-                        view.setAdUnitId(sBannerId);
-                        view.setAdSize(BANNER_SIZE);
-
-                        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                            FrameLayout.LayoutParams.WRAP_CONTENT,
-                            FrameLayout.LayoutParams.WRAP_CONTENT,
-                            Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-                        sActivity.addContentView(view, lp);
-
-                        sBanner = view;
-                        sBanner.loadAd(new AdRequest.Builder().build());
-                        emit("banner_shown", "{}");
+        if (!sBannerWanted || !sSdkInited) return;
+        try {
+            if (sBanner == null) {
+                final AdView view = new AdView(sActivity);
+                view.setAdUnitId(sBannerId);
+                view.setAdSize(BANNER_SIZE);
+                view.setAdListener(new com.google.android.gms.ads.AdListener() {
+                    @Override public void onAdLoaded() {
+                        if (view != sBanner) return;
+                        sBannerLoading = false;
+                        sBannerReady = true;
+                        BANNER.reset();
+                        updateBannerVisibility();
                     }
-                    // 全屏广告在播期间只记"想要"，等它关了再显示
-                    if (!sFullScreenShowing) {
-                        sBanner.setVisibility(View.VISIBLE);
+
+                    @Override public void onAdFailedToLoad(LoadAdError error) {
+                        if (view != sBanner) return;
+                        sBannerLoading = sBannerReady = false;
+                        updateBannerVisibility();
+                        loadFailed(BANNER, "banner", error.getCode(), error.getMessage());
                     }
-                } catch (Throwable t) {
-                    Log.e(TAG, "showBanner failed", t);
-                    emit("banner_failed", "{\"msg\":\"" + escape(String.valueOf(t)) + "\"}");
-                }
+                });
+                sActivity.addContentView(view, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+                sBanner = view;
             }
-        });
+            updateBannerVisibility();
+            if (!sBannerLoading && !sBannerReady) {
+                sBannerLoading = true;
+                sBanner.loadAd(new AdRequest.Builder().build());
+            }
+        } catch (RuntimeException e) {
+            sBannerLoading = false;
+            loadFailed(BANNER, "banner", -1, e.toString());
+        }
+    }
+
+    private static void updateBannerVisibility() {
+        if (sBanner == null) return;
+        boolean visible = sBannerReady && sBannerWanted && !sFullScreenShowing;
+        sBanner.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (visible) emit("banner_shown", "{}");
     }
 
     /**
@@ -525,9 +624,7 @@ public class AdMobBridge {
 
     private static void exitFullScreen() {
         sFullScreenShowing = false;
-        if (sBannerWanted) {
-            showBanner();
-        }
+        updateBannerVisibility();
     }
 
     // =====================================================================
