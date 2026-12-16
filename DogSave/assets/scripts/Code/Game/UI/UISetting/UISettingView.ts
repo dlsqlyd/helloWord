@@ -1,4 +1,4 @@
-import { Button, Node, sys, Tween, tween, UITransform, Vec3 } from "cc";
+import { Button, Label, Node, sys, Tween, tween, UITransform, Vec3 } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -15,6 +15,7 @@ import { LangType } from "../../../Module/Const/LangType";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
 import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
+import { GAME_VERSION } from "../../GameVersion";
 
 // ---------------------------------------------------------------------------
 // 设置界面
@@ -115,6 +116,9 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
     /** 标题 + 9 行文字的静态文案绑定（预制体是 gen_prefab.py 生成的，不能塞 I18NText 组件） */
     private _i18n: I18nLabelBinder = null;
 
+    /** 左下角版本号（运行时创建，随 version.json / Tools/version.py bump 变化） */
+    private _versionLabel: Label = null;
+
     public getConstructor()
     {
         return UISettingView;
@@ -157,6 +161,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         UIFit.fitBg(this.node, "mask");
         const panel = this.node.getChildByName("panel");
         const area = UIFit.header(this.node, panel.getChildByName("btn_back"), panel.getChildByName("title"));
+        this.layoutVersionLabel(area);
 
         // 有面板在预制体里被隐藏时（比如 panel_system._active = false），
         // **不再按三块的总高度重排**，而是把显示中的面板严格摆回预制体里的位置/缩放。
@@ -200,6 +205,24 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
             block.node.setPosition((area.left + area.right) / 2, y - height / 2);
             y -= height + space * 0.2;
         }
+    }
+
+    /**
+     * 左下角版本号：节点在预制体里（panel/versionLabel，Label + Baloo2 字体，锚点在左边中心）。
+     * 这里只按 UIFit.layout 的左边距 / 底部保留区上沿重新定位（各比例屏、刘海安全区都贴左下角且不被 Banner 盖住），
+     * 并把文案刷成 GameVersion.ts 里的版本号（由 Tools/version.py 根据 version.json 生成）。
+     */
+    private layoutVersionLabel(area: { left: number; bottom: number }): void
+    {
+        if (this._versionLabel == null)
+        {
+            const node = this.node.getChildByPath("panel/versionLabel");
+            if (node == null) return;
+            this._versionLabel = node.getComponent(Label);
+            if (this._versionLabel == null) return;
+        }
+        this._versionLabel.string = `v${GAME_VERSION}`;
+        this._versionLabel.node.setPosition(area.left, area.bottom);
     }
 
     /** 第一次 onCreate 时（节点刚从预制体/对象池借出、还没被任何布局动过）记下三块面板的预制体姿态 */
