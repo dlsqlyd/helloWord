@@ -1940,6 +1940,13 @@ export class GameMainObj extends Component {
             toDoor.waitDogColor = DogColor.None;
             let doorColor:DogColor = this.GetRandomDoorColor();
             toDoor.CreateWithColor(doorColor);
+            // 当前门先选色，再逐扇补齐已解锁的空门。每次选色都会排除刚分配的颜色。
+            for (const door of this.doorNodes) {
+                if (door === toDoor || door.doorState !== DoorState.Idle || door.waitDogColor !== DogColor.None) continue;
+                const color = this.GetRandomDoorColor();
+                if (color === DogColor.None) break;
+                door.CreateWithColor(color);
+            }
             GameDataManager.instance.isCanClick = true;
         }, 1);
         this.scheduleOnce(() => {
