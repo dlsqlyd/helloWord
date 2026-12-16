@@ -20,6 +20,7 @@ import { PuzzleProgress } from './UI/UIPuzzle/PuzzleProgress';
 import { CalendarMath, DailyMarkResult, DayState } from './UI/UICalendar/CalendarMath';
 import { I18NKey } from '../Module/Const/I18NKey';
 import { I18NManager } from '../Module/I18N/I18NManager';
+import { FirebaseAnalytics } from './Analytics/FirebaseAnalytics';
 
 // 坐标转换用的临时矩阵。这两个函数在飞行动画里会逐帧调用，
 // 每次 new Mat4 会白白产生垃圾，所以复用。
@@ -1191,6 +1192,9 @@ export class GameDataManager implements IManager {
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
         if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
             CacheManager.instance.setInt("MainClearedLevel", this.curFightLevelId);
+        // Firebase 关卡打点：仅主线模式过关上报；拼图 / 日历玩法不参与。
+        if (isWin && this.gameMode == BattleMode.Main)
+            FirebaseAnalytics.logLevelComplete(this.curFightLevelId);
 
         // 过关 / 失败音效。
         // 挂在这里而不是 ShowResult 里：FinishLevel 是**所有**关卡出口（超时 / 清盘 /

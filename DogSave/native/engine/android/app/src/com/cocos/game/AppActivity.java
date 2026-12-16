@@ -55,6 +55,8 @@ public class AppActivity extends CocosActivity {
         SDKWrapper.shared().init(this);
         // 注册 AdMob 的 JS 通道（见 AdMobBridge.java）。只注册，不初始化 SDK ——
         // 广告位 id 由 JS 侧 init 时传进来，改 id 不用重新编 Java。
+        // Firebase Analytics 实例（打点见 FirebaseBridge.java，JS 侧通过 JSB 反射调用）
+        FirebaseBridge.attach(this);
         AdMobBridge.attach(this);
 
     }

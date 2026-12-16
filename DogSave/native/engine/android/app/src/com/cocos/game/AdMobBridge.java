@@ -76,7 +76,7 @@ public class AdMobBridge {
     private static String sRewardedId = "";
     private static String[] sInterstitialIds;
     private static boolean sInterstitialRequested;
-    private static boolean sBannerLoading, sBannerReady;
+    private static boolean sBannerLoading, sBannerReady, sBannerShowPending, sBannerImpressed;
     private static final String COUNT_KEY = "interstitialShown";
 
     private static int slotIndex(long shown) {
@@ -164,9 +164,10 @@ public class AdMobBridge {
     public static void detach(AppActivity activity) {
         if (activity != sActivity) return;
         JsbBridgeWrapper.getInstance().removeScriptEventListener(CHANNEL, LISTENER);
-        cancelPendingAppOpen();
+        cancelPendingAppOpen("activity_destroyed");
+        failPendingBanner("activity_destroyed");
         sResumed = sFullScreenShowing = sBannerWanted = false;
-        sInterstitialRequested = sBannerLoading = sBannerReady = false;
+        sInterstitialRequested = sBannerLoading = sBannerReady = sBannerImpressed = false;
         SDK.reset();
         REWARD.reset();
         INTER.reset();
@@ -209,7 +210,7 @@ public class AdMobBridge {
     public static void onPause(AppActivity activity) {
         if (activity != sActivity) return;
         sResumed = false;
-        cancelPendingAppOpen();
+        cancelPendingAppOpen("paused");
         if (sBanner != null) sBanner.pause();
     }
 
@@ -226,8 +227,11 @@ public class AdMobBridge {
     }
 
     private static void scheduleAppOpenShow() {
-        cancelPendingAppOpen();
+        cancelPendingAppOpen("superseded");
+        FirebaseBridge.adShow(FirebaseBridge.AD_TYPE_APP_OPEN);
         if (!sResumed || sFullScreenShowing) {
+            FirebaseBridge.adShowFail(FirebaseBridge.AD_TYPE_APP_OPEN, -2,
+                    !sResumed ? "not_resumed" : "fullscreen_busy");
             emit("appopen_closed", "{\"showed\":false}");
             return;
         }
@@ -241,7 +245,9 @@ public class AdMobBridge {
                 if (!sResumed || sFullScreenShowing || now >= deadline) {
                     Log.d(TAG, "appopen cancelled: ready=" + sGameThreadReady
                             + " window=" + canPresent() + " loaded=" + (sAppOpen != null));
-                    cancelPendingAppOpen();
+                    cancelPendingAppOpen(!sResumed ? "paused" : sFullScreenShowing ? "fullscreen_busy"
+                            : !sGameThreadReady ? "game_thread_timeout" : !canPresent() ? "window_timeout"
+                            : sAppOpen == null ? "load_timeout" : "resume_timeout");
                     return;
                 }
                 // 只在本次恢复窗口内等焦点、Surface 和素材，不能在游戏中途迟到弹出。
@@ -256,10 +262,11 @@ public class AdMobBridge {
         sMainHandler.postDelayed(sPendingAppOpen, APP_OPEN_RESUME_DELAY_MS);
     }
 
-    private static void cancelPendingAppOpen() {
+    private static void cancelPendingAppOpen(String reason) {
         if (sPendingAppOpen == null) return;
         sMainHandler.removeCallbacks(sPendingAppOpen);
         sPendingAppOpen = null;
+        FirebaseBridge.adShowFail(FirebaseBridge.AD_TYPE_APP_OPEN, -2, reason);
         emit("appopen_closed", "{\"showed\":false}");
     }
 
@@ -357,6 +364,7 @@ public class AdMobBridge {
             return;
         }
         sLoadingRewarded = true;
+        FirebaseBridge.adLoadRequest(FirebaseBridge.AD_TYPE_REWARDED);
         try {
             RewardedAd.load(owner, sRewardedId, new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
                 @Override public void onAdLoaded(RewardedAd ad) {
@@ -364,6 +372,7 @@ public class AdMobBridge {
                     sLoadingRewarded = false;
                     sRewarded = ad;
                     REWARD.reset();
+                    FirebaseBridge.adLoadSuccess(FirebaseBridge.AD_TYPE_REWARDED);
                     emit("rewarded_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
@@ -382,6 +391,7 @@ public class AdMobBridge {
         final AppActivity owner = sActivity;
         if (owner == null || !sSdkInited || sLoadingInterstitial || sInterstitial != null) return;
         sLoadingInterstitial = true;
+        FirebaseBridge.adLoadRequest(FirebaseBridge.AD_TYPE_INTERSTITIAL);
         try {
             long shown = owner.getSharedPreferences("admob", 0).getLong(COUNT_KEY, 0L);
             InterstitialAd.load(owner, sInterstitialIds[slotIndex(shown)], new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
@@ -390,6 +400,7 @@ public class AdMobBridge {
                     sLoadingInterstitial = false;
                     sInterstitial = ad;
                     INTER.reset();
+                    FirebaseBridge.adLoadSuccess(FirebaseBridge.AD_TYPE_INTERSTITIAL);
                     emit("interstitial_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
@@ -410,6 +421,7 @@ public class AdMobBridge {
         if (sAppOpen != null && SystemClock.elapsedRealtime() - sAppOpenLoadedAt < APP_OPEN_MAX_AGE_MS) return;
         sAppOpen = null;
         sLoadingAppOpen = true;
+        FirebaseBridge.adLoadRequest(FirebaseBridge.AD_TYPE_APP_OPEN);
         try {
             AppOpenAd.load(owner, sAppOpenId, new AdRequest.Builder().build(), new AppOpenAd.AppOpenAdLoadCallback() {
                 @Override public void onAdLoaded(AppOpenAd ad) {
@@ -418,6 +430,7 @@ public class AdMobBridge {
                     sAppOpen = ad;
                     sAppOpenLoadedAt = SystemClock.elapsedRealtime();
                     OPEN.reset();
+                    FirebaseBridge.adLoadSuccess(FirebaseBridge.AD_TYPE_APP_OPEN);
                     emit("appopen_loaded", "{}");
                 }
                 @Override public void onAdFailedToLoad(LoadAdError error) {
@@ -435,13 +448,22 @@ public class AdMobBridge {
     private static void loadFailed(Retry retry, String format, int code, String message) {
         retry.failed();
         Log.w(TAG, format + " load failed " + code + ": " + message);
+        FirebaseBridge.adLoadFail(adTypeOf(format), code, message);
         emit(format + "_failed", "{\"code\":" + code + ",\"msg\":" + JSONObject.quote(message) + "}");
+    }
+
+    /** AdMobBridge 内部格式名 → 打点参数 ad_type（只有 appopen 带下划线） */
+    private static String adTypeOf(String format) {
+        return "appopen".equals(format) ? FirebaseBridge.AD_TYPE_APP_OPEN : format;
     }
 
     private static void showRewarded() {
         final RewardedAd ad = sRewarded;
+        FirebaseBridge.adShow(FirebaseBridge.AD_TYPE_REWARDED);
         if (ad == null || !canPresent()) {
             Log.d(TAG, "rewarded skipped: loaded=" + (ad != null) + " window=" + canPresent());
+            FirebaseBridge.adShowFail(FirebaseBridge.AD_TYPE_REWARDED, -2,
+                    ad == null ? "not_loaded" : "not_presentable");
             emit("rewarded_closed", "{\"showed\":false}");
             if (ad == null) REWARD.now();
             return;
@@ -454,14 +476,17 @@ public class AdMobBridge {
                 if (session.active()) emit("rewarded_earned", "{\"amount\":" + item.getAmount() + "}");
             });
         } catch (RuntimeException e) {
-            session.failed(e.toString());
+            session.failed(-1, e.toString());
         }
     }
 
     private static void showInterstitial() {
         final InterstitialAd ad = sInterstitial;
+        FirebaseBridge.adShow(FirebaseBridge.AD_TYPE_INTERSTITIAL);
         if (ad == null || !canPresent()) {
             Log.d(TAG, "interstitial skipped: loaded=" + (ad != null) + " window=" + canPresent());
+            FirebaseBridge.adShowFail(FirebaseBridge.AD_TYPE_INTERSTITIAL, -2,
+                    ad == null ? "not_loaded" : "not_presentable");
             emit("interstitial_closed", "{\"showed\":false}");
             if (ad == null) {
                 if (sSdkInited) INTER.now();
@@ -478,7 +503,7 @@ public class AdMobBridge {
             ad.setFullScreenContentCallback(session);
             ad.show(sActivity);
         } catch (RuntimeException e) {
-            session.failed(e.toString());
+            session.failed(-1, e.toString());
         }
     }
 
@@ -490,7 +515,7 @@ public class AdMobBridge {
             ad.setFullScreenContentCallback(session);
             ad.show(sActivity);
         } catch (RuntimeException e) {
-            session.failed(e.toString());
+            session.failed(-1, e.toString());
         }
     }
 
@@ -499,33 +524,35 @@ public class AdMobBridge {
         final AppActivity owner = sActivity;
         final String format;
         final Runnable reload;
-        boolean finished, counted;
+        boolean finished, showed;
 
         Presentation(String format, Runnable reload) {
             this.format = format;
             this.reload = reload;
-            cancelPendingAppOpen();
+            cancelPendingAppOpen("fullscreen_busy");
             enterFullScreen();
         }
 
         boolean active() { return !finished && owner == sActivity; }
 
         @Override public void onAdShowedFullScreenContent() {
-            if (!active()) return;
-            if ("interstitial".equals(format) && !counted) {
-                counted = true;
+            if (!active() || showed) return;
+            showed = true;
+            if ("interstitial".equals(format)) {
                 android.content.SharedPreferences prefs = owner.getSharedPreferences("admob", 0);
                 prefs.edit().putLong(COUNT_KEY, prefs.getLong(COUNT_KEY, 0L) + 1L).apply();
             }
+            FirebaseBridge.adShowSuccess(adTypeOf(format));
             emit(format + "_shown", "{}");
         }
 
         @Override public void onAdFailedToShowFullScreenContent(AdError err) {
-            failed(err.toString());
+            failed(err.getCode(), err.getMessage());
         }
 
-        void failed(String reason) {
+        void failed(int code, String reason) {
             Log.w(TAG, format + " show failed: " + reason);
+            if (active() && !showed) FirebaseBridge.adShowFail(adTypeOf(format), code, reason);
             close(false);
         }
 
@@ -561,14 +588,25 @@ public class AdMobBridge {
                 view.setAdListener(new com.google.android.gms.ads.AdListener() {
                     @Override public void onAdLoaded() {
                         if (view != sBanner) return;
+                        failPendingBanner("replaced_before_impression");
+                        sBannerImpressed = false;
                         sBannerLoading = false;
                         sBannerReady = true;
                         BANNER.reset();
+                        FirebaseBridge.adLoadSuccess(FirebaseBridge.AD_TYPE_BANNER);
                         updateBannerVisibility();
+                    }
+
+                    @Override public void onAdImpression() {
+                        if (view != sBanner || !sBannerShowPending) return;
+                        sBannerShowPending = false;
+                        sBannerImpressed = true;
+                        FirebaseBridge.adShowSuccess(FirebaseBridge.AD_TYPE_BANNER);
                     }
 
                     @Override public void onAdFailedToLoad(LoadAdError error) {
                         if (view != sBanner) return;
+                        failPendingBanner("load_failed_before_impression");
                         sBannerLoading = sBannerReady = false;
                         updateBannerVisibility();
                         loadFailed(BANNER, "banner", error.getCode(), error.getMessage());
@@ -582,6 +620,7 @@ public class AdMobBridge {
             updateBannerVisibility();
             if (!sBannerLoading && !sBannerReady) {
                 sBannerLoading = true;
+                FirebaseBridge.adLoadRequest(FirebaseBridge.AD_TYPE_BANNER);
                 sBanner.loadAd(new AdRequest.Builder().build());
             }
         } catch (RuntimeException e) {
@@ -590,10 +629,27 @@ public class AdMobBridge {
         }
     }
 
+    private static void failPendingBanner(String reason) {
+        if (!sBannerShowPending) return;
+        sBannerShowPending = false;
+        FirebaseBridge.adShowFail(FirebaseBridge.AD_TYPE_BANNER, -2, reason);
+    }
+
     private static void updateBannerVisibility() {
         if (sBanner == null) return;
         boolean visible = sBannerReady && sBannerWanted && !sFullScreenShowing;
-        sBanner.setVisibility(visible ? View.VISIBLE : View.GONE);
+        // 同一素材暂时隐藏再恢复时不重复计曝光。仅 SDK 曝光回调算成功。
+        if (visible && !sBannerImpressed && !sBannerShowPending) {
+            sBannerShowPending = true;
+            FirebaseBridge.adShow(FirebaseBridge.AD_TYPE_BANNER);
+        }
+        try {
+            sBanner.setVisibility(visible ? View.VISIBLE : View.GONE);
+        } catch (RuntimeException e) {
+            failPendingBanner("visibility_error");
+            Log.e(TAG, "banner visibility failed", e);
+            return;
+        }
         if (visible) emit("banner_shown", "{}");
     }
 
@@ -602,6 +658,7 @@ public class AdMobBridge {
      */
     private static void hideBanner(boolean permanent) {
         if (permanent) sBannerWanted = false;
+        failPendingBanner(permanent ? "hidden_before_impression" : "fullscreen_busy");
         if (sActivity == null) return;
         sActivity.runOnUiThread(new Runnable() {
             @Override
