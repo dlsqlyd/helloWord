@@ -208,11 +208,11 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
     }
 
     /**
-     * 左下角版本号：节点在预制体里（panel/versionLabel，Label + Baloo2 字体，锚点在左边中心）。
-     * 这里只按 UIFit.layout 的左边距 / 底部保留区上沿重新定位（各比例屏、刘海安全区都贴左下角且不被 Banner 盖住），
+     * 底部正中间的版本号：节点在预制体里（panel/versionLabel，Label + Baloo2 字体，锚点在中心）。
+     * 这里只按 UIFit.layout 的水平中心 / 底部保留区上沿重新定位（各比例屏、刘海安全区都贴底部居中且不被 Banner 盖住），
      * 并把文案刷成 GameVersion.ts 里的版本号（由 Tools/version.py 根据 version.json 生成）。
      */
-    private layoutVersionLabel(area: { left: number; bottom: number }): void
+    private layoutVersionLabel(area: { left: number; right: number; bottom: number }): void
     {
         if (this._versionLabel == null)
         {
@@ -222,7 +222,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
             if (this._versionLabel == null) return;
         }
         this._versionLabel.string = `v${GAME_VERSION}`;
-        this._versionLabel.node.setPosition(area.left, area.bottom);
+        this._versionLabel.node.setPosition((area.left + area.right) / 2, area.bottom);
     }
 
     /** 第一次 onCreate 时（节点刚从预制体/对象池借出、还没被任何布局动过）记下三块面板的预制体姿态 */
