@@ -1,6 +1,6 @@
 import { LevelRules } from "../../LevelRules";
 import { UIToast } from "../UICommon/UIToast";
-import { Button, Label, Node, UITransform } from "cc";
+import { Button, Label, Node, Sprite, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -123,6 +123,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
 
         // 先刷数据再挂按钮：反过来的话，刷新期间玩家点一下会读到上一关的关卡号
         this._i18n?.enable();
+        this.refreshLevel();
         this.refreshProgress();
 
         this.bindButtons();
@@ -173,6 +174,9 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
     /** 首页开始按钮显示主线存档，避免把活动关卡号带回首页。 */
     public refreshLevel(): void
     {
+        const cleared = GameDataManager.instance.mainClearedLevel;
+        this.setCardLocked("card_daily", cleared < LevelRules.DAILY_AFTER);
+        this.setCardLocked("card_puzzle", cleared < LevelRules.PUZZLE_AFTER);
         if (this._levelLabel == null) return;
         const level = Math.max(1, GameDataManager.instance.mainLevel);
         const title = I18NManager.instance?.tf(I18NKey.Game_Level_Format, level);
@@ -244,6 +248,15 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
                     SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         // 设置界面是**弹窗**，会叠在大门上面；关掉它就回到大门，不用管这里
         UIManager.instance.openWindow(UISettingView, UISettingView.PrefabPath);
+    }
+
+    private setCardLocked(name: string, locked: boolean): void
+    {
+        const card = this.findNode("content/" + name);
+        const badge = card.getChildByName("lockBadge");
+        badge.active = locked;
+        for (const sprite of card.getComponentsInChildren(Sprite))
+            if (sprite.node !== badge) sprite.grayscale = locked;
     }
 
     private isLocked(level: number, key: I18NKey, name: string): boolean

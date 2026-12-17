@@ -1,5 +1,5 @@
 import { LevelRules } from "../../LevelRules";
-import { _decorator, Animation, AnimationClip, Button, Component, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -155,13 +155,14 @@ export class GameMainObj extends Component {
         top.setPosition(centerX, area.headerY, 0);
         const back = top.getChildByName("Button").getComponent(UITransform);
         const timer = top.getChildByName("timeBg");
-        back.setContentSize(124, 126);
+        back.setContentSize(142, 144);
+        timer.getComponent(UITransform).setContentSize(230, 85);
         back.node.setPosition(area.left - centerX + back.width / 2, 0, 0);
         timer.setPosition(area.right - centerX - timer.getComponent(UITransform).width / 2, 0, 0);
         // 活动名称较长，预留两端爪印的位置，避免和文字叠在一起。
         const title = top.getChildByName("levelBg").getComponent(UITransform);
         const event = GameDataManager.instance.gameMode !== BattleMode.Main;
-        title.setContentSize(event ? 446 : 340, event ? 105 : 96);
+        title.setContentSize(event ? 480 : 382, event ? 115 : 108);
         this.levelText.node.getComponent(UITransform).width = event ? 300 : 250;
         bottom.setPosition(centerX, trayAnchorY, 0);
         // 原图与托盘对齐时 bottomNode 在 -543.33，移动地垫时保留这段距离。
@@ -307,11 +308,38 @@ export class GameMainObj extends Component {
         }
     }
 
+    private restoreClock: (() => void) | null = null;
+
+    // Creator 3.8.7 的 Scheduler 倍速不覆盖组件和动画。只在收尾期间
+    // 放大传入 Director 的帧时间，让所有引擎系统共用同一个时间步长。
+    public setDeliverySpeed(speed: 1 | 2): void {
+        if (speed === 1) {
+            this.restoreClock?.();
+            this.restoreClock = null;
+            return;
+        }
+        if (this.restoreClock || !this.enabledInHierarchy) return;
+        const clock = director as typeof director & { tick(dt: number): void };
+        const original = clock.tick;
+        const accelerated = (dt: number) => original.call(clock, dt * speed);
+        this.restoreClock = () => {
+            if (clock.tick === accelerated) clock.tick = original;
+        };
+        clock.tick = accelerated;
+    }
+
+    protected onDisable(): void {
+        this.setDeliverySpeed(1);
+    }
+
     protected onDestroy(): void {
+        this.setDeliverySpeed(1);
         for (const clip of this.extraPraise) ResourceManager.instance?.releaseAsset(clip);
     }
 
     start() {
+        this.setDeliverySpeed(1);
+        this.resetTimerWarning();
         GameDataManager.instance.gameMainObj = this;
 
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
@@ -819,7 +847,7 @@ export class GameMainObj extends Component {
 
         gdm.curTime += GameMainObj.ADD_TIME_SECONDS;
         this.RefreshTimeText();
-        this.PlayTimeAddAnim();
+        if (gdm.curTime >= 10) this.PlayTimeAddAnim();
         this.ConsumeItem(ItemID.AddTimeItem);
     }
 
@@ -914,28 +942,33 @@ export class GameMainObj extends Component {
         }
     }
 
-    /** 倒计时文字的"+时间"反馈：放大 → 摇晃 → 还原 */
-    private PlayTimeAddAnim(): void
-    {
-        const node: Node = this.timeText != null ? this.timeText.node : null;
-        if (node == null) return;
+    private timerColor: Color = null;
+    private timerShake: Tween<Node> = null;
+    private warningElapsed = 0;
 
-        // 连点不要叠加：先掐掉上一段，再从头播
-        Tween.stopAllByTarget(node);
-        node.setScale(1, 1, 1);
-        node.angle = 0;
+    private resetTimerWarning(): void {
+        this.timerShake?.stop();
+        this.timerShake = null;
+        this.warningElapsed = 0;
+        if (!this.timeText) return;
+        if (this.timerColor) this.timeText.color = this.timerColor.clone();
+        this.timeText.node.parent.angle = 0;
+    }
 
-        tween(node)
-            .to(0.12, { scale: new Vec3(1.5, 1.5, 1) }, { easing: 'backOut' })
+    private PlayTimeAddAnim(repeat = false): void {
+        if (!this.timeText) return;
+        this.resetTimerWarning();
+        // 摇动整个背板，保留文字按语言适配后的缩放。
+        const bg = this.timeText.node.parent;
+        const shake = tween<Node>()
             .to(0.06, { angle: 9 })
             .to(0.08, { angle: -9 })
             .to(0.08, { angle: 7 })
             .to(0.08, { angle: -7 })
-            .to(0.06, { angle: 0 })
-            .to(0.14, { scale: new Vec3(1, 1, 1) }, { easing: 'sineOut' })
-            .start();
+            .to(0.06, { angle: 0 });
+        this.timerShake = repeat ? tween(bg).repeatForever(shake) : tween(bg).then(shake);
+        this.timerShake.start();
     }
-    
 
     /**
      * 给一扇 Idle 的门挑"它在等的颜色"。
@@ -1020,7 +1053,20 @@ export class GameMainObj extends Component {
         // 顺带一提 deltaTime 是秒，和关卡表里的 time（秒）同一量纲。
         let before: number = gdm.GetRemainSeconds();
         gdm.TickLevel(deltaTime);
-        if (gdm.GetRemainSeconds() != before) this.RefreshTimeText();
+        const seconds = gdm.GetRemainSeconds();
+        if (seconds !== before) {
+            this.RefreshTimeText();
+            if (seconds >= 10 && seconds % 5 === 0) this.PlayTimeAddAnim();
+        }
+        if (gdm.levelState !== LevelState.Playing || this.restoreClock != null) {
+            if (this.timerShake) this.resetTimerWarning();
+        } else if (this.timeText && gdm.curTime > 0 && gdm.curTime < 10) {
+            if (!this.warningElapsed) this.PlayTimeAddAnim(true);
+            this.warningElapsed += deltaTime;
+            this.timeText.color = Math.floor(this.warningElapsed * 4) % 2 ? this.timerColor : Color.RED;
+        } else if (this.warningElapsed) {
+            this.resetTimerWarning();
+        }
     }
 
     /**
@@ -1033,6 +1079,7 @@ export class GameMainObj extends Component {
     public RefreshTimeText()
     {
         if (this.timeText == null) return;
+        if (!this.timerColor) this.timerColor = this.timeText.color.clone();
         const secs = GameDataManager.instance.GetRemainSeconds();
         const i18n = I18NManager.instance;
         this.timeText.string = i18n != null
@@ -1426,6 +1473,7 @@ export class GameMainObj extends Component {
         let newpos:Vec3 = GameDataManager.instance.WorldToLocal(freeDog.node.parent, out);
         freeDog.node.position = newpos;
         await freeDog.CreateDog(roomNode.sleepDogColor, -1);
+        if (roomNode.AnimDog !== freeDog) return;
         // 窝里这只如果抱着锤子，悬浮的拷贝也得抱上（见 CopyHammerOverlay）
         const roomHammer: number = GameDataManager.instance.GetHammerColorInRoom(roomId);
         if (roomHammer >= 0) freeDog.ShowHammer(roomHammer);

@@ -1084,36 +1084,29 @@ export class GameDataManager implements IManager {
         this.DetachHammer(pair);
     }
 
-    /**
-     * 每帧倒计时。只有 Playing 期间才走。
-     *
-     * ⚠️ 归零时**先看盘面清没清空**，不能无条件判失败。
-     * 清盘是异步的：最后一批狗「飞向卡车」时，CheckDogFlyToCar 会**先把数据置 0、
-     * 再播飞行动画**（见那里的注释），而过关要等动画播完、回调再进一次
-     * CheckDogFlyToCar 才宣布。这段窗口里 IsBoardClear() 已经是 true、levelState 还停在
-     * Playing —— 无条件判失败，就会让**已经把狗清完**的玩家在最后一秒吃败仗。
-     *
-     * 这里补判一次：盘面已空 ⇒ 直接判过关。FinishLevel 是幂等的，
-     * 随后那次回调再判也不会翻盘。
-     */
+    /** 已起飞的椅子数据会提前清空。仍在窝里或被冰封的狗不能算归位。 */
+    public isFinalDelivery(): boolean
+    {
+        if (!this._levelHasDogs || this.undoing || this.levelState !== LevelState.Playing) return false;
+        if (this.gameMainObj.roomNodes.some(room => room.sleepDogColor > DogColor.None)) return false;
+        return this.curLevelConfig.chairs.every(({ dogs }, i) =>
+            dogs.every(color => color === dogs[0]) &&
+            (!dogs[0] || !this.IsChairBlockedByCrystal(i)));
+    }
+
     public TickLevel(deltaTime: number): void
     {
-        if (this.levelState != LevelState.Playing) return;
-        // 激励、插屏和开屏共用全屏状态。奖励到账时广告可能还没关闭，等关闭后再计时。
-        // 预加载与常驻 Banner 不占用全屏，倒计时照常进行。
-        if (AdsManager.instance?.isFullScreenShowing) return;
-        this.curTime -= deltaTime;
-        if (this.curTime <= 0)
+        if (this.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) return;
+        const delivering = this.isFinalDelivery();
+        this.gameMainObj.setDeliverySpeed(delivering ? 2 : 1);
+        if (delivering)
         {
-            this.curTime = 0;
-            // `_levelHasDogs` 与 CheckDogFlyToCar 的过关钩子用同一判据，
-            // 一起挡掉「空关卡开局就过关」那种退化情况。
-            this.FinishLevel(this._levelHasDogs && this.IsBoardClear());
+            if (this.IsBoardClear() && this.gameMainObj.IsHaveFlyAllDog() && !this.gameMainObj.UsingdDogs.length)
+                this.FinishLevel(true);
+            return;
         }
-        else if (this._levelHasDogs && this.IsBoardClear() && this.gameMainObj.IsHaveFlyAllDog() && this.gameMainObj.UsingdDogs.length <= 0)
-        {
-            this.FinishLevel(true);
-        }
+        this.curTime = Math.max(0, this.curTime - deltaTime);
+        if (!this.curTime) this.FinishLevel(false);
     }
 
     /** 剩余秒数（向上取整）。time_txt 显示的是 "240秒" 这种整数 */
@@ -1211,6 +1204,7 @@ export class GameDataManager implements IManager {
     {
         if (this.levelState != LevelState.Playing) return;
         this.isCanClick = true;
+        this.gameMainObj?.setDeliverySpeed(1);
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
         if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
         {
@@ -1585,10 +1579,12 @@ export class GameDataManager implements IManager {
                     roomNode.CreateWithColor(DogColor.None);
                     this.gameMainObj.FlyToSameColorChairFromRoomId(this.curSelectRoomIdx, chairId);
                     this.curSelectRoomIdx = -1;
-                    break;
+                    return;
                 }
             }
-            return;
+            // 不能接收时先让窝里的狗落下，再按正常流程选中目标椅子。
+            this.gameMainObj.PlayEndHoverByRoomId(this.curSelectRoomIdx);
+            this.curSelectRoomIdx = -1;
         }
         if (this.curSelectChairIdx < 0)
         {
@@ -1636,6 +1632,8 @@ export class GameDataManager implements IManager {
         // 同上：结算后不再接受操作
         if (this.levelState != LevelState.Playing) return;
         let roomNode:RoomNode = this.gameMainObj.GetRoomNode(roomId);
+        if (roomNode.sleepDogColor !== DogColor.None)
+            SoundManager.instance.playSound(DOG_SFX_SAD);
         if (this.curSelectRoomIdx < 0)
         {
             if (roomNode.sleepDogColor == DogColor.None)
@@ -1718,7 +1716,8 @@ export class GameDataManager implements IManager {
         else
         {
             this.gameMainObj.PlayEndHoverByRoomId(this.curSelectRoomIdx);
-             if (this.curSelectChairIdx < 0) //悬浮
+            this.curSelectRoomIdx = -1;
+            if (roomNode.sleepDogColor !== DogColor.None && this.curSelectChairIdx < 0) //悬浮
             {
                 this.curSelectRoomIdx = roomId;
                 this.gameMainObj.PlayHoverUpByRoomId(roomId);
