@@ -1134,7 +1134,8 @@ export class GameDataManager implements IManager {
     {
         if (this.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) return;
         const delivering = this.isFinalDelivery();
-        this.gameMainObj.setDeliverySpeed(delivering ? 2 : 1);
+        const accelerate = delivering && this.curFightLevelId >= LevelRules.FINAL_DELIVERY_FROM;
+        this.gameMainObj.setDeliverySpeed(accelerate ? LevelRules.FINAL_DELIVERY_SPEED : 1);
         if (delivering)
         {
             if (this.IsBoardClear() && this.gameMainObj.IsHaveFlyAllDog() && !this.gameMainObj.UsingdDogs.length)

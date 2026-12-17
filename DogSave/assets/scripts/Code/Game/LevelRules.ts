@@ -1,5 +1,10 @@
 /** 主线关卡配置。AFTER 表示通关后解锁，FROM / START 表示包含该关。 */
 export const LevelRules = {
+    /** 从该关起，狗狗全部归位后加速飞回房子。此前的关卡也暂停倒计时。 */
+    FINAL_DELIVERY_FROM: 4,
+    /** 收尾阶段的引擎播放倍率。 */
+    FINAL_DELIVERY_SPEED: 1.5,
+
     /** 通关第几关后，主线开始出现偷狗贼。 */
     THIEF_AFTER: 10,
     /** 偷狗贼刷新判定间隔（秒）。 */

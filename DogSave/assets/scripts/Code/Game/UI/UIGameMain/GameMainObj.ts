@@ -438,7 +438,7 @@ export class GameMainObj extends Component {
 
     // Creator 3.8.7 的 Scheduler 倍速不覆盖组件和动画。只在收尾期间
     // 放大传入 Director 的帧时间，让所有引擎系统共用同一个时间步长。
-    public setDeliverySpeed(speed: 1 | 2): void {
+    public setDeliverySpeed(speed: 1 | typeof LevelRules.FINAL_DELIVERY_SPEED): void {
         if (speed === 1) {
             this.restoreClock?.();
             this.restoreClock = null;
@@ -1061,7 +1061,8 @@ export class GameMainObj extends Component {
 
         gdm.curTime += GameMainObj.ADD_TIME_SECONDS;
         this.RefreshTimeText();
-        if (gdm.curTime >= 10) this.PlayTimeAddAnim();
+        if (gdm.curTime > 30) this.PlayTimeAddAnim();
+        else this.resetTimerWarning();
         this.ConsumeItem(ItemID.AddTimeItem);
     }
 
@@ -1272,14 +1273,18 @@ export class GameMainObj extends Component {
         const seconds = gdm.GetRemainSeconds();
         if (seconds !== before) {
             this.RefreshTimeText();
-            if (seconds >= 10 && seconds % 5 === 0) this.PlayTimeAddAnim();
+            if (seconds > 30 && seconds % 5 === 0) this.PlayTimeAddAnim();
         }
-        if (gdm.levelState !== LevelState.Playing || this.restoreClock != null) {
-            if (this.timerShake) this.resetTimerWarning();
-        } else if (this.timeText && gdm.curTime > 0 && gdm.curTime < 10) {
-            if (!this.warningElapsed) this.PlayTimeAddAnim(true);
+        if (gdm.levelState !== LevelState.Playing || gdm.isFinalDelivery()) {
+            if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
+        } else if (this.timeText && gdm.curTime > 0 && gdm.curTime < 30) {
+            const urgent = gdm.curTime < 10;
+            if (urgent && !this.timerShake) this.PlayTimeAddAnim(true);
+            if (!urgent && this.timerShake) this.resetTimerWarning();
+            // 10 秒以上每 0.5 秒换色，最后 10 秒保持原来的 0.25 秒节奏。
+            const interval = urgent ? 0.25 : 0.5;
             this.warningElapsed += deltaTime;
-            this.timeText.color = Math.floor(this.warningElapsed * 4) % 2 ? this.timerColor : Color.RED;
+            this.timeText.color = Math.floor(this.warningElapsed / interval) % 2 ? this.timerColor : Color.RED;
         } else if (this.warningElapsed) {
             this.resetTimerWarning();
         }
