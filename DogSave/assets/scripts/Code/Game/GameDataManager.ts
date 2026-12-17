@@ -330,6 +330,21 @@ export class GameDataManager implements IManager {
     }
 
 
+    // GM 测试进度仅在本次运行有效，包含后续换关和解锁判断。
+    private gmLevel: number = null;
+    private gmCleared = 0;
+
+    public get mainLevel(): number {
+        return this.gmLevel ?? CacheManager.instance.getInt("FightLevelId", 1);
+    }
+
+    public setGMLevel(level: number): boolean {
+        if (!Number.isInteger(level) || level < 1 || !this.leveldict?.has(level)) return false;
+        this.gmLevel = this.curFightLevelId = level;
+        this.gmCleared = level - 1;
+        return true;
+    }
+
     public async SetGameMode(mode:BattleMode)
     {
         this.gameMode = mode;
@@ -349,7 +364,7 @@ export class GameDataManager implements IManager {
             this.curFightLevelId = minId + Math.floor(Math.random() * (maxId - minId + 1));
         }
         else
-            this.curFightLevelId = CacheManager.instance.getInt("FightLevelId", 1);
+            this.curFightLevelId = this.mainLevel;
         // 夹到合法区间。上界这条原来就有；下界是新加的 ——
         // 存档被改坏（0 / 负数）时 GetLevelCfgById 会返回 undefined，
         // 紧接着 CloneLevelCfg 读 oldCfg.id 直接崩。
@@ -445,7 +460,10 @@ export class GameDataManager implements IManager {
         // 写的是**夹过之后**的 curFightLevelId，不是入参 levelId。
         // 在最后一关点「下一关」时入参是 101，原先会把 101 存进缓存 —— 存的是个不存在的关卡号。
         if (this.gameMode == BattleMode.Main)
-            CacheManager.instance.setInt("FightLevelId", this.curFightLevelId)
+        {
+            if (this.gmLevel != null) this.gmLevel = this.curFightLevelId;
+            else CacheManager.instance.setInt("FightLevelId", this.curFightLevelId);
+        }
         if (this.gameMainObj != null)
             this.gameMainObj.start();
     }
@@ -1184,6 +1202,7 @@ export class GameDataManager implements IManager {
     public get mainClearedLevel(): number
     {
         const cache = CacheManager.instance;
+        if (this.gmLevel != null) return this.gmCleared;
         return Math.max(cache.getInt("MainClearedLevel", 0), cache.getInt("FightLevelId", 1) - 1);
     }
 
@@ -1194,7 +1213,10 @@ export class GameDataManager implements IManager {
         this.isCanClick = true;
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
         if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
-            CacheManager.instance.setInt("MainClearedLevel", this.curFightLevelId);
+        {
+            if (this.gmLevel != null) this.gmCleared = this.curFightLevelId;
+            else CacheManager.instance.setInt("MainClearedLevel", this.curFightLevelId);
+        }
         // Firebase 关卡打点：仅主线模式过关上报；拼图 / 日历玩法不参与。
         if (isWin && this.gameMode == BattleMode.Main)
             FirebaseAnalytics.logLevelComplete(this.curFightLevelId);

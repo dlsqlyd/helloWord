@@ -7,7 +7,6 @@ import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIManager } from "../../../Module/UI/UIManager";
-import { CacheManager } from "../../../Module/Player/CacheManager";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { UISettingView } from "../UISetting/UISettingView";
 import { UICalendarView } from "../UICalendar/UICalendarView";
@@ -175,7 +174,7 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
     public refreshLevel(): void
     {
         if (this._levelLabel == null) return;
-        const level = Math.max(1, CacheManager.instance.getInt("FightLevelId", 1));
+        const level = Math.max(1, GameDataManager.instance.mainLevel);
         const title = I18NManager.instance?.tf(I18NKey.Game_Level_Format, level);
         this._levelLabel.string = title && title !== String(I18NKey.Game_Level_Format)
             ? title.toUpperCase()

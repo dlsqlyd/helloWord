@@ -36,6 +36,13 @@ public class AppActivity extends CocosActivity {
     /** 给静态方法用的当前 Activity（JSB 反射只能调静态方法，拿不到实例） */
     private static AppActivity sInstance;
 
+    public static boolean gmEnabled() {
+        AppActivity activity = sInstance;
+        if (activity == null) return false;
+        int id = activity.getResources().getIdentifier("gm_apk_enabled", "bool", activity.getPackageName());
+        return id != 0 && activity.getResources().getBoolean(id);
+    }
+
     /**
      * 唤起 Google Play 的系统评价浮层。由 JS 侧通过 JSB 反射调用：
      *   native.reflection.callStaticMethod("com/cocos/game/AppActivity", "requestInAppReview", "()V")

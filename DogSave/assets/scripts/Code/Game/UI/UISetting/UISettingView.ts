@@ -1,3 +1,4 @@
+import { UIGMView } from "./UIGMView";
 import { Button, Label, Node, sys, Tween, tween, UITransform, Vec3 } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
@@ -116,7 +117,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
     /** 标题 + 9 行文字的静态文案绑定（预制体是 gen_prefab.py 生成的，不能塞 I18NText 组件） */
     private _i18n: I18nLabelBinder = null;
 
-    /** 左下角版本号（运行时创建，随 version.json / Tools/version.py bump 变化） */
+    /** 底部版本号（预制体节点，随 version.json / Tools/version.py bump 变化） */
     private _versionLabel: Label = null;
 
     public getConstructor()
@@ -132,6 +133,8 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         });
         this._pop.resolve();
 
+        // 首次打开时 onEnable 先于 onLayout，绑定手势前必须拿到版本号节点。
+        this._versionLabel = this.node.getChildByPath("panel/versionLabel")?.getComponent(Label);
         this._rows = this.resolveRows();
 
         // 先记下预制体摆好的面板位置/缩放，再进任何布局 —— 有面板隐藏时 onLayout 会严格按它摆回去
@@ -214,13 +217,7 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
      */
     private layoutVersionLabel(area: { left: number; right: number; bottom: number }): void
     {
-        if (this._versionLabel == null)
-        {
-            const node = this.node.getChildByPath("panel/versionLabel");
-            if (node == null) return;
-            this._versionLabel = node.getComponent(Label);
-            if (this._versionLabel == null) return;
-        }
+        if (!this._versionLabel) return;
         this._versionLabel.string = `v${GAME_VERSION}`;
         this._versionLabel.node.setPosition((area.left + area.right) / 2, area.bottom);
     }
@@ -265,6 +262,43 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         }
     }
 
+    // APK 快速点击三次后，第四次按住三秒。编辑器预览单击打开。
+    private taps = 0;
+    private releasedAt = 0;
+    private pressedAt = 0;
+    private holdTimer: ReturnType<typeof setTimeout> = null;
+
+    private resetGM(): void {
+        clearTimeout(this.holdTimer);
+        this.taps = this.pressedAt = 0;
+    }
+
+    private openGM(): void {
+        if (!this._closing && this.node.activeInHierarchy && UIGMView.allowed())
+            UIManager.instance.openBox(UIGMView, UIGMView.PrefabPath);
+    }
+
+    private gmDown(): void {
+        const now = Date.now();
+        const gap = now - this.releasedAt;
+        if (this.pressedAt || gap > 400) this.resetGM();
+        this.pressedAt = now;
+        if (this.taps === 3) {
+            this.holdTimer = setTimeout(() => {
+                this.resetGM();
+                this.openGM();
+            }, 3000);
+        }
+    }
+
+    private gmUp(): void {
+        const now = Date.now();
+        if (!this.pressedAt || this.taps === 3 || now - this.pressedAt > 400) return this.resetGM();
+        this.pressedAt = 0;
+        this.releasedAt = now;
+        this.taps++;
+    }
+
     public onEnable()
     {
         this._closing = false;
@@ -273,6 +307,14 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
         this._i18n?.enable();
         this.refreshAll();
 
+        const ver = this._versionLabel?.node;
+        if (ver && UIGMView.editorPreview) {
+            ver.on(Node.EventType.TOUCH_END, this.openGM, this);
+        } else if (ver && UIGMView.allowed()) {
+            ver.on(Node.EventType.TOUCH_START, this.gmDown, this);
+            ver.on(Node.EventType.TOUCH_END, this.gmUp, this);
+            ver.on(Node.EventType.TOUCH_CANCEL, this.resetGM, this);
+        }
         this.bindButtons();
         this._pop.playShow();
     }
@@ -280,6 +322,8 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
     public onDisable()
     {
         this._pop.stop();
+        this.resetGM();
+        this._versionLabel?.node.targetOff(this);
         this.unbindButtons();
         this._i18n?.disable();
         this._pop.resetPose();
