@@ -4,6 +4,9 @@ import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIManager } from "../../../Module/UI/UIManager";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { GameDataManager, ItemID } from "../../GameDataManager";
+import { PuzzleProgress } from "../UIPuzzle/PuzzleProgress";
+import type { UIPuzzleView } from "../UIPuzzle/UIPuzzleView";
+import type { UIPuppyAlbumView } from "../UIPuzzle/UIPuppyAlbumView";
 import type { UIGateView } from "../UIGate/UIGateView";
 
 @UIView("UIGMView")
@@ -48,6 +51,7 @@ export class UIGMView extends UIBaseView {
         click("select", () => this.showMenu(!this.menu.active));
         click("jump", this.jump);
         click("grant", this.grant);
+        click("unlockAlbum", this.unlockAlbum);
         for (const id of [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem])
             click("menu/item" + id, () => this.choose(id));
     }
@@ -64,11 +68,12 @@ export class UIGMView extends UIBaseView {
         this.levelStatus.string = "仅本次运行有效";
         this.quantity.string = "1";
         this.choose(ItemID.RefreshLevelItem);
+        this.refreshAlbumButton();
     }
 
     private showMenu(open: boolean): void {
         this.menu.active = open;
-        for (const name of ["quantityTitle", "quantity", "grant", "status"])
+        for (const name of ["quantityTitle", "quantity", "grant", "status", "unlockAlbum"])
             this.panel.getChildByName(name).active = !open;
         this.panel.getChildByPath("select/arrow").getComponent(Label).string = open ? "▲" : "▼";
     }
@@ -103,6 +108,29 @@ export class UIGMView extends UIBaseView {
         } catch {
             this.levelStatus.string = "关卡加载失败";
         }
+    }
+
+    private refreshAlbumButton(): void {
+        const count = GameDataManager.instance.getAlbumCount();
+        this.panel.getChildByPath("unlockAlbum/Text").getComponent(Label).string =
+            (count === PuzzleProgress.DOGS ? "图鉴已全部解锁" : "解锁全部图鉴") +
+            "  " + count + "/" + PuzzleProgress.DOGS;
+    }
+
+    private unlockAlbum(): void {
+        if (!UIGMView.allowed()) return;
+        const data = GameDataManager.instance;
+        if (data.getAlbumCount() >= PuzzleProgress.DOGS) {
+            this.status.string = "图鉴已全部解锁";
+            return;
+        }
+        data.unlockAllAlbumGM();
+        this.refreshAlbumButton();
+        this.status.string = "全部图鉴已解锁并保存";
+        const ui = UIManager.instance;
+        ui.getView<UIGateView>("UIGateView", 1)?.refreshProgress();
+        ui.getView<UIPuzzleView>("UIPuzzleView", 1)?.refresh();
+        ui.getView<UIPuppyAlbumView>("UIPuppyAlbumView", 1)?.refresh();
     }
 
     private grant(): void {

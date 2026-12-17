@@ -1,5 +1,6 @@
 import { Button, Label, Node, ParticleSystem2D, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
+import { PuzzleProgress } from "../UIPuzzle/PuzzleProgress";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
 import { IOnDisable } from "../../../Module/UI/IOnDisable";
@@ -369,6 +370,11 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     private async onResultButton(isNext: boolean)
     {
         console.log("[UIGameResultView] 点击 " + (isNext ? "btn_next" : "btn_replay"));
+        const game = GameDataManager.instance;
+        if (isNext && game?.gameMode === BattleMode.Puzzle && game.getAlbumCount() >= PuzzleProgress.DOGS) {
+            await this.onClickHome();
+            return;
+        }
         await this.closeSelf();
         if (GameDataManager.instance != null) GameDataManager.instance.OnResultButton(isNext);
     }

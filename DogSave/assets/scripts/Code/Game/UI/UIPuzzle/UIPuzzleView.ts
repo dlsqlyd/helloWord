@@ -5,8 +5,8 @@ import { IOnDisable } from "../../../Module/UI/IOnDisable";
 import { IOnEnable } from "../../../Module/UI/IOnEnable";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIManager } from "../../../Module/UI/UIManager";
-import { CacheManager } from "../../../Module/Player/CacheManager";
-import { CacheKeys } from "../../../Module/Const/CacheKeys";
+import type { UIGateView } from "../UIGate/UIGateView";
+import { UIPuppyAlbumView } from "./UIPuppyAlbumView";
 import { UIGameMainView } from "../UIGameMain/UIGameMainView";
 import { PuzzleProgress } from "./PuzzleProgress";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
@@ -87,13 +87,7 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 //      要跳动得挂一个小组件或走 `director.getScheduler()`。等真有活动了再补这一处，
 //      不然就是为一段假数据挂一个常驻定时器。
 //
-// ## 待定（没有擅自决定）
-//
-//   · 回主页去哪：结算界面的「回主页」仍然固定回大门（UIGateView），不会回到本界面。
-//     玩家要走 大门 -> 拼图卡 再看新碎片。这是**导航改动**（谁先出现、结算完回哪），
-//     不属于换皮，所以没动。
-//   · 每赢一局解锁一片：按需求实现。副作用是刷第 1 关 16 次也能集满 ——
-//     要限制的话在 `GameDataManager.UnlockPuzzlePiece()` 一处加条件即可。
+// 图鉴与拼图按编号共用独立的单狗图片。整张狗狗图放在 grid 最底层，移除锁片时露出对应区域。
 export class UIPuzzlePara
 {
     /**
@@ -147,6 +141,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     private _lblHour: Label = null;
     private _lblMin: Label = null;
 
+    private portraits: Node[];
     private _btnBack: Button = null;
     private _btnStart: Button = null;
 
@@ -171,6 +166,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     public onCreate()
     {
         this.clipPuzzleGrid();
+        this.portraits = Array.from({ length: PuzzleProgress.DOGS }, (_, id) =>
+            this.findNode("content/grid/portrait_" + id));
         this._lblProgress = this.findLabel(UIPuzzleView.PATH_LBL_PROGRESS);
         this._lblDay = this.findLabel(UIPuzzleView.PATH_LBL_DAY);
         this._lblHour = this.findLabel(UIPuzzleView.PATH_LBL_HOUR);
@@ -217,13 +214,14 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         const center = (area.left + area.right) / 2;
         const play = this.findNode("content/btn_start");
         play.setPosition(center, area.playY);
+        this.findNode("content/complete").setPosition(center, area.playY);
 
         // 棋盘与格子等比缩放，时间和进度紧邻棋盘上沿。保留原设计的内框偏移。
         const top = area.headerY - title.getComponent(UITransform).height / 2 - area.margin;
         const bottom = area.playY + play.getComponent(UITransform).height / 2 + area.margin;
         const board = this.findNode("content/board");
         const frame = board.getComponent(UITransform);
-        const metaHeight = 120;
+        const metaHeight = 254; // 进度上方预留图鉴按钮和 NEW 角标
         const height = frame.height + metaHeight;
         const scale = Math.min(1.05, (area.right - area.left) / 1060, Math.max(1, top - bottom) / height);
         const y = top - (top - bottom - height * scale) * 0.4 - (metaHeight + frame.height / 2) * scale;
@@ -232,6 +230,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
             node.setScale(size * scale, size * scale, 1);
             node.setPosition(center + dx * scale, y + dy * scale);
         };
+        place("btn_album", 382, 594);
+        place("newDog", 468, 644);
         place("board", 0, 0);
         place("grid", -11.6, -18.3);
         place("dog", -5.8, -25);
@@ -272,10 +272,8 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
 
         // 高亮放最后：先把锁定/解锁的 active 全部摆好，再动缩放，
         // 否则弹跳动画会从"上一局的样子"开始，看起来像闪了一下。
-        if (para != null && para.highlight != null && para.highlight >= 0)
-        {
-            this.playUnlockPop(para.highlight);
-        }
+        const highlight = para?.highlight ?? GameDataManager.instance.ConsumeLastUnlockedPiece();
+        if (highlight >= 0) this.playUnlockPop(highlight);
     }
 
     public onDisable()
@@ -303,7 +301,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     /** 当前已解锁的 16 个布尔（行主序）。外部要判断某片时用它，别自己解析字符串 */
     public getUnlockedFlags(): boolean[]
     {
-        return PuzzleProgress.parse(CacheManager.instance.getString(CacheKeys.PuzzleUnlocked, ""));
+        return GameDataManager.instance.getPuzzleState().flags;
     }
 
     /** 已解锁数量 */
@@ -331,7 +329,14 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     /** 按缓存重画 16 个格子 + 进度数字。数据变了（例如刚解锁一片）调它 */
     public refresh(): void
     {
-        const flags = this.getUnlockedFlags();
+        const state = GameDataManager.instance.getPuzzleState();
+        const flags = state.flags;
+        const index = PuzzleProgress.currentDog(state.count);
+        this.portraits.forEach((node, id) => { node.active = id === index; });
+        const complete = state.count === PuzzleProgress.DOGS;
+        this._btnStart.node.active = !complete;
+        this.findNode("content/complete").active = complete;
+        this.findNode("content/newDog").active = state.count > GameDataManager.instance.getAlbumSeen();
         let done = 0;
 
         for (let i = 0; i < PuzzleProgress.TOTAL; i++)
@@ -343,7 +348,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
             if (cell == null || cell.root == null) continue;
 
             if (cell.locked != null) cell.locked.active = !on;
-            if (cell.unlocked != null) cell.unlocked.active = on;
+            if (cell.unlocked != null) cell.unlocked.active = false;
 
             // 凹口补丁：看**下邻**解没解锁，不看自己（洞在本格底部，透下去是下邻的内容）
             // 新版瓦片已经按蒙版把画切好（拼口是瓦片自身的一部分），不再需要补丁节点
@@ -413,20 +418,29 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     private bindButtons()
     {
         this.unbindButtons();
+        this.findButton("content/btn_album").node.on(Button.EventType.CLICK, this.openAlbum, this);
         if (this._btnBack != null) this._btnBack.node.on(Button.EventType.CLICK, this.onClickBack, this);
         if (this._btnStart != null) this._btnStart.node.on(Button.EventType.CLICK, this.onClickStart, this);
     }
 
     private unbindButtons()
     {
+        this.findButton("content/btn_album").node.off(Button.EventType.CLICK, this.openAlbum, this);
         if (this._btnBack != null) this._btnBack.node.off(Button.EventType.CLICK, this.onClickBack, this);
         if (this._btnStart != null) this._btnStart.node.off(Button.EventType.CLICK, this.onClickStart, this);
+    }
+
+    private async openAlbum(): Promise<void> {
+        SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+        await UIManager.instance.openWindow(UIPuppyAlbumView, UIPuppyAlbumView.PrefabPath);
+        if (this.node?.isValid) this.findNode("content/newDog").active = false;
     }
 
     private onClickBack(): void
     {
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        UIManager.instance.getView<UIGateView>("UIGateView")?.refreshProgress();
         this.closeSelf();
     }
 
@@ -445,6 +459,7 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     {
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
+        if (GameDataManager.instance.getAlbumCount() >= PuzzleProgress.DOGS) return;
         const now = Date.now();
         if (now - this._lastStartAt < UIPuzzleView.START_DEBOUNCE_MS) return;
         this._lastStartAt = now;
@@ -479,14 +494,20 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         const cell = this._cells[index];
         if (cell == null || cell.root == null) return;
 
+        if (!this.getUnlockedFlags()[index]) return;
         const n = cell.root;
+        cell.locked.active = true;
         Tween.stopAllByTarget(n);
         n.setScale(1, 1, 1);
 
         tween(n)
             .to(0.14, { scale: new Vec3(1.10, 1.10, 1) }, { easing: "quadOut" })
-            .to(0.24, { scale: new Vec3(1.00, 1.00, 1) }, { easing: "quadInOut" })
-            .call(() => { if (n.isValid) n.setScale(1, 1, 1); })
+            .to(0.24, { scale: new Vec3(0, 0, 1) }, { easing: "quadInOut" })
+            .call(() => {
+                if (!n.isValid) return;
+                cell.locked.active = false;
+                n.setScale(1, 1, 1);
+            })
             .start();
     }
 

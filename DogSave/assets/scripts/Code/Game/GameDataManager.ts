@@ -1282,37 +1282,44 @@ export class GameDataManager implements IManager {
     // （超时 / 清盘 / 调试入口）的唯一汇合点，而且开头就有 `levelState != Playing`
     // 的早退，天然幂等 —— 连点、重复回调都不会解锁两片。
 
-    /**
-     * 随机解锁一片拼图，返回下标；已经集满时返回 -1（不写缓存）。
-     *
-     * ⚠️ 解锁口径是"每赢一局一片"，所以刷同一个关卡 16 次也能集满。
-     *    要限制（例如每天一次 / 只在新关卡首胜解锁），改这一个函数即可，
-     *    界面和缓存格式都不用动。
-     */
-    public UnlockPuzzlePiece(): number
-    {
-        const raw: string = CacheManager.instance.getString(CacheKeys.PuzzleUnlocked, "");
-        const flags: boolean[] = PuzzleProgress.parse(raw);
+    public getPuzzleState() {
+        return PuzzleProgress.readAlbum(CacheManager.instance.getString(CacheKeys.PuzzleUnlocked, ""));
+    }
 
-        const idx: number = PuzzleProgress.pickRandom(flags);
-        if (idx < 0)
-        {
-            // 集满了。把提示位清掉，否则界面会一直高亮最后一片
-            this.lastUnlockedPiece = -1;
-            return -1;
+    public getAlbumCount(): number { return this.getPuzzleState().count; }
+    public getAlbumSeen(): number { return CacheManager.instance.getInt("PuppyAlbumSeen", 0); }
+    public markAlbumSeen(count: number): void {
+        CacheManager.instance.setInt("PuppyAlbumSeen", count);
+    }
+
+    /** GM 一次集齐全部狗狗，保留已查看记录和主线进度。 */
+    public unlockAllAlbumGM(): void {
+        const flags = new Array<boolean>(PuzzleProgress.TOTAL).fill(true);
+        CacheManager.instance.setString(CacheKeys.PuzzleUnlocked,
+            PuzzleProgress.DOGS + "|" + PuzzleProgress.serialize(flags));
+        this.lastUnlockedPiece = -1;
+    }
+
+    /** 每赢一局获得一片。集齐自动进入下一张，最后一张保留完整图。 */
+    public UnlockPuzzlePiece(): number {
+        const state = this.getPuzzleState();
+        const idx = PuzzleProgress.pickRandom(state.flags);
+        this.lastUnlockedPiece = -1;
+        if (idx < 0) return -1;
+        state.flags[idx] = true;
+        if (PuzzleProgress.isComplete(state.flags)) {
+            state.count++;
+            if (state.count < PuzzleProgress.DOGS) state.flags.fill(false);
+        } else {
+            this.lastUnlockedPiece = idx;
         }
-
-        flags[idx] = true;
-        CacheManager.instance.setString(CacheKeys.PuzzleUnlocked, PuzzleProgress.serialize(flags));
-        this.lastUnlockedPiece = idx;
+        CacheManager.instance.setString(CacheKeys.PuzzleUnlocked,
+            state.count + "|" + PuzzleProgress.serialize(state.flags));
         return idx;
     }
 
-    /** 已解锁的碎片数量（0..16） */
-    public GetPuzzleUnlockedCount(): number
-    {
-        const raw: string = CacheManager.instance.getString(CacheKeys.PuzzleUnlocked, "");
-        return PuzzleProgress.count(PuzzleProgress.parse(raw));
+    public GetPuzzleUnlockedCount(): number {
+        return PuzzleProgress.count(this.getPuzzleState().flags);
     }
 
     /** 取走"刚解锁"的提示位（取完置 -1）。界面打开时用，避免同一片被高亮两次 */

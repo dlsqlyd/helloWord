@@ -15,7 +15,31 @@
 //    历史上很容易写成 `if (!raw) return allTrue`，那会让新玩家一进来看见拼图全亮。
 export class PuzzleProgress
 {
-    /** 碎片总数。4x4，和预制体 `content/grid/cell_0..15` 一一对应 */
+    /** 图鉴容量。图鉴每行显示三只。 */
+    public static readonly DOGS = 16;
+
+    /** 已收集 N 只时正在拼第 N+1 只。集满后停在最后一张。 */
+    public static currentDog(count: number): number {
+        return Math.min(count, this.DOGS - 1);
+    }
+
+    /** 旧存档只有逗号分隔的碎片，新存档把已集齐数量和当前碎片一起写入。 */
+    public static readAlbum(raw: string): { count: number, flags: boolean[] } {
+        const split = raw.indexOf("|");
+        let count = split < 0 ? 0 : Number(raw.slice(0, split));
+        if (!Number.isInteger(count) || count < 0 || count > 30) count = 0;
+        // 旧版最多 30 只，已完成 16 只以上的玩家保留满图鉴。
+        count = Math.min(count, this.DOGS);
+        let flags = this.parse(raw.slice(split + 1));
+        if (count < this.DOGS && this.isComplete(flags)) {
+            count++;
+            if (count < this.DOGS) flags = this.parse("");
+        }
+        if (count === this.DOGS) flags.fill(true);
+        return { count, flags };
+    }
+
+    /** 每只狗狗的碎片数，对应 4 × 4 拼图。 */
     public static readonly TOTAL: number = 16;
 
     /**
