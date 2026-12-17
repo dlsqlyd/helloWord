@@ -253,21 +253,11 @@ export class GameDataManager implements IManager {
         //    玩家攒的道具重启就没了，只能一直看广告。
         this.LoadItemsFromCache();
 
-        // ② 新手见面礼：只在**第一次启动**时给各 1 个。
-        //
-        // 为什么还要打标记：数量已经持久化了，光靠"读到 0 就补"不行 ——
-        // 玩家把三个道具用完（都是 0）再重启，会被当成新号又白送一轮。
-        // 所以赠礼只认标记，数量恢复只认缓存，两件事分开。
-        //
-        // 标记带版本后缀（_v1），以后要重新发一轮见面礼换个 key 就行，
-        // 不会和老的存档标记冲突。
+        // 沿用原领取标记，老玩家重启或库存清零时不重复发放。
         if (CacheManager.instance.getInt(GameDataManager.KEY_FIRST_GIFT, 0) === 0)
         {
-            this.SetItemNum(ItemID.RefreshLevelItem, 1);
-            this.SetItemNum(ItemID.AddTimeItem, 1);
-            this.SetItemNum(ItemID.GoldenHammerItem, 1);
+            for (const id of GameDataManager.ITEM_IDS) this.SetItemNum(id, 2);
             CacheManager.instance.setInt(GameDataManager.KEY_FIRST_GIFT, 1);
-            Log.info("[GameDataManager] 已发放首次启动的新手道具（重排/加时/金锤 各 1）");
         }
 
         // Messager.Instance.AddListener<int, int>(0, MessageId.OnKeyInput, OnKeyInput);
@@ -284,22 +274,19 @@ export class GameDataManager implements IManager {
         return GameDataManager.KEY_ITEM_PREFIX + itemid;
     }
 
-    /**
-     * 从本地缓存恢复三个道具的数量。
-     *
-     * 直接写 `itemdict`、不走 `SetItemNum` —— 后者会把同样的值再写回缓存一次，
-     * 启动路径上没必要多三次 localStorage 写入。
-     */
+    private static readonly ITEM_IDS = [
+        ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem,
+        ItemID.UndoItem, ItemID.RansomItem
+    ];
+
     private LoadItemsFromCache(): void
     {
-        const cache: CacheManager = CacheManager.instance;
-        if (cache == null) return;
-
-        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem, ItemID.RansomItem];
-        for (let i = 0; i < ids.length; i++)
-        {
-            const id: number = ids[i];
-            this.itemdict.set(id, cache.getInt(this._itemKey(id), id === ItemID.UndoItem || id === ItemID.RansomItem ? 1 : 0));
+        const cache = CacheManager.instance;
+        if (!cache) return;
+        for (const id of GameDataManager.ITEM_IDS) {
+            // 兼容新增撤销、赎金前没有这两个库存键的旧存档。
+            const fallback = id === ItemID.UndoItem || id === ItemID.RansomItem ? 1 : 0;
+            this.itemdict.set(id, cache.getInt(this._itemKey(id), fallback));
         }
     }
 

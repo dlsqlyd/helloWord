@@ -1,3 +1,4 @@
+import { CacheManager } from "../../../Module/Player/CacheManager";
 import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
 import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
@@ -31,6 +32,79 @@ export class GameMainObj extends Component {
 
     @property(Prefab)
     public itemHelpPrefab: Prefab;
+
+    @property(Prefab)
+    public guideHandPrefab: Prefab;
+
+    private guideHand: Node = null;
+    private guideHelp = false;
+    private guideGreen = false;
+    private guideHammer = false;
+    private guideRansom = false;
+    private guideTarget: Node = null;
+
+    private initGuides(): void {
+        this.hideGuide();
+        const data = GameDataManager.instance;
+        const main = data.gameMode === BattleMode.Main;
+        this.guideGreen = main && data.curFightLevelId === 1;
+        this.guideHelp = main && data.curFightLevelId === 2;
+        this.guideHammer = data.crystalPairs.length > 0 && !CacheManager.instance.getInt("Dogsave_GuideHammer");
+        this.guideRansom = !CacheManager.instance.getInt("Dogsave_GuideRansom");
+    }
+
+    private hideGuide(): void {
+        if (this.guideHand) this.guideHand.active = false;
+        this.guideTarget = null;
+    }
+
+    private pointGuide(target: Node, above = false, other?: Node): void {
+        if (!this.guideHand) {
+            this.guideHand = instantiate(this.guideHandPrefab);
+            this.node.addChild(this.guideHand);
+        }
+        const hand = this.guideHand;
+        if (this.guideTarget !== target) {
+            hand.active = false;
+            hand.angle = above ? 180 : 0;
+            this.guideTarget = target;
+            hand.active = true;
+        }
+        // 组内两端的中点即为指尖落点，布局变化后按世界坐标重新对齐。
+        const a = target.worldPosition;
+        const b = other ? other.worldPosition : a;
+        hand.setWorldPosition((a.x + b.x) / 2, (a.y + b.y) / 2, a.z);
+    }
+
+    private refreshGuide(): void {
+        const data = GameDataManager.instance;
+        if (!data || data.levelState !== LevelState.Playing || this.itemHelp ||
+            this._isHammering || this._isShuffling || !data.isCanClick) return this.hideGuide();
+        if (this.guideGreen) {
+            const chairs = data.curLevelConfig.chairs;
+            // 只在原来的两组绿狗仍在椅子末端时提示，重排后不指向错误颜色。
+            const green = (id: number, count: number) => {
+                const dogs = chairs[id]?.dogs;
+                let i = data.GetTopDogSlot(id);
+                const end = i;
+                while (i >= 0 && dogs[i] === DogColor.Green) i--;
+                return end - i === count;
+            };
+            if (green(0, 2) && green(1, 4)) {
+                const id = data.curSelectChairIdx === 0 ? 1 : 0;
+                const slots = this.chairNodes[id].sortDog;
+                const end = data.GetTopDogSlot(id);
+                return this.pointGuide(slots[end].node, false, slots[end - (id === 0 ? 1 : 3)].node);
+            }
+        }
+        if (this.guideHelp) return this.pointGuide(this.helpBtn.node);
+        if (this.guideRansom && data.stolenDogs.length && data.curSelectChairIdx < 0 &&
+            data.curSelectRoomIdx <= 0 && !this.UsingdDogs.length)
+            return this.pointGuide(this.ransom, true);
+        if (this.guideHammer && data.GetUsablePairs().length)
+            return this.pointGuide(this.goldenHammerBtn.node, true);
+        this.hideGuide();
+    }
 
     private itemHelp: Node = null;
 
@@ -127,6 +201,11 @@ export class GameMainObj extends Component {
             if (dogs.indexOf(0) >= 0) free.push(id);
         });
         if (!free.length) return;
+        if (this.guideRansom) {
+            this.guideRansom = false;
+            CacheManager.instance.setInt("Dogsave_GuideRansom", 1);
+            this.hideGuide();
+        }
         if (!data.GetItemNum(ItemID.RansomItem)) {
             this.GrantItemByAd(ItemID.RansomItem, "item_ransom", () => this.onRansom());
             return;
@@ -362,6 +441,7 @@ export class GameMainObj extends Component {
     /** 动画写入子节点后，只对仍在货架上选中的副本补偿抬升，不改飞行轨迹和托盘。 */
     lateUpdate(): void
     {
+        this.refreshGuide();
         if (!this.hoverReduction) return;
         for (const copy of this.UsingdDogs) {
             const source = copy.AnimDog;
@@ -458,6 +538,8 @@ export class GameMainObj extends Component {
         const data = GameDataManager.instance;
         if (this.itemHelp || data?.levelState !== LevelState.Playing || data.isFinalDelivery()) return;
         SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+        this.guideHelp = false;
+        this.hideGuide();
         const root = this.itemHelp = instantiate(this.itemHelpPrefab);
         this.node.addChild(root);
         const card = root.getChildByName("card");
@@ -536,6 +618,7 @@ export class GameMainObj extends Component {
     }
 
     protected onDisable(): void {
+        this.hideGuide();
         this.resetThief();
         this.hideItemHelp();
         this.setDeliverySpeed(1);
@@ -729,6 +812,7 @@ export class GameMainObj extends Component {
         //    而 flags 数组是这里现建的（关卡表里没有这个字段，见 LevelChairData.flags）。
         //    放在 RefreshAllSlot 之前也不会崩，只是会在还没建好的 flags 上写标记。
         this.ApplyCrystalPairs();
+        this.initGuides();
 
         // 门色：**一定**要在冰晶/锤子配对生成之后（上面这一句）。
         //   · 要排除"被冰晶挡住的颜色"（那种狗在冰晶碎之前搬不出来，门等它就是空等）；
@@ -927,7 +1011,7 @@ export class GameMainObj extends Component {
      * 消耗一个道具并刷新角标。
      *
      * ⚠️ 必须**先 CheckItem 再用**，这里不重复判数量：`AddItemNum` 只在 key 存在时生效，
-     * 而 key 是 `init()` 里建好的（各 1 个），不会凭空多出来。
+     * 而 key 是 `init()` 里建好的（新玩家各 2 个），不会凭空多出来。
      */
     private ConsumeItem(id: ItemID): void
     {
@@ -1094,6 +1178,11 @@ export class GameMainObj extends Component {
         const fromWorld: Vec3 = this.GetHolderWorld(spot);
         if (fromWorld == null) return;
 
+        if (this.guideHammer) {
+            this.guideHammer = false;
+            CacheManager.instance.setInt("Dogsave_GuideHammer", 1);
+            this.hideGuide();
+        }
         if (gdm.GetItemNum(ItemID.GoldenHammerItem) <= 0)
         {
             this.GrantItemByAd(ItemID.GoldenHammerItem, "item_hammer", () => this.onGoldenHammerClickEvent(null));
@@ -1856,6 +1945,10 @@ export class GameMainObj extends Component {
     {
         GameDataManager.instance.isCanClick = false;
         const finishFlight = GameDataManager.instance.BeginChairFlight(toChairId);
+        if (this.guideGreen && fromChairId === 0 && toChairId === 1) {
+            this.guideGreen = false;
+            this.hideGuide();
+        }
         let fromChairNode:ChairNode = this.GetChairNodeByChairId(fromChairId);   
         let toChairNode:ChairNode = this.GetChairNodeByChairId(toChairId); 
         // 数据已更新，先确定空板第一只狗的落点再开始飞行。
