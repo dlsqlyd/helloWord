@@ -1,5 +1,6 @@
+import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
-import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { ChairNode } from './ChairNode';
@@ -23,6 +24,14 @@ export class GameMainObj extends Component {
       
     /** 爆炸特效的场次号：连锁爆炸时用来作废上一发挂着的收尾回调。 */
     private _bombFxToken: number = 0;
+
+    @property(Button)
+    public helpBtn: Button;
+
+    @property(Prefab)
+    public itemHelpPrefab: Prefab;
+
+    private itemHelp: Node = null;
 
     @property(Label)
     public levelText: Label;
@@ -159,11 +168,14 @@ export class GameMainObj extends Component {
         timer.getComponent(UITransform).setContentSize(230, 85);
         back.node.setPosition(area.left - centerX + back.width / 2, 0, 0);
         timer.setPosition(area.right - centerX - timer.getComponent(UITransform).width / 2, 0, 0);
+        // 问号和计时器同级，避免跟着倒计时抖动。靠右避开下方的房子。
+        this.helpBtn.node.setPosition(timer.position.x + 72, -96, 0);
+        this.layoutItemHelp();
         // 活动名称较长，预留两端爪印的位置，避免和文字叠在一起。
         const title = top.getChildByName("levelBg").getComponent(UITransform);
         const event = GameDataManager.instance.gameMode !== BattleMode.Main;
-        title.setContentSize(event ? 480 : 382, event ? 115 : 108);
-        this.levelText.node.getComponent(UITransform).width = event ? 300 : 250;
+        title.setContentSize(event ? 540 : 442, event ? 135 : 128);
+        this.levelText.node.getComponent(UITransform).width = event ? 340 : 280;
         bottom.setPosition(centerX, trayAnchorY, 0);
         // 原图与托盘对齐时 bottomNode 在 -543.33，移动地垫时保留这段距离。
         UIFit.fitBg(this.node, "bg/background", trayAnchorY + 543.33);
@@ -328,7 +340,70 @@ export class GameMainObj extends Component {
         clock.tick = accelerated;
     }
 
+    private showItemHelp(): void {
+        const data = GameDataManager.instance;
+        if (this.itemHelp || data?.levelState !== LevelState.Playing || data.isFinalDelivery()) return;
+        SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+        const root = this.itemHelp = instantiate(this.itemHelpPrefab);
+        this.node.addChild(root);
+        const card = root.getChildByName("card");
+        const chinese = I18NManager.instance?.curLangType === LangType.Chinese;
+        const seconds = GameMainObj.ADD_TIME_SECONDS;
+        const set = (name: string, zh: string, en?: string) => {
+            const label = card.getChildByName(name).getComponent(Label);
+            if (chinese) {
+                label.useSystemFont = true;
+                label.isBold = !name.endsWith("Desc");
+                label.string = zh;
+            } else if (en) {
+                label.string = en;
+            }
+        };
+        set("title", "道具说明");
+        set("shuffleTitle", "重排");
+        set("shuffleDesc", "打乱椅子上的狗狗，寻找新的移动机会。");
+        set("timeTitle", "加时");
+        set("timeDesc", "为本关增加 " + seconds + " 秒。", "Add " + seconds + " seconds to the timer.");
+        set("hammerTitle", "金锤");
+        set("hammerDesc", "让抱着锤子的狗狗投出锤子，砸碎对应的冰晶。");
+        set("undoTitle", "撤销");
+        set("undoDesc", "撤销上一步移动，让狗狗回到原位。");
+        card.getChildByName("btn_close").once(Button.EventType.CLICK, () => {
+            SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+            Tween.stopAllByTarget(card);
+            tween(card).to(0.13, { scale: new Vec3(0.85, 0.85, 1) }, { easing: "quadIn" })
+                .call(() => this.hideItemHelp()).start();
+        });
+        this.layoutItemHelp();
+        card.setScale(0.78, 0.78, 1);
+        tween(card).to(0.25, { scale: new Vec3(1, 1, 1) }, { easing: "backOut" }).start();
+    }
+
+    private layoutItemHelp(): void {
+        const root = this.itemHelp;
+        if (!root) return;
+        const area = UIFit.layout(this.node);
+        const sx = this.node.scale.x || 1;
+        const card = root.getChildByName("card");
+        const size = card.getComponent(UITransform);
+        const scale = Math.min(1, (area.right - area.left) * sx / (size.width * 1.08),
+            area.height / (size.height * 1.08));
+        root.setScale(scale / sx, scale, 1);
+        const screen = UIManager.instance.resolution;
+        for (const node of [root, root.getChildByName("bg")])
+            node.getComponent(UITransform).setContentSize(screen.x / scale, screen.y / scale);
+        card.setPosition((area.left + area.right) * sx / (2 * scale), area.centerY / scale, 0);
+    }
+
+    private hideItemHelp(): void {
+        if (!this.itemHelp) return;
+        Tween.stopAllByTarget(this.itemHelp.getChildByName("card"));
+        this.itemHelp.destroy();
+        this.itemHelp = null;
+    }
+
     protected onDisable(): void {
+        this.hideItemHelp();
         this.setDeliverySpeed(1);
     }
 
@@ -338,6 +413,7 @@ export class GameMainObj extends Component {
     }
 
     start() {
+        this.hideItemHelp();
         this.setDeliverySpeed(1);
         this.resetTimerWarning();
         GameDataManager.instance.gameMainObj = this;
@@ -361,7 +437,7 @@ export class GameMainObj extends Component {
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Daily) : "每日挑战";
         else if (GameDataManager.instance.gameMode == BattleMode.Puzzle)
             this.levelText.string = i18n != null ? i18n.t(I18NKey.Game_Mode_Puzzle) : "拼图挑战";
-        GameMainObj.fitText(this.levelText, 48, 35, 0.845);
+        GameMainObj.fitText(this.levelText, 52, 40, 0.845);
 
         AdsManager.instance?.OnGameEnter(GameDataManager.instance.mainClearedLevel);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
@@ -438,6 +514,8 @@ export class GameMainObj extends Component {
         // 而 Node.on 是**追加**、不去重 ⇒ 不先 off 的话每过一关就多挂一个监听，
         // 玩到第 100 关时点一次 settingBtn 会触发 100 次回调。
         // （同一个坑 UIGameResultView.bindButtons/unbindButtons 是成对写的。）
+        this.helpBtn.node.off(Button.EventType.CLICK, this.showItemHelp, this);
+        this.helpBtn.node.on(Button.EventType.CLICK, this.showItemHelp, this);
         this.settingBtn.node.off(Button.EventType.CLICK, this.onClickEvent, this);
         this.settingBtn.node.on(Button.EventType.CLICK, this.onClickEvent, this);
 
@@ -1045,6 +1123,7 @@ export class GameMainObj extends Component {
     }
 
     update(deltaTime: number) {
+        if (this.itemHelp) return;
         let gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null || gdm.levelState != LevelState.Playing) return;
 
@@ -1085,7 +1164,7 @@ export class GameMainObj extends Component {
         this.timeText.string = i18n != null
             ? i18n.tf(I18NKey.Game_Time_Format, secs)
             : `${secs}秒`;
-        GameMainObj.fitText(this.timeText, 34, 27, 1.1);
+        GameMainObj.fitText(this.timeText, 44, 34, 1.2);
     }
 
     /**
