@@ -66,7 +66,8 @@ export class GameMainObj extends Component {
         const hand = this.guideHand;
         if (this.guideTarget !== target) {
             hand.active = false;
-            hand.angle = above ? 180 : 0;
+            // 右上角的问号从左下方点，避免袖口超出屏幕。
+            hand.angle = above ? 190 : target === this.helpBtn.node ? -24 : 12;
             this.guideTarget = target;
             hand.active = true;
         }

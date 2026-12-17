@@ -1,64 +1,47 @@
-import { _decorator, Color, Component, Graphics } from 'cc';
-const { ccclass } = _decorator;
+import { _decorator, Color, Component, Graphics, Node, tween, Tween, Vec3 } from 'cc';
+const { ccclass, property } = _decorator;
 
-/** 原点是指尖。固定目标，只切换三种按压姿态，不接收触摸。 */
+/** 根节点是点击目标，手套的锚点在指尖，按压不改变点击位置。 */
 @ccclass('GuideHand')
 export class GuideHand extends Component {
-    private elapsed = 0;
-    private frame = -1;
+    @property(Node)
+    public glove: Node = null;
+
+    private tap: Tween<Node> = null;
 
     protected onEnable(): void {
-        this.elapsed = 0;
-        this.frame = -1;
-        this.update(0);
+        const ring = this.getComponent(Graphics);
+        const rest = new Vec3(0, -18, 0);
+        this.glove.setPosition(rest);
+        this.glove.setScale(1, 1, 1);
+        const press = tween<Node>()
+            .delay(0.18)
+            .to(0.16, { position: new Vec3(), scale: new Vec3(0.96, 0.89, 1) }, { easing: 'quadIn' })
+            .call(() => this.drawRing(ring, 22, 255))
+            .delay(0.09)
+            .call(() => this.drawRing(ring, 34, 155))
+            .to(0.18, { position: new Vec3(0, -22, 0), scale: new Vec3(1.02, 1.04, 1) }, { easing: 'quadOut' })
+            .call(() => ring.clear())
+            .to(0.14, { position: rest, scale: new Vec3(1, 1, 1) }, { easing: 'sineInOut' })
+            .delay(0.22);
+        this.tap = tween(this.glove).repeatForever(press).start();
     }
 
-    update(dt: number): void {
-        this.elapsed = (this.elapsed + dt) % 0.94;
-        const frame = this.elapsed < 0.14 ? 1 : this.elapsed < 0.36 ? 2 : 0;
-        if (frame === this.frame) return;
-        this.frame = frame;
-        const g = this.getComponent(Graphics);
+    private drawRing(g: Graphics, radius: number, alpha: number): void {
         g.clear();
-        if (frame) {
-            g.lineWidth = frame === 1 ? 7 : 4;
-            g.strokeColor = new Color(255, 231, 105, frame === 1 ? 255 : 175);
-            g.circle(0, 0, frame === 1 ? 23 : 34);
-            g.stroke();
-        }
-        const y = [ -16, 0, -7 ][frame];
-        const ink = new Color(47, 37, 55);
-        g.lineWidth = 6;
-        g.strokeColor = ink;
-        g.fillColor = Color.WHITE;
-        g.moveTo(-15, -81);
-        g.lineTo(-15, y - 16);
-        g.bezierCurveTo(-15, y + 6, 15, y + 6, 15, y - 16);
-        g.lineTo(15, -53);
-        g.bezierCurveTo(20, -41, 40, -44, 42, -58);
-        g.bezierCurveTo(53, -49, 67, -55, 68, -69);
-        g.bezierCurveTo(81, -64, 92, -74, 91, -93);
-        g.bezierCurveTo(91, -119, 78, -128, 77, -143);
-        g.lineTo(-12, -143);
-        g.bezierCurveTo(-16, -124, -43, -112, -55, -91);
-        g.bezierCurveTo(-67, -71, -44, -59, -29, -72);
-        g.lineTo(-15, -83);
-        g.close();
-        g.fill();
+        g.lineWidth = 8;
+        g.strokeColor = new Color(255, 155, 34, alpha);
+        g.circle(0, 0, radius);
         g.stroke();
         g.lineWidth = 4;
-        for (const [x, top] of [[15, -53], [42, -58], [68, -69]]) {
-            g.moveTo(x, top);
-            g.lineTo(x, top - 16);
-        }
+        g.strokeColor = new Color(255, 250, 205, alpha);
+        g.circle(0, 0, radius - 2);
         g.stroke();
-        g.lineWidth = 6;
-        g.fillColor = new Color(61, 73, 104);
-        g.roundRect(-21, -171, 107, 32, 10);
-        g.fill();
-        g.stroke();
-        g.fillColor = new Color(255, 209, 69);
-        g.circle(69, -155, 6);
-        g.fill();
+    }
+
+    protected onDisable(): void {
+        this.tap?.stop();
+        this.tap = null;
+        this.getComponent(Graphics)?.clear();
     }
 }
