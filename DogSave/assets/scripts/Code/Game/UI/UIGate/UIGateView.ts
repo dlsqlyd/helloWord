@@ -241,13 +241,26 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         }
     }
 
-    private onClickGear(): void
+    private openingSettings = false;
+
+    private async onClickGear(): Promise<void>
     {
-        if (this._openingGame) return;
-        if (SoundManager.instance != null) 
-                    SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        // 设置界面是**弹窗**，会叠在大门上面；关掉它就回到大门，不用管这里
-        UIManager.instance.openWindow(UISettingView, UISettingView.PrefabPath);
+        const ui = UIManager.instance;
+        if (this._openingGame || this.openingSettings || ui.isWindowActive(UIGameMainView, 1) ||
+            ui.isWindowActive(UISettingView, 1)) return;
+
+        const entry = UIGameMainView.entryVersion;
+        this.openingSettings = true;
+        try {
+            SoundManager.instance?.playSound(SoundManager.SFX_CLICK);
+            const settings = await ui.openWindow(UISettingView, UISettingView.PrefabPath);
+            if (settings && (this._openingGame || ui.isWindowActive(UIGameMainView, 1) ||
+                entry !== UIGameMainView.entryVersion)) {
+                await ui.closeWindow(UISettingView);
+            }
+        } finally {
+            this.openingSettings = false;
+        }
     }
 
     private setCardLocked(name: string, locked: boolean): void

@@ -1,6 +1,6 @@
 import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
-import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { DogThief } from './DogThief';
@@ -51,23 +51,19 @@ export class GameMainObj extends Component {
 
     private setupRansom(): void {
         this.resetThief();
-        const data = GameDataManager.instance;
         this.ransom = this.undoBtn.node.parent.getChildByName("ransom_Button");
-        this.ransom.active = data.gameMode === BattleMode.Main && data.curFightLevelId > LevelRules.THIEF_AFTER;
         this.ransom.off(Button.EventType.CLICK, this.onRansom, this);
         this.ransom.on(Button.EventType.CLICK, this.onRansom, this);
-        const buttons = [this.resetBtn.node, this.goldenHammerBtn.node, this.addtimeBtn.node, this.undoBtn.node];
-        const positions = this.ransom.active ? [-296, -148, 0, 148] : [-260, -86, 86, 260];
-        buttons.forEach((node, i) => node.setPosition(positions[i], node.position.y));
     }
 
     private tickThief(dt: number, data: GameDataManager): void {
-        if (!this.ransom?.active || AdsManager.instance?.isFullScreenShowing) return;
+        if (data.gameMode !== BattleMode.Main || data.curFightLevelId <= LevelRules.THIEF_AFTER ||
+            AdsManager.instance?.isFullScreenShowing) return;
         if (data.isFinalDelivery()) {
             if (this.thief) this.resetThief();
             return;
         }
-        if (this.thief && this.thief.tick(dt, () => this.trySteal(data))) {
+        if (this.thief && this.thief.tick(dt, chance => this.trySteal(data, chance))) {
             this.thief.node.destroy();
             this.thief = null;
         }
@@ -81,16 +77,26 @@ export class GameMainObj extends Component {
         const actor = instantiate(this.thiefPrefab);
         board.addChild(actor);
         this.thief = actor.getComponent(DogThief);
-        this.thief.begin((-UIManager.instance.resolution.y / 2 - board.position.y) / board.scale.y - 100);
+        const screen = UIManager.instance.resolution;
+        const side = Math.random() < 0.5 ? -1 : 1;
+        const edgeX = side * screen.x / (2 * this.node.scale.x);
+        const startX = (edgeX - board.position.x) / board.scale.x + side * 80;
+        const lowest = Math.min(...data.curLevelConfig.chairs.map((_, i) => this.chairNodes[i].node.position.y));
+        this.thief.begin(startX, lowest - 94, board.scale.y);
     }
 
-    private trySteal(data: GameDataManager): boolean {
+    private trySteal(data: GameDataManager, chance: number): boolean {
         if (!data.isCanClick || this._isHammering || this._isShuffling) return false;
+        // 先决定本轮是否出手，再对每把椅子的末端狗独立抽取，最多带走一只。
+        if (Math.random() >= chance) return false;
         const targets: { id: number, slot: number }[] = [];
-        data.curLevelConfig.chairs.forEach((_, id) => {
+        data.curLevelConfig.chairs.forEach(({ dogs }, id) => {
             if (data.curSelectChairIdx === id || this.chairNodes[id].sortDog.some(d => d.AnimDog)) return;
             const slot = data.GetTopDogSlot(id);
-            if (data.canSteal(id, slot)) targets.push({ id, slot });
+            if (!data.canSteal(id, slot)) return;
+            const paired = slot > 0 && dogs[slot] === dogs[slot - 1];
+            const probability = paired ? LevelRules.THIEF_PAIRED_CHANCE : LevelRules.THIEF_LONE_CHANCE;
+            if (Math.random() < probability) targets.push({ id, slot });
         });
         if (!targets.length) return false;
         const { id, slot } = targets[Math.floor(Math.random() * targets.length)];
@@ -475,6 +481,23 @@ export class GameMainObj extends Component {
         set("timeDesc", "为本关增加 " + seconds + " 秒。", "Add " + seconds + " seconds to the timer.");
         set("hammerTitle", "金锤");
         set("hammerDesc", "让抱着锤子的狗狗投出锤子，砸碎对应的冰晶。");
+        set("thiefTitle", "偷狗贼");
+        const lone = Math.round(LevelRules.THIEF_LONE_CHANCE * 100) + "%";
+        const paired = Math.round(LevelRules.THIEF_PAIRED_CHANCE * 100) + "%";
+        set("thiefDesc", `出手时只挑椅子末端的狗狗。落单时入选概率为${lone}，紧邻同色狗狗时为${paired}。`,
+            `End dogs have a ${lone} chance of being targeted, or ${paired} beside a matching dog.`);
+        // 编辑器尚未重新导入自定义裁剪时，避免显示整张动作表。
+        const portrait = card.getChildByPath("thief/icon").getComponent(Sprite);
+        const source = portrait.spriteFrame;
+        if (source && source.rect.width > 324) {
+            const frame = new SpriteFrame();
+            frame.texture = source.texture;
+            frame.rect = new Rect(24, 313, 300, 306);
+            frame.originalSize = new Size(300, 306);
+            frame.packable = false;
+            portrait.spriteFrame = frame;
+            root.once(Node.EventType.NODE_DESTROYED, () => frame.destroy());
+        }
         set("ransomTitle", "赎金");
         set("ransomDesc", "花费一枚爪印金币，赎回一只狗狗，随机放回空位。");
         set("undoTitle", "撤销");

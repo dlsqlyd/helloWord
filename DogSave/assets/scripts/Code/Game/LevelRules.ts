@@ -1,13 +1,29 @@
 /** 主线关卡配置。AFTER 表示通关后解锁，FROM / START 表示包含该关。 */
 export const LevelRules = {
     /** 通关第几关后，主线开始出现偷狗贼。 */
-    THIEF_AFTER: 30,
+    THIEF_AFTER: 40,
     /** 偷狗贼刷新判定间隔（秒）。 */
     THIEF_INTERVAL: 10,
     /** 单个偷狗贼最多寻找目标的秒数，超时后步行离场。 */
-    THIEF_SEARCH_SECONDS: 20,
+    THIEF_SEARCH_SECONDS: 30,
+    /** 从屏外入场算起，首次尝试偷狗的秒数。 */
+    THIEF_FIRST_CHECK: 5,
+    /** 相邻两次偷狗判定之间的秒数。 */
+    THIEF_CHECK_INTERVAL: 6,
+    /** 每轮判定前停下思考的概率，仅控制动画。 */
+    THIEF_THINK_CHANCE: 0.3,
+    /** 第一阶段：首次决定出手的概率，与思考动画独立。 */
+    THIEF_STEAL_CHANCE: 0.2,
+    /** 每轮增加的出手概率，最多 100%。 */
+    THIEF_CHANCE_STEP: 0.1,
+    /** 第二阶段：出手后，每只末端落单狗独立入选的概率。 */
+    THIEF_LONE_CHANCE: 0.2,
+    /** 第二阶段：末端狗紧邻同色狗时独立入选的概率。 */
+    THIEF_PAIRED_CHANCE: 0.1,
+    /** 过道巡逻速度（棋盘像素/秒）。 */
+    THIEF_WALK_SPEED: 192,
     /** 本关首次出现概率。 */
-    THIEF_FIRST_CHANCE: 0.2,
+    THIEF_FIRST_CHANCE: 0.92,
     /** 本关已出现过偷狗贼后的概率。 */
     THIEF_REPEAT_CHANCE: 0.1,
 

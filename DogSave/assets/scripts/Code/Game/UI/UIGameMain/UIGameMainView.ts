@@ -1,3 +1,5 @@
+import { UIManager } from "../../../Module/UI/UIManager";
+import { UISettingView } from "../UISetting/UISettingView";
 import { Label, Node, find, math, RichText, Tween, tween } from "cc";
 import type { GameMainObj } from "./GameMainObj";
 import { IOnCreate } from "../../../Module/UI/IOnCreate";
@@ -56,9 +58,15 @@ export class UIGameMainView extends UIBaseView implements IOnCreate, IOnEnable{
         [3, "无限循环滚动列表"],
     ]);
 
+    // 每次进入玩法都让之前发出的设置请求失效，包括快速退出后才加载完成的请求。
+    public static entryVersion = 0;
+
     public onEnable()
     {
-        // this.menu.setActiveIndex(0,true);
+        UIGameMainView.entryVersion++;
+        const ui = UIManager.instance;
+        // 仅关闭已加载的窗口。未完成的请求由主页在加载完成后处理。
+        if (ui.isWindowActive(UISettingView, 2)) void ui.closeWindow(UISettingView);
     }
 
     public onMenuIndexChanged(para: MenuPara){

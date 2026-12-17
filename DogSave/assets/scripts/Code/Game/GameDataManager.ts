@@ -484,11 +484,10 @@ export class GameDataManager implements IManager {
     /** 开一关：重置倒计时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
     public readonly stolenDogs: DogColor[] = [];
 
-    // 与玩家搬狗的取出方向一致。只有最外一只落单且不带机关时才能偷。
+    // 与玩家搬狗的取出方向一致。只允许偷最外侧且不带机关的狗。
     public canSteal(id: number, slot: number): boolean {
         if (slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
-        const dogs = this.curLevelConfig.chairs[id].dogs;
-        return dogs[slot] !== dogs[slot - 1] && this.GetSlotFlag(id, slot) === SlotFlag.Normal;
+        return this.GetSlotFlag(id, slot) === SlotFlag.Normal;
     }
 
     // 偷走和赎回都会改变槽位，不能再套用此前的撤销快照。
