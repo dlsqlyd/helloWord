@@ -1089,16 +1089,16 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 244,
-      "g": 228,
-      "b": 207,
+      "r": 89,
+      "g": 55,
+      "b": 43,
       "a": 255
     },
     "_spriteFrame": {
       "__uuid__": "fe8bb3f0-54df-45de-9581-47593ff7c6b4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_type": 0,
+    "_type": 1,
     "_fillType": 0,
     "_sizeMode": 0,
     "_fillCenter": {
@@ -1225,9 +1225,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 90,
-      "g": 49,
-      "b": 30,
+      "r": 255,
+      "g": 221,
+      "b": 114,
       "a": 255
     },
     "_string": "1",
@@ -1246,8 +1246,8 @@
     "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 2,
-    "_cacheMode": 2,
-    "_enableOutline": true,
+    "_cacheMode": 0,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -1387,9 +1387,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 139,
-      "g": 86,
-      "b": 52,
+      "r": 245,
+      "g": 210,
+      "b": 176,
       "a": 255
     },
     "_string": "关卡",
@@ -1408,8 +1408,8 @@
     "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 2,
-    "_cacheMode": 2,
-    "_enableOutline": true,
+    "_cacheMode": 0,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -1458,6 +1458,10 @@
     },
     "__prefab": {
       "__id__": 57
+    },
+    "_backgroundImage": {
+      "__uuid__": "fe8bb3f0-54df-45de-9581-47593ff7c6b4@f9941",
+      "__expectedType__": "cc.SpriteFrame"
     }
   },
   {
@@ -2473,16 +2477,16 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 244,
-      "g": 228,
-      "b": 207,
+      "r": 89,
+      "g": 55,
+      "b": 43,
       "a": 255
     },
     "_spriteFrame": {
       "__uuid__": "fe8bb3f0-54df-45de-9581-47593ff7c6b4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_type": 0,
+    "_type": 1,
     "_fillType": 0,
     "_sizeMode": 0,
     "_fillCenter": {
@@ -2609,9 +2613,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 90,
-      "g": 49,
-      "b": 30,
+      "r": 255,
+      "g": 221,
+      "b": 114,
       "a": 255
     },
     "_string": "1",
@@ -2630,8 +2634,8 @@
     "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 2,
-    "_cacheMode": 2,
-    "_enableOutline": true,
+    "_cacheMode": 0,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -2771,9 +2775,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 139,
-      "g": 86,
-      "b": 52,
+      "r": 245,
+      "g": 210,
+      "b": 176,
       "a": 255
     },
     "_string": "数量",
@@ -2792,8 +2796,8 @@
     "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 2,
-    "_cacheMode": 2,
-    "_enableOutline": true,
+    "_cacheMode": 0,
+    "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 255,
@@ -2842,6 +2846,10 @@
     },
     "__prefab": {
       "__id__": 111
+    },
+    "_backgroundImage": {
+      "__uuid__": "fe8bb3f0-54df-45de-9581-47593ff7c6b4@f9941",
+      "__expectedType__": "cc.SpriteFrame"
     }
   },
   {

@@ -38,31 +38,6 @@ import { SoundManager } from "../../../Module/Resource/SoundManager";
 //     · 行倒序 —— 本砖的下凹口是个洞，洞里垫的是下邻的内容，下邻先画。
 //   节点名仍然是行主序 `cell_{r*4+c}`，本文件按名字取，不依赖兄弟顺序。
 //
-// ## 凹口里那 46px 垫什么（`fill` / `fill_pic` 两个节点）
-//
-//   凹口是砖身上的洞，透下去看到的是**下邻砖的顶部** —— 而那块内容在拼图上正好错开一行。
-//   所以洞里必须另垫一张补丁，两张预置好、只切 active：
-//
-//     下邻还锁着   -> `fill`      = `patch_col_<下邻砖色>`（竖渐变，横向拉伸自砖身一列）
-//     下邻已解锁   -> `fill_pic`  = `patch_XX`（拼图底图在**本格**该处的切片，画面才连续）
-//
-//   ⚠️ 补丁用的是**本格**的切片（`patch_{r*4+c}`），不是下邻的 —— 洞在本格的矩形里。
-//      写成下邻的下标会让整张图错开一行，而且看起来"差不多"，很容易漏掉。
-//
-//   ⚠️ 为什么预置两个节点、不运行时换 spriteFrame：图集在 bundle 里，换图要先 loadBundle
-//      + 异步 load，会闪一帧空补丁（洞里露出奶油板底）。日历界面 24 个奖杯节点也是
-//      同样的处理（见 UICalendarView 文件头）。
-//
-// ## 四格交界那 9 颗星（`joint_0..8`）
-//
-//   每块砖四个角都是圆角，四块凑在一起时，四个圆角之间会留一个星形小洞（约 10px）。
-//   全锁时它露的是奶油板底，看起来就是"砖缝"，没问题；但解锁之后洞里应该是**画面**，
-//   否则狗脸上会浮出 9 颗奶油色小星星。
-//   所以预制体里预置了 9 张 44x44 的画面切片（`joint_XX`），垫在砖下面、默认隐藏，
-//   只要四格里**任意一块**解锁就打开。规则与 `preview_prefab.apply_flags` 一致。
-//
-//   为什么按交界切 9 小张、不铺一整张 876x856 底图：一整张会多占一个图集页（约 200KB），
-//   9 张 44x44 加起来不到 20KB。
 //
 // ## 哪些是真接通的
 //
@@ -97,14 +72,10 @@ export class UIPuzzlePara
     public highlight?: number;
 }
 
-/** 一个格子的五个节点。底行没有 `fill` / `fill_pic`（它们的砖没有下凹口） */
 class PuzzleCell
 {
     public root: Node = null;
-    public fill: Node = null;
-    public fillPic: Node = null;
     public locked: Node = null;
-    public unlocked: Node = null;
 }
 
 @UIView("UIPuzzleView")
@@ -121,21 +92,10 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
     private static readonly PATH_LBL_MIN: string = "content/countdown/lbl_min";
     /** 后面接 0..15 */
     private static readonly PATH_CELL: string = "content/grid/cell_";
-    /** 四格交界补丁，后面接 0..8（3x3 个内部交界） */
-    private static readonly PATH_JOINT: string = "content/grid/joint_";
-
-    /** 列数。格子下标是行主序：`i = r * COLS + c`，和预制体 `cell_{i}` 一致 */
-    private static readonly COLS: number = 4;
-    private static readonly ROWS: number = 4;
-    /** 新版瓦片是按蒙版预切好的整块（拼口自带），凹口/交界补丁节点全部停用 */
-    private static readonly USE_PATCHES: boolean = false;
-
     /** 连点「开始游戏」的去抖窗口（毫秒）。见 onClickStart 的注释 */
     private static readonly START_DEBOUNCE_MS: number = 600;
 
     private _cells: PuzzleCell[] = null;
-    /** 9 个内部交界补丁（3x3）。下标 `r * (COLS-1) + c`，和预制体 `joint_{j}` 一致 */
-    private _joints: Node[] = null;
     private _lblProgress: Label = null;
     private _lblDay: Label = null;
     private _lblHour: Label = null;
@@ -184,25 +144,9 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
             cell.root = this.findNode(UIPuzzleView.PATH_CELL + i);
             if (cell.root != null)
             {
-                cell.fill = cell.root.getChildByName("fill");
-                cell.fillPic = cell.root.getChildByName("fill_pic");
                 cell.locked = cell.root.getChildByName("locked");
-                cell.unlocked = cell.root.getChildByName("unlocked");
-                if (cell.locked == null || cell.unlocked == null)
-                {
-                    console.warn(`[UIPuzzleView] cell_${i} 缺 locked / unlocked 子节点（预制体改过结构？）`);
-                }
             }
             this._cells[i] = cell;
-        }
-
-        // 3x3 个内部交界。缺了不报错（旧预制体没有），只是全解锁时四角会露奶油星
-        this._joints = new Array<Node>((UIPuzzleView.ROWS - 1) * (UIPuzzleView.COLS - 1));
-        for (let j = 0; j < this._joints.length; j++)
-        {
-            this._joints[j] = this.node != null
-                ? this.node.getChildByPath(UIPuzzleView.PATH_JOINT + j)
-                : null;
         }
     }
 
@@ -234,7 +178,6 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
         place("newDog", 468, 644);
         place("board", 0, 0);
         place("grid", -11.6, -18.3);
-        place("dog", -5.8, -25);
         place("countdown", -275.8, 470, 0.72);
         place("badge", 372.2, 470, 0.58);
     }
@@ -348,42 +291,6 @@ export class UIPuzzleView extends UIBaseView implements IOnCreate, IOnEnable<UIP
             if (cell == null || cell.root == null) continue;
 
             if (cell.locked != null) cell.locked.active = !on;
-            if (cell.unlocked != null) cell.unlocked.active = false;
-
-            // 凹口补丁：看**下邻**解没解锁，不看自己（洞在本格底部，透下去是下邻的内容）
-            // 新版瓦片已经按蒙版把画切好（拼口是瓦片自身的一部分），不再需要补丁节点
-            if (UIPuzzleView.USE_PATCHES && cell.fill != null && cell.fillPic != null)
-            {
-                const r = Math.floor(i / UIPuzzleView.COLS);
-                const c = i % UIPuzzleView.COLS;
-                const belowOn = (r + 1 < UIPuzzleView.ROWS)
-                    ? flags[(r + 1) * UIPuzzleView.COLS + c] === true
-                    : false;
-                cell.fill.active = !belowOn;
-                cell.fillPic.active = belowOn;
-            }
-        }
-
-        // 四格交界：四块砖的圆角之间有个星形洞，全锁时那是砖缝（露板底），
-        // 但只要四格里**任意一块**已经是画面，洞里就该是画面。
-        // 不处理的话，全解锁时狗脸上会多出 9 颗奶油色小星星（实测直径约 10px）。
-        if (UIPuzzleView.USE_PATCHES && this._joints != null)
-        {
-            const jw = UIPuzzleView.COLS - 1;
-            for (let r = 0; r < UIPuzzleView.ROWS - 1; r++)
-            {
-                for (let c = 0; c < jw; c++)
-                {
-                    const jn = this._joints[r * jw + c];
-                    if (jn == null) continue;
-                    const anyOn =
-                        flags[r * UIPuzzleView.COLS + c] === true ||
-                        flags[r * UIPuzzleView.COLS + c + 1] === true ||
-                        flags[(r + 1) * UIPuzzleView.COLS + c] === true ||
-                        flags[(r + 1) * UIPuzzleView.COLS + c + 1] === true;
-                    jn.active = anyOn;
-                }
-            }
         }
 
         if (this._lblProgress != null)

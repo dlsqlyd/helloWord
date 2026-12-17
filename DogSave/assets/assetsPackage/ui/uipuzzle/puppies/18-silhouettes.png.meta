@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "a0623049-8e4a-4d1f-8d52-bf3c274654fb",
+  "uuid": "51011734-1bfa-4adf-a470-00067b2e269f",
   "files": [
     ".json",
     ".png"
@@ -10,22 +10,20 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "a0623049-8e4a-4d1f-8d52-bf3c274654fb@6c48a",
-      "displayName": "tile-art-r1c3",
+      "uuid": "51011734-1bfa-4adf-a470-00067b2e269f@6c48a",
+      "displayName": "18-silhouettes",
       "id": "6c48a",
       "name": "texture",
       "userData": {
         "wrapModeS": "clamp-to-edge",
         "wrapModeT": "clamp-to-edge",
-        "imageUuidOrDatabaseUri": "a0623049-8e4a-4d1f-8d52-bf3c274654fb",
+        "imageUuidOrDatabaseUri": "51011734-1bfa-4adf-a470-00067b2e269f",
         "isUuid": true,
         "visible": false,
         "minfilter": "linear",
         "magfilter": "linear",
         "mipfilter": "none",
-        "anisotropy": 0,
-        "width": 348,
-        "height": 348
+        "anisotropy": 0
       },
       "ver": "1.0.22",
       "imported": true,
@@ -36,43 +34,43 @@
     },
     "f9941": {
       "importer": "sprite-frame",
-      "uuid": "a0623049-8e4a-4d1f-8d52-bf3c274654fb@f9941",
-      "displayName": "tile-art-r1c3",
+      "uuid": "51011734-1bfa-4adf-a470-00067b2e269f@f9941",
+      "displayName": "18-silhouettes",
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
-        "offsetY": -19.5,
-        "trimX": 8,
-        "trimY": 47,
-        "width": 332,
-        "height": 293,
-        "rawWidth": 348,
-        "rawHeight": 348,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 223,
+        "height": 223,
+        "rawWidth": 223,
+        "rawHeight": 223,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
         "borderRight": 0,
-        "packable": true,
+        "packable": false,
         "pixelsToUnit": 100,
         "pivotX": 0.5,
         "pivotY": 0.5,
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -166,
-            -146.5,
+            -111.5,
+            -111.5,
             0,
-            166,
-            -146.5,
+            111.5,
+            -111.5,
             0,
-            -166,
-            146.5,
+            -111.5,
+            111.5,
             0,
-            166,
-            146.5,
+            111.5,
+            111.5,
             0
           ],
           "indexes": [
@@ -84,40 +82,40 @@
             3
           ],
           "uv": [
-            8,
-            301,
-            340,
-            301,
-            8,
-            8,
-            340,
-            8
+            0,
+            223,
+            223,
+            223,
+            0,
+            0,
+            223,
+            0
           ],
           "nuv": [
-            0.022988505747126436,
-            0.022988505747126436,
-            0.9770114942528736,
-            0.022988505747126436,
-            0.022988505747126436,
-            0.8649425287356322,
-            0.9770114942528736,
-            0.8649425287356322
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
           ],
           "minPos": [
-            -166,
-            -146.5,
+            -111.5,
+            -111.5,
             0
           ],
           "maxPos": [
-            166,
-            146.5,
+            111.5,
+            111.5,
             0
           ]
         },
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "a0623049-8e4a-4d1f-8d52-bf3c274654fb@6c48a",
+        "imageUuidOrDatabaseUri": "51011734-1bfa-4adf-a470-00067b2e269f@6c48a",
         "atlasUuid": "",
-        "trimType": "auto"
+        "trimType": "none"
       },
       "ver": "1.0.12",
       "imported": true,
@@ -129,10 +127,12 @@
   },
   "userData": {
     "type": "sprite-frame",
-    "hasAlpha": true,
     "fixAlphaTransparencyArtifacts": false,
-    "redirect": "a0623049-8e4a-4d1f-8d52-bf3c274654fb@6c48a",
-    "width": 348,
-    "height": 348
+    "hasAlpha": true,
+    "redirect": "51011734-1bfa-4adf-a470-00067b2e269f@6c48a",
+    "compressSettings": {
+      "useCompressTexture": true,
+      "presetId": "91I12GucVJMaomwAqK5UYN"
+    }
   }
 }

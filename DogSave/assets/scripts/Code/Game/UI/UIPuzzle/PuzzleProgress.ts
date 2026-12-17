@@ -16,7 +16,7 @@
 export class PuzzleProgress
 {
     /** 图鉴容量。图鉴每行显示三只。 */
-    public static readonly DOGS = 16;
+    public static readonly DOGS = 18;
 
     /** 已收集 N 只时正在拼第 N+1 只。集满后停在最后一张。 */
     public static currentDog(count: number): number {
@@ -28,10 +28,13 @@ export class PuzzleProgress
         const split = raw.indexOf("|");
         let count = split < 0 ? 0 : Number(raw.slice(0, split));
         if (!Number.isInteger(count) || count < 0 || count > 30) count = 0;
-        // 旧版最多 30 只，已完成 16 只以上的玩家保留满图鉴。
+        // 兼容早期 30 只版本的存档。
         count = Math.min(count, this.DOGS);
         let flags = this.parse(raw.slice(split + 1));
-        if (count < this.DOGS && this.isComplete(flags)) {
+        // 旧版集齐 16 只后保留最后一张完整图，不能把它算作第 17 只。
+        if (count === 16 && this.isComplete(flags)) {
+            flags.fill(false);
+        } else if (count < this.DOGS && this.isComplete(flags)) {
             count++;
             if (count < this.DOGS) flags = this.parse("");
         }
