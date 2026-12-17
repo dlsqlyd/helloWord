@@ -91,7 +91,6 @@ export class GameMainObj extends Component {
         if (Math.random() >= chance) return false;
         const targets: { id: number, slot: number }[] = [];
         data.curLevelConfig.chairs.forEach(({ dogs }, id) => {
-            if (data.curSelectChairIdx === id || this.chairNodes[id].sortDog.some(d => d.AnimDog)) return;
             const slot = data.GetTopDogSlot(id);
             if (!data.canSteal(id, slot)) return;
             const paired = slot > 0 && dogs[slot] === dogs[slot - 1];

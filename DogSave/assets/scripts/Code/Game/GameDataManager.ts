@@ -10,7 +10,7 @@ import { Log } from '../../Mono/Module/Log/Log';
 import { GameMainObj } from './UI/UIGameMain/GameMainObj';
 import { ready } from '../../../../extensions/taowu-editor/source/panel';
 import { RoomNode, RoomState } from './UI/UIGameMain/RoomNode';
-import { DogColor, DOG_SFX_SAD } from './UI/UIGameMain/DogNode';
+import { DogColor, DogState, DOG_SFX_SAD } from './UI/UIGameMain/DogNode';
 import { SoundManager } from '../Module/Resource/SoundManager';
 import { UIManager } from '../Module/UI/UIManager';
 import { ResultPara, UIGameResultView } from './UI/UIGameMain/UIGameResultView';
@@ -486,8 +486,13 @@ export class GameDataManager implements IManager {
 
     // 与玩家搬狗的取出方向一致。只允许偷最外侧且不带机关的狗。
     public canSteal(id: number, slot: number): boolean {
-        if (slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
-        return this.GetSlotFlag(id, slot) === SlotFlag.Normal;
+        if (id === this.curSelectChairIdx || slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
+        if (this.GetSlotFlag(id, slot) !== SlotFlag.Normal) return false;
+        // 只从椅子取目标，狗窝不参与。取消选中到落回原位期间仍需保护悬浮拷贝。
+        const chair = this.gameMainObj?.chairNodes[id];
+        const dog = chair?.sortDog[slot];
+        return !!dog && dog.DogState === DogState.Idle && dog.dogIcon.node.activeInHierarchy &&
+            !chair.sortDog.some(d => d.AnimDog || d.DogState === DogState.InSelect);
     }
 
     // 偷走和赎回都会改变槽位，不能再套用此前的撤销快照。
