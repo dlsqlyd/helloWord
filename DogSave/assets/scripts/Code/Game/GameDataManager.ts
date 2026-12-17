@@ -140,6 +140,7 @@ export enum ItemID {
     /** 金色锤子：场上还有冰晶时，让一只抱锤子的狗**主动**把锤子甩出去砸冰晶 */
     GoldenHammerItem = 3,
     UndoItem = 4,
+    RansomItem = 5,
 }
 
 // ---------------------------------------------------------------- 炸弹投放参数
@@ -294,11 +295,11 @@ export class GameDataManager implements IManager {
         const cache: CacheManager = CacheManager.instance;
         if (cache == null) return;
 
-        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem];
+        const ids: number[] = [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem, ItemID.RansomItem];
         for (let i = 0; i < ids.length; i++)
         {
             const id: number = ids[i];
-            this.itemdict.set(id, cache.getInt(this._itemKey(id), id === ItemID.UndoItem ? 1 : 0));
+            this.itemdict.set(id, cache.getInt(this._itemKey(id), id === ItemID.UndoItem || id === ItemID.RansomItem ? 1 : 0));
         }
     }
 
@@ -481,8 +482,36 @@ export class GameDataManager implements IManager {
     //   那一刻盘面若已全空，就是过关。不需要另开定时器去轮询。
 
     /** 开一关：重置倒计时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
+    public readonly stolenDogs: DogColor[] = [];
+
+    // 与玩家搬狗的取出方向一致。只有最外一只落单且不带机关时才能偷。
+    public canSteal(id: number, slot: number): boolean {
+        if (slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
+        const dogs = this.curLevelConfig.chairs[id].dogs;
+        return dogs[slot] !== dogs[slot - 1] && this.GetSlotFlag(id, slot) === SlotFlag.Normal;
+    }
+
+    // 偷走和赎回都会改变槽位，不能再套用此前的撤销快照。
+    public takeDog(id: number, slot: number): boolean {
+        if (!this.canSteal(id, slot)) return false;
+        const dogs = this.curLevelConfig.chairs[id].dogs;
+        this.stolenDogs.push(dogs[slot]);
+        dogs[slot] = DogColor.None;
+        this.moveHistory.length = 0;
+        return true;
+    }
+
+    public returnDog(id: number, slot: number): boolean {
+        const dogs = this.curLevelConfig.chairs[id].dogs;
+        if (!this.stolenDogs.length || dogs[slot] !== DogColor.None || slot !== this.GetTopDogSlot(id) + 1) return false;
+        dogs[slot] = this.stolenDogs.shift();
+        this.moveHistory.length = 0;
+        return true;
+    }
+
     public StartLevel(): void
     {
+        this.stolenDogs.length = 0;
         this.busyChairIds = new Set<number>();
         this.clickEnabled = true;
         this.undoing = false;
@@ -609,6 +638,9 @@ export class GameDataManager implements IManager {
                 if (c > 0 && onBoard.indexOf(c) < 0) onBoard.push(c);
             }
         }
+        // 同色狗全被偷走时也要保留对应车门候选。
+        for (const color of this.stolenDogs)
+            if (onBoard.indexOf(color) < 0) onBoard.push(color);
         if (onBoard.length <= 0) return 0;
 
         // 2) 冰晶挡住的颜色出局
@@ -1087,7 +1119,7 @@ export class GameDataManager implements IManager {
     /** 已起飞的椅子数据会提前清空。仍在窝里或被冰封的狗不能算归位。 */
     public isFinalDelivery(): boolean
     {
-        if (!this._levelHasDogs || this.undoing || this.levelState !== LevelState.Playing) return false;
+        if (this.stolenDogs.length || !this._levelHasDogs || this.undoing || this.levelState !== LevelState.Playing) return false;
         if (this.gameMainObj.roomNodes.some(room => room.sleepDogColor > DogColor.None)) return false;
         return this.curLevelConfig.chairs.every(({ dogs }, i) =>
             dogs.every(color => color === dogs[0]) &&
@@ -1118,6 +1150,7 @@ export class GameDataManager implements IManager {
     /** 盘面是否已清空 —— 所有椅子上的狗都被卡车接走了 */
     public IsBoardClear(): boolean
     {
+        if (this.stolenDogs.length) return false;
         if (this.curLevelConfig == null) return false;
         for (let i = 0; i < this.curLevelConfig.chairs.length; i++)
         {

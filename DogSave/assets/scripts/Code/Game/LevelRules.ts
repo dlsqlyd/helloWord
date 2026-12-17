@@ -1,5 +1,16 @@
 /** 主线关卡配置。AFTER 表示通关后解锁，FROM / START 表示包含该关。 */
 export const LevelRules = {
+    /** 通关第几关后，主线开始出现偷狗贼。 */
+    THIEF_AFTER: 30,
+    /** 偷狗贼刷新判定间隔（秒）。 */
+    THIEF_INTERVAL: 10,
+    /** 单个偷狗贼最多寻找目标的秒数，超时后步行离场。 */
+    THIEF_SEARCH_SECONDS: 20,
+    /** 本关首次出现概率。 */
+    THIEF_FIRST_CHANCE: 0.2,
+    /** 本关已出现过偷狗贼后的概率。 */
+    THIEF_REPEAT_CHANCE: 0.1,
+
     /** 通关指定主线关卡后解锁每日挑战。 */
     DAILY_AFTER: 10,
 

@@ -3,6 +3,7 @@ import { LevelRules } from "../../LevelRules";
 import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
+import { DogThief } from './DogThief';
 import { ChairNode } from './ChairNode';
 import { DogColor, DogNode, DogState, DOG_SFX_HAPPY } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
@@ -32,6 +33,114 @@ export class GameMainObj extends Component {
     public itemHelpPrefab: Prefab;
 
     private itemHelp: Node = null;
+
+    @property(Prefab)
+    public thiefPrefab: Prefab;
+
+    private thief: DogThief = null;
+    private thiefClock = 0;
+    private thiefSeen = false;
+    private ransom: Node;
+
+    private resetThief(): void {
+        this.thief?.node.destroy();
+        this.thief = null;
+        this.thiefClock = 0;
+        this.thiefSeen = false;
+    }
+
+    private setupRansom(): void {
+        this.resetThief();
+        const data = GameDataManager.instance;
+        this.ransom = this.undoBtn.node.parent.getChildByName("ransom_Button");
+        this.ransom.active = data.gameMode === BattleMode.Main && data.curFightLevelId > LevelRules.THIEF_AFTER;
+        this.ransom.off(Button.EventType.CLICK, this.onRansom, this);
+        this.ransom.on(Button.EventType.CLICK, this.onRansom, this);
+        const buttons = [this.resetBtn.node, this.goldenHammerBtn.node, this.addtimeBtn.node, this.undoBtn.node];
+        const positions = this.ransom.active ? [-296, -148, 0, 148] : [-260, -86, 86, 260];
+        buttons.forEach((node, i) => node.setPosition(positions[i], node.position.y));
+    }
+
+    private tickThief(dt: number, data: GameDataManager): void {
+        if (!this.ransom?.active || AdsManager.instance?.isFullScreenShowing) return;
+        if (data.isFinalDelivery()) {
+            if (this.thief) this.resetThief();
+            return;
+        }
+        if (this.thief && this.thief.tick(dt, () => this.trySteal(data))) {
+            this.thief.node.destroy();
+            this.thief = null;
+        }
+        this.thiefClock += dt;
+        if (this.thiefClock < LevelRules.THIEF_INTERVAL) return;
+        this.thiefClock %= LevelRules.THIEF_INTERVAL;
+        const chance = this.thiefSeen ? LevelRules.THIEF_REPEAT_CHANCE : LevelRules.THIEF_FIRST_CHANCE;
+        if (this.thief || Math.random() >= chance) return;
+        this.thiefSeen = true;
+        const board = this.node.getChildByPath("bg/centerNode");
+        const actor = instantiate(this.thiefPrefab);
+        board.addChild(actor);
+        this.thief = actor.getComponent(DogThief);
+        this.thief.begin((-UIManager.instance.resolution.y / 2 - board.position.y) / board.scale.y - 100);
+    }
+
+    private trySteal(data: GameDataManager): boolean {
+        if (!data.isCanClick || this._isHammering || this._isShuffling) return false;
+        const targets: { id: number, slot: number }[] = [];
+        data.curLevelConfig.chairs.forEach((_, id) => {
+            if (data.curSelectChairIdx === id || this.chairNodes[id].sortDog.some(d => d.AnimDog)) return;
+            const slot = data.GetTopDogSlot(id);
+            if (data.canSteal(id, slot)) targets.push({ id, slot });
+        });
+        if (!targets.length) return false;
+        const { id, slot } = targets[Math.floor(Math.random() * targets.length)];
+        const dog = this.chairNodes[id].sortDog[slot];
+        if (!dog.dogIcon.spriteFrame || !dog.dogIcon.node.activeInHierarchy || !data.takeDog(id, slot)) return false;
+        this.thief.capture(dog.dogIcon);
+        dog.CreateDog(DogColor.None);
+        this.layoutShelfSlots(id);
+        const zh = I18NManager.instance?.curLangType === LangType.Chinese;
+        UIToast.showToast(zh ? "狗狗被偷了！点击赎金找回" : "Dog stolen! Tap the paw coin to rescue it.");
+        return true;
+    }
+
+    private onRansom(): void {
+        const data = GameDataManager.instance;
+        if (data.levelState !== LevelState.Playing || !data.isCanClick || this.itemHelp ||
+            this._isHammering || this._isShuffling || !this.ransom.active) return;
+        const zh = I18NManager.instance?.curLangType === LangType.Chinese;
+        if (!data.stolenDogs.length) {
+            UIToast.showToast(zh ? "没有需要赎回的狗狗" : "No stolen dogs.");
+            return;
+        }
+        if (data.curSelectChairIdx >= 0 || data.curSelectRoomIdx > 0 || this.UsingdDogs.length) {
+            UIToast.showToast(zh ? "请先放下选中的狗狗" : "Put the selected dogs down first.");
+            return;
+        }
+        const free: number[] = [];
+        data.curLevelConfig.chairs.forEach(({ dogs }, id) => {
+            if (dogs.indexOf(0) >= 0) free.push(id);
+        });
+        if (!free.length) return;
+        if (!data.GetItemNum(ItemID.RansomItem)) {
+            this.GrantItemByAd(ItemID.RansomItem, "item_ransom", () => this.onRansom());
+            return;
+        }
+        const id = free[Math.floor(Math.random() * free.length)];
+        const slot = data.GetTopDogSlot(id) + 1;
+        if (!data.returnDog(id, slot)) return;
+        this.ConsumeItem(ItemID.RansomItem);
+        this.layoutShelfSlots(id);
+        const dog = this.chairNodes[id].sortDog[slot];
+        dog.ResetPosition();
+        dog.ResetPose();
+        dog.CreateDog(data.curLevelConfig.chairs[id].dogs[slot]);
+        const release = data.BeginChairFlight(id);
+        this.scheduleOnce(() => {
+            if (release()) data.CheckDogFlyToCar();
+        }, 0.45);
+    }
+
 
     @property(Label)
     public levelText: Label;
@@ -366,6 +475,8 @@ export class GameMainObj extends Component {
         set("timeDesc", "为本关增加 " + seconds + " 秒。", "Add " + seconds + " seconds to the timer.");
         set("hammerTitle", "金锤");
         set("hammerDesc", "让抱着锤子的狗狗投出锤子，砸碎对应的冰晶。");
+        set("ransomTitle", "赎金");
+        set("ransomDesc", "花费一枚爪印金币，赎回一只狗狗，随机放回空位。");
         set("undoTitle", "撤销");
         set("undoDesc", "撤销上一步移动，让狗狗回到原位。");
         card.getChildByName("btn_close").once(Button.EventType.CLICK, () => {
@@ -403,6 +514,7 @@ export class GameMainObj extends Component {
     }
 
     protected onDisable(): void {
+        this.resetThief();
         this.hideItemHelp();
         this.setDeliverySpeed(1);
     }
@@ -583,6 +695,7 @@ export class GameMainObj extends Component {
             if (n != null) this.goldenHammerCountText = n.getComponent(Label);
         }
         // start() 每次换关都会被重调 ⇒ 顺带把数量刷一遍（数量是跨关的，换关后可能已经变了）
+        this.setupRansom();
         this.RefreshItemCount();
 
         // 倒计时是"这一关"的状态，必须在**铺完盘之后**才启动。
@@ -744,6 +857,7 @@ export class GameMainObj extends Component {
     {
         const gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null) return;
+        if (this.ransom) this.ransom.getChildByName("count_txt").getComponent(Label).string = String(gdm.GetItemNum(ItemID.RansomItem));
         if (this.undoCountText != null)
             this.undoCountText.string = String(gdm.GetItemNum(ItemID.UndoItem));
         if (this.resetCountText != null)
@@ -1132,6 +1246,7 @@ export class GameMainObj extends Component {
         // 顺带一提 deltaTime 是秒，和关卡表里的 time（秒）同一量纲。
         let before: number = gdm.GetRemainSeconds();
         gdm.TickLevel(deltaTime);
+        if (gdm.levelState === LevelState.Playing) this.tickThief(deltaTime, gdm);
         const seconds = gdm.GetRemainSeconds();
         if (seconds !== before) {
             this.RefreshTimeText();

@@ -279,24 +279,24 @@ export class UISettingView extends UIBaseView implements IOnCreate, IOnEnable, I
     }
 
     private gmDown(): void {
-        const now = Date.now();
-        const gap = now - this.releasedAt;
-        if (this.pressedAt || gap > 400) this.resetGM();
-        this.pressedAt = now;
-        if (this.taps === 3) {
-            this.holdTimer = setTimeout(() => {
-                this.resetGM();
+        // const now = Date.now();
+        // const gap = now - this.releasedAt;
+        // if (this.pressedAt || gap > 400) this.resetGM();
+        // this.pressedAt = now;
+        // if (this.taps === 3) {
+        //     this.holdTimer = setTimeout(() => {
+                this.resetGM()
                 this.openGM();
-            }, 3000);
-        }
+        //     }, 3000);
+        // }
     }
 
     private gmUp(): void {
-        const now = Date.now();
-        if (!this.pressedAt || this.taps === 3 || now - this.pressedAt > 400) return this.resetGM();
-        this.pressedAt = 0;
-        this.releasedAt = now;
-        this.taps++;
+        // const now = Date.now();
+        // if (!this.pressedAt || this.taps === 3 || now - this.pressedAt > 400) return this.resetGM();
+        // this.pressedAt = 0;
+        // this.releasedAt = now;
+        // this.taps++;
     }
 
     public onEnable()
