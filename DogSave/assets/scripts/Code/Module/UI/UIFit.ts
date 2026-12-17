@@ -35,6 +35,24 @@ export class UIFit
             centerY: (top + bottom) / 2, margin };
     }
 
+    /** 原生广告高度换算为游戏坐标。仅在布局或广告显隐变化时读取。 */
+    public static gameBannerHeight(): number
+    {
+        if (sys.isNative && sys.platform === sys.Platform.ANDROID)
+        {
+            try
+            {
+                const px = native.reflection.callStaticMethod(
+                    "com/cocos/game/AdMobBridge", "getBannerHeightPx", "()I");
+                if (px > 0) return px / view.getScaleY();
+            }
+            catch {
+                // 兼容只热更新了脚本、尚未更新原生广告接口的包。
+            }
+        }
+        return 0;
+    }
+
     /** 关卡的道具角标与广告之间只保留 8dp，其他页面沿用各自的按钮间距。 */
     public static gameToolsBottom(safeBottom: number): number
     {
@@ -43,21 +61,11 @@ export class UIFit
         const gapDp = 8;
         if (sys.isNative && sys.platform === sys.Platform.ANDROID)
         {
-            try
-            {
-                const px = native.reflection.callStaticMethod(
-                    "com/cocos/game/AdMobBridge", "getBannerHeightPx", "()I");
-                if (px > 0)
-                {
-                    // 广告和安全区都从窗口底边算起，取更高的边界，避免叠加两次。
-                    const adTop = (px - screen.windowSize.height / 2) / scale;
-                    return Math.max(safeBottom, adTop) + (px / bannerDp) * gapDp / scale;
-                }
-            }
-            catch {
-                // 兼容只热更新了脚本、尚未更新原生广告接口的包。
-            }
-            return safeBottom + UIFit.BANNER_SPACE * (1 + gapDp / bannerDp);
+            const height = this.gameBannerHeight();
+            if (!height) return safeBottom + UIFit.BANNER_SPACE * (1 + gapDp / bannerDp);
+            // 广告和安全区都从窗口底边算起，取更高的边界，避免叠加两次。
+            const adTop = height - screen.windowSize.height / (2 * scale);
+            return Math.max(safeBottom, adTop) + height * gapDp / bannerDp;
         }
 
         // 缩小网页预览时，模拟广告最多按 360 宽手机折算，避免窗口越窄棋盘越小。

@@ -5,6 +5,7 @@ import { _decorator, Animation, AnimationClip, Button, Color, Component, directo
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { DogThief } from './DogThief';
+import { CountdownGlow } from './CountdownGlow';
 import { ChairNode } from './ChairNode';
 import { DogColor, DogNode, DogState, DOG_SFX_HAPPY } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
@@ -365,6 +366,7 @@ export class GameMainObj extends Component {
         // 问号和计时器同级，避免跟着倒计时抖动。靠右避开下方的房子。
         this.helpBtn.node.setPosition(timer.position.x + 72, -96, 0);
         this.layoutItemHelp();
+        this.countdownGlow?.layout();
         // 活动名称较长，预留两端爪印的位置，避免和文字叠在一起。
         const title = top.getChildByName("levelBg").getComponent(UITransform);
         const event = GameDataManager.instance.gameMode !== BattleMode.Main;
@@ -620,6 +622,7 @@ export class GameMainObj extends Component {
 
     protected onDisable(): void {
         this.hideGuide();
+        this.resetTimerWarning();
         this.resetThief();
         this.hideItemHelp();
         this.setDeliverySpeed(1);
@@ -1146,7 +1149,7 @@ export class GameMainObj extends Component {
 
         gdm.curTime += GameMainObj.ADD_TIME_SECONDS;
         this.RefreshTimeText();
-        if (gdm.curTime > 30) this.PlayTimeAddAnim();
+        if (gdm.curTime > GameMainObj.WARNING_SECONDS) this.PlayTimeAddAnim();
         else this.resetTimerWarning();
         this.ConsumeItem(ItemID.AddTimeItem);
     }
@@ -1247,11 +1250,14 @@ export class GameMainObj extends Component {
         }
     }
 
+    private static readonly WARNING_SECONDS = 30;
+    private countdownGlow: CountdownGlow = null;
     private timerColor: Color = null;
     private timerShake: Tween<Node> = null;
     private warningElapsed = 0;
 
-    private resetTimerWarning(): void {
+    public resetTimerWarning(): void {
+        this.countdownGlow?.hide();
         this.timerShake?.stop();
         this.timerShake = null;
         this.warningElapsed = 0;
@@ -1350,9 +1356,11 @@ export class GameMainObj extends Component {
     }
 
     update(deltaTime: number) {
-        if (this.itemHelp) return;
-        let gdm: GameDataManager = GameDataManager.instance;
-        if (gdm == null || gdm.levelState != LevelState.Playing) return;
+        const gdm = GameDataManager.instance;
+        if (this.itemHelp || gdm?.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) {
+            if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
+            return;
+        }
 
         // 只在"秒数真的变了"的时候写 Label —— 给 Label.string 赋值会触发重新排版，
         // 每帧无脑写等于每帧重排一次文字。
@@ -1363,18 +1371,20 @@ export class GameMainObj extends Component {
         const seconds = gdm.GetRemainSeconds();
         if (seconds !== before) {
             this.RefreshTimeText();
-            if (seconds > 30 && seconds % 5 === 0) this.PlayTimeAddAnim();
+            if (seconds > GameMainObj.WARNING_SECONDS && seconds % 5 === 0) this.PlayTimeAddAnim();
         }
         if (gdm.levelState !== LevelState.Playing || gdm.isFinalDelivery()) {
             if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
-        } else if (this.timeText && gdm.curTime > 0 && gdm.curTime < 30) {
+        } else if (seconds > 0 && seconds <= GameMainObj.WARNING_SECONDS) {
             const urgent = gdm.curTime < 10;
             if (urgent && !this.timerShake) this.PlayTimeAddAnim(true);
             if (!urgent && this.timerShake) this.resetTimerWarning();
-            // 10 秒以上每 0.5 秒换色，最后 10 秒保持原来的 0.25 秒节奏。
-            const interval = urgent ? 0.25 : 0.5;
             this.warningElapsed += deltaTime;
-            this.timeText.color = Math.floor(this.warningElapsed / interval) % 2 ? this.timerColor : Color.RED;
+            // 红光峰值和计时器变红同步，最后 10 秒从每秒一次加快到两次。
+            const phase = this.warningElapsed / (urgent ? 0.25 : 0.5);
+            if (this.timeText) this.timeText.color = Math.floor(phase) % 2 ? this.timerColor : Color.RED;
+            if (!this.countdownGlow) this.countdownGlow = new CountdownGlow(this.node);
+            this.countdownGlow.pulse(phase - 0.5, urgent);
         } else if (this.warningElapsed) {
             this.resetTimerWarning();
         }

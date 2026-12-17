@@ -46,6 +46,8 @@ export class AdsBridgeAdMob implements IAdsBridge
     public onRewardedPreloaded: (() => void) = null;
     private _appOpenShowing = false;
     public get appOpenShowing(): boolean { return this._appOpenShowing; }
+    private _bannerVisible = false;
+    public get bannerVisible(): boolean { return this._bannerVisible; }
 
     // =====================================================================
     // 生命周期
@@ -165,6 +167,7 @@ export class AdsBridgeAdMob implements IAdsBridge
     public hideBanner(): void
     {
         if (!this.available) return;
+        this._bannerVisible = false;
         this.send({ action: "hideBanner" });
     }
 
@@ -256,10 +259,12 @@ export class AdsBridgeAdMob implements IAdsBridge
 
             // ---------------- Banner ----------------
             case "banner_shown":
+                this._bannerVisible = true;
                 Log.debug("[Ads] banner 已显示");
                 break;
 
             case "banner_failed":
+                this._bannerVisible = false;
                 Log.warning("[Ads] banner 失败: " + (obj.msg || ""));
                 break;
 

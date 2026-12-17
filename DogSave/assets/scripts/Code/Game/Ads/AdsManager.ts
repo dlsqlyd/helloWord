@@ -561,6 +561,11 @@ export class AdsManager implements IManager
         });
     }
 
+    public get isBannerVisible(): boolean
+    {
+        return !!this._adMobBridge()?.bannerVisible && !this.isFullScreenShowing;
+    }
+
     /** 让 banner 常驻（全屏广告期间原生会自己临时藏） */
     public showBanner(): void
     {

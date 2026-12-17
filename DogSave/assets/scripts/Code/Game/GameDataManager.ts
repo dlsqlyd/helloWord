@@ -1230,6 +1230,7 @@ export class GameDataManager implements IManager {
         if (this.levelState != LevelState.Playing) return;
         this.isCanClick = true;
         this.gameMainObj?.setDeliverySpeed(1);
+        this.gameMainObj?.resetTimerWarning();
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
         if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
         {
