@@ -123,6 +123,23 @@ export class GameMainObj extends Component {
         this.thiefSeen = false;
     }
 
+    private layoutItemBar(): void {
+        const data = GameDataManager.instance;
+        const main = data.gameMode === BattleMode.Main;
+        const level = data.curFightLevelId;
+        const hammer = this.goldenHammerBtn.node;
+        hammer.active = !main || level >= LevelRules.CRYSTAL_START_LEVEL;
+        this.ransom.active = !main || level > LevelRules.THIEF_AFTER;
+
+        // 保持预制体的按钮顺序和中心间距，每次换关都从中线重新排布。
+        const buttons = [this.resetBtn.node, hammer, this.addtimeBtn.node, this.undoBtn.node, this.ransom]
+            .filter(node => node.active);
+        const middle = (buttons.length - 1) / 2;
+        buttons.forEach((node, index) => {
+            node.setPosition((index - middle) * 148, node.position.y, node.position.z);
+        });
+    }
+
     private setupRansom(): void {
         this.resetThief();
         this.ransom = this.undoBtn.node.parent.getChildByName("ransom_Button");
@@ -131,7 +148,7 @@ export class GameMainObj extends Component {
     }
 
     private tickThief(dt: number, data: GameDataManager): void {
-        if (data.gameMode !== BattleMode.Main || data.curFightLevelId <= LevelRules.THIEF_AFTER ||
+        if ((data.gameMode === BattleMode.Main && data.curFightLevelId <= LevelRules.THIEF_AFTER) ||
             AdsManager.instance?.isFullScreenShowing) return;
         if (data.isFinalDelivery()) {
             if (this.thief) this.resetThief();
@@ -817,6 +834,7 @@ export class GameMainObj extends Component {
         }
         // start() 每次换关都会被重调 ⇒ 顺带把数量刷一遍（数量是跨关的，换关后可能已经变了）
         this.setupRansom();
+        this.layoutItemBar();
         this.RefreshItemCount();
 
         // 倒计时是"这一关"的状态，必须在**铺完盘之后**才启动。
