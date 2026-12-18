@@ -1434,7 +1434,7 @@ export class DogNode extends Component {
      *    失活节点上的 state 照样在全局管理器里采样 —— 槽位被下一关复用成别的颜色时，
      *    那条残留的 state 会把上一只狗的帧写回 spriteFrame（就是"粉色飞过去变黄色"那类串色）。
      */
-    public FlyToCarDoor(delay: number, targetDoor:DoorNode, keepFrameAction: boolean = false) : number
+    public FlyToCarDoor(delay: number, targetDoor:DoorNode, keepFrameAction: boolean = false, landed?: () => void) : number
     {
         if (keepFrameAction) this.StopRootAnim();
         else this.StopAnim();
@@ -1467,6 +1467,7 @@ export class DogNode extends Component {
                 this.node.active = false;
                 this.AnimDog = null;
                 targetDoor.PlayHitEff();
+                landed?.();
             }
         },).start();
         return delay + time;

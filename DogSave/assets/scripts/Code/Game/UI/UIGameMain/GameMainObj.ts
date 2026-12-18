@@ -196,6 +196,7 @@ export class GameMainObj extends Component {
         this.thief.capture(dog.dogIcon);
         dog.CreateDog(DogColor.None);
         this.layoutShelfSlots(id);
+        data.CheckDogFlyToCar();
         const zh = I18NManager.instance?.curLangType === LangType.Chinese;
         UIToast.showToast(zh ? "狗狗被偷了！点击赎金找回" : "Dog stolen! Tap the paw coin to rescue it.");
         return true;
@@ -1333,37 +1334,20 @@ export class GameMainObj extends Component {
         this.timerShake.start();
     }
 
-    private fillEmptyDoors(): void {
+    /** 保留锁定和接狗中的房子，只修正空闲房子的失效目标。 */
+    public refreshIdleDoors(): boolean {
+        let changed = false;
         for (const door of this.doorNodes) {
-            if (door.doorState !== DoorState.Idle || door.waitDogColor !== DogColor.None) continue;
-            const color = this.GetRandomDoorColor();
-            if (color === DogColor.None) break;
+            if (door.doorState !== DoorState.Idle) continue;
+            const color = this.GetRandomDoorColor(door);
+            if (color === door.waitDogColor) continue;
             door.CreateWithColor(color);
+            changed = true;
         }
+        return changed;
     }
 
-    /**
-     * 给一扇 Idle 的门挑"它在等的颜色"。
-     *
-     * ⚠️ 必须在 `ApplyCrystalPairs()` **之后**调（开局在 `start()` 末尾、跑关在 `FlyToCar` 回调里）。
-     *    规则里有两条依赖 `crystalPairs`，早于配对生成就等于没做。
-     *
-     * 真正的选色在 `GameDataManager.PickDoorColor()`（放数据层是为了能离线测）：
-     *   1) 候选 = 盘面上出现过的颜色；
-     *   2) 剔掉**被冰晶挡住的颜色** —— 那些狗冰晶碎之前搬不出来，门等它们就是纯空等；
-     *   3) 剔掉**其它正在收狗的门**已经等着的颜色；
-     *   4) **优先抱锤子的狗的颜色** —— 门等锤子色，玩家为了送狗就必然去消锤子狗，
-     *      锤子飞出去砸冰晶，被挡住的狗跟着放开。这是这玩法的正循环。
-     *
-     * 这里只负责从门节点上收集"要避开的颜色"。
-     * ⚠️ 正在被重新配色的那扇门**要先把 `waitDogColor` 清成 None**（见 `FlyToCar`），
-     *    否则它会把自己上一轮的颜色也排除掉，白白少一个候选。
-     *
-     * ⚠️ 随机之后门色不再确定 ⇒ 离线判据必须按"门色取遍所有可能"来验。
-     *    `level_tools/verify_level_loop.py` 第 8 项已改成 for-all 模型
-     *    （门色分支展开，任一次抽奖都能赢才算赢），实测结果见该脚本输出。
-     */
-    GetRandomDoorColor() : DogColor
+    GetRandomDoorColor(target?: DoorNode): DogColor
     {
         let gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null) return DogColor.None;
@@ -1372,14 +1356,13 @@ export class GameMainObj extends Component {
         for (let k = 0; k < this.doorNodes.length; k++)
         {
             let d = this.doorNodes[k];
-            if (d == null) continue;
+            if (d == null || d === target) continue;
             if (d.doorState != DoorState.Idle && d.doorState != DoorState.Open) continue;
             if (d.waitDogColor == DogColor.None) continue;
             if (exclude.indexOf(d.waitDogColor) >= 0) continue;
             exclude.push(d.waitDogColor);
         }
-        return gdm.PickDoorColor(exclude) as DogColor;
-        // return this.GetFirstChairBottomColor();
+        return gdm.PickDoorColor(exclude, target?.waitDogColor) as DogColor;
     }
 
 
@@ -2392,49 +2375,55 @@ export class GameMainObj extends Component {
             //    PlayHoverUp 会同步顶掉 `_idleToken`，在途的 smile 必然失效。
             chairNode.sortDog[i].PlayFlyOutSmile();
         }
-        const refreshDoors = () => {
-            toDoor.waitDogColor = DogColor.None;
-            let doorColor:DogColor = this.GetRandomDoorColor();
-            toDoor.CreateWithColor(doorColor);
-            if (!refill) this.fillEmptyDoors();
-            gdm.isCanClick = true;
-        };
         const complete = () => {
             if (gdm.curLevelConfig !== level || !finishFlight()) return;
-            if (refill) {
-                gdm.endRefill();
-                this.fillEmptyDoors();
-            }
+            if (refill) gdm.endRefill();
             gdm.isCanClick = true;
             callback();
         };
+        const refreshDoors = () => {
+            toDoor.waitDogColor = DogColor.None;
+            toDoor.CreateWithColor(this.GetRandomDoorColor());
+            this.refreshIdleDoors();
+        };
         this.scheduleOnce(() => {
             if (gdm.curLevelConfig !== level) return;
+            // 旧目标已起飞。保留 Open 占位，直到最后一只落地，避免重复分配。
+            toDoor.dogIcon.node.active = false;
+            toDoor.dogIcon.spriteFrame = null;
+            chairNode.touchNode.active = false;
+            let remaining = chairNode.sortDog.length;
+            const arrived = () => {
+                if (gdm.curLevelConfig !== level || remaining <= 0) return;
+                remaining = 0;
+                if (!refill) {
+                    gdm.retireChair(chairId);
+                    chairNode.node.active = false;
+                    refreshDoors();
+                    complete();
+                    return;
+                }
+                tween(chairNode.node)
+                    .to(0.16, { scale: new Vec3(0.04, 0.04, 1) }, { easing: "quadIn" })
+                    .call(() => {
+                        if (gdm.curLevelConfig !== level) return;
+                        this.slideInChair(chairId);
+                        refreshDoors();
+                        this.scheduleOnce(complete, 0.7);
+                    }).start();
+            };
+            const landed = () => {
+                if (remaining === 1) arrived();
+                else if (remaining > 1) remaining--;
+            };
             let flightTime = 0;
             for (let i = chairNode.sortDog.length - 1; i >= 0; i--) {
-                flightTime = Math.max(flightTime, chairNode.sortDog[i].FlyToCarDoor(i * 0.1, toDoor, true));
+                const duration = chairNode.sortDog[i].FlyToCarDoor(i * 0.1, toDoor, true, landed);
+                flightTime = Math.max(flightTime, duration);
             }
-            chairNode.touchNode.active = false;
-            if (!refill) return;
-            // 等最后一只狗落地再复用，避免旧飞行动画关闭新一批狗。
-            tween(chairNode.node).delay(flightTime + 0.05)
-                .to(0.16, { scale: new Vec3(0.04, 0.04, 1) }, { easing: "quadIn" })
-                .call(() => {
-                    if (gdm.curLevelConfig !== level) return;
-                    this.slideInChair(chairId);
-                    refreshDoors();
-                    this.scheduleOnce(complete, 0.7);
-                }).start();
+            // 动画意外中断时按本批实际飞行时长兜底，正常情况由落地回调完成。
+            this.scheduleOnce(arrived, flightTime + 0.25);
         }, 0.3);
-        if (!refill) {
-            this.scheduleOnce(() => {
-                if (gdm.curLevelConfig !== level) return;
-                gdm.retireChair(chairId);
-                chairNode.node.active = false;
-                refreshDoors();
-            }, 1);
-            this.scheduleOnce(complete, 2);
-        }
         return true;
     }
 

@@ -664,67 +664,40 @@ export class GameDataManager implements IManager {
         return out;
     }
 
-    /**
-     * 门（卡车位）该等什么颜色。**必须在 `GenerateCrystalPairs()` 之后调。**
-     *
-     * 规则（按优先级）：
-     *   1) 候选 = 盘面上出现过的颜色；
-     *   2) 剔掉 `GetAllBlockedColors()` —— 那些狗压在冰晶下面，冰晶碎之前搬不出来，
-     *      门等它们就是纯空等；
-     *   3) 剔掉 `exclude`（其它正在收狗的门已经等着的颜色，由调用方从门节点上收集）；
-     *   4) **优先抱锤子的狗的颜色**：门等锤子色 ⇒ 玩家为了送狗必然去消锤子狗
-     *      ⇒ 锤子飞出去砸冰晶 ⇒ 被挡住的狗跟着放开。这是这玩法的正循环。
-     *
-     * 其它门已占用的颜色必须排除。没有剩余候选时返回 None，门上不显示狗狗。
-     */
-    public PickDoorColor(exclude: number[]): number
+    /** 只让可见椅子上的颜色成为目标。狗窝可补足数量，待补、被偷和冰封的狗不能参与凑六。 */
+    public PickDoorColor(exclude: number[], current: DogColor = DogColor.None): number
     {
-        let cfg: LevelConfig = this.curLevelConfig;
-        if (cfg == null || cfg.chairs == null) return 0;
-
-        let onBoard: number[] = [];
+        const chairs = this.curLevelConfig?.chairs;
+        if (!chairs) return DogColor.None;
         const counts = new Map<number, number>();
-        for (let i = 0; i < cfg.chairs.length; i++)
-        {
-            if (!cfg.chairs[i].isVisible) continue;
-            let list: number[] = cfg.chairs[i].dogs;
-            if (list == null) continue;
-            for (let j = 0; j < list.length; j++)
-            {
-                let c: number = list[j];
-                if (c > 0) counts.set(c, (counts.get(c) || 0) + 1);
-                if (c > 0 && onBoard.indexOf(c) < 0) onBoard.push(c);
+        const ready = new Set<number>();
+        for (let i = 0; i < chairs.length; i++) {
+            const chair = chairs[i];
+            if (!chair.isVisible) continue;
+            const dogs = chair.dogs;
+            // 从外往里数，水晶及其下方的狗暂时无法搬出。同色的其他组仍可消除。
+            for (let slot = dogs.length - 1; slot >= 0; slot--) {
+                if (this.IsSlotCrystal(i, slot)) break;
+                const color = dogs[slot];
+                if (color > 0) counts.set(color, (counts.get(color) || 0) + 1);
             }
+            if (dogs[0] && dogs.every(c => c === dogs[0]) && !this.IsChairBlockedByCrystal(i))
+                ready.add(dogs[0]);
         }
-        // 同色狗全被偷走时也要保留对应车门候选。
-        for (const color of this.stolenDogs)
-            if (onBoard.indexOf(color) < 0) onBoard.push(color);
-        if (onBoard.length <= 0) return 0;
+        for (const room of this.gameMainObj?.roomNodes ?? []) {
+            const color = room.sleepDogColor;
+            if (counts.has(color)) counts.set(color, counts.get(color) + 1);
+        }
+        let candidates = Array.from(counts.keys()).filter(c => !exclude || exclude.indexOf(c) < 0);
+        if (!candidates.length) return DogColor.None;
+        const full = candidates.filter(c => counts.get(c) >= 6);
+        if (full.length) candidates = full;
+        // 有效的目标保持不变，避免普通搬动触发随机换色。
+        if (candidates.indexOf(current) >= 0) return current;
+        const complete = candidates.find(c => ready.has(c));
+        if (complete !== undefined) return complete;
 
-        // 2) 冰晶挡住的颜色出局
-        let blocked: Set<number> = this.GetAllBlockedColors();
-        let usable: number[] = [];
-        for (let i = 0; i < onBoard.length; i++)
-        {
-            if (!blocked.has(onBoard[i])) usable.push(onBoard[i]);
-        }
-        if (usable.length <= 0) usable = onBoard;
-
-        // 3) 其它门已经等着的颜色出局
-        let candidates: number[] = [];
-        for (let i = 0; i < usable.length; i++)
-        {
-            if (exclude != null && exclude.indexOf(usable[i]) >= 0) continue;
-            candidates.push(usable[i]);
-        }
-        if (candidates.length === 0) return DogColor.None;
-
-        // 先排除其他房子已占用的颜色，再优先选够六只的颜色，避免空房子漏刷。
-        if (this.pendingChairCount) {
-            const full = candidates.filter(c => counts.get(c) >= 6);
-            if (full.length) candidates = full;
-        }
-        // 4) 优先锤子色
+        // 未成排时优先选抱锤子的颜色。
         let preferred: number[] = [];
         let pairs: CrystalPair[] = this.GetUsablePairs();
         for (let i = 0; i < pairs.length; i++)
@@ -1561,7 +1534,11 @@ export class GameDataManager implements IManager {
         // 也保持 -1：复活后没有选中任何东西，玩家要重新点。
         //
         // 倒计时 Label 必须显式刷一次，理由见 GameMainObj.RefreshTimeText 的注释。
-        if (this.gameMainObj != null) this.gameMainObj.RefreshTimeText();
+        if (this.gameMainObj != null) {
+            this.gameMainObj.RefreshTimeText();
+            // 复活沿用原盘，立即校验房子并补扫满排。飞行中的批次由落地回调接续。
+            if (!this.busyChairIds.size) this.CheckDogFlyToCar();
+        }
     }
 
     private async ShowResult(isWin: boolean, skipInterstitial: boolean): Promise<void>
@@ -1654,6 +1631,7 @@ export class GameDataManager implements IManager {
             }
             this.gameMainObj.RefreshCrystalOverlays();
             this.undoing = false;
+            this.CheckDogFlyToCar();
         });
         this.curSelectChairIdx = this.curSelectRoomIdx = -1;
         return true;
@@ -1774,6 +1752,7 @@ export class GameDataManager implements IManager {
                     // 覆盖层重画才不会把锤子画到一个还空着的窝上。
                     this.gameMainObj.FlyToRoom(fromChairId, roomId, () => {
                         this.gameMainObj.RefreshCrystalOverlays();
+                        this.CheckDogFlyToCar();
                     });
                     let chairData = this.curLevelConfig.chairs[fromChairId];
                     // ⚠️ 从**顶部**摘一只，不是从底部 —— 循环方向必须是末尾往 0 扫。
@@ -1840,6 +1819,7 @@ export class GameDataManager implements IManager {
     {
         if (this.undoing || this.refillingChairs.size) return;
         if (this.levelState != LevelState.Playing) return;
+        if (!this.busyChairIds.size) this.gameMainObj.refreshIdleDoors();
         // 这一轮有没有椅子真的起飞。飞了的话飞完会回调回来再扫一遍，
         // 所以"扫完一遍一只都没飞"才是整个级联的终点。
         let flew: boolean = false;
