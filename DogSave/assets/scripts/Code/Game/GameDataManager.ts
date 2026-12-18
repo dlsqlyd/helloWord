@@ -492,10 +492,18 @@ export class GameDataManager implements IManager {
         return true;
     }
 
+    public canReturnDog(id: number, slot: number): boolean {
+        const chair = this.gameMainObj.chairNodes[id];
+        const dogs = this.curLevelConfig.chairs[id]?.dogs;
+        return !!this.stolenDogs.length && dogs?.[slot] === DogColor.None &&
+            slot === this.GetTopDogSlot(id) + 1 && !this.busyChairIds.has(id) &&
+            !!chair?.node.activeInHierarchy && chair.touchNode.activeInHierarchy &&
+            !!chair.sortDog[slot]?.node.parent?.activeInHierarchy;
+    }
+
     public returnDog(id: number, slot: number): boolean {
-        const dogs = this.curLevelConfig.chairs[id].dogs;
-        if (!this.stolenDogs.length || dogs[slot] !== DogColor.None || slot !== this.GetTopDogSlot(id) + 1) return false;
-        dogs[slot] = this.stolenDogs.shift();
+        if (!this.canReturnDog(id, slot)) return false;
+        this.curLevelConfig.chairs[id].dogs[slot] = this.stolenDogs.shift();
         this.moveHistory.length = 0;
         return true;
     }

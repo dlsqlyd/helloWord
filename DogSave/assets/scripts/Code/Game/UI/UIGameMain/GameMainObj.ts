@@ -41,7 +41,6 @@ export class GameMainObj extends Component {
     private guideHelp = false;
     private guideGreen = false;
     private guideHammer = false;
-    private guideRansom = false;
     private guideTarget: Node = null;
 
     private initGuides(): void {
@@ -51,7 +50,6 @@ export class GameMainObj extends Component {
         this.guideGreen = main && data.curFightLevelId === 1;
         this.guideHelp = main && data.curFightLevelId === 2;
         this.guideHammer = data.crystalPairs.length > 0 && !CacheManager.instance.getInt("Dogsave_GuideHammer");
-        this.guideRansom = !CacheManager.instance.getInt("Dogsave_GuideRansom");
     }
 
     private hideGuide(): void {
@@ -80,8 +78,10 @@ export class GameMainObj extends Component {
 
     private refreshGuide(): void {
         const data = GameDataManager.instance;
-        if (!data || data.levelState !== LevelState.Playing || this.itemHelp ||
-            this._isHammering || this._isShuffling || !data.isCanClick) return this.hideGuide();
+        if (!data || data.levelState !== LevelState.Playing || this.itemHelp) return this.hideGuide();
+        // 赎金是持续提醒，不受首次引导、选中或其他狗飞行的影响。
+        if (data.stolenDogs.length && this.ransom?.activeInHierarchy) return this.pointGuide(this.ransom, true);
+        if (this._isHammering || this._isShuffling || !data.isCanClick) return this.hideGuide();
         if (this.guideGreen) {
             const chairs = data.curLevelConfig.chairs;
             // 只在原来的两组绿狗仍在椅子末端时提示，重排后不指向错误颜色。
@@ -100,9 +100,6 @@ export class GameMainObj extends Component {
             }
         }
         if (this.guideHelp) return this.pointGuide(this.helpBtn.node);
-        if (this.guideRansom && data.stolenDogs.length && data.curSelectChairIdx < 0 &&
-            data.curSelectRoomIdx <= 0 && !this.UsingdDogs.length)
-            return this.pointGuide(this.ransom, true);
         if (this.guideHammer && data.GetUsablePairs().length)
             return this.pointGuide(this.goldenHammerBtn.node, true);
         this.hideGuide();
@@ -198,29 +195,32 @@ export class GameMainObj extends Component {
             UIToast.showToast(zh ? "请先放下选中的狗狗" : "Put the selected dogs down first.");
             return;
         }
-        const free: number[] = [];
-        data.curLevelConfig.chairs.forEach(({ dogs }, id) => {
-            if (dogs.indexOf(0) >= 0) free.push(id);
+        // 已送走整排狗的椅子虽然数据全空，节点却已隐藏，不能作为赎回落点。
+        const free: { id: number, slot: number }[] = [];
+        data.curLevelConfig.chairs.forEach((_, id) => {
+            const slot = data.GetTopDogSlot(id) + 1;
+            if (data.canReturnDog(id, slot)) free.push({ id, slot });
         });
-        if (!free.length) return;
-        if (this.guideRansom) {
-            this.guideRansom = false;
-            CacheManager.instance.setInt("Dogsave_GuideRansom", 1);
-            this.hideGuide();
+        if (!free.length) {
+            UIToast.showToast(zh ? "请先腾出一个空位" : "Make room for a dog first.");
+            return;
         }
         if (!data.GetItemNum(ItemID.RansomItem)) {
             this.GrantItemByAd(ItemID.RansomItem, "item_ransom", () => this.onRansom());
             return;
         }
-        const id = free[Math.floor(Math.random() * free.length)];
-        const slot = data.GetTopDogSlot(id) + 1;
+        const { id, slot } = free[Math.floor(Math.random() * free.length)];
         if (!data.returnDog(id, slot)) return;
-        this.ConsumeItem(ItemID.RansomItem);
         this.layoutShelfSlots(id);
         const dog = this.chairNodes[id].sortDog[slot];
+        dog._stopTween();
+        dog.StopAnim();
         dog.ResetPosition();
         dog.ResetPose();
+        dog.dogIcon.node.active = true;
         dog.CreateDog(data.curLevelConfig.chairs[id].dogs[slot]);
+        this.ConsumeItem(ItemID.RansomItem);
+        if (!data.stolenDogs.length) this.hideGuide();
         const release = data.BeginChairFlight(id);
         this.scheduleOnce(() => {
             if (release()) data.CheckDogFlyToCar();
@@ -2286,23 +2286,7 @@ export class GameMainObj extends Component {
             }
             chairNode.touchNode.active = false;
         }, 0.3);
-        // ⚠️ 这里**原来**还有一个 scheduleOnce(0.3) 把 chairNode.bg / chairNode.touchNode
-        //    关掉 —— 那是原版 Cat Sort 的行为：一根椅子把狗全送走之后整根**消失**，
-        //    这一关之内既看不见也点不着（点击监听挂在 touchNode 上，见 ChairNode.ts:56）。
-        //    ⚠️ 注意**不能**改成关 `chairNode.node.active`：正在飞的那批狗是椅子的子节点
-        //    （sortDog → layout/slot1..slot6），关掉父节点会连狗带粒子拖尾一起不渲染。
-        //
-        // 现在**整块删掉**：送完狗的椅子留在原地，当成一个**额外的空位**继续可用。
-        // 理由：盘面上"一根椅子空了"本来就是合法状态（开局就可能有空椅），
-        // 让它消失反而把玩家的可用空间偷偷收走了 —— 而且**观感上像 bug**。
-        //
-        // 可解性没受影响：第 5 项用的就是"椅子留着当额外空位"的模型（100/100 可解），
-        // 第 13 项用"飞过的椅子直接摘掉"的模型也证了 100/100 —— 两种都过，所以这个改动
-        // 只会让实机**更宽松**，不会让任何一关变得不可解。
-        // 判据见 level_tools/verify_level_loop.py 第 5 / 13 项。
-        //
-        // 副作用（有意为之）：`ChairNode.RefreshAllSlot()` 换关时那句"把 bg/touchNode 放回来"
-        // 现在是空转 —— 它们从来没被关过。留着不动，幂等。
+        // 飞行后隐藏整把椅子，赎回时需排除这些已清空但不可见的槽位。
         this.scheduleOnce(() => {
             if (gdm.curLevelConfig !== level) return;
             chairNode.node.active = false;
