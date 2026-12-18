@@ -10,7 +10,7 @@ import { Log } from '../../Mono/Module/Log/Log';
 import { GameMainObj } from './UI/UIGameMain/GameMainObj';
 import { ready } from '../../../../extensions/taowu-editor/source/panel';
 import { RoomNode, RoomState } from './UI/UIGameMain/RoomNode';
-import { DogColor, DogState, DOG_SFX_SAD } from './UI/UIGameMain/DogNode';
+import { DogColor, DogState } from './UI/UIGameMain/DogNode';
 import { SoundManager } from '../Module/Resource/SoundManager';
 import { UIManager } from '../Module/UI/UIManager';
 import { ResultPara, UIGameResultView } from './UI/UIGameMain/UIGameResultView';
@@ -1677,7 +1677,6 @@ export class GameDataManager implements IManager {
         if (this.curSelectChairIdx < 0)
         {
             this.curSelectChairIdx = chairId;
-            SoundManager.instance.playSound(DOG_SFX_SAD);
             this.gameMainObj.PlayHoverUp(chairId);
         }
         else if (this.curSelectChairIdx == chairId)
@@ -1708,7 +1707,6 @@ export class GameDataManager implements IManager {
             {
                 this.gameMainObj.PlayEndHover(this.curSelectChairIdx );
                 this.curSelectChairIdx = chairId;
-                SoundManager.instance.playSound(DOG_SFX_SAD);
                 this.gameMainObj.PlayHoverUp(chairId);
             }
         }
@@ -1720,8 +1718,6 @@ export class GameDataManager implements IManager {
         // 同上：结算后不再接受操作
         if (this.levelState != LevelState.Playing) return;
         let roomNode:RoomNode = this.gameMainObj.GetRoomNode(roomId);
-        if (roomNode.sleepDogColor !== DogColor.None)
-            SoundManager.instance.playSound(DOG_SFX_SAD);
         if (this.curSelectRoomIdx < 0)
         {
             if (roomNode.sleepDogColor == DogColor.None)

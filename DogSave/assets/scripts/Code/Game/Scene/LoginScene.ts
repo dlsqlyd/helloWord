@@ -8,7 +8,7 @@ import { UILoadingView } from "../UI/UILoading/UILoadingView";
 import { UIMainView } from "../UI/UIMain/UIMainView";
 import { UIGameMainView } from "../UI/UIGameMain/UIGameMainView";
 import { UIGateView } from "../UI/UIGate/UIGateView";
-import { DogNode } from "../UI/UIGameMain/DogNode";
+import { DogNode, DogMoveAudio } from "../UI/UIGameMain/DogNode";
 import { UISettingView } from "../UI/UISetting/UISettingView";
 import { UICalendarView } from "../UI/UICalendar/UICalendarView";
 import { UIPuzzleView } from "../UI/UIPuzzle/UIPuzzleView";
@@ -73,6 +73,7 @@ export class LoginScene implements IScene
     }
 
     public onAfterCleanup(): void {
+        DogMoveAudio.preload();
         this.homeReady = null;
         const preview = /[?&]ui=([^&#]+)/.exec((globalThis as any).location?.search || "");
         if (preview && preview[1] !== "gate") return;

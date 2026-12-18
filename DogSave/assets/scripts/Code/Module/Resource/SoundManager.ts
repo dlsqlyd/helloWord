@@ -207,6 +207,9 @@ export class SoundManager implements IManager {
         this.soundsClipClone = null;
 
         SoundManager._instance = null;
+        for (const clip of this.oneShots.values()) ResourceManager.instance?.releaseAsset(clip);
+        this.oneShots.clear();
+        this.loadingCues.clear();
         this.soundsRoot.destroy();
     }
 
@@ -279,6 +282,44 @@ export class SoundManager implements IManager {
         this.curMusic = null;
     }
     // endregion
+
+    // Short cues share one loaded clip per path, including simultaneous moves.
+    private oneShots = new Map<string, AudioClip>();
+    private loadingCues = new Map<string, Promise<AudioClip>>();
+    private cueSource: AudioSource;
+
+    preloadCue(path: string): Promise<AudioClip> {
+        if (this.oneShots.has(path)) return Promise.resolve(this.oneShots.get(path));
+        if (!this.loadingCues.has(path)) {
+            const pending = ResourceManager.instance.loadAsync<AudioClip>(AudioClip, path)
+                .then(clip => {
+                    if (clip && SoundManager.instance === this) this.oneShots.set(path, clip);
+                    else if (clip) ResourceManager.instance?.releaseAsset(clip);
+                    return clip;
+                })
+                .catch(error => { console.warn('Cue unavailable', path, error); return null; })
+                .finally(() => this.loadingCues.delete(path));
+            this.loadingCues.set(path, pending);
+        }
+        return this.loadingCues.get(path);
+    }
+
+    playCue(path: string, gain = 1): void {
+        if (!this.soundVolume) return;
+        const play = (clip: AudioClip) => {
+            if (!clip || SoundManager.instance !== this || this.soundVolume <= 0) return;
+            if (!this.cueSource) this.cueSource = this.soundsRoot.addComponent(AudioSource);
+            this.cueSource.playOneShot(clip, gain * this.soundVolume / 10);
+        };
+        const cached = this.oneShots.get(path);
+        if (cached) play(cached);
+        else {
+            const started = Date.now();
+            this.preloadCue(path).then(clip => {
+                if (Date.now() - started < 180) play(clip);
+            });
+        }
+    }
 
     // region Sound Effects
     playSound(path: string, token?: ETCancellationToken, loop: boolean = false): bigint {

@@ -88,16 +88,49 @@ const FRAME_LOAD_TIMEOUT = 12.0;
  */
 const FRAME_CLIP_DIR = 'ui/uigamemain/animations/dog';
 
-// 狗狗音效的资源路径（相对 audio_sound 资源包，见 Module/Resource/SoundManager）。
-//
-// 放这里而不是各自内联在调用点：两个音效分别由 GameDataManager 和 GameMainObj 播放，
-// 字符串抄错**不会报错**，只会静默没声音（loadAsync 失败后 clip 为 null，
-// SoundManager 只打一条 console.error）。集中成常量至少保证两边写的是同一份。
-//
-//   高兴 —— 狗狗飞向卡车时   → GameMainObj.FlyToCar
-//   悲伤 —— 狗狗被点击悬浮时 → GameDataManager.SetSelectChairId
-export const DOG_SFX_HAPPY = "audio/sound/dog_happy";
-export const DOG_SFX_SAD = "audio/sound/dog_sad";
+const lifts = ['dog_lift_01', 'dog_lift_02'];
+const wood = ['dog_wood_01', 'dog_wood_02', 'dog_wood_03'];
+const prefix = 'audio/sound/';
+
+export class DogMoveAudio {
+    private static lastLift = -1;
+    private static lastWood = -1;
+    private static lastBark = -Infinity;
+
+    private static readonly barkIntervalMs = 1800;
+
+    static async preload() {
+        const sound = SoundManager.instance;
+        if (!sound) return;
+        const clips = [...lifts, ...wood, 'dog_nest',
+            ...Object.values(FRAME_COLOR_KEY).map(key => 'dog_' + key + '_home')];
+        for (let i = 0; i < clips.length && sound === SoundManager.instance; i += 4)
+            await Promise.all(clips.slice(i, i + 4).map(name => sound.preloadCue(prefix + name)));
+    }
+
+    static launch() {
+        this.lastLift = this.lastLift < 0 ? Math.floor(Math.random() * 2) : 1 - this.lastLift;
+        SoundManager.instance?.playCue(prefix + lifts[this.lastLift], 0.8);
+    }
+
+    static wood(index: number, count: number) {
+        if (index !== count - 1) return;
+        this.lastWood = (this.lastWood + 1 + Math.floor(Math.random() * (this.lastWood < 0 ? 3 : 2))) % wood.length;
+        SoundManager.instance?.playCue(prefix + wood[this.lastWood], 0.76);
+    }
+
+    static nest() { SoundManager.instance?.playCue(prefix + 'dog_nest', 0.8); }
+
+    static home(color: DogColor) {
+        const sound = SoundManager.instance;
+        const key = FRAME_COLOR_KEY[color];
+        const now = game.totalTime;
+        // 连续消除时跳过密集的叫声，不排队补播。
+        if (!key || !sound || sound.SoundVolume <= 0 || now - this.lastBark < this.barkIntervalMs) return;
+        this.lastBark = now;
+        sound.playCue(prefix + 'dog_' + key + '_home');
+    }
+}
 
 // 落回槽位的时长。比 hover_up（0.25s）短 —— 下落有重力加速，本来就该更快。
 const DROP_DURATION = 0.18;
@@ -1241,15 +1274,6 @@ export class DogNode extends Component {
         if (this._trailStar?.isValid) this._trailStar.sourcePos.set(dirX * back, dirY * back);
     }
 
-    // 同帧的同类声音只播一次，起飞和落地分别计时。
-    private static lastCue = { dog_lift: -Infinity, dog_touch: -Infinity };
-    private flightCue(name: 'dog_lift' | 'dog_touch') {
-        const now = game.totalTime;
-        if (now - DogNode.lastCue[name] < 55) return;
-        DogNode.lastCue[name] = now;
-        SoundManager.instance?.playSound('audio/sound/' + name);
-    }
-
     /**
      * 停拖尾。
      *
@@ -1328,7 +1352,7 @@ export class DogNode extends Component {
     }
 
     //飞到选中的椅子
-    public FlyToNear(targetDog:DogNode, callback: () => void, delay = 0, inward = 0)
+    public FlyToNear(targetDog:DogNode, callback: () => void, delay = 0, inward = 0, index = 0, count = 1)
     {
         this.StopAnim();
         let out:Vec3 = GameDataManager.instance.LocalToWorld(targetDog.node.parent, targetDog.node.position);
@@ -1351,7 +1375,7 @@ export class DogNode extends Component {
         const recycleGen = this._recycleGen;
         tween(this.node).delay(delay)
         .call(() => {
-            this.flightCue('dog_lift');
+            if (index === 0 && recycleGen === this._recycleGen) DogMoveAudio.launch();
             this.PlayTrail(dirX + 4 * side, dirY + 4 * lift);
         })
         .to(time, { position: newpos }, {
@@ -1364,11 +1388,11 @@ export class DogNode extends Component {
                 this.aimTrail(dirX + (4 - 8 * t) * side, dirY + (4 - 8 * t) * lift);
             },
             onComplete: async (target?: object) => {
-                this.flightCue('dog_touch');
                 // 飞行途中被回收 ⇒ 整个收尾都不做（`callback()` 里那句
                 // `PutAnimEndDog(this)` 会把已经在用的节点再还一次）。
                 if (recycleGen !== this._recycleGen) return;
                 this.AnimDog = null;
+                DogMoveAudio.wood(index, count);
                 await targetDog.CreateDog(this.DogColor , -1);
                 if (recycleGen !== this._recycleGen) return;
                 // ⚠️ `CreateDog` 内部没有 await，这个 await 只跨一个微任务，
@@ -1401,14 +1425,14 @@ export class DogNode extends Component {
         const recycleGen: number = this._recycleGen;
         tween(this.node)
         .call(() => {
-            this.flightCue('dog_lift');
+            if (recycleGen === this._recycleGen) DogMoveAudio.launch();
             this.PlayTrail(dirX, dirY);
         })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
                 if (recycleGen !== this._recycleGen) return;
-                this.flightCue('dog_touch');
+                DogMoveAudio.nest();
                 this.AnimDog = null;
                 roomNode.CreateWithColor(this.DogColor);
                 roomNode.dogIcon.node.active = true;
@@ -1455,13 +1479,11 @@ export class DogNode extends Component {
         // 拖尾要等 delay 走完再开。FlyToCar 里这批狗是错开 0.1s 起飞的，
         // 若在函数入口就开，还没轮到起飞的狗会在原地先堆出一坨粒子。
         .call(() => {
-            this.flightCue('dog_lift');
             this.PlayTrail(dirX, dirY);
         })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
-                this.flightCue('dog_touch');
                 // 落地即隐藏 —— 隐藏**之前**把表情收干净（见 keepFrameAction 的说明）。
                 if (keepFrameAction) { this._idleToken++; this._stopFrameActions(); }
                 this.node.active = false;
@@ -1485,13 +1507,13 @@ export class DogNode extends Component {
         const dirY = newpos.y - this.node.position.y;
         tween(this.node)
         .call(() => {
-            this.flightCue('dog_lift');
+            DogMoveAudio.launch();
             this.PlayTrail(dirX, dirY);
         })
         .to(time, { position: newpos }, {
             easing: 'sineInOut',
             onComplete: (target?: object) => {
-                this.flightCue('dog_touch');
+                DogMoveAudio.nest();
                 this.node.active = false;
                 this.AnimDog = null;
                 targetRoom.PlayReciveAnim();

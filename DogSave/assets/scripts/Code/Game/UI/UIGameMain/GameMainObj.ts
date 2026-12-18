@@ -8,7 +8,7 @@ import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConf
 import { DogThief } from './DogThief';
 import { CountdownGlow } from './CountdownGlow';
 import { ChairNode } from './ChairNode';
-import { DogColor, DogNode, DogState, DOG_SFX_HAPPY } from './DogNode';
+import { DogColor, DogNode, DogState, DogMoveAudio } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
 import { RoomNode, RoomState } from './RoomNode';
 import { ResourceManager } from '../../../Module/Resource/ResourceManager';
@@ -992,7 +992,7 @@ export class GameMainObj extends Component {
                 else {
                     const x = from?.chair.node.position.x || 0;
                     const inward = x * to.chair.node.position.x > 0 ? -Math.sign(x) : 0;
-                    fly.FlyToNear(to.dog, finish, i * 0.075, inward);
+                    fly.FlyToNear(to.dog, finish, i * 0.075, inward, i, count);
                 }
             }
         };
@@ -1832,7 +1832,6 @@ export class GameMainObj extends Component {
     async PlayHoverUpByRoomId(roomId:number) 
     {
         let roomNode = this.GetRoomNode(roomId);
-        let dogColor = roomNode.sleepDogColor;
         // 先把 AnimDog 借到手再动 dogIcon。借不到就整个返回 —— 反过来写（先隐 dogIcon
         // 再借）一旦池子空了，狗窝的图标被藏起来却没有人再放回来。
         let freeDog:DogNode = this.GetUnusedAnimDog();
@@ -2069,6 +2068,7 @@ export class GameMainObj extends Component {
         }
 
         // 最后一只落地才解锁目标椅。其他椅子可以同时搬动。
+        const moveCount = sendNode.slice(0, reciveNode.length).filter(dog => dog.AnimDog != null).length;
         let flying: number = 0;
         let landed: number = 0;
         const onLanded = () => {
@@ -2106,7 +2106,7 @@ export class GameMainObj extends Component {
                         // 它要是抱锤子的那只，锤子得马上补回来，否则会空手到下次重画
                         this.RefreshCrystalOverlays();
                         onLanded();
-                    }, (flying - 1) * 0.075, inward);
+                    }, (flying - 1) * 0.075, inward, flying - 1, moveCount);
                 }
                 else
                 {
@@ -2349,12 +2349,6 @@ export class GameMainObj extends Component {
             gdm.ClearSelectChairId();
             this.PlayEndHover(selected);
         }
-        // 狗狗要飞向卡车了 —— 高兴地叫一声。
-        //
-        // 位置很关键：必须在 `toDoor == null` 的早退**之后**。
-        // 上面这段是在找"有没有一根门正好在等这个颜色"，找不到就直接 return false、
-        // 整个飞行动画都不会发生；把叫声写在前面就会在"其实没飞"的情况下白叫一声。
-        SoundManager.instance.playSound(DOG_SFX_HAPPY);
         // 赋值，不是判等。狗要飞进来了，门切成 Open —— 紧接着的 RfreshDogSprite()
         // 靠 doorState 决定 openCarIcon/closeCarIcon 以及 dogface_<色> 还是 dogface_sad_<色>。
         // 原先写成 `==` 是空语句，门一直停在旧状态（表情不会变开心、车门也不开）。
@@ -2396,6 +2390,9 @@ export class GameMainObj extends Component {
             const arrived = () => {
                 if (gdm.curLevelConfig !== level || remaining <= 0) return;
                 remaining = 0;
+                // 最后一只进屋时整组只叫一次，提前结束的关卡保持安静。
+                if (gdm.levelState === LevelState.Playing && this.node.activeInHierarchy)
+                    DogMoveAudio.home(color);
                 if (!refill) {
                     gdm.retireChair(chairId);
                     chairNode.node.active = false;
