@@ -1,6 +1,9 @@
 import { EDITOR, PREVIEW, BUILD } from "cc/env";
-import { Button, EditBox, Label, Node, native, sys } from "cc";
+import { game, Button, EditBox, Label, Node, native, sys } from "cc";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
+import { CacheManager } from "../../../Module/Player/CacheManager";
+import { UILayerNames } from "../../../Module/UI/UILayerNames";
+import { MsgBoxPara, UIMsgBoxWin } from "../UICommon/UIMsgBoxWin";
 import { UIManager } from "../../../Module/UI/UIManager";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { GameDataManager, ItemID } from "../../GameDataManager";
@@ -52,6 +55,7 @@ export class UIGMView extends UIBaseView {
         click("jump", this.jump);
         click("grant", this.grant);
         click("unlockAlbum", this.unlockAlbum);
+        click("clearCache", this.confirmClearCache);
         for (const id of [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem])
             click("menu/item" + id, () => this.choose(id));
     }
@@ -73,7 +77,7 @@ export class UIGMView extends UIBaseView {
 
     private showMenu(open: boolean): void {
         this.menu.active = open;
-        for (const name of ["quantityTitle", "quantity", "grant", "status", "unlockAlbum"])
+        for (const name of ["quantityTitle", "quantity", "grant", "status", "unlockAlbum", "clearCache"])
             this.panel.getChildByName(name).active = !open;
         this.panel.getChildByPath("select/arrow").getComponent(Label).string = open ? "▲" : "▼";
     }
@@ -108,6 +112,34 @@ export class UIGMView extends UIBaseView {
         } catch {
             this.levelStatus.string = "关卡加载失败";
         }
+    }
+
+    private confirmClearCache(): void {
+        if (!UIGMView.allowed()) return;
+        const prompt = new MsgBoxPara();
+        prompt.content = "将删除全部本地存档，包括关卡、道具、图鉴和设置。清除后无法恢复。";
+        prompt.cancelText = "取消";
+        prompt.confirmText = UIGMView.editorPreview ? "确认清除" : "清除并重启";
+        prompt.cancelCallback = win => win.closeSelf();
+        prompt.confirmCallback = win => {
+            win.closeSelf();
+            if (!UIGMView.allowed() || !this.node?.activeInHierarchy) return;
+            try {
+                CacheManager.instance.clearAll();
+            } catch (error) {
+                console.error("GM clear cache failed", error);
+                this.status.string = "缓存清除失败，请重试";
+                return;
+            }
+            if (UIGMView.editorPreview) {
+                this.status.string = "缓存已清除，当前预览继续运行";
+                return;
+            }
+            game.restart();
+        };
+        UIManager.instance.openBox<UIMsgBoxWin, MsgBoxPara>(
+            UIMsgBoxWin, UIMsgBoxWin.PrefabPath, prompt, null, null, null, UILayerNames.TipLayer
+        );
     }
 
     private refreshAlbumButton(): void {

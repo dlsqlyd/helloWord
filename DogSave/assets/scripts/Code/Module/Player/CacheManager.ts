@@ -71,6 +71,12 @@ export class CacheManager implements IManager {
         sys.localStorage.setItem(key, jStr);
     }
 
+    /** 清除本地存档和反序列化对象，调用后重启游戏以重置运行中的玩家状态。 */
+    public clearAll(): void {
+        sys.localStorage.clear();
+        this.cacheObj.clear();
+    }
+
     public deleteKey(key: string)
     {
         if (this.cacheObj.has(key))

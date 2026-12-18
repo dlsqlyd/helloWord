@@ -147,4 +147,6 @@ export enum I18NKey
     Game_Toast_NoUndo = 104,
     Gate_DailyLocked = 105,
     Gate_PuzzleLocked = 106,
+    /** 第三关首次将狗狗放进狗窝后的提示 */
+    Guide_Kennel = 107,
 }

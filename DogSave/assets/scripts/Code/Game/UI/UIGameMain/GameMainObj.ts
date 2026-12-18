@@ -2,7 +2,7 @@ import { CacheKeys } from "../../../Module/Const/CacheKeys";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
-import { native, sys, _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { native, sys, _decorator, Animation, AnimationClip, Button, Color, Component, director, find, Graphics, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { DogThief } from './DogThief';
@@ -19,6 +19,7 @@ import { UIManager } from '../../../Module/UI/UIManager';
 import { UIFit } from '../../../Module/UI/UIFit';
 import { UIGameResultView } from './UIGameResultView';
 import { I18NKey } from '../../../Module/Const/I18NKey';
+import { I18nLabelBinder } from "../../../Module/I18N/I18nLabelBinder";
 import { I18NManager } from '../../../Module/I18N/I18NManager';
 import { UIToast } from '../UICommon/UIToast';
 const { ccclass, property } = _decorator;
@@ -39,6 +40,9 @@ export class GameMainObj extends Component {
     public guideHandPrefab: Prefab;
 
     private guideHand: Node = null;
+    private guideKennel = false;
+    private kennelTip: Node = null;
+    private kennelText: I18nLabelBinder = null;
     private guideHelp = false;
     private guideGreen = false;
     private guideHammer = false;
@@ -50,6 +54,8 @@ export class GameMainObj extends Component {
         const main = data.gameMode === BattleMode.Main;
         this.guideGreen = main && data.curFightLevelId === 1;
         this.guideHelp = main && data.curFightLevelId === 2;
+        this.clearKennelTip();
+        this.guideKennel = main && data.curFightLevelId === 3;
         this.guideHammer = data.crystalPairs.length > 0 && !CacheManager.instance.getInt("Dogsave_GuideHammer");
     }
 
@@ -100,10 +106,75 @@ export class GameMainObj extends Component {
                 return this.pointGuide(slots[end].node, false, slots[end - (id === 0 ? 1 : 3)].node);
             }
         }
+        if (this.guideKennel) {
+            const room = this.roomNodes[0];
+            const slot = data.GetTopDogSlot(0);
+            if (slot < 0 || room.sleepDogColor !== DogColor.None) return this.hideGuide();
+            if (data.curSelectChairIdx === 0) return this.pointGuide(room.touchNode, true);
+            return this.pointGuide(this.chairNodes[0].sortDog[slot].node);
+        }
         if (this.guideHelp) return this.pointGuide(this.helpBtn.node);
         if (this.guideHammer && data.GetUsablePairs().length)
             return this.pointGuide(this.goldenHammerBtn.node, true);
         this.hideGuide();
+    }
+
+    private clearKennelTip(): void {
+        this.unschedule(this.clearKennelTip);
+        this.kennelText?.disable();
+        this.kennelText = null;
+        this.kennelTip?.destroy();
+        this.kennelTip = null;
+    }
+
+    private showKennelTip(room: RoomNode): void {
+        this.guideKennel = false;
+        this.hideGuide();
+        const tip = this.kennelTip = new Node("KennelTip");
+        tip.layer = room.node.layer;
+        room.node.addChild(tip);
+        // 从第一个狗窝向右展开，尖角的横坐标保持在狗窝中心。
+        tip.setPosition(0, 110, 0);
+        const g = tip.addComponent(Graphics);
+        const bubble = (offset: number, color: Color) => {
+            g.fillColor = color;
+            g.roundRect(-170, 26 + offset, 560, 94, 34);
+            g.moveTo(-24, 29 + offset);
+            g.lineTo(0, offset);
+            g.lineTo(24, 29 + offset);
+            g.close();
+            g.fill();
+        };
+        bubble(-6, new Color(169, 96, 39, 150));
+        bubble(0, new Color(236, 156, 65));
+        g.fillColor = new Color(255, 247, 225);
+        g.roundRect(-166, 30, 552, 86, 30);
+        g.moveTo(-20, 33);
+        g.lineTo(0, 6);
+        g.lineTo(20, 33);
+        g.close();
+        g.fill();
+
+        const text = new Node("Hint");
+        text.layer = tip.layer;
+        tip.addChild(text);
+        text.setPosition(110, 73, 0);
+        const label = text.addComponent(Label);
+        label.useSystemFont = true;
+        label.isBold = true;
+        label.fontSize = 36;
+        label.lineHeight = 48;
+        label.color = new Color(94, 43, 23);
+        label.enableWrapText = false;
+        label.overflow = Label.Overflow.SHRINK;
+        text.getComponent(UITransform).setContentSize(512, 66);
+        label.string = I18NManager.instance?.curLangType === LangType.Chinese
+            ? "狗窝可以临时存放一只狗狗在这里" : "";
+        this.kennelText = new I18nLabelBinder(tip, [{ path: "Hint", key: I18NKey.Guide_Kennel }]);
+        this.kennelText.enable();
+        tip.setScale(0.2, 0.2, 1);
+        tween(tip).to(0.22, { scale: new Vec3(1, 1, 1) }, { easing: "backOut" }).start();
+        this.scheduleOnce(this.clearKennelTip, 5);
     }
 
     private itemHelp: Node = null;
@@ -652,6 +723,7 @@ export class GameMainObj extends Component {
     }
 
     protected onDisable(): void {
+        this.clearKennelTip();
         this.hideGuide();
         this.resetTimerWarning();
         this.resetThief();
@@ -2480,6 +2552,10 @@ export class GameMainObj extends Component {
                         GameDataManager.instance.isCanClick = true;
                         sendNode[i].DogColor = DogColor.None;
                         sendNode[i].DogState = DogState.None;
+                        if (this.guideKennel && fromChairId === 0 && roomNode === this.roomNodes[0] &&
+                            GameDataManager.instance.levelState === LevelState.Playing) {
+                            this.showKennelTip(roomNode);
+                        }
                         // 狗（可能抱着锤子）已经落进窝里，窝的 sleepDogColor 此刻才是新的
                         if (callback != null) callback();
                     });
