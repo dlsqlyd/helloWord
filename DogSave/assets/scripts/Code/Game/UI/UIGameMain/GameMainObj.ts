@@ -210,9 +210,16 @@ export class GameMainObj extends Component {
             UIToast.showToast(zh ? "没有需要赎回的狗狗" : "No stolen dogs.");
             return;
         }
-        if (data.curSelectChairIdx >= 0 || data.curSelectRoomIdx > 0 || this.UsingdDogs.length) {
-            UIToast.showToast(zh ? "请先放下选中的狗狗" : "Put the selected dogs down first.");
-            return;
+        // 动画池也包含正在落下的副本。只取消实际选中，飞行和补位仍由 isCanClick 保护。
+        const chairId = data.curSelectChairIdx;
+        const roomId = data.curSelectRoomIdx;
+        if (chairId >= 0) {
+            data.ClearSelectChairId();
+            this.PlayEndHover(chairId);
+        }
+        if (roomId > 0) {
+            data.curSelectRoomIdx = -1;
+            this.PlayEndHoverByRoomId(roomId);
         }
         // 已送走整排狗的椅子虽然数据全空，节点却已隐藏，不能作为赎回落点。
         const free: { id: number, slot: number }[] = [];
