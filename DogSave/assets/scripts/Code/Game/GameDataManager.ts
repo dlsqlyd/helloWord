@@ -50,6 +50,10 @@ export class LevelConfig {
 
 @JsonType("LevelChairData")
 export class LevelChairData {
+    /** 前十个位置绑定椅子节点，其余按关卡表顺序等待入场。 */
+    public isVisible = false;
+    /** 从上到下的显示行。换行不改变节点和正在飞行的狗使用的编号。 */
+    public displayRow = -1;
     public dogs: number[];
     /**
      * 与 `dogs` 等长的槽位标记（冰晶玩法，见 `SlotFlag`）。
@@ -175,8 +179,57 @@ export class GameDataManager implements IManager {
     }
     public set isCanClick(value: boolean) { this.clickEnabled = value; }
 
+    public static readonly VISIBLE_CHAIRS = 10;
+
+    public get pendingChairCount(): number {
+        return Math.max(0, (this.curLevelConfig?.chairs.length ?? 0) - GameDataManager.VISIBLE_CHAIRS);
+    }
+
+    // 补位前记录会移动的节点编号，行号更新后仍保持锁定，直到动画完成。
+    private refillingChairs = new Set<number>();
+
+    public beginRefill(id: number): void {
+        const chairs = this.curLevelConfig.chairs;
+        for (let i = id % 2; i < GameDataManager.VISIBLE_CHAIRS; i += 2) {
+            if (chairs[i].displayRow >= chairs[id].displayRow) this.refillingChairs.add(i);
+        }
+    }
+
+    public endRefill(): void {
+        this.refillingChairs.clear();
+    }
+
+    /** 删除消除的数据，队首复用空出的编号；同列下方数据的显示行同步上移。 */
+    public retireChair(id: number): number[] {
+        const chairs = this.curLevelConfig.chairs;
+        const old = chairs[id];
+        if (!old?.isVisible || old.dogs.some(c => c > 0)) return [];
+        old.isVisible = false;
+        if (!this.pendingChairCount) return [];
+        const first = GameDataManager.VISIBLE_CHAIRS;
+        const moved: number[] = [];
+        let bottom = old.displayRow;
+        for (let i = id % 2; i < first; i += 2) {
+            const row = chairs[i].displayRow;
+            if (row <= old.displayRow) continue;
+            bottom = Math.max(bottom, row);
+            chairs[i].displayRow--;
+            moved.push(i);
+        }
+        const next = chairs.splice(first, 1)[0];
+        next.isVisible = true;
+        next.displayRow = bottom;
+        chairs[id] = next;
+        for (const pair of this.crystalPairs) {
+            if (pair.crystalChair === first) pair.crystalChair = id;
+            else if (pair.crystalChair > first) pair.crystalChair--;
+        }
+        return moved.sort((a, b) => chairs[a].displayRow - chairs[b].displayRow);
+    }
+
     public CanClickChair(chairId: number): boolean {
         if (this.levelState !== LevelState.Playing || this.undoing) return false;
+        if (!this.curLevelConfig.chairs[chairId]?.isVisible || this.refillingChairs.has(chairId)) return false;
         // 飞行期间只拦截本次涉及的椅子。没有飞行记录时仍遵守洗牌等全局锁。
         return this.isCanClick || (this.busyChairIds.size > 0 && !this.busyChairIds.has(chairId));
     }
@@ -415,6 +468,7 @@ export class GameDataManager implements IManager {
             {
                 newChair.flags[i] = oldChair.flags != null ? (oldChair.flags[i] || 0) : SlotFlag.Normal;
             }
+            newChair.isVisible = i < GameDataManager.VISIBLE_CHAIRS;
             newCfg.chairs[i] = newChair;
         }
         return newCfg;
@@ -473,7 +527,7 @@ export class GameDataManager implements IManager {
 
     // 与玩家搬狗的取出方向一致。只允许偷最外侧且不带机关的狗。
     public canSteal(id: number, slot: number): boolean {
-        if (id === this.curSelectChairIdx || slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
+        if (!this.curLevelConfig.chairs[id]?.isVisible || this.refillingChairs.has(id) || id === this.curSelectChairIdx || slot < 0 || slot !== this.GetTopDogSlot(id)) return false;
         if (this.GetSlotFlag(id, slot) !== SlotFlag.Normal) return false;
         // 只从椅子取目标，狗窝不参与。取消选中到落回原位期间仍需保护悬浮拷贝。
         const chair = this.gameMainObj?.chairNodes[id];
@@ -495,7 +549,7 @@ export class GameDataManager implements IManager {
     public canReturnDog(id: number, slot: number): boolean {
         const chair = this.gameMainObj.chairNodes[id];
         const dogs = this.curLevelConfig.chairs[id]?.dogs;
-        return !!this.stolenDogs.length && dogs?.[slot] === DogColor.None &&
+        return !!this.stolenDogs.length && !this.refillingChairs.has(id) && this.curLevelConfig.chairs[id]?.isVisible && dogs?.[slot] === DogColor.None &&
             slot === this.GetTopDogSlot(id) + 1 && !this.busyChairIds.has(id) &&
             !!chair?.node.activeInHierarchy && chair.touchNode.activeInHierarchy &&
             !!chair.sortDog[slot]?.node.parent?.activeInHierarchy;
@@ -510,6 +564,7 @@ export class GameDataManager implements IManager {
 
     public StartLevel(): void
     {
+        this.endRefill();
         this.stolenDogs.length = 0;
         this.busyChairIds = new Set<number>();
         this.clickEnabled = true;
@@ -603,6 +658,7 @@ export class GameDataManager implements IManager {
             let p: CrystalPair = this.crystalPairs[i];
             if (p == null || p.broken) continue;
             if (!this.IsSlotCrystal(p.crystalChair, p.crystalSlot)) continue;
+            if (!this.curLevelConfig.chairs[p.crystalChair]?.isVisible) continue;
             this.GetBlockedColors(p.crystalChair, p.crystalSlot).forEach((c: number) => out.add(c));
         }
         return out;
@@ -627,13 +683,16 @@ export class GameDataManager implements IManager {
         if (cfg == null || cfg.chairs == null) return 0;
 
         let onBoard: number[] = [];
+        const counts = new Map<number, number>();
         for (let i = 0; i < cfg.chairs.length; i++)
         {
+            if (!cfg.chairs[i].isVisible) continue;
             let list: number[] = cfg.chairs[i].dogs;
             if (list == null) continue;
             for (let j = 0; j < list.length; j++)
             {
                 let c: number = list[j];
+                if (c > 0) counts.set(c, (counts.get(c) || 0) + 1);
                 if (c > 0 && onBoard.indexOf(c) < 0) onBoard.push(c);
             }
         }
@@ -660,6 +719,11 @@ export class GameDataManager implements IManager {
         }
         if (candidates.length === 0) return DogColor.None;
 
+        // 先排除其他房子已占用的颜色，再优先选够六只的颜色，避免空房子漏刷。
+        if (this.pendingChairCount) {
+            const full = candidates.filter(c => counts.get(c) >= 6);
+            if (full.length) candidates = full;
+        }
         // 4) 优先锤子色
         let preferred: number[] = [];
         let pairs: CrystalPair[] = this.GetUsablePairs();
@@ -814,7 +878,9 @@ export class GameDataManager implements IManager {
             // 冰晶格上还得真的有狗 —— 标记和狗是两套数据，脏了的话别当成"锁住的狗"
             let ch: LevelChairData = cfg != null ? cfg.chairs[p.crystalChair] : null;
             if (ch == null || ch.dogs == null || ch.dogs[p.crystalSlot] <= 0) continue;
-            if (this.FindHolderSpot(p) == null) continue;
+            if (!ch.isVisible) continue;
+            const holder = this.FindHolderSpot(p);
+            if (!holder || (holder.chair >= 0 && !cfg.chairs[holder.chair]?.isVisible)) continue;
             out.push(p);
         }
         return out;
@@ -961,6 +1027,8 @@ export class GameDataManager implements IManager {
                     for (let i = 0; i < all.length; i++)
                     {
                         let d = all[i];
+                        // 可见冰晶不能依赖队列中的锤子。待补冰晶与紧随其后的锤子成对入场。
+                        if (cfg.chairs[cs.chair].isVisible ? !cfg.chairs[d.chair].isVisible : d.chair !== cs.chair + 1) continue;
                         if (d.color == cs.color) continue;
                         if (blocked.has(d.color)) continue;
                         if (blockedColors.has(d.color)) continue;
@@ -1118,7 +1186,7 @@ export class GameDataManager implements IManager {
     /** 已起飞的椅子数据会提前清空。仍在窝里或被冰封的狗不能算归位。 */
     public isFinalDelivery(): boolean
     {
-        if (this.stolenDogs.length || !this._levelHasDogs || this.undoing || this.levelState !== LevelState.Playing) return false;
+        if (this.pendingChairCount || this.stolenDogs.length || !this._levelHasDogs || this.undoing || this.levelState !== LevelState.Playing) return false;
         if (this.gameMainObj.roomNodes.some(room => room.sleepDogColor > DogColor.None)) return false;
         return this.curLevelConfig.chairs.every(({ dogs }, i) =>
             dogs.every(color => color === dogs[0]) &&
@@ -1150,7 +1218,7 @@ export class GameDataManager implements IManager {
     /** 盘面是否已清空 —— 所有椅子上的狗都被卡车接走了 */
     public IsBoardClear(): boolean
     {
-        if (this.stolenDogs.length) return false;
+        if (this.pendingChairCount || this.stolenDogs.length) return false;
         if (this.curLevelConfig == null) return false;
         for (let i = 0; i < this.curLevelConfig.chairs.length; i++)
         {
@@ -1192,6 +1260,7 @@ export class GameDataManager implements IManager {
         const slots: { chair: number, slot: number, color: number }[] = [];
         for (let i = 0; i < cfg.chairs.length; i++)
         {
+            if (!cfg.chairs[i].isVisible) continue;
             const dogs: number[] = cfg.chairs[i].dogs;
             for (let j = 0; j < dogs.length; j++)
             {
@@ -1742,11 +1811,12 @@ export class GameDataManager implements IManager {
             }
             else
             {
-                if (this.curSelectChairIdx < 0) //悬浮
-                {
-                    this.curSelectRoomIdx = roomId;
-                    this.gameMainObj.PlayHoverUpByRoomId(roomId);
+                if (this.curSelectChairIdx >= 0) {
+                    this.gameMainObj.PlayEndHover(this.curSelectChairIdx);
+                    this.ClearSelectChairId();
                 }
+                this.curSelectRoomIdx = roomId;
+                this.gameMainObj.PlayHoverUpByRoomId(roomId);
             }
         }
         else if (this.curSelectRoomIdx == roomId)
@@ -1768,7 +1838,7 @@ export class GameDataManager implements IManager {
 
     public CheckDogFlyToCar()
     {
-        if (this.undoing) return;
+        if (this.undoing || this.refillingChairs.size) return;
         if (this.levelState != LevelState.Playing) return;
         // 这一轮有没有椅子真的起飞。飞了的话飞完会回调回来再扫一遍，
         // 所以"扫完一遍一只都没飞"才是整个级联的终点。
@@ -1776,7 +1846,7 @@ export class GameDataManager implements IManager {
         for (let i = 0; i < this.curLevelConfig.chairs.length; i++)
         {
             // 数据先于动画写入，其他批次落地时不能提前消除仍在接狗的椅子。
-            if (this.busyChairIds.has(i)) continue;
+            if (!this.curLevelConfig.chairs[i].isVisible || this.busyChairIds.has(i)) continue;
             let chairData:LevelChairData = this.curLevelConfig.chairs[i];
             let defaultColor:number = chairData.dogs[0];
             let isSameColor = true;

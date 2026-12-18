@@ -1,7 +1,8 @@
+import { CacheKeys } from "../../../Module/Const/CacheKeys";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
-import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { native, sys, _decorator, Animation, AnimationClip, Button, Color, Component, director, find, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { DogThief } from './DogThief';
@@ -154,7 +155,7 @@ export class GameMainObj extends Component {
         const side = Math.random() < 0.5 ? -1 : 1;
         const edgeX = side * screen.x / (2 * this.node.scale.x);
         const startX = (edgeX - board.position.x) / board.scale.x + side * 80;
-        const lowest = Math.min(...data.curLevelConfig.chairs.map((_, i) => this.chairNodes[i].node.position.y));
+        const lowest = Math.min(...this.chairNodes.filter(c => c.node.activeInHierarchy).map(c => c.node.position.y));
         this.thief.begin(startX, lowest - 94, board.scale.y);
     }
 
@@ -163,7 +164,8 @@ export class GameMainObj extends Component {
         // 先决定本轮是否出手，再对每把椅子的末端狗独立抽取，最多带走一只。
         if (Math.random() >= chance) return false;
         const targets: { id: number, slot: number }[] = [];
-        data.curLevelConfig.chairs.forEach(({ dogs }, id) => {
+        data.curLevelConfig.chairs.forEach(({ dogs, isVisible }, id) => {
+            if (!isVisible) return;
             const slot = data.GetTopDogSlot(id);
             if (!data.canSteal(id, slot)) return;
             const paired = slot > 0 && dogs[slot] === dogs[slot - 1];
@@ -197,7 +199,8 @@ export class GameMainObj extends Component {
         }
         // 已送走整排狗的椅子虽然数据全空，节点却已隐藏，不能作为赎回落点。
         const free: { id: number, slot: number }[] = [];
-        data.curLevelConfig.chairs.forEach((_, id) => {
+        data.curLevelConfig.chairs.forEach(({ isVisible }, id) => {
+            if (!isVisible) return;
             const slot = data.GetTopDogSlot(id) + 1;
             if (data.canReturnDog(id, slot)) free.push({ id, slot });
         });
@@ -384,7 +387,9 @@ export class GameMainObj extends Component {
         const rowOrder = [3, 1, 0, 2, 4].filter(p => p < rows);
         const safeWidth = area.right - area.left + 2 * area.margin / (this.node.scale.x || 1);
         const doorBottom = area.headerY - 286;
-        const available = doorBottom - trayAnchorY;
+        // 给狗窝上方的待补数量留出空间，队列清空前后保持同一套行距。
+        const boardBottom = trayAnchorY + (this.reserveChairBadge ? 68 : 0);
+        const available = doorBottom - boardBottom;
         if (safeWidth <= 0 || available <= 108) return;
         const fit = GameMainObj.fitRows(safeWidth, available, rows);
         const { gap, shelfWidth, scale, doorLift, compression } = fit;
@@ -393,7 +398,7 @@ export class GameMainObj extends Component {
             const pos = door.node.position;
             door.node.setPosition(pos.x, -208.9 + doorLift, pos.z);
         }
-        const pitch = fit.pitch / scale;
+        const pitch = this.rowPitch = fit.pitch / scale;
         // 悬浮最大抬升约 34，行距从 168 收到 152 时同步减去 16。
         this.hoverReduction = 16 * compression / 34;
         this.shelfWidth = shelfWidth / scale;
@@ -405,7 +410,7 @@ export class GameMainObj extends Component {
         // 触摸区向中缝延伸，左右、上下各留出防误触间隙。
         const innerReach = gap / (2 * scale) - 8;
         const touchHeight = pitch - 6;
-        const boardY = (doorBottom + doorLift - fit.above + trayAnchorY + fit.below) / 2;
+        const boardY = (doorBottom + doorLift - fit.above + boardBottom + fit.below) / 2;
         for (const group of [board, flying])
         {
             group.setPosition(centerX, boardY, 0);
@@ -413,7 +418,8 @@ export class GameMainObj extends Component {
         }
         for (let i = 0; i < count; i++)
         {
-            const row = rowOrder.indexOf(i >> 1);
+            if (chairs[i].displayRow < 0) chairs[i].displayRow = rowOrder.indexOf(i >> 1);
+            const row = chairs[i].displayRow;
             const y = ((rows - 1) / 2 - row) * pitch;
             const left = i % 2 === 0;
             // 仅将板面伸出屏幕以遮住外侧圆角，左右安全区可能不对称。
@@ -662,6 +668,12 @@ export class GameMainObj extends Component {
 
         AdsManager.instance?.OnGameEnter(GameDataManager.instance.mainClearedLevel);
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
+        for (const chair of this.chairNodes) {
+            Tween.stopAllByTarget(chair.node);
+            chair.node.setScale(1, 1, 1);
+        }
+        this.reserveChairBadge = GameDataManager.instance.pendingChairCount > 0;
+        this.refreshPendingChairs();
         // 连续换关会复用同一界面，按新关卡的行数重算布局。
         this.layoutBoard();
         for (let i = 0; i < this.chairNodes.length; i++)
@@ -810,6 +822,7 @@ export class GameMainObj extends Component {
         // 倒计时是"这一关"的状态，必须在**铺完盘之后**才启动。
         // start() 每次换关都会被 GameDataManager.SetLevelCfgById 再调一遍，
         // 所以这里同时也是"重开一关时把倒计时重置"的地方。
+        this.warningVibrated = false;
         GameDataManager.instance.StartLevel();
         this.RefreshTimeText();
         // ⚠️ 必须在**铺完盘之后**：GenerateCrystalPairs 读的是 curLevelConfig.chairs[*].dogs，
@@ -1255,6 +1268,20 @@ export class GameMainObj extends Component {
     private timerColor: Color = null;
     private timerShake: Tween<Node> = null;
     private warningElapsed = 0;
+    private warningVibrated = false;
+
+    private vibrateWarning(): void {
+        if (CacheManager.instance?.getInt(CacheKeys.Vibrate, 1) === 0) return;
+        try {
+            if (sys.isNative && sys.platform === sys.Platform.ANDROID) {
+                native.reflection.callStaticMethod("com/cocos/lib/CocosHelper", "vibrate", "(F)V", 0.18);
+            } else if (typeof navigator !== "undefined") {
+                navigator.vibrate?.(180);
+            }
+        } catch (error) {
+            console.warn("Countdown vibration unavailable", error);
+        }
+    }
 
     public resetTimerWarning(): void {
         this.countdownGlow?.hide();
@@ -1279,6 +1306,15 @@ export class GameMainObj extends Component {
             .to(0.06, { angle: 0 });
         this.timerShake = repeat ? tween(bg).repeatForever(shake) : tween(bg).then(shake);
         this.timerShake.start();
+    }
+
+    private fillEmptyDoors(): void {
+        for (const door of this.doorNodes) {
+            if (door.doorState !== DoorState.Idle || door.waitDogColor !== DogColor.None) continue;
+            const color = this.GetRandomDoorColor();
+            if (color === DogColor.None) break;
+            door.CreateWithColor(color);
+        }
     }
 
     /**
@@ -1329,6 +1365,7 @@ export class GameMainObj extends Component {
         let cfg:LevelConfig = GameDataManager.instance.curLevelConfig;
         for (let i = 0; i < cfg.chairs.length; i++)
         {
+            if (!cfg.chairs[i].isVisible) continue;
             let list = cfg.chairs[i].dogs;
             for (let j = 0; j < list.length; j++)
             {
@@ -1369,6 +1406,7 @@ export class GameMainObj extends Component {
         gdm.TickLevel(deltaTime);
         if (gdm.levelState === LevelState.Playing) this.tickThief(deltaTime, gdm);
         const seconds = gdm.GetRemainSeconds();
+        if (seconds > GameMainObj.WARNING_SECONDS) this.warningVibrated = false;
         if (seconds !== before) {
             this.RefreshTimeText();
             if (seconds > GameMainObj.WARNING_SECONDS && seconds % 5 === 0) this.PlayTimeAddAnim();
@@ -1376,6 +1414,10 @@ export class GameMainObj extends Component {
         if (gdm.levelState !== LevelState.Playing || gdm.isFinalDelivery()) {
             if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
         } else if (seconds > 0 && seconds <= GameMainObj.WARNING_SECONDS) {
+            if (!this.warningVibrated) {
+                this.warningVibrated = true;
+                this.vibrateWarning();
+            }
             const urgent = gdm.curTime < 10;
             if (urgent && !this.timerShake) this.PlayTimeAddAnim(true);
             if (!urgent && this.timerShake) this.resetTimerWarning();
@@ -2227,6 +2269,52 @@ export class GameMainObj extends Component {
         }, 1.75);
     }
 
+    private reserveChairBadge = false;
+    private rowPitch = 0;
+
+    private refreshPendingChairs(): void {
+        const badge = this.node.getChildByPath("bg/bottomNode/pendingChairs");
+        const count = GameDataManager.instance.pendingChairCount;
+        Tween.stopAllByTarget(badge);
+        badge.active = count > 0;
+        if (!count) return;
+        badge.getChildByName("count").getComponent(Label).string = "椅子 " + count;
+        badge.setScale(1, 1, 1);
+        const pulse = tween<Node>()
+            .to(0.78, { scale: new Vec3(1.07, 1.07, 1) }, { easing: "sineInOut" })
+            .to(0.78, { scale: new Vec3(1, 1, 1) }, { easing: "sineInOut" });
+        tween(badge).repeatForever(pulse).start();
+    }
+
+    private slideInChair(id: number): void {
+        const data = GameDataManager.instance;
+        const moved = data.retireChair(id);
+        const incoming = this.chairNodes[id];
+        const chairs = data.curLevelConfig.chairs;
+        // 保留列和节点编号，逐行上移，换屏后 layoutBoard 仍使用新的行号。
+        const position = (index: number) => new Vec3(this.chairNodes[index].node.position.x,
+            ((GameDataManager.VISIBLE_CHAIRS / 2 - 1) / 2 - chairs[index].displayRow) * this.rowPitch, 0);
+        moved.forEach((index, step) => {
+            const node = this.chairNodes[index].node;
+            tween(node).delay(step * 0.045).to(0.29, { position: position(index) },
+                { easing: "quadOut" }).start();
+        });
+        const end = position(id);
+        incoming.node.setPosition(end.x, end.y - this.rowPitch * 0.7, 0);
+        incoming.node.setScale(0.05, 0.05, 1);
+        for (const dog of incoming.sortDog) {
+            dog._stopTween();
+            dog.AnimDog = null;
+        }
+        incoming.InitFlipSlot();
+        incoming.RefreshAllSlot(chairs[id].dogs, id);
+        this.layoutShelfSlots(id);
+        this.RefreshCrystalOverlays();
+        this.refreshPendingChairs();
+        tween(incoming.node).delay(moved.length * 0.045)
+            .to(0.34, { position: end, scale: new Vec3(1, 1, 1) }, { easing: "backOut" }).start();
+    }
+
     //飞入到指定颜色的汽车
     FlyToCar(color:DogColor, chairId:number, callback: () => void) : Boolean
     {
@@ -2245,10 +2333,13 @@ export class GameMainObj extends Component {
         const gdm = GameDataManager.instance;
         const level = gdm.curLevelConfig;
         const finishFlight = gdm.BeginChairFlight(chairId);
+        const refill = gdm.pendingChairCount > 0;
+        if (refill) gdm.beginRefill(chairId);
         // 其他批次落地时，这把椅子可能刚被玩家选中。
-        if (gdm.curSelectChairIdx === chairId) {
+        const selected = gdm.curSelectChairIdx;
+        if (selected === chairId || (refill && selected >= 0 && !gdm.CanClickChair(selected))) {
             gdm.ClearSelectChairId();
-            this.PlayEndHover(chairId);
+            this.PlayEndHover(selected);
         }
         // 狗狗要飞向卡车了 —— 高兴地叫一声。
         //
@@ -2276,41 +2367,49 @@ export class GameMainObj extends Component {
             //    PlayHoverUp 会同步顶掉 `_idleToken`，在途的 smile 必然失效。
             chairNode.sortDog[i].PlayFlyOutSmile();
         }
-        this.scheduleOnce(() => {
-            if (gdm.curLevelConfig !== level) return;
-            for (let i = chairNode.sortDog.length - 1; i >= 0; i--)
-            {
-                // keepFrameAction=true：smile 是一段 1.67s 的序列帧，只播 0.3s 就被
-                // StopAnim() 掐掉的话，整段起飞都是面无表情 —— 起飞后让它笑着飞完。
-                chairNode.sortDog[i].FlyToCarDoor(i*0.1, toDoor, true);
-            }
-            chairNode.touchNode.active = false;
-        }, 0.3);
-        // 飞行后隐藏整把椅子，赎回时需排除这些已清空但不可见的槽位。
-        this.scheduleOnce(() => {
-            if (gdm.curLevelConfig !== level) return;
-            chairNode.node.active = false;
-            // ⚠️ 先把自己上一轮的颜色清掉再抽：`GetRandomDoorColor` 会把
-            //    "Idle / Open 的门正在等的颜色"当成要避开的颜色，而此刻这扇门
-            //    正好是 Open、还带着旧色 ⇒ 不清就等于强制换色（白白少一个候选）。
+        const refreshDoors = () => {
             toDoor.waitDogColor = DogColor.None;
             let doorColor:DogColor = this.GetRandomDoorColor();
             toDoor.CreateWithColor(doorColor);
-            // 当前门先选色，再逐扇补齐已解锁的空门。每次选色都会排除刚分配的颜色。
-            for (const door of this.doorNodes) {
-                if (door === toDoor || door.doorState !== DoorState.Idle || door.waitDogColor !== DogColor.None) continue;
-                const color = this.GetRandomDoorColor();
-                if (color === DogColor.None) break;
-                door.CreateWithColor(color);
+            if (!refill) this.fillEmptyDoors();
+            gdm.isCanClick = true;
+        };
+        const complete = () => {
+            if (gdm.curLevelConfig !== level || !finishFlight()) return;
+            if (refill) {
+                gdm.endRefill();
+                this.fillEmptyDoors();
             }
-            GameDataManager.instance.isCanClick = true;
-        }, 1);
+            gdm.isCanClick = true;
+            callback();
+        };
         this.scheduleOnce(() => {
             if (gdm.curLevelConfig !== level) return;
-            if (!finishFlight()) return;
-            GameDataManager.instance.isCanClick = true;
-            callback();
-        }, 2.0);
+            let flightTime = 0;
+            for (let i = chairNode.sortDog.length - 1; i >= 0; i--) {
+                flightTime = Math.max(flightTime, chairNode.sortDog[i].FlyToCarDoor(i * 0.1, toDoor, true));
+            }
+            chairNode.touchNode.active = false;
+            if (!refill) return;
+            // 等最后一只狗落地再复用，避免旧飞行动画关闭新一批狗。
+            tween(chairNode.node).delay(flightTime + 0.05)
+                .to(0.16, { scale: new Vec3(0.04, 0.04, 1) }, { easing: "quadIn" })
+                .call(() => {
+                    if (gdm.curLevelConfig !== level) return;
+                    this.slideInChair(chairId);
+                    refreshDoors();
+                    this.scheduleOnce(complete, 0.7);
+                }).start();
+        }, 0.3);
+        if (!refill) {
+            this.scheduleOnce(() => {
+                if (gdm.curLevelConfig !== level) return;
+                gdm.retireChair(chairId);
+                chairNode.node.active = false;
+                refreshDoors();
+            }, 1);
+            this.scheduleOnce(complete, 2);
+        }
         return true;
     }
 
