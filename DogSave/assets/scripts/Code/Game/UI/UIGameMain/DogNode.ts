@@ -95,18 +95,18 @@ const prefix = 'audio/sound/';
 export class DogMoveAudio {
     private static lastLift = -1;
     private static lastWood = -1;
-    private static lastBark = -Infinity;
-
-    private static readonly barkIntervalMs = 1800;
-
     static async preload() {
         const sound = SoundManager.instance;
         if (!sound) return;
-        const clips = [...lifts, ...wood, 'dog_nest',
-            ...Object.values(FRAME_COLOR_KEY).map(key => 'dog_' + key + '_home')];
+        const clips = ['dog_select', 'dog_deselect', ...lifts, ...wood, 'dog_nest',
+            ...Object.keys(FRAME_COLOR_KEY).map(id => 'dog_' + FRAME_COLOR_KEY[Number(id)] + '_home')];
         for (let i = 0; i < clips.length && sound === SoundManager.instance; i += 4)
             await Promise.all(clips.slice(i, i + 4).map(name => sound.preloadCue(prefix + name)));
     }
+
+    static select() { SoundManager.instance?.playCue(prefix + 'dog_select'); }
+
+    static deselect() { SoundManager.instance?.playCue(prefix + 'dog_deselect'); }
 
     static launch() {
         this.lastLift = this.lastLift < 0 ? Math.floor(Math.random() * 2) : 1 - this.lastLift;
@@ -124,10 +124,7 @@ export class DogMoveAudio {
     static home(color: DogColor) {
         const sound = SoundManager.instance;
         const key = FRAME_COLOR_KEY[color];
-        const now = game.totalTime;
-        // 连续消除时跳过密集的叫声，不排队补播。
-        if (!key || !sound || sound.SoundVolume <= 0 || now - this.lastBark < this.barkIntervalMs) return;
-        this.lastBark = now;
+        if (!key || !sound || sound.SoundVolume <= 0) return;
         sound.playCue(prefix + 'dog_' + key + '_home');
     }
 }

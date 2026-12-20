@@ -1922,12 +1922,14 @@ export class GameMainObj extends Component {
         else freeDog.HideHammer();
         if (GameDataManager.instance.bombInRoom == roomId) freeDog.ShowBomb();
         else freeDog.HideBomb();
+        DogMoveAudio.select();
         freeDog.PlayHoverUp();
         freeDog.DebugBorrowSnapshot('room' + roomId);
     }
 
     //悬浮椅子上的狗狗
     async PlayHoverUp(chairId:number) {
+        let playedSelect = false;
 
         let chairNode:ChairNode = this.GetChairNodeByChairId(chairId);
         let len = chairNode.sortDog.length;
@@ -1958,6 +1960,10 @@ export class GameMainObj extends Component {
                 await freeDog.CreateDog(dogNode.DogColor, -1);
                 // 抱锤子的狗被抬起来时，锤子也要跟到这只拷贝上
                 this.CopyHammerOverlay(freeDog, chairId, i, dogNode.DogColor);
+                if (!playedSelect) {
+                    DogMoveAudio.select();
+                    playedSelect = true;
+                }
                 freeDog.PlayHoverUp();
                 freeDog.DebugBorrowSnapshot('chair' + chairId + '/slot' + i);
             }
@@ -1978,6 +1984,7 @@ export class GameMainObj extends Component {
             // 覆盖字段**，旧动画回来时读到的就是新那只 —— 把一只正在悬浮的狗塞回池子，
             // 随后被别人借走（两只共用一个节点），而旧那只永远回不来。
             // 见 level_tools/verify_level_loop.py 第 9 项。
+            if (GameDataManager.instance.levelState === LevelState.Playing) DogMoveAudio.deselect();
             roomNode.AnimDog = null;
             animDog.PlayEndHover( ()=>{
                 this.PutAnimEndDog(animDog);
@@ -2010,6 +2017,8 @@ export class GameMainObj extends Component {
                     // 同 PlayEndHoverByRoomId：先摘字段再进动画。否则这 0.1s 内重新选中
                     // 同一根椅子会借走新的一只，而旧回调把**新那只**还回池子。
                     dogNode.AnimDog = null;
+                    // 同组狗狗共用一次落下音效。
+                    if (!pending && GameDataManager.instance.levelState === LevelState.Playing) DogMoveAudio.deselect();
                     pending++;
                     animDog.PlayEndHover( ()=>{
                         this.PutAnimEndDog(animDog);
@@ -2458,13 +2467,11 @@ export class GameMainObj extends Component {
             toDoor.dogIcon.node.active = false;
             toDoor.dogIcon.spriteFrame = null;
             chairNode.touchNode.active = false;
-            let remaining = chairNode.sortDog.length;
+            const batchSize = chairNode.sortDog.length;
+            let remaining = batchSize;
             const arrived = () => {
                 if (gdm.curLevelConfig !== level || remaining <= 0) return;
                 remaining = 0;
-                // 最后一只进屋时整组只叫一次，提前结束的关卡保持安静。
-                if (gdm.levelState === LevelState.Playing && this.node.activeInHierarchy)
-                    DogMoveAudio.home(color);
                 if (!refill) {
                     gdm.retireChair(chairId);
                     chairNode.node.active = false;
@@ -2482,6 +2489,13 @@ export class GameMainObj extends Component {
                     }).start();
             };
             const landed = () => {
+                if (remaining <= 0 || gdm.curLevelConfig !== level) return;
+                // 按实际落地顺序计数，连续消除的每批狗独立播放。
+                const order = batchSize - remaining + 1;
+                if ((order === 1 || order === 3 || order === 5) &&
+                    gdm.levelState === LevelState.Playing && this.node.activeInHierarchy) {
+                    DogMoveAudio.home(color);
+                }
                 if (remaining === 1) arrived();
                 else if (remaining > 1) remaining--;
             };
