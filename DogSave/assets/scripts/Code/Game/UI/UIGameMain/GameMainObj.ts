@@ -547,7 +547,7 @@ export class GameMainObj extends Component {
     lateUpdate(): void
     {
         this.refreshGuide();
-        if (!this.hoverReduction) return;
+        // 即使无需压缩抬升高度，也要跟随正在上移的原槽位。
         for (const copy of this.UsingdDogs) {
             const source = copy.AnimDog;
             if (source?.AnimDog !== copy || copy.DogState !== DogState.InSelect) continue;
@@ -2066,7 +2066,7 @@ export class GameMainObj extends Component {
         {
             // 同 PlayEndHoverByRoomId：FlyToNear 要飞 dis/2500 秒，这期间字段必须已经
             // 是 null，否则重入时旧回调会把**新领的那只**还给池子。
-            const finishFlight = GameDataManager.instance.BeginChairFlight(toChairId);
+            const finishFlight = GameDataManager.instance.BeginChairFlight(toChairId, roomId);
             roomNode.AnimDog = null;
             animDog.FlyToNear(reciveNode[0], ()=>{
                 this.PutAnimEndDog(animDog);
@@ -2375,7 +2375,7 @@ export class GameMainObj extends Component {
         tween(badge).repeatForever(pulse).start();
     }
 
-    private slideInChair(id: number): void {
+    private slideInChair(id: number, complete: () => void): void {
         const data = GameDataManager.instance;
         const moved = data.retireChair(id);
         const incoming = this.chairNodes[id];
@@ -2401,7 +2401,8 @@ export class GameMainObj extends Component {
         this.RefreshCrystalOverlays();
         this.refreshPendingChairs();
         tween(incoming.node).delay(moved.length * 0.045)
-            .to(0.34, { position: end, scale: new Vec3(1, 1, 1) }, { easing: "backOut" }).start();
+            .to(0.34, { position: end, scale: new Vec3(1, 1, 1) }, { easing: "backOut" })
+            .call(complete).start();
     }
 
     //飞入到指定颜色的汽车
@@ -2426,7 +2427,7 @@ export class GameMainObj extends Component {
         if (refill) gdm.beginRefill(chairId);
         // 其他批次落地时，这把椅子可能刚被玩家选中。
         const selected = gdm.curSelectChairIdx;
-        if (selected === chairId || (refill && selected >= 0 && !gdm.CanClickChair(selected))) {
+        if (selected === chairId) {
             gdm.ClearSelectChairId();
             this.PlayEndHover(selected);
         }
@@ -2483,9 +2484,8 @@ export class GameMainObj extends Component {
                     .to(0.16, { scale: new Vec3(0.04, 0.04, 1) }, { easing: "quadIn" })
                     .call(() => {
                         if (gdm.curLevelConfig !== level) return;
-                        this.slideInChair(chairId);
+                        this.slideInChair(chairId, complete);
                         refreshDoors();
-                        this.scheduleOnce(complete, 0.7);
                     }).start();
             };
             const landed = () => {
@@ -2559,7 +2559,7 @@ export class GameMainObj extends Component {
                 sendNode[i].AnimDog = null;
                 if (i == 0)
                 {
-                    const finishFlight = GameDataManager.instance.BeginChairFlight(fromChairId);
+                    const finishFlight = GameDataManager.instance.BeginChairFlight(fromChairId, roomid);
                     animDog._FlyToRoom(roomNode, ()=>{
                         this.PutAnimEndDog(animDog);
                         if (!finishFlight()) return;

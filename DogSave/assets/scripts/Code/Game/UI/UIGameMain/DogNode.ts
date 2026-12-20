@@ -1323,8 +1323,18 @@ export class DogNode extends Component {
         // （关卡复位 / 另一条重入路径），那样这个 onComplete 就**不该**再跑 ——
         // 它末尾的 `callback()` 会把已经借给别人的节点再还一次。
         const recycleGen: number = this._recycleGen;
+        const originalY = originDog?.node.worldPosition.y;
         tween(this.node)
         .to(0.1, { position: newpos }, {
+            onUpdate: () => {
+                if (!originDog || recycleGen !== this._recycleGen) return;
+                // 回落时完整叠加椅子的位移，不改变原来的下降曲线。
+                const delta = originDog.node.worldPosition.y - originalY;
+                if (delta) {
+                    const pos = this.node.position;
+                    this.node.setPosition(pos.x, pos.y + delta / this.node.parent.worldScale.y, pos.z);
+                }
+            },
             onComplete: (target?: object) => {
                 if (recycleGen !== this._recycleGen) return;
                 if (originDog != null && originDog.node != null)
@@ -1369,6 +1379,7 @@ export class DogNode extends Component {
         const side = inward
             ? inward * Math.min(116, 44 + Math.abs(dirY) * 0.144)
             : Math.abs(dirX) < Math.abs(dirY) ? Math.sign(dirY) * height * 0.65 : 0;
+        const targetLocal = new Vec3();
         const recycleGen = this._recycleGen;
         tween(this.node).delay(delay)
         .call(() => {
@@ -1380,9 +1391,13 @@ export class DogNode extends Component {
                 if (recycleGen !== this._recycleGen) return;
                 const t = (1 - Math.cos(Math.PI * ratio)) / 2;
                 const arc = 4 * t * (1 - t);
-                this.node.setPosition(start.x + dirX * t + side * arc,
-                    start.y + dirY * t + lift * arc, start.z + (newpos.z - start.z) * t);
-                this.aimTrail(dirX + (4 - 8 * t) * side, dirY + (4 - 8 * t) * lift);
+                // 目标可能在延迟起飞或飞行中上移，按最新落点计算弧线。
+                GameDataManager.instance.WorldToLocal(this.node.parent, targetDog.node.worldPosition, targetLocal);
+                const dx = targetLocal.x - start.x;
+                const dy = targetLocal.y - 35 - start.y;
+                this.node.setPosition(start.x + dx * t + side * arc,
+                    start.y + dy * t + lift * arc, start.z + (targetLocal.z - start.z) * t);
+                this.aimTrail(dx + (4 - 8 * t) * side, dy + (4 - 8 * t) * lift);
             },
             onComplete: async (target?: object) => {
                 // 飞行途中被回收 ⇒ 整个收尾都不做（`callback()` 里那句

@@ -174,6 +174,7 @@ export class GameDataManager implements IManager {
     private undoing = false;
     // 各批狗可能交错落地。道具和撤销仍需等全部动画结束，点椅子只检查自己的 ID。
     private busyChairIds = new Set<number>();
+    private busyRoomIds = new Set<number>();
     public get isCanClick(): boolean {
         return this.clickEnabled && !this.undoing && this.busyChairIds.size === 0;
     }
@@ -185,7 +186,7 @@ export class GameDataManager implements IManager {
         return Math.max(0, (this.curLevelConfig?.chairs.length ?? 0) - GameDataManager.VISIBLE_CHAIRS);
     }
 
-    // 补位前记录会移动的节点编号，行号更新后仍保持锁定，直到动画完成。
+    // 记录本轮补位范围，阻止重复消除。只有复用的椅子和接狗目标由 busyChairIds 锁定。
     private refillingChairs = new Set<number>();
 
     public beginRefill(id: number): void {
@@ -193,6 +194,10 @@ export class GameDataManager implements IManager {
         for (let i = id % 2; i < GameDataManager.VISIBLE_CHAIRS; i += 2) {
             if (chairs[i].displayRow >= chairs[id].displayRow) this.refillingChairs.add(i);
         }
+    }
+
+    public isRefillingChair(id: number): boolean {
+        return this.refillingChairs.has(id);
     }
 
     public endRefill(): void {
@@ -229,16 +234,21 @@ export class GameDataManager implements IManager {
 
     public CanClickChair(chairId: number): boolean {
         if (this.levelState !== LevelState.Playing || this.undoing) return false;
-        if (!this.curLevelConfig.chairs[chairId]?.isVisible || this.refillingChairs.has(chairId)) return false;
+        if (!this.curLevelConfig.chairs[chairId]?.isVisible) return false;
         // 飞行期间只拦截本次涉及的椅子。没有飞行记录时仍遵守洗牌等全局锁。
         return this.isCanClick || (this.busyChairIds.size > 0 && !this.busyChairIds.has(chairId));
     }
 
-    public BeginChairFlight(chairId: number): () => boolean {
+    public BeginChairFlight(chairId: number, roomId?: number): () => boolean {
         const ids = this.busyChairIds;
         ids.add(chairId);
+        if (roomId != null) this.busyRoomIds.add(roomId);
         // 换关后，旧动画不能释放新关同 ID 的椅子。
-        return () => ids === this.busyChairIds && ids.delete(chairId);
+        return () => {
+            if (ids !== this.busyChairIds || !ids.delete(chairId)) return false;
+            if (roomId != null) this.busyRoomIds.delete(roomId);
+            return true;
+        };
     }
 
     public itemdict: Map<number, number> = new Map<number, number>();
@@ -567,6 +577,7 @@ export class GameDataManager implements IManager {
         this.endRefill();
         this.stolenDogs.length = 0;
         this.busyChairIds = new Set<number>();
+        this.busyRoomIds.clear();
         this.clickEnabled = true;
         this.undoing = false;
         this.moveHistory.length = 0;
@@ -1715,9 +1726,11 @@ export class GameDataManager implements IManager {
 
     public SetSelectRoomId(roomId:number)
     {
-        // 同上：结算后不再接受操作
-        if (this.levelState != LevelState.Playing) return;
-        let roomNode:RoomNode = this.gameMainObj.GetRoomNode(roomId);
+        // 补位期间仍可操作其他狗窝，正在接送狗的窝等自己的飞行结束再开放。
+        if (this.levelState !== LevelState.Playing || this.undoing || this.busyRoomIds.has(roomId)) return;
+        if (!this.isCanClick && !this.refillingChairs.size) return;
+        const roomNode = this.gameMainObj.GetRoomNode(roomId);
+        if (roomNode?.roomState !== RoomState.Free) return;
         if (this.curSelectRoomIdx < 0)
         {
             if (roomNode.sleepDogColor == DogColor.None)

@@ -50,12 +50,8 @@ export class RoomNode extends Component {
 
     start() {
         this.sleepDogColor = DogColor.None;
-        this.touchNode.on(Node.EventType.TOUCH_END, (event) => {
-            console.log('room node touch down : roomIndex = ' + this.roomIndex);
-            if (!GameDataManager.instance.isCanClick)
-                return;
-            if ( this.roomState == RoomState.Free)
-                GameDataManager.instance.SetSelectRoomId(this.roomIndex);
+        this.touchNode.on(Node.EventType.TOUCH_END, () => {
+            GameDataManager.instance.SetSelectRoomId(this.roomIndex);
         }, this);
 
         // 「看广告解锁狗窝」的点击入口 —— 同 DoorNode.start() 那处：

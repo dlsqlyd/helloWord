@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Label, Layout, Node } from 'cc';
+import { _decorator, Button, Component, EventTouch, Label, Layout, Node } from 'cc';
 import { DogNode, DogColor, DogState } from './DogNode';
 import { GameDataManager, LevelState, LevelChairData } from '../../GameDataManager';
 import { SoundManager } from '../../../Module/Resource/SoundManager';
@@ -70,23 +70,28 @@ export class ChairNode extends Component {
     private _sortDogSource: DogNode[] = null;
 
     start() {
-       this.touchNode.active = true;
-        this.touchNode.on(Node.EventType.TOUCH_END, (event) => {
-            if (!GameDataManager.instance.CanClickChair(this.chairId)) return;
-            let isHaveDog = false;
-            let chairDatas = GameDataManager.instance.curLevelConfig.chairs[this.chairId];
-            for (let i = 0; i < chairDatas.dogs.length; i++)
-            {
-                if (chairDatas.dogs[i] > 0)
-                    isHaveDog = true;
-            }
-            if (!isHaveDog && GameDataManager.instance.curSelectChairIdx < 0 && GameDataManager.instance.curSelectRoomIdx < 0)
-            {
-                 console.log('no dog');
-                return;
-            }
-            GameDataManager.instance.SetSelectChairId(this.chairId);
-
+        this.touchNode.active = true;
+        const select = () => {
+            const data = GameDataManager.instance;
+            if (!data.CanClickChair(this.chairId)) return;
+            const chair = data.curLevelConfig.chairs[this.chairId];
+            if (!chair.dogs.some(c => c > 0) && data.curSelectChairIdx < 0 && data.curSelectRoomIdx < 0) return;
+            data.SetSelectChairId(this.chairId);
+        };
+        // 上移时松手点可能已离开触摸区，Cocos 会发送 CANCEL。按下就响应，松手不重复选中。
+        const handled = new Set<number>();
+        this.touchNode.on(Node.EventType.TOUCH_START, (event: EventTouch) => {
+            const id = event.getID();
+            handled.delete(id);
+            if (!GameDataManager.instance.isRefillingChair(this.chairId)) return;
+            handled.add(id);
+            select();
+        }, this);
+        this.touchNode.on(Node.EventType.TOUCH_END, (event: EventTouch) => {
+            if (!handled.delete(event.getID())) select();
+        }, this);
+        this.touchNode.on(Node.EventType.TOUCH_CANCEL, (event: EventTouch) => {
+            handled.delete(event.getID());
         }, this);
 
         // 「看广告解锁椅子」的点击入口。
