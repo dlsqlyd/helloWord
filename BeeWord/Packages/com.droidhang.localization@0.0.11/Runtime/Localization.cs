@@ -1,6 +1,9 @@
 using Cysharp.Threading.Tasks;
 #if BEEWORD_DH_ONLINE
 using DH.Asset;
+#else
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 #endif
 using DH.Localize;
 using System;
@@ -113,6 +116,21 @@ namespace DHFramework.Localization
         private bool init = false;
         private Func<string> getSystemLanguage;
 
+#if !BEEWORD_DH_ONLINE
+        private static async UniTask<T> LoadLocalAsset<T>(string key) where T : UnityEngine.Object
+        {
+            var handle = Addressables.LoadAssetAsync<T>(key);
+            while (!handle.IsDone)
+                await UniTask.Yield();
+            if (handle.Status == AsyncOperationStatus.Succeeded && handle.Result)
+                return handle.Result;
+
+            var error = handle.OperationException;
+            Addressables.Release(handle);
+            throw new InvalidOperationException($"本地化资源加载失败: {key}", error);
+        }
+#endif
+
         public async UniTask Init(string configPath,Func<string> systemLanguageGetter)
         {
             if (init || !Application.isPlaying)
@@ -124,7 +142,7 @@ namespace DHFramework.Localization
 #if BEEWORD_DH_ONLINE
             configData = await AssetsManager.LoadAssetAsync<LocalizationConfig>(configPath);
 #else
-            configData = Resources.Load<LocalizationConfig>(configPath);
+            configData = await LoadLocalAsset<LocalizationConfig>(configPath);
 #endif
             
             if (configData == null)
@@ -188,6 +206,8 @@ namespace DHFramework.Localization
             {
 #if BEEWORD_DH_ONLINE
                 AssetsManager.Release(fontEntry.Value);
+#else
+                Addressables.Release(fontEntry.Value);
 #endif
             }
             
@@ -208,6 +228,14 @@ namespace DHFramework.Localization
             }
             
             cacheMaterialDic.Clear();
+#if !BEEWORD_DH_ONLINE
+            if (configData) Addressables.Release(configData);
+            configData = null;
+            currentLanguageCode = null;
+            cacheFontNameDic.Clear();
+            localeFontConfigData.Clear();
+            init = false;
+#endif
         }
 
         /// <summary>
@@ -269,7 +297,7 @@ namespace DHFramework.Localization
 #if BEEWORD_DH_ONLINE
                     var font = await AssetsManager.LoadAssetAsync<TMP_FontAsset>(fontSettings.FontPath);
 #else
-                    var font = Resources.Load<TMP_FontAsset>(fontSettings.FontPath);
+                    var font = await LoadLocalAsset<TMP_FontAsset>(fontSettings.FontPath);
 #endif
 
                     if (!font)
@@ -312,6 +340,8 @@ namespace DHFramework.Localization
             {
 #if BEEWORD_DH_ONLINE
                 AssetsManager.Release(fontEntry.Value);
+#else
+                Addressables.Release(fontEntry.Value);
 #endif
             }
         }

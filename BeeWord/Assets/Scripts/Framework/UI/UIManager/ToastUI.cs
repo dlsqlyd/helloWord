@@ -72,11 +72,14 @@ namespace SP.Framework
 
         public void ShowClickFx(Vector2 mousePos)
         {
-            var uiCamera = ManagerCenter.UiMgr.uiCamera;
-            var worldPos = uiCamera.ScreenToWorldPoint(mousePos);
-            var pos = clickFx.transform.parent.InverseTransformPoint(worldPos);
-            pos.z = 0;
-            clickFx.transform.localPosition = pos;
+            if (!clickFx || !clickFx.gameObject.activeInHierarchy) return;
+            var canvasRect = (RectTransform)transform;
+            if (!RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    canvasRect, mousePos, ManagerCenter.UiMgr.uiCamera, out var point)) return;
+
+            // Restart even when a previous burst is still playing.
+            clickFx.transform.position = point;
+            clickFx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             clickFx.Play(true);
         }
     }

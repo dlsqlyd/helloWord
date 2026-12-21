@@ -69,6 +69,11 @@ namespace SP.Framework
 
             ManagerCenter.ResMgr.InstantiateAsync(uiRootPath, (gameObject) =>
             {
+                if (!gameObject)
+                {
+                    DHLog.Error($"UI 根节点加载失败，请检查 Addressables 地址 {uiRootPath}");
+                    return;
+                }
                 if (isDestroyed)
                 {
                     ManagerCenter.ResMgr.ReleaseInstance(gameObject);

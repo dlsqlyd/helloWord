@@ -3,6 +3,10 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 #if BEEWORD_DH_ONLINE
 using DH.Asset;
+#else
+using System.Collections.Generic;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 #endif
 using DHFramework;
 using SP.Base;
@@ -12,6 +16,56 @@ namespace SP.Framework
 {
     public partial class ResourceManager : IManager
     {
+#if !BEEWORD_DH_ONLINE
+        private long nextOperationId;
+        private readonly Dictionary<long, AsyncOperationHandle> pendingOperations = new();
+
+        private readonly Dictionary<UObject, Stack<AsyncOperationHandle>> loadedAssets = new();
+
+        private long LoadLocalAsset<T>(string path, Action<T> complete) where T : UObject
+        {
+            var id = ++nextOperationId;
+            var operation = Addressables.LoadAssetAsync<T>(path);
+            pendingOperations.Add(id, operation);
+            operation.Completed += result =>
+            {
+                if (!pendingOperations.Remove(id)) return;
+                if (result.Status != AsyncOperationStatus.Succeeded || !result.Result || complete == null)
+                {
+                    Addressables.Release(result);
+                    complete?.Invoke(null);
+                    return;
+                }
+                var asset = result.Result;
+                if (!loadedAssets.TryGetValue(asset, out var handles))
+                    loadedAssets.Add(asset, handles = new Stack<AsyncOperationHandle>());
+                handles.Push(result);
+                complete(asset);
+            };
+            return id;
+        }
+
+        private long TrackInstance(string path, AsyncOperationHandle<GameObject> operation, Action<GameObject> complete)
+        {
+            var id = ++nextOperationId;
+            pendingOperations.Add(id, operation);
+            operation.Completed += result =>
+            {
+                if (!pendingOperations.Remove(id)) return;
+                if (result.Status != AsyncOperationStatus.Succeeded || !result.Result)
+                {
+                    DHLog.Error($"实例化失败 {path}: {result.OperationException}");
+                    Addressables.Release(result);
+                    complete?.Invoke(null);
+                    return;
+                }
+                if (complete == null) Addressables.ReleaseInstance(result);
+                else complete(result.Result);
+            };
+            return id;
+        }
+#endif
+
         public void Init(Action callback)
         {
 #if BEEWORD_DH_ONLINE
@@ -29,6 +83,12 @@ namespace SP.Framework
         {
 #if BEEWORD_DH_ONLINE
             AssetsManager.CancelLoad(handle);
+#else
+            if (pendingOperations.TryGetValue(handle, out var operation))
+            {
+                pendingOperations.Remove(handle);
+                if (operation.IsValid()) Addressables.Release(operation);
+            }
 #endif
         }
 
@@ -169,8 +229,7 @@ namespace SP.Framework
             RELog.LogAssert(id >= 0, $"LoadAssetAsync {path} 出错");
             return id;
 #else
-            complete?.Invoke(null);
-            return -1;
+            return LoadLocalAsset(path, complete);
 #endif
         }
 
@@ -187,8 +246,7 @@ namespace SP.Framework
             RELog.LogAssert(id >= 0, $"LoadAssetAsync {path} 出错");
             return id;
 #else
-            complete?.Invoke(null);
-            return -1;
+            return LoadLocalAsset(path, complete);
 #endif
         }
 
@@ -205,8 +263,7 @@ namespace SP.Framework
             RELog.LogAssert(id >= 0, $"InstantiateAsync {path} 出错");
             return id;
 #else
-            complete?.Invoke(null);
-            return -1;
+            return TrackInstance(path, Addressables.InstantiateAsync(path), complete);
 #endif
         }
 
@@ -225,8 +282,7 @@ namespace SP.Framework
             RELog.LogAssert(id >= 0, $"InstantiateAsyncWithParent {path} 出错");
             return id;
 #else
-            complete?.Invoke(null);
-            return -1;
+            return TrackInstance(path, Addressables.InstantiateAsync(path, parent, worldStay), complete);
 #endif
         }
 
@@ -246,8 +302,7 @@ namespace SP.Framework
             RELog.LogAssert(id >= 0, $"InstantiateAsyncWithParent {path} 出错");
             return id;
 #else
-            complete?.Invoke(null);
-            return -1;
+            return TrackInstance(path, Addressables.InstantiateAsync(path, position, rotation, parent), complete);
 #endif
         }
 
@@ -266,6 +321,13 @@ namespace SP.Framework
             catch (Exception e)
             {
                 DHLog.Error($"Release exception: {e.Message}\n{e.StackTrace}");
+            }
+#else
+            if (!ReferenceEquals(obj, null) && loadedAssets.TryGetValue(obj, out var handles))
+            {
+                var handle = handles.Pop();
+                if (handles.Count == 0) loadedAssets.Remove(obj);
+                if (handle.IsValid()) Addressables.Release(handle);
             }
 #endif
         }
@@ -286,7 +348,8 @@ namespace SP.Framework
                 DHLog.Error($"ReleaseInstance exception: {e.Message}\n{e.StackTrace}");
             }
 #else
-            UObject.Destroy(gameObject);
+            if (gameObject && !Addressables.ReleaseInstance(gameObject))
+                UObject.Destroy(gameObject);
 #endif
         }
 
