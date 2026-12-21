@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: effects
+  m_EditorClassIdentifier: 
+  m_GroupName: effects
+  m_Data:
+    m_SerializedData: []
+  m_GUID: e56f4e37d905442a39bc1c68c9175688
+  m_SerializeEntries:
+  - m_GUID: 9bb60caf99c5a441694e141962e6f909
+    m_Address: Assets/GameRes/effects/ui/ui_common_clicks
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5e0083ee7957cc438c0bf3f35ccf495
+    m_Address: Assets/GameRes/effects/common/textures/ring/ring_929.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd6f348362f13e84db03f7f8cf0ae1d5
+    m_Address: Assets/GameRes/effects/common/textures/glow/glow_002_a.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 402a3ff5d0fdc4562a39499ca4a0290e, type: 2}
+    - {fileID: 11400000, guid: b32c2af1dd42b4af09031a064b70ec8b, type: 2}
