@@ -1,0 +1,213 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: beeanimation
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Standalone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 12
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: iPhone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 48
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 51
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 7cc02bbd4bb924256989948ad54bc2f7, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 9cf468c0cc752487af636dbf2b5b817d: 21300000
+    - ff56cc51b7d184888134a9942c93119c: 21300000
+    - a1413d811a78a269640117e04ca78e10: 21300000
+    - dfdadfb1024be5cc19f64df863160cf0: 21300000
+    - 648bd512b2d645c47dc7e3dddf2db9ab: 21300000
+    - ae86c6d2feff06d084bb6a3a498fcffd: 21300000
+    - c19470e2ee7f8a9ef5346cc9a28366eb: 21300000
+    - 911547e2a22d95c457a9095227ffd306: 21300000
+    - 3a3fdf036392527d02b0d18c812bb08c: 21300000
+    - 2644b4731d36b88fecd49c8271339d68: 21300000
+    - e49e257378f5f9d9e45df57f785ce600: 21300000
+    - 0fdaf864d608864ad9f0df6dde558451: 21300000
+    - 479a6b74b9b1587400b22c70640cf75c: 21300000
+    - e064b9849362e594650b4bea4475482b: 21300000
+    - bba395663f91de93c9d6f0bb155a2c23: 21300000
+    - 390fc3e6b62ddb1eefd420054350d8fa: 21300000
+    - 0f675e07e8c0a5ab23c8bd5d3fcdee75: 21300000
+    - f7dfb927e60ccd91d7a29a7450bfb750: 21300000
+    - 4cb4a087c98378722775b99deb16c497: 21300000
+    - b0fcd688a9d92b9ec4e1cb5f9bc93854: 21300000
+    - 6bf8789894ae662c1758ea0f9001cb7d: 21300000
+    - c04c99982a0c02a47648d16c7803224e: 21300000
+    - 751fb8a838c5886c2990246743b2bb54: 21300000
+    - a68bfe29e61281edc6a82ea7bf6ed193: 21300000
+    - 2d9a4049c0091f6f5571725a12e2d89a: 21300000
+    - e1e2fa891bb4162d15085ae85256deff: 21300000
+    - c89664b978750a431b90ade630afdf23: 21300000
+    - 5f5a102aaaead5851a0012608b688565: 21300000
+    - cdf78f7a0ddbc563f600b038c544a7b5: 21300000
+    - 2f6f298ad8dfe159a04ff486a3f68835: 21300000
+    - 5818832bc07cfe1ea4467c5b1fa56e4e: 21300000
+    - c7c42fcca0f6c6f2b6bae0b78b8a89da: 21300000
+    - 581a804d11a927f65552e39ad6cd43b5: 21300000
+    - ef3b255d53fddf59f7bcc7b4dfa91550: 21300000
+    - 05f0abcda7fc282096709fdcf0a1304a: 21300000
+    - 871f25fdaeaf6f230d90767a76be5cb8: 21300000
+    - d8ad0cfd80338b57b6b04129dd1bacc1: 21300000
+    - 30119cfdeb559b3becbb488964cc4121: 21300000
+    - fb5eddce2e605faf71065e143f93ad78: 21300000
+    - 7aebd01ff2b9a6343606468d70a99448: 21300000
+    - 32c32c4fb643afed77e9f0b59dc8d4a6: 21300000
+    - c071c5ef985971353561e54a5158a6f5: 21300000
+    - fa6056ef055de42416c17ab3e42d2274: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 9cf468c0cc752487af636dbf2b5b817d, type: 3}
+  - {fileID: 21300000, guid: ff56cc51b7d184888134a9942c93119c, type: 3}
+  - {fileID: 21300000, guid: a1413d811a78a269640117e04ca78e10, type: 3}
+  - {fileID: 21300000, guid: dfdadfb1024be5cc19f64df863160cf0, type: 3}
+  - {fileID: 21300000, guid: 648bd512b2d645c47dc7e3dddf2db9ab, type: 3}
+  - {fileID: 21300000, guid: ae86c6d2feff06d084bb6a3a498fcffd, type: 3}
+  - {fileID: 21300000, guid: c19470e2ee7f8a9ef5346cc9a28366eb, type: 3}
+  - {fileID: 21300000, guid: 911547e2a22d95c457a9095227ffd306, type: 3}
+  - {fileID: 21300000, guid: 3a3fdf036392527d02b0d18c812bb08c, type: 3}
+  - {fileID: 21300000, guid: 2644b4731d36b88fecd49c8271339d68, type: 3}
+  - {fileID: 21300000, guid: e49e257378f5f9d9e45df57f785ce600, type: 3}
+  - {fileID: 21300000, guid: 0fdaf864d608864ad9f0df6dde558451, type: 3}
+  - {fileID: 21300000, guid: 479a6b74b9b1587400b22c70640cf75c, type: 3}
+  - {fileID: 21300000, guid: e064b9849362e594650b4bea4475482b, type: 3}
+  - {fileID: 21300000, guid: bba395663f91de93c9d6f0bb155a2c23, type: 3}
+  - {fileID: 21300000, guid: 390fc3e6b62ddb1eefd420054350d8fa, type: 3}
+  - {fileID: 21300000, guid: 0f675e07e8c0a5ab23c8bd5d3fcdee75, type: 3}
+  - {fileID: 21300000, guid: f7dfb927e60ccd91d7a29a7450bfb750, type: 3}
+  - {fileID: 21300000, guid: 4cb4a087c98378722775b99deb16c497, type: 3}
+  - {fileID: 21300000, guid: b0fcd688a9d92b9ec4e1cb5f9bc93854, type: 3}
+  - {fileID: 21300000, guid: 6bf8789894ae662c1758ea0f9001cb7d, type: 3}
+  - {fileID: 21300000, guid: c04c99982a0c02a47648d16c7803224e, type: 3}
+  - {fileID: 21300000, guid: 751fb8a838c5886c2990246743b2bb54, type: 3}
+  - {fileID: 21300000, guid: a68bfe29e61281edc6a82ea7bf6ed193, type: 3}
+  - {fileID: 21300000, guid: 2d9a4049c0091f6f5571725a12e2d89a, type: 3}
+  - {fileID: 21300000, guid: e1e2fa891bb4162d15085ae85256deff, type: 3}
+  - {fileID: 21300000, guid: c89664b978750a431b90ade630afdf23, type: 3}
+  - {fileID: 21300000, guid: 5f5a102aaaead5851a0012608b688565, type: 3}
+  - {fileID: 21300000, guid: cdf78f7a0ddbc563f600b038c544a7b5, type: 3}
+  - {fileID: 21300000, guid: 2f6f298ad8dfe159a04ff486a3f68835, type: 3}
+  - {fileID: 21300000, guid: 5818832bc07cfe1ea4467c5b1fa56e4e, type: 3}
+  - {fileID: 21300000, guid: c7c42fcca0f6c6f2b6bae0b78b8a89da, type: 3}
+  - {fileID: 21300000, guid: 581a804d11a927f65552e39ad6cd43b5, type: 3}
+  - {fileID: 21300000, guid: ef3b255d53fddf59f7bcc7b4dfa91550, type: 3}
+  - {fileID: 21300000, guid: 05f0abcda7fc282096709fdcf0a1304a, type: 3}
+  - {fileID: 21300000, guid: 871f25fdaeaf6f230d90767a76be5cb8, type: 3}
+  - {fileID: 21300000, guid: d8ad0cfd80338b57b6b04129dd1bacc1, type: 3}
+  - {fileID: 21300000, guid: 30119cfdeb559b3becbb488964cc4121, type: 3}
+  - {fileID: 21300000, guid: fb5eddce2e605faf71065e143f93ad78, type: 3}
+  - {fileID: 21300000, guid: 7aebd01ff2b9a6343606468d70a99448, type: 3}
+  - {fileID: 21300000, guid: 32c32c4fb643afed77e9f0b59dc8d4a6, type: 3}
+  - {fileID: 21300000, guid: c071c5ef985971353561e54a5158a6f5, type: 3}
+  - {fileID: 21300000, guid: fa6056ef055de42416c17ab3e42d2274, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - bee_fly_07
+  - bee_harvest_02
+  - bee_enter_02
+  - bee_idle_02
+  - bee_fly_08
+  - bee_enter_04
+  - bee_takeoff_01
+  - bee_idle_04
+  - bee_fly_06
+  - bee_takeoff_03
+  - bee_carry_03
+  - bee_enter_07
+  - bee_carry_07
+  - bee_carry_06
+  - bee_fly_01
+  - bee_harvest_04
+  - bee_harvest_06
+  - bee_fly_03
+  - bee_idle_03
+  - bee_harvest_05
+  - bee_harvest_01
+  - bee_fly_02
+  - bee_carry_08
+  - bee_enter_03
+  - bee_takeoff_04
+  - bee_idle_05
+  - bee_harvest_07
+  - bee_idle_06
+  - bee_harvest_08
+  - bee_takeoff_02
+  - bee_idle_01
+  - bee_enter_06
+  - bee_fly_04
+  - bee_carry_01
+  - bee_harvest_03
+  - bee_fly_05
+  - bee_takeoff_05
+  - bee_carry_02
+  - bee_enter_05
+  - bee_carry_05
+  - bee_enter_01
+  - bee_enter_08
+  - bee_carry_04
+  m_RenderDataMap: {}
+  m_Tag: beeanimation
+  m_IsVariant: 0
