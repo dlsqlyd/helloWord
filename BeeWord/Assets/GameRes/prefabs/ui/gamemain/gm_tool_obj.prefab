@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!222 &105
+CanvasRenderer:
+  m_GameObject: {fileID: 103}
+  m_CullTransparentMesh: 1
+--- !u!114 &106
+MonoBehaviour:
+  m_GameObject: {fileID: 103}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: 3d5c8014cf1c518d8063c80510f4fef1, type: 3}
+  m_Type: 0
+  m_FillAmount: 1
+--- !u!114 &107
+MonoBehaviour:
+  m_GameObject: {fileID: 103}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5d0d96d64d1c0448fb11e468cbc0979b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &103
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 104}
+  - component: {fileID: 105}
+  - component: {fileID: 106}
+  - component: {fileID: 107}
+  m_Layer: 5
+  m_Name: e_tool_btn
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &104
+RectTransform:
+  m_GameObject: {fileID: 103}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 102}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.0, y: 0.0}
+  m_SizeDelta: {x: 170, y: 170}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &110
+CanvasRenderer:
+  m_GameObject: {fileID: 108}
+  m_CullTransparentMesh: 1
+--- !u!114 &111
+MonoBehaviour:
+  m_GameObject: {fileID: 108}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Sprite: {fileID: 21300000, guid: f2235e1ee571575aae9e93a8d2bddd27, type: 3}
+  m_Type: 0
+  m_FillAmount: 1
+--- !u!1 &108
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 109}
+  - component: {fileID: 110}
+  - component: {fileID: 111}
+  m_Layer: 5
+  m_Name: e_icon_img
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &109
+RectTransform:
+  m_GameObject: {fileID: 108}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 102}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.5, y: 3.0}
+  m_SizeDelta: {x: 139, y: 102}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &114
+CanvasRenderer:
+  m_GameObject: {fileID: 112}
+  m_CullTransparentMesh: 1
+--- !u!114 &115
+MonoBehaviour:
+  m_GameObject: {fileID: 112}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Color: {r: 0.08235294117647059, g: 0.2823529411764706, b: 0.5019607843137255, a: 1}
+  m_RaycastTarget: 0
+  m_text: "×2"
+  m_fontAsset: {fileID: 11400000, guid: 1a6c00b1863f84ca8af41d3583f1310a, type: 2}
+  m_fontSize: 36.0
+  m_fontSizeBase: 36.0
+  m_fontColor: {r: 0.08235294117647059, g: 0.2823529411764706, b: 0.5019607843137255, a: 1}
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_enableWordWrapping: 0
+--- !u!1 &112
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 113}
+  - component: {fileID: 114}
+  - component: {fileID: 115}
+  m_Layer: 5
+  m_Name: e_boost_txt
+  m_TagString: FontText
+  m_IsActive: 1
+--- !u!224 &113
+RectTransform:
+  m_GameObject: {fileID: 112}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 102}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.5, y: -34.0}
+  m_SizeDelta: {x: 81, y: 46}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &116
+MonoBehaviour:
+  m_GameObject: {fileID: 101}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1f66740327525fdcb00ae36cce9aba57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &101
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 102}
+  - component: {fileID: 116}
+  m_Layer: 5
+  m_Name: gm_tool_obj
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &102
+RectTransform:
+  m_GameObject: {fileID: 101}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 104}
+  - {fileID: 109}
+  - {fileID: 113}
+  m_Father: {fileID: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.0, y: 0.0}
+  m_SizeDelta: {x: 170, y: 170}
+  m_Pivot: {x: 0.5, y: 0.5}

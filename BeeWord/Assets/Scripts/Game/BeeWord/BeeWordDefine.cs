@@ -1,7 +1,7 @@
 namespace Slot.Game.BeeWord
 {
     // 蜂巢拼词 30 种小格颜色（按色相顺序编号 01~30）
-    // 选色原则：在 sRGB 池中按 CIELAB 最远点采样，30 色两两最小色差 ΔE >= 29.7，肉眼可明显区分
+    // 选色原则：在 sRGB 池中按 CIELAB 最远点采样，30 色两两最小色差 ΔE >= 25.9，肉眼可明显区分
     public enum BeeColor
     {
         GrayBrown = 0,      // 01 灰棕   #8D6E63
@@ -32,7 +32,7 @@ namespace Slot.Game.BeeWord
         LotusPink = 25,     // 26 藕粉   #DF90BA
         Coral = 26,         // 27 珊瑚红 #E75A6D
         Red = 27,           // 28 正红   #D4111E
-        InkBlack = 28,      // 29 墨黑   #202020
+        Indigo = 28,        // 29 靛紫   #823CDD
         LightMint = 29,     // 30 浅薄荷 #C7F0DB
     }
 
@@ -99,7 +99,7 @@ namespace Slot.Game.BeeWord
             new BeeRgb(223, 144, 186),  // 26 藕粉   #DF90BA
             new BeeRgb(231, 90, 109),   // 27 珊瑚红 #E75A6D
             new BeeRgb(212, 17, 30),    // 28 正红   #D4111E
-            new BeeRgb(32, 32, 32),     // 29 墨黑   #202020
+            new BeeRgb(130, 60, 221),   // 29 靛紫   #823CDD
             new BeeRgb(199, 240, 219),  // 30 浅薄荷 #C7F0DB
         };
 
