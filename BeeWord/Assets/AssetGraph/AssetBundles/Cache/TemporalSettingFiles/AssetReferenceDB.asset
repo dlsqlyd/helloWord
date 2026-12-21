@@ -12,5 +12,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee4bc21567f434b598a3c96ba4946372, type: 3}
   m_Name: AssetReferenceDB
   m_EditorClassIdentifier: 
-  m_assets: []
+  m_assets:
+  - m_assetDatabaseId: c3a06743db1f8415b962ea1790b57d33
+    m_importFrom: Assets/StreamingAssets/build_info
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 09cfa32269f06464ab394c686b27d88a
+    m_importFrom: Assets/AssetGraph/AssetBundles/Cache/TemporalSettingFiles/AssetReferenceDB.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c6c4a831c6ef5c0288e73bbe33950ba2
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/game_main_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3a404ab716604452aa3b9c43f165327a
+    m_importFrom: Assets/UniversalRenderPipelineGlobalSettings.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0c52100d977b5cdea9fe6c5463c76b0f
+    m_importFrom: Assets/GameRes/ui/img/gamemain/049_e_tray_img.png
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 78743453957f54f39249a654d56c61a8
+    m_importFrom: Assets/Scripts/Game/BeeWord/GameMain/GameMainUIBase.cs
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e718d0496c2c8432ea0c53f1eb21fb49
+    m_importFrom: Assets/Scripts/Game/Game/GameMain/UI/GameMainUI.cs
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: be40131d54eb44ee19bec4e73e01e2e0
+    m_importFrom: Assets/Scripts/Game/Game/GameMain
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 350df8077c33f43c2b29ad5f8cff584a
+    m_importFrom: Assets/Scripts/Game/Game
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e36266814e8924922b3cece3efc70abb
+    m_importFrom: Assets/Scripts/Game/Game/GameMain/UI
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2a7631cc1b9d748eca1892f09b97ec32
+    m_importFrom: Assets/Scripts/Game/Game/GameMain/UI/GameMainUIBase.cs
+    m_exportTo: 
+    m_variantName: 
   m_version: 2

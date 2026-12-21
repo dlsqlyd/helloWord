@@ -6,6 +6,6 @@ namespace Slot.Game
         public const string PrefabPath = "prefabs/ui/gamemain/game_main_ui.prefab";
         public override void Init() { }
         public override void Refresh() { }
-        public GameMainItem[] Items => GetComponentsInChildren<GameMainItem>(true);
+        
     }
 }
