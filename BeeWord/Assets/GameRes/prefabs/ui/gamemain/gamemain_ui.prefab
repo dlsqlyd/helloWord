@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 6615445984053216645}
   - component: {fileID: 4500276098728740213}
   - component: {fileID: 199160879203813619}
-  - component: {fileID: 957389364}
+  - component: {fileID: 1415417367}
   m_Layer: 5
   m_Name: gamemain_ui
   m_TagString: Untagged
@@ -442,46 +442,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &957389364
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2690325045130673703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e0b80047e4df460284ac648f2722f1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsBlur: 0
-  closed: 0
-  uiResContainer: {fileID: 0}
-  registeredUIObjList: []
-  e_bgImg: {fileID: 5330848903374798446}
-  e_leftBranchImg: {fileID: 7746607800706359021}
-  e_rightBranchImg: {fileID: 684517393287584349}
-  e_targetGo: {fileID: 6462709732242133115}
-  e_panelImg: {fileID: 7820417758560695177}
-  e_dividerLeftImg: {fileID: 7679171103152536635}
-  e_dividerRightImg: {fileID: 5429163985559528384}
-  e_subtitleTxt: {fileID: 4301789359746190255}
-  e_letterRtf: {fileID: 2551998342939431160}
-  e_hoverGo: {fileID: 7836805980171020310}
-  e_badgeImg: {fileID: 5467848734570993311}
-  e_labelTxt: {fileID: 6844914124408407039}
-  e_countTxt: {fileID: 270677459659431458}
-  e_boardRtf: {fileID: 1784178446496618414}
-  e_beeRtf: {fileID: 5663691208658272574}
-  e_trayGo: {fileID: 7552178005319464461}
-  e_queueGo: {fileID: 4967389935407368780}
-  e_colorGrid1Rtf: {fileID: 2782638412432581619}
-  e_colorGrid2Rtf: {fileID: 4152566721030228338}
-  e_colorGrid3Rtf: {fileID: 6260020388262445291}
-  e_colorGrid4Rtf: {fileID: 5185031640960605677}
-  e_colorGrid5Rtf: {fileID: 1650819499385174400}
-  e_toolsGo: {fileID: 7964752910746582437}
-  e_dockImg: {fileID: 5968452677573589488}
 --- !u!1 &3276634697988758226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2536,3 +2496,39 @@ DefaultAsset:
   m_Message: This default asset was generated because the worker process has crashed
     during last import.
   m_IsWarning: 1
+--- !u!114 &1415417367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690325045130673703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e0b80047e4df460284ac648f2722f1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  e_bgImg: {fileID: 5330848903374798446}
+  e_leftBranchImg: {fileID: 7746607800706359021}
+  e_rightBranchImg: {fileID: 684517393287584349}
+  e_targetGo: {fileID: 6462709732242133115}
+  e_panelImg: {fileID: 7820417758560695177}
+  e_dividerLeftImg: {fileID: 7679171103152536635}
+  e_dividerRightImg: {fileID: 5429163985559528384}
+  e_subtitleTxt: {fileID: 4301789359746190255}
+  e_letterRtf: {fileID: 2551998342939431160}
+  e_hoverGo: {fileID: 7836805980171020310}
+  e_badgeImg: {fileID: 5467848734570993311}
+  e_labelTxt: {fileID: 6844914124408407039}
+  e_countTxt: {fileID: 270677459659431458}
+  e_boardRtf: {fileID: 1784178446496618414}
+  e_beeRtf: {fileID: 5663691208658272574}
+  e_trayGo: {fileID: 7552178005319464461}
+  e_queueGo: {fileID: 4967389935407368780}
+  e_colorGrid1Rtf: {fileID: 2782638412432581619}
+  e_colorGrid2Rtf: {fileID: 4152566721030228338}
+  e_colorGrid3Rtf: {fileID: 6260020388262445291}
+  e_colorGrid4Rtf: {fileID: 5185031640960605677}
+  e_colorGrid5Rtf: {fileID: 1650819499385174400}
+  e_toolsGo: {fileID: 7964752910746582437}
+  e_dockImg: {fileID: 5968452677573589488}

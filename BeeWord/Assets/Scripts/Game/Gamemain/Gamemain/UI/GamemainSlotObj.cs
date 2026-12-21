@@ -1,0 +1,22 @@
+//自动生成Base脚本
+using UnityEngine;
+using UnityEngine.UI;
+using SP.Framework;
+using TMPro;
+namespace Slot.Game
+{
+	public class GamemainSlotObj : UIObject
+	{
+		public Image bg;
+		public Transform gridRoot;
+		public Transform beeRoot;
+
+		public override void Init()
+		{
+		}
+		public override void Refresh()
+		{
+		}
+
+	}
+}

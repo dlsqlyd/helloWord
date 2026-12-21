@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 102}
+  - component: {fileID: 4452371188628676468}
   m_Layer: 5
   m_Name: gm_tile_obj
   m_TagString: Untagged
@@ -37,6 +38,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 138, y: 103}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4452371188628676468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57ba358b177b142e58c3eee832a78b2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiObjects: []
+  uIState: 0
+  Param1: 0
+  Param2: 0
+  e_numberTxt: {fileID: 111}
+  e_bgImg: {fileID: 106}
+  eBtn: {fileID: 107}
 --- !u!1 &103
 GameObject:
   m_ObjectHideFlags: 0
