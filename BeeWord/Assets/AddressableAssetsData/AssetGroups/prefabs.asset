@@ -1,0 +1,425 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: prefabs
+  m_EditorClassIdentifier: 
+  m_GroupName: prefabs
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 0187f13c998794d2a8146ce8889d4ba1
+  m_SerializeEntries:
+  - m_GUID: 04a6fdfe981ca47a6b626f19af4d4862
+    m_Address: prefabs/ui/common/cell/common_res_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0eae5a143e6a14526a8b47aec8343484
+    m_Address: prefabs/ui/common/tagBtn.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 126ce44344608460d8c5a92fbea779e0
+    m_Address: prefabs/ui/common/item/e_reward_cell_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14647e28d327f1f4d97955add4ef83d8
+    m_Address: prefabs/ui/common/object/common_multi_attr_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15b15177cc7680b478d71014e8efcb62
+    m_Address: prefabs/ui/common/object/common_summon_btns_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 185b03b642678ab4f90bfd05d69afcd5
+    m_Address: prefabs/ui/common/object/common_normal_attr_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ad2f0b4fdac046ab9a9418cb754939e
+    m_Address: prefabs/ui/common/common_tips_msg_pop_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c6e87811de4844baa9d0cfcc9e801f5
+    m_Address: prefabs/ui/common/item/common_equip_cell_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dbb73ade9813294d820aeb9f961a093
+    m_Address: prefabs/ui/common/object/common_attr_role_ui_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25d5cb42f2742624bb1bfd65ba5d5a52
+    m_Address: prefabs/ui/common/object/common_star_h_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a0842642b5ba6a4c85a69015a8277b1
+    m_Address: prefabs/ui/common/common_type_num_img.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2cd6a31c6dfbdf84bad9046c1fe7d220
+    m_Address: prefabs/ui/common/object/common_guide_finger.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3708bfccb73d44e78a3785534f8f9538
+    m_Address: prefabs/ui/common/object/common_consume_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b83efa1bef98964bb9801e604206d9c
+    m_Address: prefabs/ui/common/object/common_reward_item2_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e51c5558a61f4849be94a9ded280bc6
+    m_Address: prefabs/ui/common/common_joy_stick_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40264426b0f0343c9ab01ef2475acdca
+    m_Address: prefabs/ui/common/cell/common_res2_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4cabec57c59a47a46aed4aa0c9ebea3c
+    m_Address: prefabs/ui/common/common_random_box_preview_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e5aedaef4dd8eb46b7abbee0bb9d172
+    m_Address: prefabs/ui/common/object/common_attr_item4_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 500fce5adb7aaf44c925841524f54982
+    m_Address: prefabs/ui/common/object/common_consume2_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50bfa640b20b54341aff34cc4b9e38e9
+    m_Address: prefabs/ui/shop/obj/shop_pass_tab_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51066f149c31b48cb9294682358ca478
+    m_Address: prefabs/ui/gm/gm_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 575ab334fc1ad4660819312a5b081578
+    m_Address: prefabs/ui/common/common_tips_pop_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58dce86fa61af4f39ba14e8a8a0c55ed
+    m_Address: prefabs/ui/common/object/common_bottom_pages_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a6645b5bb6f99040a51eff7b258ad8a
+    m_Address: prefabs/ui/shop/shop_main_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b7c199f4a69a354dbc078c1839b742a
+    m_Address: prefabs/ui/common/object/common_attr_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d15e341d58ed0d4e9eb2182ab2ff405
+    m_Address: prefabs/ui/shop/gift/shop_gift_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f04ee4b3b90a41d8af0688a7d83ee24
+    m_Address: prefabs/ui/login/login_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60524d851a9db412abfd36e797a04869
+    m_Address: prefabs/ui/common/Point/ui_red_point.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60f390f7ba45740b1b4e0a928a7e307b
+    m_Address: prefabs/ui/common/common_icon_tips_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6443d18db837340eea586ab21afb9d98
+    m_Address: prefabs/ui/common/object/common_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6501a67272478449c97122ef5b9304e7
+    m_Address: prefabs/ui/ui_root.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 658cef52eda375e4bb96d67fabd63e9a
+    m_Address: prefabs/ui/common/object/common_attr_strength_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b5a1104e9fa63e499a149ae61d76708
+    m_Address: prefabs/ui/common/object/common_head_info_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 724ce0d49cd884650b85e98be568c6f7
+    m_Address: prefabs/ui/setting/setting_rename_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72a159434ac2a4252b962a838a39a9e7
+    m_Address: prefabs/ui/common/Point/redPoint.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76e39c182c64b411ba4b9d7cef1b4443
+    m_Address: prefabs/ui/common/common_des_tips_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 787b0c3d19234be4b94ab6cc8d4b9d6f
+    m_Address: prefabs/ui/shop/obj/shop_time_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7aa97fc4da9e6ac458ee4287f11a1d65
+    m_Address: prefabs/ui/shop/obj/shop_card_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d5b69ec3051b46a9997859462c8cc75
+    m_Address: prefabs/ui/common/object/common_compare_attr_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e6580852359445c381c66765eef68f1
+    m_Address: prefabs/ui/common/common_reward_tips_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ff1df7b84e0d914e958596337cd168a
+    m_Address: prefabs/ui/common/object/common_equip_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 860fb8194ee6c417296259265bfd4938
+    m_Address: prefabs/ui/setting/setting_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8941a8cf20e6c0f409b0dfda33b32c11
+    m_Address: prefabs/ui/ui_transcene.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bf3a46152b21419c9e8eaeb167d820b
+    m_Address: prefabs/ui/common/item/attri_txt_item.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d178eda49d3f494d86dbf131675cb74
+    m_Address: prefabs/ui/shop/pass/shop_pass_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90d18181f054d4e47adaa79cf7402dc3
+    m_Address: prefabs/ui/common/object/common_success_tips_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95b8d042bbdf941b2a6bf1c70f2d9184
+    m_Address: prefabs/ui/common/common_rewards_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95dd47ca429f946509222eca1d4e3659
+    m_Address: prefabs/ui/gm/gm_send_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99f7c35727b5a654187bc8c4c2e39296
+    m_Address: prefabs/ui/common/common_skill_cell_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9fecf3f68e23efc40b1ab80cb227dc07
+    m_Address: prefabs/ui/common/object/common_bottom_tabs_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1fd0ba4663634b69a851313189c6e40
+    m_Address: prefabs/ui/common/object/avatar_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3019c3a2ea12aa41a6e4b70f2dbb857
+    m_Address: prefabs/ui/common/common_skill_img.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a555151ff1c294442837b8755be82aaa
+    m_Address: prefabs/ui/common/item/rewardScrollViewGrid.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a874dbb77e93bb04c9336b263f54dd30
+    m_Address: prefabs/ui/shop/normal/shop_normal_grocery_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa1612ed86d433b469c083bd56a284ae
+    m_Address: prefabs/ui/shop/normal/shop_normal_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ada5c86677786154cb73af4ac2214f4d
+    m_Address: prefabs/ui/common/object/common_equip_attr_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aed29fd02ee6e93409e3fd028a484d7f
+    m_Address: prefabs/ui/common/object/common_rank_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af489b89ad5a47546bcd66a740998ca3
+    m_Address: prefabs/ui/common/common_small_tips_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b06c462a07a967a4e98b1228e4a27cec
+    m_Address: prefabs/ui/common/object/common_attr_item5_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b68a733c47194d049b7f28f844c7e364
+    m_Address: prefabs/ui/shop/gift/shop_gift_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be05a5670678fe741acc6c43172781f1
+    m_Address: prefabs/ui/debug/Debug.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2d570d6220c618458bf6ffa3327bc82
+    m_Address: prefabs/ui/common/object/common_attr_upgrade_item_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c473c340f20f24857b798243c275fa7d
+    m_Address: prefabs/ui/common/cell/common_res1_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c4be2be67fab440e8b45b16e651f775a
+    m_Address: prefabs/ui/common/guild_manage_tip_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c56be60f2e44d8449b30e7a7b7a6fd58
+    m_Address: prefabs/ui/common/object/common_rewards_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8d651261f6ee4e71b941a5a85aeaa87
+    m_Address: prefabs/ui/common/common_edit_pop_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c98dd75d3bb8e3943bb36dbf5cbfd485
+    m_Address: prefabs/ui/shop/monthCard/shop_monthCard_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9fafe17f71eb4e91aedc3217f0d2669
+    m_Address: prefabs/ui/common/item/rewardScrollView.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb5bf98167c2e3e4e80c853c0fdd3a02
+    m_Address: prefabs/ui/common/object/common_head_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cfd5f6f692f37904bb64dc6fca1eabd0
+    m_Address: prefabs/ui/common/common_sellConfirm_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbc75713743114daabe86406199aac28
+    m_Address: prefabs/ui/gm/battle_gm_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc0350dbbba0a489a80fb76756ff53c5
+    m_Address: prefabs/ui/common/common_skill_tips_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: deaee5872919f43e2b1f7f680446a081
+    m_Address: prefabs/ui/common/common_pop_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df13a7397cdcb44309ee2bd0101b3deb
+    m_Address: prefabs/ui/common/common_item_multi_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dfd90b8c2d378ec42afc2ff006efe791
+    m_Address: prefabs/ui/common/object/common_head_r_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2b07cb66efa45048b5d8b025f2fd34b
+    m_Address: prefabs/ui/common/object/common_player_data_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6365a0b463f5c64fbce5e0cf2e5e0a9
+    m_Address: prefabs/ui/common/object/common_attr_item2_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f71f1e3dfbb03e14987e50be7b6a64ff
+    m_Address: prefabs/ui/common/cell/common_res3_cell.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fae9c63990d78492b8263374abfff577
+    m_Address: prefabs/ui/shop/shop_buy_multi_ui.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff1368379bc27d04f8461d16aa2574d9
+    m_Address: prefabs/ui/common/object/common_attr_item3_obj.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: db84e18fdf119470a94acb6ced7714ec, type: 2}
+    - {fileID: 11400000, guid: f6df8ac4c69c446f7894e886b3accbd2, type: 2}

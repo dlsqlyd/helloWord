@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: StartupGroup
+  m_EditorClassIdentifier: 
+  m_GroupName: StartupGroup
+  m_Data:
+    m_SerializedData: []
+  m_GUID: b6adfee51fd5f408bb010f30059226b1
+  m_SerializeEntries:
+  - m_GUID: 065a71b97c4ce45e8acc517e09ec886f
+    m_Address: Startup/Localization/LocalizationConfig
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0d9ce7cbc7b294d4f8c21e16e18a6cf6
+    m_Address: Startup/Config/bson/zh/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14ece4e7001d44b99a26fbcbad35d61b
+    m_Address: Startup/MessageDlg
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1bac3a6402b2249be8fc1ae690cb29e8
+    m_Address: Startup/Config/bson/pt/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b31d29e253d84e87b7ae0ed12c796e6
+    m_Address: Startup/Config/bson/es/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63a2dd28ee6004f4fbedcb4aa9de364a
+    m_Address: Startup/Config/bson/en/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67a54f15c06a44e0b97f2efd3e179fcb
+    m_Address: Startup/Config/bson/cn/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c95d9d30ad554afeb59fa3ccd8d35af
+    m_Address: Startup/UserAgreementDlg
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 809998da868ff4f528e67612c3833042
+    m_Address: Assets/GameRes/Startup/startup.spriteatlas
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd6995f6e285e4e598e0d81c76957bb6
+    m_Address: Startup/Config/bson/ko/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1def83fed0e94b168e356a4fdf41a38
+    m_Address: Startup/Config/bson/th/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d51d3996330e84cc39215981e08021ad
+    m_Address: Startup/Config/bson/ja/StartupLanguage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f06ca54f5cbd14ac0a511da9a8bdcc46
+    m_Address: Startup/StartupMainDlg
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 2ec7e9fa83da14753b113e480635f132, type: 2}
+    - {fileID: 11400000, guid: c9afd422db98f404bbe892a14481295e, type: 2}

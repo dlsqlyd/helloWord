@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: LocalizationFont
+  m_EditorClassIdentifier: 
+  m_GroupName: LocalizationFont
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 9adf289dd68f94c3dbd4458efa82d32e
+  m_SerializeEntries:
+  - m_GUID: 398f84adb7988450f8e15b62c121d66a
+    m_Address: pt/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 440935b7813994a30b4c14822d1167e7
+    m_Address: cn/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f78e48bbe8c74d6893e070a39ac3890
+    m_Address: en/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c70d72a118b440689db3103bd4b8482
+    m_Address: ja/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73ad5aef31da249eeba2640edd4b66b3
+    m_Address: zh/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 814bed00fdf3b4ae1ad877559d483d82
+    m_Address: Dynamic/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6b4dac265b7e4a009c31694e97aa103
+    m_Address: es/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9b2d8f12c3c74d76bc2456f2c3a21ed
+    m_Address: battle/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd5ef5a17c07543a9afae67ed1c01cf8
+    m_Address: ko/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f556bea6776d44276ac981cb5b9c4188
+    m_Address: th/fonts/text
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 0c7f3d880c0d9468793611a13d882826, type: 2}
+    - {fileID: 11400000, guid: 723221f758e9e4f2d80137c28fe60c1f, type: 2}

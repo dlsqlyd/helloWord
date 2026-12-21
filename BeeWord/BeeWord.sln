@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.TextMeshPro.Editor", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E7.NotchSolution.Editor", "E7.NotchSolution.Editor.csproj", "{6e16319e-05f0-ae84-bf8c-d53a627ba14a}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DHHybridCLR.Runtime", "DHHybridCLR.Runtime.csproj", "{7391c563-12f2-db49-43e9-f6e5ff9ee501}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slot.Config", "Slot.Config.csproj", "{02fdfc60-f444-1e57-9bf8-9d8406a9b4e9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slot.Data", "Slot.Data.csproj", "{e95dddc0-d7af-c5ba-4f83-f2a7a044c00b}"
@@ -56,6 +58,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.AssetGraph.EditorTests", "Unity.AssetGraph.EditorTests.csproj", "{4121d5ea-ba89-7de0-995b-c916f7e82691}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DH.Config", "DH.Config.csproj", "{8e9df9fc-2549-7e7d-d91e-71b120102009}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DHHybridCLR.Editor", "DHHybridCLR.Editor.csproj", "{87d629c4-1ad3-c904-465f-47f419eb6eaf}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "spine-unity", "spine-unity.csproj", "{07a32a2a-0917-2537-5e00-73655556294c}"
 EndProject
@@ -94,6 +98,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{9d8f6d41-226d-0be7-6bb5-1e34e37caca0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor-firstpass", "Assembly-CSharp-Editor-firstpass.csproj", "{2a39664f-ce9f-5689-241b-632e1821a6bf}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DH.AssetsTool", "DH.AssetsTool.csproj", "{8f0196fc-71cc-8b7c-afc6-118db71c29bd}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.RenderPipelines.Universal.Editor.Tests", "Unity.RenderPipelines.Universal.Editor.Tests.csproj", "{206b09e7-a113-7ce4-1d78-1919dfbe6190}"
 EndProject
@@ -144,6 +150,8 @@ Global
 		{58d77742-a01b-817a-acd6-f1f60aa9833f}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6e16319e-05f0-ae84-bf8c-d53a627ba14a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6e16319e-05f0-ae84-bf8c-d53a627ba14a}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7391c563-12f2-db49-43e9-f6e5ff9ee501}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7391c563-12f2-db49-43e9-f6e5ff9ee501}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{02fdfc60-f444-1e57-9bf8-9d8406a9b4e9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{02fdfc60-f444-1e57-9bf8-9d8406a9b4e9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{e95dddc0-d7af-c5ba-4f83-f2a7a044c00b}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -174,6 +182,8 @@ Global
 		{4121d5ea-ba89-7de0-995b-c916f7e82691}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8e9df9fc-2549-7e7d-d91e-71b120102009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8e9df9fc-2549-7e7d-d91e-71b120102009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87d629c4-1ad3-c904-465f-47f419eb6eaf}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87d629c4-1ad3-c904-465f-47f419eb6eaf}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{07a32a2a-0917-2537-5e00-73655556294c}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{07a32a2a-0917-2537-5e00-73655556294c}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{f31f2476-022c-67bb-2296-62c572de6cd1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -212,6 +222,8 @@ Global
 		{9d8f6d41-226d-0be7-6bb5-1e34e37caca0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2a39664f-ce9f-5689-241b-632e1821a6bf}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2a39664f-ce9f-5689-241b-632e1821a6bf}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8f0196fc-71cc-8b7c-afc6-118db71c29bd}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8f0196fc-71cc-8b7c-afc6-118db71c29bd}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{206b09e7-a113-7ce4-1d78-1919dfbe6190}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{206b09e7-a113-7ce4-1d78-1919dfbe6190}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62e23f8c-b7d5-5bcc-7f7d-5025fbc19695}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

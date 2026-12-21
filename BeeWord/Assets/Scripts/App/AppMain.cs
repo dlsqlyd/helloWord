@@ -23,8 +23,26 @@ public class AppMain : MonoBehaviour
     [SerializeField] [Header("启动屏对象")] private GameObject StartupObj;
     [SerializeField] [Header("事件节点")] private GameObject EventSystemRoot;
     [SerializeField][Header("转圈圈Log")] private GameObject Reporter;
+#if !BEEWORD_DH_ONLINE
+    private void Start()
+    {
+#if WECHAT_MINI
+        RunPreLoad();
+#endif
+        RunMain(null, null, null);
+    }
+#endif
+
     private void Awake()
     {
+#if !BEEWORD_DH_ONLINE
+        // The offline build has no Startup assembly. Stop the legacy loader before Start.
+        foreach (var root in FindObjectsOfType<DHHybridCLR.Scripts.GameRoot>(true))
+        {
+            if (root.gameObject.scene == gameObject.scene)
+                root.enabled = false;
+        }
+#endif
 #if !UNITY_EDITOR && WECHAT_MINI
         foreach (var go in DontDestroys)
         {
@@ -111,7 +129,7 @@ public class AppMain : MonoBehaviour
         GameCenter.MrAdapter = DH.JsSDK.MrSDKAdapter.Instance;
         WxDeviceUtilityHelper.GameAdapter = DH.JsSDK.WXGameAdapter.Instance;
 #endif
-UnityEngine.Debug.LogError("====appmmain RunMain====");
+        DHLog.Debug("[AppMain] RunMain");
         StartGame.Main().Forget();
         //GameCenter.StartGame();
     }

@@ -1,16 +1,18 @@
-#if BEEWORD_DH_ONLINE
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+#if BEEWORD_DH_ONLINE
 using DH.Asset;
 using DH.Asset.Editor;
+#else
+using TaskBenchmark = DHFramework.Benchmark;
+#endif
 using DHEditor.Toolset;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.Build.Player;
-using UnityEditor.Compilation;
 using UnityEngine;
 using UnityEngine.AssetGraph;
 using Debug = UnityEngine.Debug;
@@ -23,7 +25,6 @@ using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEditor.Build;
 using UnityEngine.ResourceManagement.Util;
 using AddressableAssetGroup = UnityEditor.AddressableAssets.Settings.AddressableAssetGroup;
-using System.Linq;
 using HybridCLR.Editor.Installer;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using WeChatWASM;
@@ -32,19 +33,6 @@ namespace DH.Tool
 {
     public static class ProjectBuild
     {
-        private class AssetBatchEditor : IDisposable
-        {
-            public AssetBatchEditor()
-            {
-                AssetDatabase.StartAssetEditing();
-            }
-
-            public void Dispose()
-            {
-                AssetDatabase.StopAssetEditing();
-            }
-        }
-
         public static readonly string DllBuildPath =
             $"{Application.dataPath.Replace("Assets", null)}/DllBuild";
         
@@ -89,34 +77,11 @@ namespace DH.Tool
             }
         }
         
-        /// <summary>
-        /// XLua代码重新生成
-        /// </summary>
-        private static void GenerateXLuaWrapper()
-        {
-#if !UNITY_WEBGL && !WECHAT_MINI
-            using (new AssetBatchEditor())
-            {
-                using (new TaskBenchmark("XLua代码"))
-                {
-                   /* Info($"清理XLua代码");
-                    CSObjectWrapEditor.Generator.ClearAll();
-                    Info($"开始生成XLua代码");
-                    CSObjectWrapEditor.Generator.GenAll();*/
-                }
-            }
-
-            using (new TaskBenchmark("编译 CSharp 代码"))
-            {
-                CompilationPipeline.RequestScriptCompilation();
-            }
-#endif
-        }
-
         [MenuItem("Tools/构建/PrepareAssets")]
         private static void PrepareAssets()
         {
             EditorUserBuildSettings.buildAppBundle = true;
+#if BEEWORD_DH_ONLINE
 #if !UNITY_WEBGL && !WECHAT_MINI
             DHHybridCLR.Editor.BuildPipeline.BuildPipeline.CheckHCLRInstall();
 #endif
@@ -124,16 +89,6 @@ namespace DH.Tool
             if (Directory.Exists(DHAssetsConfig.ReadOnlyPath))
             {
                 Directory.Delete(DHAssetsConfig.ReadOnlyPath, true);
-            }
-            
-            // using (new TaskBenchmark("生成proto文件"))
-            // {
-            //     ProtoConverter.ConvertAll();
-            // }
-#if !UNITY_WEBGL && !WECHAT_MINI
-            using (new TaskBenchmark("编译Lua字节码"))
-            {
-                LuaPrecompileWizard.CompileLua();
             }
 #endif
 
@@ -203,19 +158,46 @@ namespace DH.Tool
             return contain;
         }
 
+        private static void ValidateGroupGraph(string file)
+        {
+            var yaml = File.ReadAllText(file);
+            var nodes = System.Text.RegularExpressions.Regex.Matches(yaml,
+                @"(?m)^\s*m_className:\s*([^,\r\n]+,\s*[^,\r\n]+)");
+            if (nodes.Count == 0 || yaml.Contains("m_allConnections: []"))
+                throw new BuildFailedException("分组配置为空或不完整，请从版本库恢复 " + file);
+            foreach (System.Text.RegularExpressions.Match node in nodes)
+            {
+                var name = node.Groups[1].Value.Trim();
+                var type = Type.GetType(name, false);
+                if (type == null || type.IsAbstract || !typeof(UnityEngine.AssetGraph.Node).IsAssignableFrom(type)
+                    || type.GetConstructor(Type.EmptyTypes) == null)
+                    throw new BuildFailedException($"分组节点不可用，已停止刷新 {file} {name}");
+            }
+        }
+
         private static void PrepareAddressableSetting(bool isCheck)
         {
             using (new TaskBenchmark("Addressable分组"))
             {
                 var fileInfos = Directory.GetFiles(GroupGraphRoot, "*.asset",
                     SearchOption.TopDirectoryOnly);
+                // ConfigGraph.OnEnable removes unresolved nodes. Check every file before loading any graph.
+                if (fileInfos.Length == 0)
+                    throw new BuildFailedException("未找到分组配置 " + GroupGraphRoot);
+                foreach (var file in fileInfos)
+                    ValidateGroupGraph(file);
+
+                if (!AddressableAssetSettingsDefaultObject.GetSettings(true))
+                    throw new BuildFailedException("无法创建 Addressables 设置。");
+
                 foreach (var file in fileInfos)
                 {
-                    Model.ConfigGraph configGraph = AssetDatabase.LoadAssetAtPath<Model.ConfigGraph>(file);
-                    if (configGraph)
-                    {
-                        AssetGraphUtility.ExecuteGraph(configGraph);
-                    }
+                    var graph = AssetDatabase.LoadAssetAtPath<Model.ConfigGraph>(file);
+                    if (!graph)
+                        throw new BuildFailedException("加载分组配置失败 " + file);
+                    var result = AssetGraphUtility.ExecuteGraph(graph);
+                    if (result.IsAnyIssueFound)
+                        throw new BuildFailedException(file + " " + string.Join(" / ", result.Issues.Select(x => x.Reason)));
                 }
             }
             if (isCheck)
@@ -330,7 +312,9 @@ namespace DH.Tool
             var outputPath = ExecutionEnvironment.InBatchMode ? ExecutionEnvironment.NeoBuildDir : 
                 Path.Combine(Path.GetFullPath("."),"LocalBuild");
             var buildMethod = ExecutionEnvironment.InBatchMode ? BatchBuildTools.BuildMethod.Neo : BatchBuildTools.BuildMethod.Local;
+#if BEEWORD_DH_ONLINE
             DHHybridCLR.Editor.BuildPipeline.BuildPipeline.PrepareFcg();
+#endif
 #if UNITY_2022_1_OR_NEWER
             PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup),Il2CppCodeGeneration.OptimizeSpeed);
 #else
@@ -656,6 +640,7 @@ namespace DH.Tool
         [MenuItem("Tools/构建/构建整包")]
         public static void BuildFull()
         {
+#if BEEWORD_DH_ONLINE
             if (DHHybridCLR.Editor.BuildPipeline.BuildPipeline.IsEnableHybridCLR())
             {
                 var controller = new InstallerController();
@@ -665,8 +650,7 @@ namespace DH.Tool
                     controller.InstallDefaultHybridCLR();
                 }
             }
-			
-			
+#endif
             BuildAssets(true);
             ExportProject();
         }
@@ -674,17 +658,23 @@ namespace DH.Tool
         /// <summary>
         /// 构建AssetBundle
         /// </summary>
+#if BEEWORD_DH_ONLINE
         [MenuItem("Tools/构建/构建热更新资源")]
+#endif
         public static void BuildAssetBundle()
         {
-            GenerateXLuaWrapper();
             BuildAssets(false);
         }
         
         public static void BuildAssets(bool buildFullApk)
         {
+#if !BEEWORD_DH_ONLINE
+            if (!buildFullApk)
+                throw new BuildFailedException("热更新资源构建需要 BEEWORD_DH_ONLINE 和 DH.Asset 工具链。");
+#endif
             PrepareAssets();
 
+#if BEEWORD_DH_ONLINE
             //使用工具检查重复资源， 不再使用自动处理。 （自动处理会导致分包结果不可控，从而引起非必要的更新）
             //更严重的问题，因为自动处理的二次加工， 后续根本没办法通过回退来 保证不更新某个包
             PrepareAddressableSetting(false); 
@@ -732,6 +722,7 @@ namespace DH.Tool
 #endif
                 content.PostProcessContent(null,buildFullApk);
             }
+#endif
         }
 
         private static bool IsReleaseMode()
@@ -802,7 +793,7 @@ namespace DH.Tool
             var type = schema.GetType();
             bool dirty = false;
 
-#if UNITY_WEBGL
+#if UNITY_WEBGL || !BEEWORD_DH_ONLINE
             if (schema.AssetBundleProviderType.Value != typeof(AssetBundleProvider))
             {
                 var assetBundleProviderProp = type.GetField("m_AssetBundleProviderType",BindingFlags.Instance | BindingFlags.NonPublic);
@@ -863,6 +854,3 @@ namespace DH.Tool
         }
     }
 }
-
-    
-#endif

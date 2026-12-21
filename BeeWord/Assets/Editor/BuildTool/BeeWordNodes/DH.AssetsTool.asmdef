@@ -1,0 +1,13 @@
+{
+    "name": "DH.AssetsTool",
+    "references": [
+        "Unity.AssetGraph",
+        "Unity.AssetGraph.Editor",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

@@ -46,6 +46,15 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "com.droidhang.hybridclr": {
+      "version": "file:com.droidhang.hybridclr@0.1.3",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.droidhang.foundation": "0.2.10",
+        "com.code-philosophy.hybridclr": "7.10.0"
+      }
+    },
     "com.droidhang.localization": {
       "version": "file:com.droidhang.localization@0.0.11",
       "depth": 0,

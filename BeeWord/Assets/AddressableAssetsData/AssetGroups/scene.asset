@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: scene
+  m_EditorClassIdentifier: 
+  m_GroupName: scene
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 20acfebb5c9f94fb39e816cd790160cb
+  m_SerializeEntries:
+  - m_GUID: 09e8b431e59214e95af9b8559243cb0f
+    m_Address: test_battle_scene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7b20de0f6e704aeb94796aa2c087183
+    m_Address: battle_scene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa9482c9f31cb4bb5a74dc25c009b902
+    m_Address: relogin_scene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc09e518530224aea93095f0ad470b26
+    m_Address: main_scene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcbd8f780063d42169b04dae1f1050e8
+    m_Address: empty_scene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 25ee84277fa0a4180bf8a3fb939f016f, type: 2}
+    - {fileID: 11400000, guid: 7718307d711ec45a9921a8081da13745, type: 2}
