@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: word
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: iPhone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 48
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: Standalone
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 12
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 51
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: b0f2c032ec86e4ba498b18d59216d7bf, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 4f4efe40e03ff4b43ad0a8ed9a87cef4: 21300000
+    - a4d0a4d026d434cda946144445eea18a: 21300000
+    - 57a091113350842e5a73f74cf3ffcd09: 21300000
+    - b73e6f416c61e45c892c58b7f1c3dc47: 21300000
+    - f9c289f2069804462b523d41a5cd23fe: 21300000
+    - 7f70aa23fc2dd4f24820867e68bd3d62: 21300000
+    - 4b0d104388684449fa9f27e15657fbb3: 21300000
+    - 80876d5421cd3494e9097cfec7b0b231: 21300000
+    - 57489f6445c334b7fb30d163c63f44d4: 21300000
+    - e8e5a9055857f4bba879b1e7c60fd2ff: 21300000
+    - 99e71c554710b4575ba8dac1bc91385b: 21300000
+    - 5acf41b5091b34a4a85abb7910e29d7e: 21300000
+    - 95322b36067354ef7995a0341c2df7a9: 21300000
+    - cc90ca4650cce4b8589f703e2f5564a5: 21300000
+    - 37b263867b7a5450b85ecc67559dc924: 21300000
+    - 86828447fc2544564a89bef6df4ff4f4: 21300000
+    - 3cb2cb388a2cd45dcb7dabdbb0d5290d: 21300000
+    - 19efbcb8a5f9346008fd180c04d797f7: 21300000
+    - 04c41b3a84e174bcc850261c94a6a119: 21300000
+    - dce74d2b53de8454390a1b082932bcdc: 21300000
+    - b159383be00c748328f42e028e61ecda: 21300000
+    - 67aa26ab8757b492eaea9f1c98fa0db2: 21300000
+    - eeee63ed03c7b47c6b35062c9d295981: 21300000
+    - 44a7fade484a54c72aa121fe655e2e81: 21300000
+    - 95e0c09f54018402aafa304a8bb73e82: 21300000
+    - 389998ffe10fc4ebc9a9847d665c233d: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 4f4efe40e03ff4b43ad0a8ed9a87cef4, type: 3}
+  - {fileID: 21300000, guid: a4d0a4d026d434cda946144445eea18a, type: 3}
+  - {fileID: 21300000, guid: 57a091113350842e5a73f74cf3ffcd09, type: 3}
+  - {fileID: 21300000, guid: b73e6f416c61e45c892c58b7f1c3dc47, type: 3}
+  - {fileID: 21300000, guid: f9c289f2069804462b523d41a5cd23fe, type: 3}
+  - {fileID: 21300000, guid: 7f70aa23fc2dd4f24820867e68bd3d62, type: 3}
+  - {fileID: 21300000, guid: 4b0d104388684449fa9f27e15657fbb3, type: 3}
+  - {fileID: 21300000, guid: 80876d5421cd3494e9097cfec7b0b231, type: 3}
+  - {fileID: 21300000, guid: 57489f6445c334b7fb30d163c63f44d4, type: 3}
+  - {fileID: 21300000, guid: e8e5a9055857f4bba879b1e7c60fd2ff, type: 3}
+  - {fileID: 21300000, guid: 99e71c554710b4575ba8dac1bc91385b, type: 3}
+  - {fileID: 21300000, guid: 5acf41b5091b34a4a85abb7910e29d7e, type: 3}
+  - {fileID: 21300000, guid: 95322b36067354ef7995a0341c2df7a9, type: 3}
+  - {fileID: 21300000, guid: cc90ca4650cce4b8589f703e2f5564a5, type: 3}
+  - {fileID: 21300000, guid: 37b263867b7a5450b85ecc67559dc924, type: 3}
+  - {fileID: 21300000, guid: 86828447fc2544564a89bef6df4ff4f4, type: 3}
+  - {fileID: 21300000, guid: 3cb2cb388a2cd45dcb7dabdbb0d5290d, type: 3}
+  - {fileID: 21300000, guid: 19efbcb8a5f9346008fd180c04d797f7, type: 3}
+  - {fileID: 21300000, guid: 04c41b3a84e174bcc850261c94a6a119, type: 3}
+  - {fileID: 21300000, guid: dce74d2b53de8454390a1b082932bcdc, type: 3}
+  - {fileID: 21300000, guid: b159383be00c748328f42e028e61ecda, type: 3}
+  - {fileID: 21300000, guid: 67aa26ab8757b492eaea9f1c98fa0db2, type: 3}
+  - {fileID: 21300000, guid: eeee63ed03c7b47c6b35062c9d295981, type: 3}
+  - {fileID: 21300000, guid: 44a7fade484a54c72aa121fe655e2e81, type: 3}
+  - {fileID: 21300000, guid: 95e0c09f54018402aafa304a8bb73e82, type: 3}
+  - {fileID: 21300000, guid: 389998ffe10fc4ebc9a9847d665c233d, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - O
+  - P
+  - N
+  - M
+  - B
+  - V
+  - X
+  - H
+  - G
+  - D
+  - U
+  - F
+  - C
+  - J
+  - Z
+  - K
+  - I
+  - Q
+  - S
+  - R
+  - T
+  - Y
+  - W
+  - A
+  - L
+  - E
+  m_RenderDataMap: {}
+  m_Tag: word
+  m_IsVariant: 0

@@ -1,0 +1,217 @@
+namespace Slot.Game.BeeWord
+{
+    // 待发位（白色格子）槽状态：空 -> 占用 -> 就绪（盘旋完可出发）-> 释放
+    public enum SlotState
+    {
+        // 空：空槽
+        Empty,
+
+        // 占用：刚被派发过来的蜜蜂占住
+        Occupied,
+
+        // 就绪：盘旋完成，可随时起飞
+        Ready,
+
+        // 释放：蜜蜂已飞出，槽位回收中
+        Releasing,
+    }
+
+    // 白色格子（待发位）的单个槽
+    public sealed class BeeSlot
+    {
+        // 槽位下标 0~4
+        public int slotIndex;
+
+        // 占用该槽的蜜蜂 id，-1 表示空槽
+        public int beeId;
+
+        // 槽状态
+        public SlotState state;
+
+        public BeeSlot(int slotIndex)
+        {
+            this.slotIndex = slotIndex;
+            beeId = -1;
+            state = SlotState.Empty;
+        }
+
+        // 是否空槽
+        public bool IsEmpty
+        {
+            get { return state == SlotState.Empty; }
+        }
+
+        // 占用：empty -> occupied
+        public bool Occupy(int beeId)
+        {
+            if (state != SlotState.Empty)
+                return false;
+            if (beeId < 0)
+                return false;
+            if (!ChangeState(SlotState.Occupied))
+                return false;
+            this.beeId = beeId;
+            return true;
+        }
+
+        // 盘旋完成就绪：occupied -> ready
+        public bool MarkReady()
+        {
+            if (state != SlotState.Occupied)
+                return false;
+            return ChangeState(SlotState.Ready);
+        }
+
+        // 蜜蜂起飞释放槽位：ready / occupied -> releasing
+        public bool BeginRelease()
+        {
+            if (state != SlotState.Ready && state != SlotState.Occupied)
+                return false;
+            return ChangeState(SlotState.Releasing);
+        }
+
+        // 释放完成清槽：releasing -> empty
+        public bool Clear()
+        {
+            if (state != SlotState.Releasing)
+                return false;
+            if (!ChangeState(SlotState.Empty))
+                return false;
+            beeId = -1;
+            return true;
+        }
+
+        // 合法状态迁移表
+        public static bool CanTransit(SlotState from, SlotState to)
+        {
+            switch (from)
+            {
+                case SlotState.Empty:
+                    return to == SlotState.Occupied;
+                case SlotState.Occupied:
+                    return to == SlotState.Ready || to == SlotState.Releasing;
+                case SlotState.Ready:
+                    return to == SlotState.Releasing;
+                case SlotState.Releasing:
+                    return to == SlotState.Empty;
+                default:
+                    return false;
+            }
+        }
+
+        // 切换状态，非法迁移直接拒绝
+        private bool ChangeState(SlotState next)
+        {
+            if (state == next)
+                return true;
+            if (!CanTransit(state, next))
+                return false;
+            state = next;
+            return true;
+        }
+    }
+
+    // 白色格子 / 待发位队列：5 个白色格子，满 5/5 时锁输入（仓库降透明），消化后恢复
+    public sealed class SlotQueue
+    {
+        // 5 个待发位槽
+        public BeeSlot[] slots;
+
+        // 队列长度：当前被占用的槽数（含占用 / 就绪 / 释放中）
+        public int queueLength;
+
+        // 是否锁输入：满 5/5 时为 true（表现层据此降透明仓库并拦截点击）
+        public bool locksInput;
+
+        public SlotQueue()
+        {
+            slots = new BeeSlot[BeeWordConst.SlotCapacity];
+            for (int i = 0; i < slots.Length; i++)
+                slots[i] = new BeeSlot(i);
+            queueLength = 0;
+            locksInput = false;
+        }
+
+        // 队列是否已满 5/5
+        public bool IsFull
+        {
+            get { return queueLength >= slots.Length; }
+        }
+
+        // 查找第一个空槽下标，没有返回 -1
+        public int FindEmptySlot()
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i].IsEmpty)
+                    return i;
+            }
+            return -1;
+        }
+
+        // 入队一只蜜蜂：自动找空槽占用，满员或锁输入时拒绝
+        public bool Enqueue(int beeId, out int slotIndex)
+        {
+            slotIndex = -1;
+            if (locksInput)
+                return false;
+            int index = FindEmptySlot();
+            if (index < 0)
+                return false;
+            if (!slots[index].Occupy(beeId))
+                return false;
+            slotIndex = index;
+            RefreshQueueState();
+            return true;
+        }
+
+        // 盘旋结束，该槽就绪
+        public bool MarkReady(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= slots.Length)
+                return false;
+            return slots[slotIndex].MarkReady();
+        }
+
+        // 蜜蜂从该槽起飞：槽位进入 releasing
+        public bool BeginRelease(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= slots.Length)
+                return false;
+            return slots[slotIndex].BeginRelease();
+        }
+
+        // 槽位回收完成：releasing -> empty，并重新计算队列长度与锁输入
+        public bool Release(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= slots.Length)
+                return false;
+            if (!slots[slotIndex].Clear())
+                return false;
+            RefreshQueueState();
+            return true;
+        }
+
+        // 重开本局：全部清空
+        public void Reset()
+        {
+            for (int i = 0; i < slots.Length; i++)
+                slots[i] = new BeeSlot(i);
+            queueLength = 0;
+            locksInput = false;
+        }
+
+        // 重新计算队列长度与锁输入
+        private void RefreshQueueState()
+        {
+            int n = 0;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (!slots[i].IsEmpty)
+                    n++;
+            }
+            queueLength = n;
+            locksInput = queueLength >= slots.Length;
+        }
+    }
+}
