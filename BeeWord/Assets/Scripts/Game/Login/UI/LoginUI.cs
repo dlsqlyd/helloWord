@@ -106,7 +106,7 @@ namespace Slot.Game
                 ShowDebugLogin();
 #elif Mr_MiNi
                 UseDirectLogin(LoginType.MiniProgram);
-#else
+#elif BEEWORD_DH_ONLINE
                 
                 if (StartupEntry.Instance.StartupConfig.EnableRelease)
                 {
@@ -132,6 +132,8 @@ namespace Slot.Game
                         }
                     }
                 }
+#else
+                ShowDebugLogin();
 #endif
             }
 
