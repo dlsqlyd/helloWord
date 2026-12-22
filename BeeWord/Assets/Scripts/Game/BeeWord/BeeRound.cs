@@ -14,6 +14,8 @@ namespace Slot.Game
         private readonly Dictionary<int, List<Hive>> byWord = new Dictionary<int, List<Hive>>();
         private readonly Dictionary<int, List<Cell>[]> available = new Dictionary<int, List<Cell>[]>();
         private readonly List<BeeSlot> candidates = new List<BeeSlot>();
+        private readonly int[] idleByColor = new int[BeeColorRgb.Count];
+        public int IdleLimitPerColor => (Limit + game.slotQueue.slots.Length - 1) / game.slotQueue.slots.Length;
         private int nextId;
         public int Active { get; private set; } = -1;
         public int Completed { get; private set; }
@@ -160,11 +162,14 @@ namespace Slot.Game
         public Bee Dispatch(bool allowIdle = true)
         {
             if (Complete || !game.wordBar.CanAcceptPlacement) return null;
+            // 同色的多个插槽共用配额，采集和归巢中的蜜蜂仅计入总上限。
+            Array.Clear(idleByColor, 0, idleByColor.Length);
             int idle = 0;
             foreach (var bee in game.bees)
             {
                 if (bee.state != BeeState.Spinning) continue;
                 if (Claim(bee)) return bee;
+                idleByColor[(int)bee.color]++;
                 idle++;
             }
             if (Airborne >= Limit) return null;
@@ -175,6 +180,7 @@ namespace Slot.Game
                 if (slot.state != SlotState.Ready) continue;
                 var batch = game.GetColorBatch(slot.batchId);
                 bool canCollect = Match(batch.color) >= 0;
+                if (!canCollect && idleByColor[(int)batch.color] >= IdleLimitPerColor) continue;
                 if (canCollect && !matched) { candidates.Clear(); matched = true; }
                 if (canCollect == matched) candidates.Add(slot);
             }

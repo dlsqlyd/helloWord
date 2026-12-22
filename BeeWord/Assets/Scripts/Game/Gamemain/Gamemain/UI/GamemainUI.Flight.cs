@@ -155,7 +155,8 @@ namespace Slot.Game
         {
             var target=letters[hive.id];
             // 恢复飞行中的关卡时原蜂巢已移除，才需要重新生成字母。
-            if (!image) image=BeeFeedback.ImageAt(e_beeRtf,"LetterFlight",new Vector2(80,95),target.Ink,target.letter.sprite);
+            if (!image) image=BeeGameManager.Instance.RestoreFlyingLetter(e_beeRtf,target.letter.sprite);
+            image.color=target.Ink;
             image.transform.position=source;
             var start=image.transform.localPosition;
             var startScale=image.transform.localScale;

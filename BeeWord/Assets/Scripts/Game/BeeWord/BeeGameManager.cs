@@ -139,7 +139,7 @@ namespace Slot.Game
             var columns = new HashSet<int>();
             foreach (var col in config.tileSupply.columns)
             {
-                if (col.column < 1 || col.column > 5 || !columns.Add(col.column))
+                if (col.column < 1 || col.column > 6 || !columns.Add(col.column))
                     throw new FormatException($"色块列号错误 {col.column}");
                 for (int i = 0; i < col.tiles.Length; i++)
                 {
@@ -165,6 +165,14 @@ namespace Slot.Game
             return view;
         }
 
+        internal Image RestoreFlyingLetter(Transform parent, Sprite sprite)
+        {
+            var template = prefabs["block"].GetComponent<GamemainHiveObj>().CenterLetter;
+            var image = Object.Instantiate(template, parent, false);
+            image.sprite = sprite;
+            return image;
+        }
+
         public void CreateHive(Transform parent)
         {
             // 层号越小越靠前，在 Canvas 中最后绘制。
@@ -176,11 +184,8 @@ namespace Slot.Game
                 ((RectTransform)view.transform).anchoredPosition = new Vector2(def.x, def.y);
                 var grid = view.GetComponentInChildren<HiveGridGraphic>(true);
                 grid.BindCells(h, levelData, def.letterColor, def.bgcolor[0]);
-                view.CenterLetter = BeeFeedback.ImageAt(view.transform,"CenterLetter",new Vector2(80,95),Color.white);
                 BindLetterImage(view.CenterLetter,h.id);
-                var outline = view.CenterLetter.gameObject.AddComponent<Outline>();
-                outline.effectColor = new Color(1,1,1,.97f);
-                outline.effectDistance = new Vector2(2.5f,-2.5f);
+                view.CenterLetter.color = Color.white;
                 view.HiveData = h;
             }
         }
@@ -276,7 +281,7 @@ namespace Slot.Game
             if (parent is RectTransform rect)
             {
                 float pitch = ((RectTransform)prefabs["tile"].transform).rect.width;
-                rect.anchoredPosition = new Vector2((column - 3) * pitch, rect.anchoredPosition.y);
+                rect.anchoredPosition = new Vector2((column - (levelData.colorBatches.Max(b => b.column) + 1) * .5f) * pitch, rect.anchoredPosition.y);
             }
             bool first = true;
             foreach (var batch in levelData.colorBatches.Where(b => b.column == column && b.slotIndex < 0 && b.count > 0))

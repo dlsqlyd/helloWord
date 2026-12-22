@@ -44,8 +44,23 @@ namespace Slot.Game
             }
         }
 
+        private int boardScreenWidth, boardScreenHeight;
+
+        private void FitBoard()
+        {
+            int width = Screen.width, height = Screen.height;
+            if (!e_boardRtf || width <= 0 || height <= 0) return;
+            if (width == boardScreenWidth && height == boardScreenHeight) return;
+            boardScreenWidth = width;
+            boardScreenHeight = height;
+            const float designAspect = 1920f / 1080f;
+            float scale = Mathf.Max(1f, (float)height / width / designAspect - 0f);
+            e_boardRtf.localScale = new Vector3(scale, scale, 1f);
+        }
+
         public override async void Refresh()
         {
+            FitBoard();
             int request=++refreshVersion;
             rebuilding=true;
             CancelPreview();
@@ -67,7 +82,7 @@ namespace Slot.Game
                     effects.playOnAwake=false;
                     effects.spatialBlend=0;
                 }
-                columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf};
+                columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf,e_colorGrid6Rtf};
                 hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); roamTargets.Clear(); slots.Clear();
                 ClearChildren(e_boardRtf);
                 ClearChildren(e_beeRtf);
@@ -151,6 +166,7 @@ namespace Slot.Game
 
         private void Update()
         {
+            FitBoard();
             if (round==null || rebuilding || round!=BeeGameManager.Instance.Round) return;
             if (round.BaseLimit!=Mathf.Max(1,hoverLimit))
             {

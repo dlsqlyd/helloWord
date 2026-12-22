@@ -2,22 +2,19 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="334b4728-0bb7-412a-9944-726b761e09cf" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.BeeWord/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BeeWord/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/GameRes/leveljson/BeeWord_Level_001.json" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/leveljson/BeeWord_Level_001.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/App/AppMain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/App/AppMain.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Framework/Task/TaskBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Framework/Task/TaskBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Framework/Task/TaskContainer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Framework/Task/TaskContainer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_obj.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeGameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeGameManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/GameCenter/GameCenter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/GameCenter/GameCenter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/BeeIceShell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/BeeIceShell.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/BeeSurface.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/BeeSurface.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeRound.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeRound.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainBeeObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainBeeObj.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainHiveObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainHiveObj.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainLetterObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainLetterObj.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.Flight.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.Flight.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.Targets.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.Targets.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Login/Controller/LoginController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Login/Controller/LoginController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HCLR/StartGame.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HCLR/StartGame.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUIBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainUIBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/HiveGridGraphic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/HiveGridGraphic.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/StreamingAssets/build_info" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StreamingAssets/build_info" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Logs/shadercompiler-UnityShaderCompiler0.log" beforeDir="false" afterPath="$PROJECT_DIR$/Logs/shadercompiler-UnityShaderCompiler0.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +100,7 @@
       <workItem from="1797817841372" duration="454000" />
       <workItem from="1797819062167" duration="2858000" />
       <workItem from="1797834624276" duration="5072000" />
-      <workItem from="1797855821382" duration="9551000" />
+      <workItem from="1797855821382" duration="10964000" />
     </task>
     <servers />
   </component>
@@ -120,7 +117,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Assets/Editor/BuildTool/ProjectBuild.cs</url>
-          <line>245</line>
+          <line>246</line>
           <properties documentPath="$PROJECT_DIR$/Assets/Editor/BuildTool/ProjectBuild.cs" initialLine="218" containingFunctionPresentation="method 'PrepareAddressableSetting'">
             <startOffsets>
               <option value="9447" />

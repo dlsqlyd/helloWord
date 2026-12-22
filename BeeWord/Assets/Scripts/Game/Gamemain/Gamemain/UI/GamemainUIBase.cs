@@ -29,6 +29,7 @@ namespace Slot.Game
 		public RectTransform e_colorGrid3Rtf; //root/e_queue_go/e_color_grid_3_rtf
 		public RectTransform e_colorGrid4Rtf; //root/e_queue_go/e_color_grid_4_rtf
 		public RectTransform e_colorGrid5Rtf; //root/e_queue_go/e_color_grid_5_rtf
+		public RectTransform e_colorGrid6Rtf; //root/e_queue_go/e_color_grid_6_rtf
 		public GameObject e_toolsGo; //root/e_tools_go
 		public Image e_dockImg; //root/e_tools_go/e_dock_img
 		public override void Init()

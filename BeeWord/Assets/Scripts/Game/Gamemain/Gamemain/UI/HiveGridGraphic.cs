@@ -190,17 +190,19 @@ namespace Slot.Game
             }
         }
 
+        private float reveal;
         private CanvasGroup faceOpacity;
         private const float CoveredOpacity = 0.6f;
 
-        public void SetCovered(bool value)
+        internal void SetReveal(float progress)
         {
-            // 底图包含中心格和六个扇区。首次绑定时预制体可能已经是 covered。
-            if (!faceOpacity && value && transform.parent)
+            if (!faceOpacity && progress < 1f && transform.parent &&
+                !transform.parent.TryGetComponent(out faceOpacity))
                 faceOpacity = transform.parent.gameObject.AddComponent<CanvasGroup>();
-            if (faceOpacity) faceOpacity.alpha = value ? CoveredOpacity : 1f;
-            if (covered == value) return;
-            covered = value;
+            if (faceOpacity) faceOpacity.alpha = Mathf.Lerp(CoveredOpacity, 1f, progress);
+            if (covered == (progress < 1f) && reveal == progress) return;
+            covered = progress < 1f;
+            reveal = progress;
             SetVerticesDirty();
         }
 
@@ -245,7 +247,7 @@ namespace Slot.Game
             {
                 // Keep the glyph readable even when different hues have similar luminance.
                 float gray = (IsStroke(i) ? .55f : .92f) * (1f - BeeWordConst.CoveredDimAlpha);
-                tint = new Color(gray, gray, gray, 1f);
+                tint = Color.Lerp(new Color(gray, gray, gray, 1f), tint, reveal);
             }
             Color32 shade = tint * color;
             int start = mesh.currentVertCount;

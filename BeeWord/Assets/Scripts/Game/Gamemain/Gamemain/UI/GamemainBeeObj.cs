@@ -19,6 +19,28 @@ namespace Slot.Game
 
         private const float FlightSpeedMultiplier = 1f / 3f;
         private Image body;
+        private float facingAnchorX;
+
+        private void FaceHorizontal(float dx)
+        {
+            if (!body) return;
+            // 原图朝右，只镜像子图，保留起飞、采集和入洞的根节点缩放。
+            var scale = body.transform.localScale;
+            if ((dx < 0) == (scale.x < 0)) return;
+            scale.x = -scale.x;
+            body.transform.localScale = scale;
+        }
+
+        private void LateUpdate()
+        {
+            if (!InMotion) return;
+            float x = transform.localPosition.x;
+            float dx = x - facingAnchorX;
+            // 累积水平位移，近乎竖直或曲线拐点附近保持当前朝向。
+            if (Mathf.Abs(dx) < 1.5f) return;
+            FaceHorizontal(dx);
+            facingAnchorX = x;
+        }
         private Bee bee;
         public Bee BeeData
         {
@@ -118,6 +140,10 @@ namespace Slot.Game
                 return true;
             }
 
+            facingAnchorX = from.x;
+            Vector3 heading = points[1] - from;
+            if (Mathf.Abs(heading.x) > .08f * heading.magnitude)
+                FaceHorizontal(heading.x);
             walker.local = true;
             walker.timeValue = PathNodeWalker.TimeValue.time;
             walker.speed = seconds / FlightSpeedMultiplier;
