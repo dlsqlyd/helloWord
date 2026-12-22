@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using Spine.Unity;
 
 namespace SP.Framework
 {

@@ -38,16 +38,35 @@ public static class StartGame
         // DataTableManager.SetMessagePackSerializerOptions(Slot.MsgPack.Resolvers.GeneratedResolver.Instance);
 #endif
         
-        Debug.Log("force_compile begin");
-        ShaderVariantCollection collection = Resources.Load<ShaderVariantCollection>("force_compile.shadervariants");
-        Debug.Log("force_compile step1");
-        if (collection != null)
-            collection.WarmUp();
-        Debug.Log("force_compile finish");
+        Debug.Log("[BeeWord] StartGame.Main begin");
+        try
+        {
+            Debug.Log("force_compile begin");
+            ShaderVariantCollection collection = Resources.Load<ShaderVariantCollection>("force_compile.shadervariants");
+            Debug.Log("force_compile step1");
+            if (collection != null)
+                collection.WarmUp();
+            Debug.Log("force_compile finish");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[BeeWord] force_compile warmup 异常，继续启动: " + e);
+        }
 #if !BEEWORD_DH_ONLINE
-        await DHFramework.Localization.Localization.Init("Startup/Localization/LocalizationConfig", SystemLocale);
+        try
+        {
+            // 真机兜底：本地化初始化最多等待 5 秒，异常/超时都继续走后续启动流程，避免卡在黑屏
+            var locTask = DHFramework.Localization.Localization.Init("Startup/Localization/LocalizationConfig", SystemLocale);
+            int winner = await UniTask.WhenAny(locTask, UniTask.Delay(5000));
+            Debug.Log($"[BeeWord] Localization.Init finished, winner={(winner == 0 ? "loc" : "timeout")}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[BeeWord] Localization.Init 异常，继续启动: " + e);
+        }
         if (!Application.isPlaying) return;
 #endif
+        Debug.Log("[BeeWord] GameCenter.StartGame");
         GameCenter.StartGame();
     }
 }

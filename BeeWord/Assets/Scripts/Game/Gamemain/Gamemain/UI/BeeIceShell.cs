@@ -1,83 +1,198 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Slot.Game
 {
-    // 冰面与碎片共用顶点，裂开后每块保留原位置的折光。
+    // 同一块冰的正面、切边和高光一起裁切，碎裂时沿实际冰纹分离。
     public sealed class BeeIceShell : MaskableGraphic
     {
-        private static readonly Vector2[] Rim =
+        private struct Point
         {
-            new(-22,37),new(6,37),new(22,37),new(31,27),new(31,4),new(31,-26),
-            new(21,-37),new(-8,-37),new(-21,-37),new(-31,-27),new(-31,7),new(-31,27)
-        };
-        private float age = -1;
-        private float seed;
+            public Vector2 p;
+            public Color c;
+            public Point(Vector2 pos,Color tint) { p=pos; c=tint; }
+        }
+
+        private sealed class Shard
+        {
+            public Vector2 center;
+            public readonly List<Point> triangles=new();
+            public readonly List<Vector2> edges=new();
+        }
+
+        private readonly List<Shard> shards=new();
+        private readonly List<Point> scratchA=new(), scratchB=new();
+        private Transform anchor;
+        private float offset, age=-1;
+        private bool highlighted;
+        private static readonly Color Snow=new(.94f,.99f,1);
+        private static readonly Color Deep=new(.035f,.22f,.50f);
+        private static readonly Color Sky=new(.30f,.68f,.98f);
+
+        internal void Attach(Transform first,int length)
+        {
+            anchor=first;
+            offset=(length-1)*32f;
+            rectTransform.localScale=first.localScale;
+            rectTransform.sizeDelta=new Vector2(length*64+8,80);
+            Follow();
+            Build(length);
+            // 单词的全部字母创建完成后，整块冰面与冰纹一起绘制在最上层。
+            transform.SetAsLastSibling();
+            SetVerticesDirty();
+        }
+
+        private void Follow()
+        {
+            if (anchor) transform.localPosition=anchor.localPosition+Vector3.right*(offset*transform.localScale.x);
+        }
+
+        internal void Highlight(bool value)
+        {
+            if (highlighted==value) return;
+            highlighted=value;
+            SetVerticesDirty();
+        }
 
         internal void Break()
         {
-            seed = Mathf.Abs(GetInstanceID()%17)*.37f;
+            highlighted=false;
+            transform.SetAsLastSibling();
             age=0;
             SetVerticesDirty();
         }
 
-        private void Update()
+        private void LateUpdate()
         {
+            Follow();
             if (age<0) return;
             age+=Time.deltaTime;
-            if (age>=.48f) Destroy(gameObject);
+            if (age>=.57f) Destroy(gameObject);
             else SetVerticesDirty();
         }
 
-        private static void Triangle(VertexHelper vh, Vector2 a, Vector2 b, Vector2 c,
-            Color ca, Color cb, Color cc)
+        // 以各碎片中心的垂直平分线裁切，缓存网格，动画中只移动顶点。
+        private void Cut(Point a,Point b,Point c,bool recordEdges=false)
         {
-            int i=vh.currentVertCount;
-            vh.AddVert(a,ca,Vector2.zero);
-            vh.AddVert(b,cb,Vector2.zero);
-            vh.AddVert(c,cc,Vector2.zero);
-            vh.AddTriangle(i,i+1,i+2);
+            foreach (var part in shards)
+            {
+                var src=scratchA;
+                var dst=scratchB;
+                src.Clear();
+                src.Add(a); src.Add(b); src.Add(c);
+                foreach (var other in shards)
+                {
+                    if (part==other) continue;
+                    Vector2 n=other.center-part.center;
+                    Vector2 mid=(other.center+part.center)*.5f;
+                    dst.Clear();
+                    var last=src[src.Count-1];
+                    float prev=Vector2.Dot(last.p-mid,n);
+                    foreach (var v in src)
+                    {
+                        float d=Vector2.Dot(v.p-mid,n);
+                        if ((prev>0)!=(d>0))
+                        {
+                            float u=prev/(prev-d);
+                            dst.Add(new Point(Vector2.Lerp(last.p,v.p,u),Color.Lerp(last.c,v.c,u)));
+                        }
+                        if (d<=0) dst.Add(v);
+                        last=v; prev=d;
+                    }
+                    (src,dst)=(dst,src);
+                    if (src.Count<3) break;
+                }
+                for (int i=2;i<src.Count;i++)
+                {
+                    part.triangles.Add(src[0]); part.triangles.Add(src[i-1]); part.triangles.Add(src[i]);
+                }
+                if (!recordEdges || src.Count<3) continue;
+                for (int i=0;i<src.Count;i++)
+                {
+                    var p=src[i].p;
+                    var q=src[(i+1)%src.Count].p;
+                    // 剔除构建底面时使用的内部三角扇接缝。
+                    if (Mathf.Abs(p.x*q.y-p.y*q.x)<.05f) continue;
+                    part.edges.Add(p); part.edges.Add(q);
+                }
+            }
+        }
+
+        private void Build(int length)
+        {
+            float w=length*32+4;
+            var rng=new System.Random(73+length);
+            for (int row=-1;row<=1;row++)
+            for (int i=0;i<length+1;i++)
+            {
+                float x=((i+.5f+(float)rng.NextDouble()*.46f-.23f)/(length+1)*2-1)*w;
+                float y=row*29+(float)rng.NextDouble()*15-7.5f;
+                shards.Add(new Shard { center=new Vector2(x,y) });
+            }
+            Vector2[] rim={
+                new(-w+18,38),new(-w*.28f,40),new(w-20,38),new(w-6,26),
+                new(w,4),new(w-5,-22),new(w-20,-37),new(w*.23f,-40),
+                new(-w+19,-38),new(-w+4,-23),new(-w,2),new(-w+6,25)
+            };
+            Vector2 Inner(Vector2 p)=>new(p.x*(w-10)/w,p.y*.74f);
+            Color Face(Vector2 p)=>Color.Lerp(new Color(.10f,.40f,.81f),new Color(.76f,.92f,1),
+                .47f+p.y/72f-p.x/w*.11f);
+            for (int i=0;i<rim.Length;i++)
+            {
+                var a=rim[i]; var b=rim[(i+1)%rim.Length];
+                var u=Inner(a); var v=Inner(b);
+                var outer=Color.Lerp(Deep,Snow,.44f+a.y/70);
+                Cut(new Point(Vector2.zero,Face(Vector2.zero)),new Point(u,Face(u)),new Point(v,Face(v)),true);
+                Cut(new Point(u,Sky),new Point(a,outer),new Point(b,Color.Lerp(outer,Snow,.3f)));
+                Cut(new Point(u,Face(u)),new Point(b,outer),new Point(v,Face(v)));
+                var line=new Color(1,1,1,.86f);
+                Cut(new Point(u,line),new Point(v,line),new Point(v*.947f,line));
+                Cut(new Point(a,Deep),new Point(b,Deep),new Point(Vector2.Lerp(b,v,.15f),outer));
+            }
+            var glint=new Color(1,1,1,.8f);
+            Cut(new Point(new(-w+15,12),glint),new Point(new(-w+27,29),glint),
+                new Point(new(-w+49,27),new Color(1,1,1,0)));
         }
 
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            float crack=Mathf.Clamp01(age/.095f);
-            for (int i=0;i<Rim.Length;i++)
+            float crack=Mathf.Clamp01(age/.11f);
+            for (int i=0;i<shards.Count;i++)
             {
-                Vector2 a=Rim[i], b=Rim[(i+1)%Rim.Length], center=new Vector2(-4,3);
-                Vector2 axis=(a+b).normalized;
-                float variation=.5f+.5f*Mathf.Sin(i*13.7f+seed);
-                float t=Mathf.Clamp01((age-.095f-variation*.04f)/.34f);
+                var shard=shards[i];
+                float r=.5f+.5f*Mathf.Sin(13.1f*i);
+                float t=Mathf.Clamp01((age-.11f-.05f*r)/.4f);
                 float fade=1-Mathf.SmoothStep(0,1,t);
-                float angle=t*(i%2==0?1:-1)*(1+variation*2);
-                float cos=Mathf.Cos(angle)*fade, sin=Mathf.Sin(angle)*fade;
-                Vector2 pivot=(a+b+center)/3;
-                Vector2 offset=axis*((1-(1-t)*(1-t))*(21+variation*23))+
-                    Vector2.up*(24*t-60*t*t);
-                Vector2 Move(Vector2 v)
+                float angle=(i%2==0?1:-1)*t*(1+3*r);
+                float cos=Mathf.Cos(angle)*fade,sin=Mathf.Sin(angle)*fade;
+                var delta=shard.center.normalized*(1-(1-t)*(1-t))*(24+40*r)
+                    +Vector2.up*(58*t-119*t*t);
+                Vector2 Move(Vector2 p)
                 {
-                    v-=pivot;
-                    return pivot+offset+new Vector2(v.x*cos-v.y*sin,v.x*sin+v.y*cos);
+                    if (t==0) return p;
+                    var v=p-shard.center;
+                    return shard.center+delta+new Vector2(v.x*cos-v.y*sin,v.x*sin+v.y*cos);
                 }
-                Vector2 innerA=Move(a*.80f), innerB=Move(b*.80f);
-                a=Move(a);
-                b=Move(b);
-                center=Move(center);
-                float light=.5f+.5f*axis.y;
-                Color edge=Color.Lerp(new Color(.18f,.56f,.88f),new Color(.86f,1,1),light);
-                edge.a=fade;
-                Color face=new Color(.19f,.66f,.95f,(.38f+.28f*variation)*fade);
-                Color glow=new Color(.85f,1,1,(.22f+.55f*crack)*fade);
-                Color shine=new Color(.95f,1,1,fade);
-                Triangle(vh,center,innerA,innerB,glow,face,face);
-                Triangle(vh,innerA,a,b,face,edge,shine);
-                Triangle(vh,innerA,b,innerB,face,shine,edge);
-                Triangle(vh,a,b,Vector2.Lerp(b,innerB,.26f),shine,shine,edge);
-                if (crack>0)
+                int start=vh.currentVertCount;
+                foreach (var v in shard.triangles)
                 {
-                    Vector2 tip=Vector2.Lerp(center,a,Mathf.Clamp01(crack*1.5f-variation*.5f));
-                    Triangle(vh,center,tip,Vector2.Lerp(tip,b,.09f*crack),shine,shine,glow);
+                    Color c=v.c;
+                    if (highlighted) c=Color.Lerp(c,new Color(1,.83f,.22f),.38f);
+                    c.a*=fade*Mathf.Lerp(.62f,.84f,crack);
+                    vh.AddVert(Move(v.p),c,Vector2.zero);
+                }
+                for (int j=start;j<vh.currentVertCount;j+=3) vh.AddTriangle(j,j+1,j+2);
+                for (int j=0;j<shard.edges.Count;j+=2)
+                {
+                    Vector2 a=Move(shard.edges[j]), b=Move(shard.edges[j+1]);
+                    Vector2 side=Vector2.Perpendicular(b-a).normalized*(.56f+crack*.8f)*fade;
+                    var color=new Color(1,1,1,(.52f+.48f*crack)*fade);
+                    int k=vh.currentVertCount;
+                    vh.AddVert(a-side,color,Vector2.zero); vh.AddVert(a+side,color,Vector2.zero);
+                    vh.AddVert(b+side,color,Vector2.zero); vh.AddVert(b-side,color,Vector2.zero);
+                    vh.AddTriangle(k,k+1,k+2); vh.AddTriangle(k,k+2,k+3);
                 }
             }
         }

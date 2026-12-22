@@ -19,7 +19,7 @@ namespace Slot.Game
     // 白色格子（待发位）的单个槽
     public sealed class BeeSlot
     {
-        // 槽位下标 0~4
+        // 槽位下标从 0 开始
         public int slotIndex;
 
         // 占用该槽的色块 id，-1 表示空槽
@@ -111,16 +111,16 @@ namespace Slot.Game
         }
     }
 
-    // 白色格子 / 待发位队列：5 个白色格子，满 5/5 时锁输入（仓库降透明），消化后恢复
+    // 白色格子 / 待发位队列：初始 5 个，扩容后按实际长度判断是否满员
     public sealed class SlotQueue
     {
-        // 5 个待发位槽
+        // 当前全部待发位
         public BeeSlot[] slots;
 
         // 队列长度：当前被占用的槽数（含占用 / 就绪 / 释放中）
         public int queueLength;
 
-        // 是否锁输入：满 5/5 时为 true（表现层据此降透明仓库并拦截点击）
+        // 是否锁输入：满员时为 true（表现层据此降透明仓库并拦截点击）
         public bool locksInput;
 
         public SlotQueue()
@@ -132,7 +132,7 @@ namespace Slot.Game
             locksInput = false;
         }
 
-        // 队列是否已满 5/5
+        // 队列是否已满
         public bool IsFull
         {
             get { return queueLength >= slots.Length; }
@@ -192,9 +192,18 @@ namespace Slot.Game
             return true;
         }
 
+        internal void AppendSlot()
+        {
+            int index = slots.Length;
+            System.Array.Resize(ref slots, index + 1);
+            slots[index] = new BeeSlot(index);
+            RefreshQueueState();
+        }
+
         // 重开本局：全部清空
         public void Reset()
         {
+            slots = new BeeSlot[BeeWordConst.SlotCapacity];
             for (int i = 0; i < slots.Length; i++)
                 slots[i] = new BeeSlot(i);
             queueLength = 0;

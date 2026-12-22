@@ -11,6 +11,7 @@ namespace Slot.Game
 	public class GamemainHiveObj : UIObject
 	{
         public Hive data;
+        internal Image CenterLetter { get; set; }
         private HiveGridGraphic grid;
         public Hive HiveData
         {
@@ -46,6 +47,7 @@ namespace Slot.Game
         {
             if (!grid) grid = GetComponentInChildren<HiveGridGraphic>(true);
             if (grid) grid.SetCovered(covered);
+            if (CenterLetter) CenterLetter.enabled = !covered;
         }
     }
 }

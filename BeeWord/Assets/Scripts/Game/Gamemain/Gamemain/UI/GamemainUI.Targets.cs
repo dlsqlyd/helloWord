@@ -8,6 +8,8 @@ namespace Slot.Game
 {
     public partial class GamemainUI
     {
+        private readonly Dictionary<int,BeeIceShell> wordIce = new();
+
         private void BuildTargets(Dictionary<int,Vector3> previous)
         {
             e_subtitleTxt.enableAutoSizing=true;
@@ -15,6 +17,7 @@ namespace Slot.Game
             e_subtitleTxt.fontSizeMax=40;
             e_subtitleTxt.text=$"目标 {round.Completed}/{game.words.Count}";
             letters.Clear();
+            wordIce.Clear();
             ClearChildren(e_letterRtf);
             BeeGameManager.Instance.CreateLetter(e_letterRtf);
             foreach (var view in e_letterRtf.GetComponentsInChildren<GamemainLetterObj>())
@@ -22,6 +25,17 @@ namespace Slot.Game
                 var l=view.LetterData;
                 letters.Add(l.hiveId,view);
                 view.Bind(game.GetHive(l.hiveId), round.Phase(l.targetWordId)==TargetPhase.Frozen);
+                if (l.targetIndex==0 && round.Phase(l.targetWordId)==TargetPhase.Frozen)
+                {
+                    var shell=new GameObject("WordIce_"+l.targetWordId,typeof(RectTransform),typeof(CanvasRenderer),typeof(BeeIceShell));
+                    shell.layer=e_letterRtf.gameObject.layer;
+                    var ice=shell.GetComponent<BeeIceShell>();
+                    ice.raycastTarget=false;
+                    ice.rectTransform.SetParent(e_letterRtf,false);
+                    int count=game.GetWord(l.targetWordId).Length;
+                    ice.Attach(view.transform,count);
+                    wordIce.Add(l.targetWordId,ice);
+                }
                 if (previous==null) continue;
                 var t=view.transform;
                 Vector3 end=t.localPosition;
@@ -44,12 +58,18 @@ namespace Slot.Game
                 var edge=grids[pair.Key].transform.parent.GetComponent<Image>();
                 edge.color=lit ? new Color(1,.85f,.3f) : Color.white;
             }
+            foreach (var item in wordIce) item.Value.Highlight(item.Key==selected);
             foreach (var view in letters.Values) view.Highlight(view.LetterData.targetWordId==selected);
         }
 
         private void Thaw()
         {
             if (round.Active<0) return;
+            if (wordIce.TryGetValue(round.Active,out var shell))
+            {
+                wordIce.Remove(round.Active);
+                shell.Break();
+            }
             foreach (var v in letters.Values)
                 if (v.LetterData.targetWordId==round.Active)
                     v.Thaw(game.GetHive(v.LetterData.hiveId));

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Spine.Unity;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;

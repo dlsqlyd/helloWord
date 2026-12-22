@@ -12,6 +12,7 @@ namespace Slot.Game
         public static int LoadFlag = 0;
         public static void StartGame()
         {
+            UnityEngine.Debug.Log("[BeeWord] GameCenter.StartGame");
             var taskContainer = new TaskContainer();
 
             var initApplicationTask = new InitApplicationTask();

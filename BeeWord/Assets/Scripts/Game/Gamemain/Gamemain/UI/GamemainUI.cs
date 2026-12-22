@@ -60,7 +60,7 @@ namespace Slot.Game
                 StopAllCoroutines();
                 game=manager.levelData;
                 round=manager.Round;
-                round.Limit=Mathf.Max(1,hoverLimit);
+                round.BaseLimit=Mathf.Max(1,hoverLimit);
                 if (!effects)
                 {
                     effects=gameObject.AddComponent<AudioSource>();
@@ -98,7 +98,7 @@ namespace Slot.Game
                         tile.eBtn.AddTouchEventListener((type,x,y)=>Touch(tile,type,x,y));
                     }
                 }
-                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)e_trayGo.transform);
+                SetupRewardButtons();
                 manager.CreateBee(e_beeRtf);
                 shownAir=-1;
                 RefreshCount();
@@ -152,9 +152,9 @@ namespace Slot.Game
         private void Update()
         {
             if (round==null || rebuilding || round!=BeeGameManager.Instance.Round) return;
-            if (round.Limit!=Mathf.Max(1,hoverLimit))
+            if (round.BaseLimit!=Mathf.Max(1,hoverLimit))
             {
-                round.Limit=Mathf.Max(1,hoverLimit);
+                round.BaseLimit=Mathf.Max(1,hoverLimit);
                 shownAir=-1;
             }
             RefreshCount();
@@ -255,11 +255,12 @@ namespace Slot.Game
             var request=refreshVersion;
             var seq=DOTween.Sequence().SetLink(view.gameObject,LinkBehaviour.KillOnDisable);
             seq.Append(rect.DOLocalMove(end,.24f).SetEase(Ease.OutCubic));
-            seq.Join(rect.DOScale(.76f,.24f));
+            seq.Join(rect.DOScale(.76f*e_trayGo.transform.localScale.x,.24f));
             seq.OnComplete(() =>
             {
                 if (!this || request!=refreshVersion || !slot || !view) return;
                 rect.SetParent(slot.gridRoot,false);
+                rect.localScale=Vector3.one*.76f;
                 rect.localPosition=Vector3.zero;
                 game.slotQueue.MarkReady(batch.slotIndex);
             });

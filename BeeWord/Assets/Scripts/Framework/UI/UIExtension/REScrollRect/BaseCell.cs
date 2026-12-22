@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using Spine.Unity;
 using Cysharp.Threading.Tasks;
 
 namespace SP.Framework
@@ -112,12 +111,7 @@ namespace SP.Framework
             });
         }
 
-        protected void SetSkeletonDataAsset(SkeletonGraphic skeletonGraphic, string skeletonDataAssetPath)
-        {
-            var skeletonAssetData = uiResContainer.LoadAssetSync<SkeletonDataAsset>(skeletonDataAssetPath);
-            skeletonGraphic.skeletonDataAsset = skeletonAssetData;
-            skeletonGraphic.Initialize(false);
-        }
+        // Spine 包已移除：SetSkeletonDataAsset 注解删除
 
         protected void ReleaseAsset(string path)
         {

@@ -33,13 +33,20 @@ namespace Slot.Game
 
         public void OpenLoginUI(Action<LoginLoadingUI> callback = null)
         {
+            UnityEngine.Debug.Log("[BeeWord] LoginController.OpenLoginUI");
             ManagerCenter.UiMgr.OpenUI<LoginLoadingUI>("prefabs/ui/login/login_loading_ui.prefab", callback);
             ManagerCenter.SceneMgr.ChangeScene<MainScene>("main_scene.unity", (scene) =>
             {
+                UnityEngine.Debug.Log("[BeeWord] main_scene loaded");
             });
             RETime.Instance.CreateSchedule(() =>
             {
-                ManagerCenter.UiMgr.OpenUI<GamemainUI>("prefabs/ui/gamemain/gamemain_ui.prefab", callback);
+                UnityEngine.Debug.Log("[BeeWord] open GamemainUI");
+                ManagerCenter.UiMgr.OpenUI<GamemainUI>("prefabs/ui/gamemain/gamemain_ui.prefab", (GamemainUI ui) =>
+                {
+                    UnityEngine.Debug.Log("[BeeWord] GamemainUI opened");
+                    StartupErrorReporter.Complete();
+                });
             }, 2.5f);
         }
 

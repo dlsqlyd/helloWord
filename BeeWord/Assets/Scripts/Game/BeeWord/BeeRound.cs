@@ -17,7 +17,20 @@ namespace Slot.Game
         private int nextId;
         public int Active { get; private set; } = -1;
         public int Completed { get; private set; }
-        public int Limit { get; set; } = 30;
+        public const int MaxRewardUses = 3;
+        public const int HoverIncrement = 10;
+        public int HoverRewards { get; private set; }
+        public int SlotRewards => game.slotQueue.slots.Length - BeeWordConst.SlotCapacity;
+        public int BaseLimit { get; set; } = 30;
+        public int Limit => BaseLimit + HoverIncrement * HoverRewards;
+
+        public bool TryGrantExpansion(bool hover)
+        {
+            if (Complete || (hover ? HoverRewards : SlotRewards) >= MaxRewardUses) return false;
+            if (hover) HoverRewards++;
+            else game.slotQueue.AppendSlot();
+            return true;
+        }
         public bool Complete => Completed == game.words.Count;
         public int Airborne => game.bees.Count;
 

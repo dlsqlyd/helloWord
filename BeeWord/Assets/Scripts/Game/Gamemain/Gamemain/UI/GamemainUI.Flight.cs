@@ -144,38 +144,47 @@ namespace Slot.Game
         private IEnumerator ClearHive(Hive hive)
         {
             var view=hives[hive.id];
-            Vector3 source=view.transform.position;
+            var image=view.CenterLetter;
+            view.CenterLetter=null;
+            image.transform.SetParent(e_beeRtf,true);
             var face=grids[hive.id].transform.parent.GetComponent<Image>();
-            var dissolve=face.gameObject.AddComponent<BeeSurface>();
-            float elapsed=0;
-            while (elapsed<BeeWordConst.HiveClearDuration)
-            {
-                elapsed+=Time.deltaTime;
-                dissolve.Dissolve(Mathf.Clamp01(elapsed/BeeWordConst.HiveClearDuration));
-                yield return null;
-            }
-            if (!round.RemoveHive(hive)) yield break;
-            hives.Remove(hive.id);
-            grids.Remove(hive.id);
-            Destroy(view.gameObject);
-            yield return Deliver(hive,source);
+            yield return Deliver(hive,image.transform.position,image,face.gameObject.AddComponent<BeeSurface>());
         }
 
-        private IEnumerator Deliver(Hive hive, Vector3 source)
+        private IEnumerator Deliver(Hive hive, Vector3 source, Image image=null, BeeSurface dissolve=null)
         {
             var target=letters[hive.id];
-            var image=BeeFeedback.ImageAt(e_beeRtf,"LetterFlight",new Vector2(80,95),BeeSurface.Gold,target.letter.sprite);
+            // 恢复飞行中的关卡时原蜂巢已移除，才需要重新生成字母。
+            if (!image) image=BeeFeedback.ImageAt(e_beeRtf,"LetterFlight",new Vector2(80,95),target.Ink,target.letter.sprite);
             image.transform.position=source;
             var start=image.transform.localPosition;
-            var end=e_beeRtf.InverseTransformPoint(target.transform.position);
+            var startScale=image.transform.localScale;
+            var destination=target.letter.rectTransform;
+            var end=e_beeRtf.InverseTransformPoint(destination.position);
             var control=(start+end)*.5f+new Vector3(start.x<0?82:-82,70);
-            float t=0;
-            while (t<1)
+            var endScale=e_beeRtf.InverseTransformVector(destination.TransformVector(Vector3.right)).magnitude
+                *destination.rect.width/image.rectTransform.rect.width;
+            float elapsed=0;
+            while (elapsed<BeeWordConst.LetterFlyDuration || dissolve)
             {
-                t=Mathf.Clamp01(t+Time.deltaTime/BeeWordConst.LetterFlyDuration);
+                elapsed+=Time.deltaTime;
+                if (dissolve)
+                {
+                    dissolve.Dissolve(Mathf.Clamp01(elapsed/BeeWordConst.HiveClearDuration));
+                    if (elapsed>=BeeWordConst.HiveClearDuration)
+                    {
+                        if (!round.RemoveHive(hive)) { Destroy(image.gameObject); yield break; }
+                        Destroy(hives[hive.id].gameObject);
+                        hives.Remove(hive.id);
+                        grids.Remove(hive.id);
+                        dissolve=null;
+                    }
+                }
+                float t=Mathf.Clamp01(elapsed/BeeWordConst.LetterFlyDuration);
                 float f=Mathf.SmoothStep(0,1,t);
+                end=e_beeRtf.InverseTransformPoint(destination.position);
                 image.transform.localPosition=Vector3.Lerp(Vector3.Lerp(start,control,f),Vector3.Lerp(control,end,f),f);
-                image.transform.localScale=Vector3.one*(.85f+.48f*Mathf.Sin(t*Mathf.PI));
+                image.transform.localScale=Vector3.Lerp(startScale,Vector3.one*endScale,f)*(1+.32f*Mathf.Sin(t*Mathf.PI));
                 yield return null;
             }
             Destroy(image.gameObject);

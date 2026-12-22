@@ -176,8 +176,27 @@ namespace Slot.Game
                 ((RectTransform)view.transform).anchoredPosition = new Vector2(def.x, def.y);
                 var grid = view.GetComponentInChildren<HiveGridGraphic>(true);
                 grid.BindCells(h, levelData, def.letterColor, def.bgcolor[0]);
+                view.CenterLetter = BeeFeedback.ImageAt(view.transform,"CenterLetter",new Vector2(80,95),Color.white);
+                BindLetterImage(view.CenterLetter,h.id);
+                var outline = view.CenterLetter.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(1,1,1,.97f);
+                outline.effectDistance = new Vector2(2.5f,-2.5f);
                 view.HiveData = h;
             }
+        }
+
+        private void BindLetterImage(Image image, int hiveId)
+        {
+            char character = levelData.GetLetter(hiveId).character;
+            if (!sprites.TryGetValue(character, out var sprite))
+            {
+                sprite = atlas.GetSprite(character.ToString());
+                if (!sprite) throw new InvalidOperationException($"字母图集缺少 {character}");
+                sprites.Add(character, sprite);
+            }
+            image.sprite = sprite;
+            var rgb = BeeColorRgb.Get(layout[hiveId].letterColor);
+            image.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
         }
 
         public void CreateLetter(Transform parent)
@@ -199,15 +218,7 @@ namespace Slot.Game
                     rect.localScale = Vector3.one * (step / 64f);
                     view.LetterData = letter;
                     if (!view.letter) view.letter = rect.Find("e_letter_img").GetComponent<Image>();
-                    if (!sprites.TryGetValue(letter.character, out var sprite))
-                    {
-                        sprite = atlas.GetSprite(letter.character.ToString());
-                        if (!sprite) throw new InvalidOperationException($"字母图集缺少 {letter.character}");
-                        sprites.Add(letter.character, sprite);
-                    }
-                    view.letter.sprite = sprite;
-                    var rgb = BeeColorRgb.Get(layout[letter.hiveId].letterColor);
-                    view.letter.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
+                    BindLetterImage(view.letter,letter.hiveId);
                     view.Refresh();
                     x += step;
                 }
@@ -215,15 +226,21 @@ namespace Slot.Game
             }
         }
 
+        internal GamemainSlotObj AddSlotView(Transform parent, BeeSlot slot)
+        {
+            var view = Spawn<GamemainSlotObj>("slot", parent);
+            view.BeeSlotData = slot;
+            beeRoots[slot.slotIndex] = view.beeRoot;
+            view.Refresh();
+            return view;
+        }
+
         public void CreateSlot(Transform parent)
         {
             beeRoots.Clear();
             foreach (var slot in levelData.slotQueue.slots)
             {
-                var view = Spawn<GamemainSlotObj>("slot", parent);
-                view.BeeSlotData = slot;
-                beeRoots[slot.slotIndex] = view.beeRoot;
-                view.Refresh();
+                var view = AddSlotView(parent, slot);
                 if (!slot.IsEmpty)
                 {
                     var batch = levelData.GetColorBatch(slot.batchId);

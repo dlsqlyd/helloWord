@@ -2,8 +2,6 @@
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
-using Spine.Unity;
-using Spine;
 using SP.Base;
 
 namespace SP.Framework
@@ -171,53 +169,7 @@ namespace SP.Framework
             return new Vector2(ints[0], ints[1]);
         }
 
-        /// <summary>
-        /// 设置皮肤
-        /// </summary> 
-        public static void SetSkins(this SkeletonMecanim skeletonMecanim, string[] skinNames)
-        {
-            var skeleton = skeletonMecanim.skeleton;
-            var oldSkin = skeleton.Skin;
-            var skeletonData = skeleton.Data;
-            var mixAndMatchSkin = new Skin("custom");
-            foreach (var name in skinNames)
-            {
-                var skin = skeletonData.FindSkin(name);
-                if (skin != null)
-                {
-                    mixAndMatchSkin.AddSkin(skin);
-                }
-                else
-                    RELog.LogWarning("dont have this skin name = " + name);
-            }
-            skeleton.SetSkin(mixAndMatchSkin);
-            skeleton.SetSlotsToSetupPose();
-            skeletonMecanim.Translator.Apply(skeleton);
-
-        }
-
-        public static void SetSkins(this SkeletonGraphic skeletonGraphic, string[] skinNames)
-        {
-            var skeleton = skeletonGraphic.Skeleton;
-            var oldSkin = skeleton.Skin;
-            var skeletonData = skeleton.Data;
-            var mixAndMatchSkin = new Skin("custom");
-            foreach (var name in skinNames)
-            {
-                var skin = skeletonData.FindSkin(name);
-                if (skin != null)
-                {
-                    mixAndMatchSkin.AddSkin(skin);
-                }
-                else
-                    RELog.LogWarning("dont have this skin name = " + name);
-            }
-            skeleton.SetSkin(mixAndMatchSkin);
-            skeleton.SetSlotsToSetupPose();
-            skeletonGraphic.AnimationState.Apply(skeleton);
-            //skeletonGraphic.UpdateMesh();
-        }
-
+        // Spine 包已移除：SetSkins(SkeletonMecanim/SkeletonGraphic) 扩展方法注解删除
 
         /// <summary>
         /// 判断 target 是否至少有一部分在 viewport 的可视区域内。

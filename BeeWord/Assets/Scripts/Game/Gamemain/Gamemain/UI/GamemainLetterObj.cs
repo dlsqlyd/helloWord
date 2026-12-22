@@ -11,7 +11,8 @@ namespace Slot.Game
         public Color Ink { get; private set; }
         private BeeSurface wave;
         private BeeSurface key;
-        private BeeIceShell ice;
+        private bool locked;
+        private Outline frostOutline;
         private Image keyImage;
         private Vector3 normalScale;
 
@@ -27,28 +28,26 @@ namespace Slot.Game
             shadow.effectDistance=new Vector2(1,-2);
             if (!frozen) { SetProgress(hive); return; }
             letter.color=Color.white;
-            keyImage.color=new Color(.38f,.72f,.96f);
-            var shell=new GameObject("Ice",typeof(RectTransform),typeof(CanvasRenderer),typeof(BeeIceShell));
-            shell.layer=gameObject.layer;
-            ice=shell.GetComponent<BeeIceShell>();
-            ice.raycastTarget=false;
-            ice.rectTransform.SetParent(transform,false);
-            ice.rectTransform.sizeDelta=keyImage.rectTransform.rect.size;
-            ice.rectTransform.SetSiblingIndex(letter.transform.GetSiblingIndex());
+            locked=true;
+            keyImage.enabled=false;
+            frostOutline=letter.gameObject.AddComponent<Outline>();
+            frostOutline.effectColor=new Color(.015f,.12f,.35f,.92f);
+            frostOutline.effectDistance=new Vector2(1.65f,-1.65f);
+            shadow.effectColor=new Color(.015f,.12f,.35f,.95f);
         }
 
         public void Highlight(bool value)
         {
             transform.localScale=normalScale*(value?1.1f:1);
-            keyImage.color=value ? new Color(1,.86f,.35f) : ice ? new Color(.38f,.72f,.96f) : Color.white;
+            keyImage.color=value ? new Color(1,.86f,.35f) : Color.white;
         }
 
         public void Thaw(Hive hive)
         {
-            if (!ice) return;
-            ice.transform.SetAsLastSibling();
-            ice.Break();
-            ice=null;
+            if (!locked) return;
+            locked=false;
+            if (frostOutline) Destroy(frostOutline);
+            keyImage.enabled=true;
             keyImage.color=Color.white;
             SetProgress(hive);
         }

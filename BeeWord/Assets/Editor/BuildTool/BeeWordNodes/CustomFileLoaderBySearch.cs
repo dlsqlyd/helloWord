@@ -1,3 +1,4 @@
+#if false  // [disabled] 依赖 AssetGraph/WeChatWASM/ToolSet 的旧打包工具，已整体注解
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -501,3 +502,5 @@ namespace DH.Asset.Editor.CustomNode
 		}
 	}
 }
+
+#endif  // [disabled]

@@ -7,9 +7,6 @@ namespace Slot.Game
     public sealed class BeeSurface : BaseMeshEffect
     {
         private readonly UIVertex[] corners = new UIVertex[4];
-        public static readonly Color Gold = new Color(1f,.72f,.055f);
-        private static readonly Color Amber = new Color(.96f,.46f,.015f);
-        private static readonly Color Glint = new Color(1f,.96f,.64f);
         private float fill, goal, dissolve, phase;
         private Color ink = Color.white;
         private bool water;
@@ -85,34 +82,29 @@ namespace Slot.Game
                     float threshold = .58f * y/n + .42f * noise;
                     float alpha = Mathf.Clamp01((threshold - dissolve) * 10 + 1 - dissolve);
                     if (alpha <= 0) continue;
-                    var c = water ? Gold : (Color)corners[0].color;
-                    if (alpha < 1) c = Color.Lerp(c, new Color(1,.83f,.34f),.7f);
+                    var c = water ? ink : (Color)corners[0].color;
+                    if (alpha < 1) c = Color.Lerp(c, water ? Color.white : new Color(1,.83f,.34f),.7f);
                     c.a *= alpha;
                     float lo = (float)y/n, hi = (y+1f)/n;
                     Strip(vh,(float)x/n,(x+1f)/n,lo,lo,hi,hi,c);
                 }
                 return;
             }
-            if (fill <= 0)
+            if (fill <= 0 || fill >= 1)
             {
-                Strip(vh,0,1,0,0,1,1,ink);
+                Strip(vh,0,1,0,0,1,1,fill <= 0 ? Color.white : ink);
                 return;
             }
-            if (fill >= 1)
-            {
-                Strip(vh,0,1,0,0,.7f,.7f,Amber,Gold);
-                Strip(vh,0,1,.7f,.7f,1,1,Gold,new Color(1,.86f,.25f));
-                return;
-            }
+            Color glint = Color.Lerp(ink,Color.white,.55f);
             const int segments = 24;
             float a = Wave(0);
             float rim = Mathf.Min(.036f, Mathf.Min(fill,1-fill)*.24f);
             for (int x=0;x<segments;x++)
             {
                 float l=(float)x/segments, r=(x+1f)/segments, b=Wave(r);
-                Strip(vh,l,r,0,0,a-rim,b-rim,Amber,Gold);
-                Strip(vh,l,r,a-rim,b-rim,a,b,Gold,Glint);
-                Strip(vh,l,r,a,b,1,1,ink);
+                Strip(vh,l,r,0,0,a-rim,b-rim,ink);
+                Strip(vh,l,r,a-rim,b-rim,a,b,ink,glint);
+                Strip(vh,l,r,a,b,1,1,Color.white);
                 a=b;
             }
         }

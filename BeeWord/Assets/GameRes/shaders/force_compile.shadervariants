@@ -181,34 +181,6 @@ ShaderVariantCollection:
         passType: 0
       - keywords: UNITY_UI_CLIP_RECT
         passType: 0
-  - first: {fileID: 4800000, guid: 522f03282fd79be47b306e2ef4b593fd, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-      - keywords: 
-        passType: 8
-  - first: {fileID: 4800000, guid: fa95b0fb6983c0f40a152e6f9aa82bfb, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 4800000, guid: 1e8a610c9e01c3648bac42585e5fc676, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-      - keywords: 
-        passType: 8
-      - keywords: SHADOWS_DEPTH
-        passType: 8
-  - first: {fileID: 4800000, guid: 0c26b8f3f8867ba41ac82baf19d8ff91, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-      - keywords: _USE8NEIGHBOURHOOD_ON
-        passType: 0
   - first: {fileID: 4800000, guid: e9155b26e1bc55942a41e518703fe304, type: 3}
     second:
       variants:
@@ -312,20 +284,6 @@ ShaderVariantCollection:
       variants:
       - keywords: 
         passType: 0
-  - first: {fileID: 4800000, guid: 28b5cf4804845fe4b868531fd0bb81d5, type: 3}
-    second:
-      variants:
-      - keywords: _USE8NEIGHBOURHOOD_ON
-        passType: 0
-  - first: {fileID: 4800000, guid: b77e51f117177954ea863bdb422344fb, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 8
-      - keywords: 
-        passType: 13
-      - keywords: _RECEIVE_SHADOWS_OFF
-        passType: 13
   - first: {fileID: 4800000, guid: b341a508e80764c07943878b6f483e81, type: 3}
     second:
       variants:
@@ -335,11 +293,6 @@ ShaderVariantCollection:
         passType: 0
       - keywords: UNITY_UI_ALPHACLIP UNITY_UI_CLIP_RECT
         passType: 0
-  - first: {fileID: 4800000, guid: 64005298b9a80bb4899eabd5140dc4a8, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 8
   - first: {fileID: 4800000, guid: 60e10855641b4d84da68ec72e6f6eeb8, type: 3}
     second:
       variants:
@@ -367,13 +320,6 @@ ShaderVariantCollection:
         passType: 8
       - keywords: 
         passType: 11
-      - keywords: 
-        passType: 13
-  - first: {fileID: 4800000, guid: 9f253724b2d29a3438eeea48277c25cb, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 8
       - keywords: 
         passType: 13
   - first: {fileID: 4800000, guid: 4431b1f1f743fbf4eb310a967890cbea, type: 3}
@@ -412,13 +358,6 @@ ShaderVariantCollection:
         passType: 0
       - keywords: _SOURCE_DEPTH
         passType: 0
-  - first: {fileID: 4800000, guid: b2f45941d9f4fe9479ce1aebb9d63fbf, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 8
-      - keywords: 
-        passType: 13
   - first: {fileID: 4800000, guid: ee7e4c9a5f6364b688a332c67fc32cca, type: 3}
     second:
       variants:
@@ -428,26 +367,11 @@ ShaderVariantCollection:
         passType: 11
       - keywords: 
         passType: 13
-  - first: {fileID: 4800000, guid: 3bb7ed9d223c7d749bc42dad56e4ad0f, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 13
-  - first: {fileID: 4800000, guid: 7549820bdb4e84b4bb099fb30af6e6b4, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 13
   - first: {fileID: 4800000, guid: 0ca6dca7396eb48e5849247ffd444914, type: 3}
     second:
       variants:
       - keywords: 
         passType: 11
-      - keywords: 
-        passType: 13
-  - first: {fileID: 4800000, guid: a79d0a36ad5ba0542946e3c3317e2aa4, type: 3}
-    second:
-      variants:
       - keywords: 
         passType: 13
   - first: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
@@ -459,11 +383,6 @@ ShaderVariantCollection:
         passType: 11
       - keywords: 
         passType: 13
-  - first: {fileID: 4800000, guid: 66988de88a15abd4e8846c6805485f57, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
   - first: {fileID: 4800000, guid: c472b0cae19344a8a040d655ed476683, type: 3}
     second:
       variants:

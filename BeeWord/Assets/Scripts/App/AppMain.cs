@@ -35,6 +35,10 @@ public class AppMain : MonoBehaviour
 
     private void Awake()
     {
+#if !UNITY_EDITOR
+        // 真机启动兜底：启动阶段若异常/报错直接在屏幕显示，进入主界面后自动销毁
+        StartupErrorReporter.Install();
+#endif
 #if !BEEWORD_DH_ONLINE
         // The offline build has no Startup assembly. Stop the legacy loader before Start.
         foreach (var root in FindObjectsOfType<DHHybridCLR.Scripts.GameRoot>(true))

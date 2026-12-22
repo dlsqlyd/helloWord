@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace SP.Framework
 {
@@ -31,7 +33,15 @@ namespace SP.Framework
             }
 
             curTask = tasks.Dequeue();
-            curTask.StartTask();
+            try
+            {
+                curTask.StartTask();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[TaskContainer] {curTask.GetType().Name}.StartTask 异常，已跳过: {e}");
+                curTask.Complete();
+            }
 
             if (curTask.IsDone)
             {
@@ -48,7 +58,15 @@ namespace SP.Framework
 
             if (!curTask.IsDone)
             {
-                curTask.UpdateTask();
+                try
+                {
+                    curTask.UpdateTask();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[TaskContainer] {curTask.GetType().Name}.UpdateTask 异常，已跳过: {e}");
+                    curTask.Complete();
+                }
                 return;
             }
 
