@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 蜂巢拼词 30 种小格颜色（按色相顺序编号 01~30）
     // 选色原则：在 sRGB 池中按 CIELAB 最远点采样，30 色两两最小色差 ΔE >= 25.9，肉眼可明显区分

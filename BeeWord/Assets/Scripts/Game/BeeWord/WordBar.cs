@@ -1,6 +1,6 @@
 using System;
 
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 单词栏状态：空 -> 部分填充 -> 刷新中（0.2s）-> 全部完成
     public enum WordBarState

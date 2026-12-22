@@ -13,12 +13,8 @@ MonoBehaviour:
   m_Name: AssetReferenceDB
   m_EditorClassIdentifier: 
   m_assets:
-  - m_assetDatabaseId: 054241b25b5d58f898079994efc22046
-    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_slot_obj.prefab
-    m_exportTo: 
-    m_variantName: 
-  - m_assetDatabaseId: c6c4a831c6ef5c0288e73bbe33950ba2
-    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab
+  - m_assetDatabaseId: ca5970d65adac4b76b2ade90c603b376
+    m_importFrom: Assets/Scripts/Game/Login/UI/LoginLoadingUI.cs
     m_exportTo: 
     m_variantName: 
   - m_assetDatabaseId: 09cfa32269f06464ab394c686b27d88a
@@ -29,16 +25,2288 @@ MonoBehaviour:
     m_importFrom: Assets/StreamingAssets/build_info
     m_exportTo: 
     m_variantName: 
+  - m_assetDatabaseId: 8b0e66592d0e24f3aaffd148ed8a4815
+    m_importFrom: Assets/GameRes/leveljson/BeeWord_Level_001.json
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9f34eba0461e74d28906f717885a3866
+    m_importFrom: Assets/GameRes/prefabs/ui/login/login_loading_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 552ec09b8a9ac4f14900e98eb7ae05f6
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/leveljson_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
   - m_assetDatabaseId: 3a404ab716604452aa3b9c43f165327a
     m_importFrom: Assets/UniversalRenderPipelineGlobalSettings.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fca04767ca88a4fc3830008385e53e93
+    m_importFrom: Assets/AssetGraph/Flow/Import/Manually/json_group.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7175908bfa424486c99d70d03ba0b8ae
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/BlockPlayerDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cadb80f6b3cdc4035ae48837b6f2f57b
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/ChatDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 54ae1cd2906d647f8bd16143569c0ea1
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/ChatForgeHelpListDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 172dc49b558db4076a4be3d4881c9f0c
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/ChatItemFunctionDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c025efd7ac07e4a40aadec374e1bc745
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/ChatReportPage.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b1a924ab4724149cb948505edcdc557d
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/EmojiContent.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9c426e25977634dab9d7e6bde87c8cf6
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/chat_confirm_page.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ca75602c74ede42c18c2f88e6ef42e4a
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/chat_redpoint_setting.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 402c3fe9414e6448a896f8e7d073bf26
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/mask_list_window.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: aeba2ac6c58f84a7291cffc643be0a05
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/mask_list_window_var.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5aabf817be2b044519e084179e8a0dec
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/switch_channels_window.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4fe6af80677a84d67b7707e51cf9cced
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/BlockPlayerItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9aa3420e477544536a5018813d2d4ff0
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/BriefChatItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 86aa12e5f05a343d1b5e4dd3066e4fb3
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChannelTabItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5929e3e6109384492a11ae7c772de7df
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChatItemJoinRoomOther.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 624762d2ba112453aba7f48c3cfebcdf
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChatItemJoinRoomSelf.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 19ed0bf1973d34b92883a2b65df5a83b
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChatItemOther.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 17914f42f073c4a70ad4e1a2f9412d35
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChatItemSelf.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5aa085dac79e04ac2ac833d1a91c0120
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/ChatReportItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d6e3f636dfeaa4bcf95261d8ec6cc7a4
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/PrivateTabItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1e02f1f7758074265b30250dae1f343e
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/RedPoint.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9d6020c9f670840a58b3f2c37b2dc4e2
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/Items/TimeLine.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 791306dbdd9954935ad325d29f0f3c64
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/addressableassetsdata_sdf.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fa75d8a1980164a5caa8b2cedf77fc6f
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Chat/addressableassetsdata_unity.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0ae5726cdea964883a4300f19a44604a
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Announcement/AnnouncementDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a91537b5024e046d1a0c11a02b414722
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Announcement/Items/AnnouncementTabItem.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 81fde2b8c17554e04acda200d7515095
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Announcement/Items/AnnouncementTabItem_backup.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 27d350678ab384789bbcfee7e8780aa8
+    m_importFrom: Assets/DHPackage/resassets/prefabs/Agreement/AgreementDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f66ca68a0b6d644079ddbe91d44b57d3
+    m_importFrom: Assets/Scripts/Config/msgpack/ActGruads.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 29bef008746051a409b44a86bd38bfa5
+    m_importFrom: Assets/Scripts/Config/msgpack/ActNoviceLogin.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bc4aea209fbdc6c4ebc2f8bb1260ab77
+    m_importFrom: Assets/Scripts/Config/msgpack/Activity.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6337b3f86d7b94ababb26d7967525e1f
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityActiveTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9db812bbddbca40a59f25e285ba7ee6a
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityActiveTaskProgress.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0bc6ab0ddf4574758a52df7aaca15229
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityAgencyBattlepass.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8f44524fbbda3464389ba8a9a9a32c74
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityAgencyTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fb7eb233db0e8460aa1c79770a4166db
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityCastleFight.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: eb8430ce24f354a2cbc259dd9257eec5
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityCastleFightRank.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 633d7ec634f554121898c5c2a7b8d23d
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityFirstCharge.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 434c489c3afc9491089a89d7079ce4d7
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityFossilSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 20c5e919dc37a45b69ed94448848da98
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityGlyphsSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1b467da389e3d4c3286e524bfb18f50a
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityLuckyEgg.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8c1d9bd082f964c77806ebf9eaea28c0
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityPartnerSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14ac506cc0ada410fb6476c31ab2ddf5
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivitySecretStoneSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7a08640d5d8bf431b85a7cf81749171e
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEvent.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 62e4acb19feb54b9eaf2884134b5967b
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEventBox.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 488fd829ace3740118a8285a74fa58cb
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEventCave.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3bdea5c07ee794667885f8f9d22b1d02
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEventMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9cdf72e88e750442fa54973f426a9666
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEventPvp.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6f79dcf7e0a984033aa40e972c63c7bd
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowEventRandom.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e572b6d7bbc9f40888843a847d243522
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityShadowMap.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a8aab468c31f3486f960d2b74342c6b6
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivitySuperRebate.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 12d6cbe119e5f4e1e8e67886cb15489e
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityTurkey.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 24919b7bce5874101a28a065e5163e1d
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityTurkeyMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bcbc0963d5c0449919e50c1e59a778f0
+    m_importFrom: Assets/Scripts/Config/msgpack/ActivityTurkeyRankReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3b28af19610e3ef4fa83d219423a87b8
+    m_importFrom: Assets/Scripts/Config/msgpack/AppsFlyer.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b4ad7f7aee7baaa4da941834c47ddf91
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaMatch.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dc3f608734f0f7c4bbeff641a32224d6
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaRewardAchievement.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 639c945d855330145a7bc1e204c7a63b
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaRewardBattle.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ef44c0982d88179468871abab9d62869
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaRewardDay.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7af456f07ae9fe1478e719b122a510bb
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaRewardSeason.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8e8a9b19eb6e1c24481bb71b2ee56ad4
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaScore.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2ba0f62e08cfbff4291679eb26a55921
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaValueK.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 54981c8b55bf4724583303db16b1cc8a
+    m_importFrom: Assets/Scripts/Config/msgpack/ArenaValueN.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 76115dbce99880c47956be92a36712bc
+    m_importFrom: Assets/Scripts/Config/msgpack/Attributes.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 52e897b1cf1b74daa8a71f97455a8f19
+    m_importFrom: Assets/Scripts/Config/msgpack/AttributesSpecial.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bb52c8a81f899754fa8561b486f54dc9
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleBaseMap.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0f4a60cef4377a94b9cf2e458bf4b296
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleBaseMatch.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 25d3b2898067fac43b327b4c3da67a9c
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleBaseReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3b6984a23af2ce24ea2511b3cd76a9cf
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleBaseScoreValueK.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 67087641ecdf62342b021482e26a60b9
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleBaseScoreValueN.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fab6e199ef941a544aa452ddea13347f
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleCar.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f1096bcf4de02844095cab2db9992526
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleCoopRobot.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7eabafbba74ddff4ab5d2bec07bb675d
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleEquip.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3a8d4d2293588e34e976050785ae1583
+    m_importFrom: Assets/Scripts/Config/msgpack/BattlePass.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 246dd96c7f7d20f4fa458559b94e3ca6
+    m_importFrom: Assets/Scripts/Config/msgpack/BattlePvPRobot.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c7c2a3abab56e704caec96af132e49e9
+    m_importFrom: Assets/Scripts/Config/msgpack/BattlePvPUnitTest.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 29f4dd814066f174a9c298bcfbb31c5c
+    m_importFrom: Assets/Scripts/Config/msgpack/BattleRobotAI.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f86b4a819921540558128ed87be8739c
+    m_importFrom: Assets/Scripts/Config/msgpack/BossInvasion.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ce90d6bd0df09427e99c87bc4901c663
+    m_importFrom: Assets/Scripts/Config/msgpack/BossInvasionDmgReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d96fcc08910c745d089ad2cc1cbcaa00
+    m_importFrom: Assets/Scripts/Config/msgpack/BossInvasionMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: da3f0349f96b044e6bf35cea5cf0e278
+    m_importFrom: Assets/Scripts/Config/msgpack/BossInvasionRank.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c15a7b9e54e3691409a54529abff79b6
+    m_importFrom: Assets/Scripts/Config/msgpack/Bullet.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f9b99305495b38e49a371762481b11d1
+    m_importFrom: Assets/Scripts/Config/msgpack/CellBattleMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f2a08c343b1c921499e54bc61a60e985
+    m_importFrom: Assets/Scripts/Config/msgpack/CellBattleRankReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 58e8b8c343f13e84b957b5a9e2e58f5c
+    m_importFrom: Assets/Scripts/Config/msgpack/CellBattleReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 269e081c80a86c54cacf655d7aba7bda
+    m_importFrom: Assets/Scripts/Config/msgpack/CellBattleTeam.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 19b73343a7f0a7945b15937855bebd11
+    m_importFrom: Assets/Scripts/Config/msgpack/Chapter.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 35ec48737da7aec4cbbbbd5d5893a888
+    m_importFrom: Assets/Scripts/Config/msgpack/ChapterMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7efb96d7981eb4076af0ce261b5b298e
+    m_importFrom: Assets/Scripts/Config/msgpack/ChapterText.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d0310523716374936aabfb51de586351
+    m_importFrom: Assets/Scripts/Config/msgpack/ChoiceChest.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d2840bf0f78695a4aa146359a3aa2c9b
+    m_importFrom: Assets/Scripts/Config/msgpack/Const.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 281aabb2643d97a44af4c7c38e6ef74b
+    m_importFrom: Assets/Scripts/Config/msgpack/DailyTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 19cec709d78b941689aa3952b8b70562
+    m_importFrom: Assets/Scripts/Config/msgpack/DinoSoul.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 75f76d6f775004162b202e08a1c1736e
+    m_importFrom: Assets/Scripts/Config/msgpack/DinoSoulEnhancement.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bec7c1eeecdd44dad8770c8ccbbb9979
+    m_importFrom: Assets/Scripts/Config/msgpack/DinoSoulRandomAttr.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 62de80dcce0ef43bb8fb7bff0cdedaf1
+    m_importFrom: Assets/Scripts/Config/msgpack/DinoSoulSuit.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f872548d9d4914998ba69b27aa12bbe4
+    m_importFrom: Assets/Scripts/Config/msgpack/Drop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 10f21b812404a5845a4cc81995d8b030
+    m_importFrom: Assets/Scripts/Config/msgpack/Dungeon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5c7e4ce08b3c44e4a8c2693e25922aee
+    m_importFrom: Assets/Scripts/Config/msgpack/DungeonMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2209c9653b3c84641997bfc1b1e9e9a2
+    m_importFrom: Assets/Scripts/Config/msgpack/Enhancement.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ef51f40b0885f45a38be1bb90dde3714
+    m_importFrom: Assets/Scripts/Config/msgpack/Equip.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2af0dc64ce3054096b48fdb9024f9836
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipAattributes.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f4d274d8eb66547d69de2b1caee9e86d
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipEffect.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 912dd24e60084984a84a2d10aa44f7df
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipEnhancement.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9d8c0361b36a04b92bbeabef6bb4c509
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipFashionlibrary.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d5cbf17190a684415b3a05090b352855
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipResource.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4e42da558fca980499a947cf86a60152
+    m_importFrom: Assets/Scripts/Config/msgpack/Equipment.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1d961ec2d53d842f6a320d0eae52be36
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipmentComposite.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3f47534ba2e1c47db8d2f3bd15f50d27
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipmentFn.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9f95d68b491956040848d281c0a9dc3e
+    m_importFrom: Assets/Scripts/Config/msgpack/EquipmentRandomAttr.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e08863d81e87f4ec79fa77aa87389e95
+    m_importFrom: Assets/Scripts/Config/msgpack/Evolve.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 29f2c27c1ed994c87831fbfed4d2d34d
+    m_importFrom: Assets/Scripts/Config/msgpack/EvolveTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8330f60ac5fe1924fb4a6817f28fa42f
+    m_importFrom: Assets/Scripts/Config/msgpack/Expression.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0d1ae460086e5459fb1b89275a9da431
+    m_importFrom: Assets/Scripts/Config/msgpack/Forgelevel.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2ea9eff343620834f8aa70008a6ab772
+    m_importFrom: Assets/Scripts/Config/msgpack/Fossil.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7681de10f5a954d64af6c4addfdb2181
+    m_importFrom: Assets/Scripts/Config/msgpack/FossilBook.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a82029d318349bc4194ad34ba55a935a
+    m_importFrom: Assets/Scripts/Config/msgpack/FossilSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 764719e4aa0a8e0429890e3ac3aac192
+    m_importFrom: Assets/Scripts/Config/msgpack/FunctionOpen.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 12d2a24e7e195e946a26841a510c5b21
+    m_importFrom: Assets/Scripts/Config/msgpack/Gem.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0262be7be78d1e245b5a8b73c10bacd1
+    m_importFrom: Assets/Scripts/Config/msgpack/GemAmulet.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 83d1bbe382c4a0d4fa83c3fcaf2cec66
+    m_importFrom: Assets/Scripts/Config/msgpack/GemSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 13cd0fd1db8bb7a4a9a209bfc07923f6
+    m_importFrom: Assets/Scripts/Config/msgpack/GetWays.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5f8d3122723f422459a0935bb92b80b6
+    m_importFrom: Assets/Scripts/Config/msgpack/Glyphs.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 826c9fe0577a8417b924a44f02d0a75d
+    m_importFrom: Assets/Scripts/Config/msgpack/GlyphsContract.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b65ac776490d01c4fa5870e070d60933
+    m_importFrom: Assets/Scripts/Config/msgpack/GlyphsSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 784c71d2bb1fb4b5fb099652ac703fc0
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildBoss.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 36aacd86e277e48fca5731f0c07528ba
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildBossDmgReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3efdb248e62244695827aa227a20508c
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildBossGrow.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f46faca5f13d5464190ff41d5d632769
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildBossRank.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9a717382f75d94dec908d4b2d6edc7c5
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildDonateProgress.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5ae0368f8b7e7448789fd75401a2db9a
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildExp.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e9fc20a8259b24d5198e985095d78b87
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildFightRankReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 625697e69a399426ab9788fad7c73fff
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildFightRewardPoint.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b60a12dc05adf49dda0b1f8ba365653a
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildIcon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5e1e645dd5fab4114b68798813ccfc14
+    m_importFrom: Assets/Scripts/Config/msgpack/GuildShop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 41c746345893e2c44a381a13aa537d45
+    m_importFrom: Assets/Scripts/Config/msgpack/HeadIcon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f2a52a01faf48624ba8ef108fb0d5ca5
+    m_importFrom: Assets/Scripts/Config/msgpack/Hero.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b457fdb1ae7d54cdc8204d6c9df9fd0c
+    m_importFrom: Assets/Scripts/Config/msgpack/HeroMerge.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9c3e6a5c655733c4a8832660e5d4492f
+    m_importFrom: Assets/Scripts/Config/msgpack/HuntBook.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5b73e7a2466b802498529ec20ad97dad
+    m_importFrom: Assets/Scripts/Config/msgpack/HuntGacha.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 07cfaeffdf16a7a44a31cae5b787c93a
+    m_importFrom: Assets/Scripts/Config/msgpack/HuntProducts.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5a7bb98b552b6fa48952f84e8efafdea
+    m_importFrom: Assets/Scripts/Config/msgpack/HuntStatue.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dbe56032e89360148895d6ff1894a3e5
+    m_importFrom: Assets/Scripts/Config/msgpack/Item.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 55ccb491b08b0f14988c789fffecf8d8
+    m_importFrom: Assets/Scripts/Config/msgpack/Mail.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b631c5ebbd56c45cea4544e2606a86df
+    m_importFrom: Assets/Scripts/Config/msgpack/MainChapter.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0afc0810d9b58da47bf16725db2ea87b
+    m_importFrom: Assets/Scripts/Config/msgpack/MainCooperate.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 09802cef28b4c9345ad09057626dedab
+    m_importFrom: Assets/Scripts/Config/msgpack/MainCooperateReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 67f4bbf3a1452b74692ba03a003c0888
+    m_importFrom: Assets/Scripts/Config/msgpack/MainWave.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6a5d7406b214efa47ac737983a7006b3
+    m_importFrom: Assets/Scripts/Config/msgpack/MainWaveReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8ea217eed8c69884c829e9bf3b73f4d1
+    m_importFrom: Assets/Scripts/Config/msgpack/Monster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 05bf4db3f044246f890432620b9b6d63
+    m_importFrom: Assets/Scripts/Config/msgpack/Mounts.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c5ab2ed6abcc64834819e7c32e78ac2a
+    m_importFrom: Assets/Scripts/Config/msgpack/MountsGrade.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: efe3f11f3903a45edae307f000286bae
+    m_importFrom: Assets/Scripts/Config/msgpack/MountsLevel.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 274b93597d5b34a7b98214b560171f5d
+    m_importFrom: Assets/Scripts/Config/msgpack/NormalShop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f2a218a354c8ce44488b3110d5a28c50
+    m_importFrom: Assets/Scripts/Config/msgpack/Package.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e027facb91c5fc648af5c361091b084a
+    m_importFrom: Assets/Scripts/Config/msgpack/Partner.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 53707e4223f81497a83bd6b3bb25ef5b
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerBook.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e498f5b6999221045acb8541109b35f4
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerCollection.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3d024f5a776d9924dad00da9bd52a058
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerStarRaise.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9b138c5654f5b354698b206788eff125
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerSummon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7c4c6cc2dc6be97409970f2f0b8eae89
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerTalent.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 704c8ed5d2f0f594794b84d20949c551
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerTranscend.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a20441251a0d3674e8f4957673543536
+    m_importFrom: Assets/Scripts/Config/msgpack/PartnerUpgrade.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6de5f0322af564a40803cc8a49a582d3
+    m_importFrom: Assets/Scripts/Config/msgpack/PlayerAdvance.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 92a0cbb31338f71428df47f874834281
+    m_importFrom: Assets/Scripts/Config/msgpack/PlayerLevel.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f922ef833b5292048944dc72b1bf734b
+    m_importFrom: Assets/Scripts/Config/msgpack/PuckBreed.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4107eadf1d1ead548b9cd9b37c721baf
+    m_importFrom: Assets/Scripts/Config/msgpack/RandomChest.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8248b0c72c0a8b148bbdeb494b20592a
+    m_importFrom: Assets/Scripts/Config/msgpack/Recharge.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 620e5b816c6d18f4d972ca28e203d234
+    m_importFrom: Assets/Scripts/Config/msgpack/ReputationShop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8b808712bed675e47a674a50cae3ce0d
+    m_importFrom: Assets/Scripts/Config/msgpack/RichTextTag.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 684356f3911338d4ebf51f8090d0fd44
+    m_importFrom: Assets/Scripts/Config/msgpack/RuinBoss.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6724003d00104e64490a81d02b50327c
+    m_importFrom: Assets/Scripts/Config/msgpack/RuinBossMonster.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a432250db8e1eec41936560c171b9a81
+    m_importFrom: Assets/Scripts/Config/msgpack/Season.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b9bf9fb52eca8d745807f82fd5bac0c7
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonBattleBaseCup.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9663a8bdc74c9b744828360d1975f329
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonChallengeAchievement.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f6e68d58c3674be4498e728271818b36
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonChallengeRecharge.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: acc533ef41e7aea4392d6353ba2bd0b5
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonChallengeTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 800cff952d7f7234291096a92e11ec36
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonLikeReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 39a7457f99c1ef74298341dca4da7504
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonProgressReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0b0ed8960c0d6d840af9cbfa08d2c1de
+    m_importFrom: Assets/Scripts/Config/msgpack/SeasonRankReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e996cb20e4aaad84f852ec589259707d
+    m_importFrom: Assets/Scripts/Config/msgpack/ServerCode.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a25dacd400e06eb4aae4e6c1df3a14c5
+    m_importFrom: Assets/Scripts/Config/msgpack/Shell.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ee7238970314814479a7e96796363ec3
+    m_importFrom: Assets/Scripts/Config/msgpack/Shop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bff40b469e4cef8499bc1370b0064aa8
+    m_importFrom: Assets/Scripts/Config/msgpack/Skill.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c8aec0c86538247298243ba298559315
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillAnimation.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 56a626c42bc9447c7a1f8d2317ec6e49
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillContract.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 43df0445c7073544bb3afe02e25c3c78
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillEffect.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f7e42fc3c49ade54099e399959a82b7d
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillGroup.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 88f166a76d31749e38ba7b04730678d5
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillGrow.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e5f97ac5931f9ac45818e90a1f8fdf2f
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillParam.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b82dd4b05e9dcd44c818ddf76641e941
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillStatus.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 370c2ed60301fc1469bef164e8003420
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillTrap.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fac28b63535d520438154de14aab6470
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillTrigger.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fe1b3edaefc714e4e91c44a003363488
+    m_importFrom: Assets/Scripts/Config/msgpack/SkillWeapon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 98a8e614fb5910842a4979aa3b766538
+    m_importFrom: Assets/Scripts/Config/msgpack/SoulGearSkill.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 70c4899de990fd84b81c33246b168717
+    m_importFrom: Assets/Scripts/Config/msgpack/SubmarineEquipAttribute.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14e4d9d7e89976d48b16faba54a92497
+    m_importFrom: Assets/Scripts/Config/msgpack/SubmarineLevel.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 55605eb0e4fd06248a6f3433b1b3585f
+    m_importFrom: Assets/Scripts/Config/msgpack/SummonBoxReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9be2712a64d01054e83ef1f5f03a9ad3
+    m_importFrom: Assets/Scripts/Config/msgpack/SummonGacha.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9c4f515e8956c9c488223a2736d3c6aa
+    m_importFrom: Assets/Scripts/Config/msgpack/SummonReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bd7cf57d43754e04b9addb30cfda1563
+    m_importFrom: Assets/Scripts/Config/msgpack/Talent.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f7632d0010c2b40958046fab7a46a40b
+    m_importFrom: Assets/Scripts/Config/msgpack/TalentAttributes.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 525a84ddbf83e48748808222e5db4451
+    m_importFrom: Assets/Scripts/Config/msgpack/TalentTree.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c8e0b1e130b1704468289e6974f86f61
+    m_importFrom: Assets/Scripts/Config/msgpack/Task.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 81b682b0c5a3b4a4e9cd2d69b781a482
+    m_importFrom: Assets/Scripts/Config/msgpack/TaskDaily.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: da75e6cf693ac4377a5e1b92395f3e16
+    m_importFrom: Assets/Scripts/Config/msgpack/TaskDailyProgress.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 40b0b5f7296ef4b5f88d7da49e55c2cc
+    m_importFrom: Assets/Scripts/Config/msgpack/TaskMain.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d85dc51e4a83e2044a38781151e6fd2b
+    m_importFrom: Assets/Scripts/Config/msgpack/Template.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bc079394a42aa4628918f42d9ca5f3e0
+    m_importFrom: Assets/Scripts/Config/msgpack/TitleMain.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e0f1ff43972c44ad1bf64c7246a6e75b
+    m_importFrom: Assets/Scripts/Config/msgpack/TitleMasterPath.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4e45ddc1fc53f47349a68cbb07ee9190
+    m_importFrom: Assets/Scripts/Config/msgpack/TitleMasterTask.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7f660d0909ef047cb9478611c34264c5
+    m_importFrom: Assets/Scripts/Config/msgpack/TopArenaRewardBattle.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d0282fb42e45a4b218b9a667e938a05b
+    m_importFrom: Assets/Scripts/Config/msgpack/TopArenaRewardDaily.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 027872093e13c4bd1bd5e834573fafc5
+    m_importFrom: Assets/Scripts/Config/msgpack/TopArenaRewardSeason.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e3e0ab880bb1f44d7ba057ae5360bd6f
+    m_importFrom: Assets/Scripts/Config/msgpack/TopArenaValueK.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0b1349041adb24542bfe13c1fb9fba49
+    m_importFrom: Assets/Scripts/Config/msgpack/TopArenaValueN.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4678f48ba44bb7748bea11deeb6ce5b6
+    m_importFrom: Assets/Scripts/Config/msgpack/Tower.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4efb5045305b941aeb255c5fcffcb032
+    m_importFrom: Assets/Scripts/Config/msgpack/TowerFloor.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 390bf3a197195654ca8fa9b938af6fe6
+    m_importFrom: Assets/Scripts/Config/msgpack/Tutorial.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 807040535e2194290a8890eabd640d5f
+    m_importFrom: Assets/Scripts/Config/msgpack/Weapon.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a835e818cb2b24d3da5312fa0d4e38e0
+    m_importFrom: Assets/Scripts/Config/msgpack/WeaponLevel.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d9e557fc0d261564a88c5f0271dfaee2
+    m_importFrom: Assets/Scripts/Config/msgpack/WorkShop.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 677c76ac87f9f42c393058c4751240c8
+    m_importFrom: Assets/Scripts/Config/msgpack/WorldBoss.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9d22cd0ef23d14b2da85b715dcbc839b
+    m_importFrom: Assets/Scripts/Config/msgpack/WorldBossRankReward.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 517903585b627441cbf46df1b1edd69e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/ArenaScoreLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 21221e8950caf474391f25319a3825fc
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/AttributesLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e5df3ecbe0bb34bdc868cd4511bf90d8
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/AttributesSpecialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 756ca8b385abf4d2fa1c52e74778d641
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/ChapterTextLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 04f7faa203c91459db43d428f77fe47e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/EquipLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 391fa98a5557246a3a8cd30ab371985a
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/EquipmentLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ad103c97bc437884b96d10dabbd610b1
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/FunctionOpenLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c0f0157689097d64399eaac405ae1bb9
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/GetWaysLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 72f8dba425a4855419ae9bd90fcbccbf
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/GlobalLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 13d0d9141b59b0246a0eb7a2e619d990
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/HelpLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b4aaf2f5047ef43daa843d28cb4cffb6
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/HeroLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14e4d1d1e7f860546b0c62f6389a5124
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/ItemLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c7fcd2a62e8da7744b38ed0e48fdce5a
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/MailLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1a6b2a00f2c552a4782c07639ecae7c0
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/MonsterLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1446436991f9e0043a25581e8bfd7561
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/PackageLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 65980856fd0c241c891e9dbd9b112209
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/PlayerAdvanceLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 04e68b0906efb9344afda81b5c1297bf
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/SkillLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ebbc830da9d89974fbf551d64d389dec
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/SkillStatusLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3af39c3f09688452f9a35875cd00b8f5
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/SkillWeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8a4cf2354275f456e8c77dd78f58534f
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/TaskMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 30163277250e34514823b5af527c6534
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/TitleMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cc7b92fe297f84e8ea282d97749571e1
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 12a02fe895ba09c4c80f3722a4e66b1d
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/TutorialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c13af811c35ae434a8c2ea8d3d82cf13
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/cn/WeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 158345ee69c1f47258ecef71035a9a9c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/ArenaScoreLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c76dbdc80ef1c844292bc08b6dbc9e7d
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/AttributesLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 701584b780a124e21a26b6726b77a7d3
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/AttributesSpecialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 605b10841f35f402cb94e4209200615b
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/ChapterTextLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2683d64ba6d4b42a3aab7f2befeb16df
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/EquipLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e0e102c1e836f426a8afb06640ff6e42
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/EquipmentLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 79cdaeec05f2e8440a1b4492dc044bf3
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/FunctionOpenLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a65c484d3bf74a04bb5310bae78e9e9e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/GetWaysLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3faaf5a7906303b459462eb920339048
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/GlobalLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a9f01dd6166c1e3468d0659bccfafbce
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/HelpLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 946933c63d41a41678211f873b6b927c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/HeroLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ac3ae928ce5767146b26896f30c0a636
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/ItemLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2d59d85ef8275294d933c543b3329f6c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/MailLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 17cb8198dbacae4469483aba1a68c398
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/MonsterLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c4d53430c4f3fe84fbbd5f5c01c5a086
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/PackageLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d68f0dc9657974997bbf2731dc985e5c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/PlayerAdvanceLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c2c786000ccd3ef4099c89babdf9d602
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/SkillLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 807ba0dc400c8c5429166bc0782cad8b
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/SkillStatusLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5d63745ff0c68424f9bee23184f89f06
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/SkillWeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 650b97940f5594a5bb15fadccdb09046
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/TaskMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6f1d38afa0bb142d38161b743261ca04
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/TitleMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7a5181c3550b14b32899b740f689499e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d0928f992e5d3024bbd65abfa4dede95
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/TutorialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4e8933f17d88041aca3659740a00c5fc
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/en/WeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9c432e86c815f4bbbb801c110f15b360
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/es/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b808e674d4b3d4e8586fbf9677c5d6fb
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/ArenaScoreLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 43b34543fa3e6432bb373d6e967b91d3
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/AttributesLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e8e8f1e54664a4781a2413a3fa339dce
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/AttributesSpecialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0e929656b9ce14a6ea2de57bcf3768fa
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/ChapterTextLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 88d2ae132cfa349f68b9d3e74a47e4c8
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/EquipLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 23cb45daaf95d4a49b80d498d49acdf0
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/EquipmentLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 56fd92486ea584a64ad441aad23a2da8
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/FunctionOpenLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2880f090a0127471a8cf0bb8ad56a062
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/GetWaysLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d18fd1ac81b0a41f19f9c1bec739676f
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/GlobalLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f79ed40de96774ba2b36f66b2d280a5e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/HelpLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8989c131d4de14e9588d19fc9b8e2e69
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/HeroLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: af0e167ebfc68436988d554dbaa9648c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/ItemLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 293fbd8dcc582438184d36a271d9713c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/MailLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9479819edcf9e448696233e7d53f02ce
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/MonsterLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dc861557b0cfb46f1b98a5054cf2d332
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/PackageLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 532c2d1083f15469383b58f3aa6f0423
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/PlayerAdvanceLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 92e3fdd01c8c241d9b43b67adae8e86d
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/SkillLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9dbe1df4d6dcc4262be86671037f77e9
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/SkillStatusLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3ae660e1eae92427daea5ddbc2532021
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/SkillWeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2b3cbd02abac34ce8a3c753cc6721754
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/TaskMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c6ee87b92a35c4902a1109c8f3b1d488
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/TitleMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: eaf89f1a88fd142be8597f1e4bfba6b0
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9167078ebe326884cba92aed7683bac2
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/TutorialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9ed60e3c697254abf98ee46b4d9bdcd6
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ja/WeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 298db03a580734be98807a325c3947df
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/ArenaScoreLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 47a47075c7f34440e917ccb410d359a2
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/AttributesLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 33e618e82929243e6bbf814ee5ffe948
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/AttributesSpecialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 314cf7709f8894a45bcf1a6de9aef9b3
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/ChapterTextLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: efce3fa92f241432bb2f245444b34790
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/EquipLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1bc05a857e5e84f5282a307892a8c92f
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/EquipmentLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ef275228e74ba4360a2bb4bd29e77b19
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/FunctionOpenLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4aa8d4df6d8a04c5bbfeab3939bd1dd1
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/GetWaysLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 275d5a9caaf194b1dbda0fb508073c97
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/GlobalLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 269a3f3f91547438eb86058f6eb36754
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/HelpLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ebfb6d4184ade4051a917453417af43a
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/HeroLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 036189647911b4dee9986bc31be7c396
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/ItemLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0bac37c502742468298b19a950516d1c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/MailLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6f58b1350e29349c3ab58ce4734e9c61
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/MonsterLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 15f20aa5bbddb4cde8008ba349395cce
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/PackageLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 819f0ad9775bf46beb76aeba28e3777a
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/PlayerAdvanceLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 467fe32f508d6460ea1e91f3bb88f616
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/SkillLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 11f4937f8c5dc491c9f29bcd7631937d
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/SkillStatusLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cc59303cacca347bb8e08c926c5f3de2
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/SkillWeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 82c73686d13c049d5b17ffd2b7398d82
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/TaskMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0a65fd5065b9a40308cb358f48641814
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/TitleMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cf4cc3dc7801640649bf33c35acde953
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 47ea1b9f848b72c4ab1f6b70640b433e
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/TutorialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d4103938b4d7f4a989f1a53783928ea6
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/ko/WeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 26f5e5e5c20eb4e8dbe5449287642840
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/pt/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 72aa206007a3e4191b6e078ece775b81
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/th/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 27e481b21e9224c6591b154bdb7dd2b2
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/ArenaScoreLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 45c9b3038ef91471f9cc570d7a82e1fb
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/AttributesLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e46c0bc00bf764fe2b343060ea0097bc
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/AttributesSpecialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0fdb7eee761b74596955cc7be4e2040f
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/ChapterTextLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5705ad27bf44e4a51b0718c951fe4d2d
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/EquipLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8b93275f0fe55462389ad0c621f75c3f
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/EquipmentLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1dab3a21de3634634b51a0eee89786a9
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/FunctionOpenLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1e7ddf0fd50bd4f8585ccfcd452d16e5
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/GetWaysLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e3f496a9063cc44669ed7eaced83a9c0
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/GlobalLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c4984c9e6d397421a9d9f42b48dac0bb
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/HelpLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6e52cd763628a42ee93df1c6ccac3b17
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/HeroLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bced9002746934b38808c96eb87dfb0a
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/ItemLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 872aa1b118f4c4fd99f103158aa66c38
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/MailLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 489d12bb4d3044c3e98d79c924f13d32
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/MonsterLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 93a2a4def6dbf4093ac869761816da08
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/PackageLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d3ef6cb7558344a34b41cc0c70997999
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/PlayerAdvanceLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 51ab2b53ca5c940a9bc3384ac5fcc9f4
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/SkillLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bb1554bd50a814011bd96d710db332c3
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/SkillStatusLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 55fcae032a6664769935c71432a0cf5c
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/SkillWeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: e18e9c005387c45f9a04ea9c27c93161
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/TaskMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 17ad8680b3c4c45bbafa323fc7255dfc
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/TitleMainLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a1a0a454936ba405bbc39fab387b85b4
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/TitleMasterTaskLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5e40e9973de82904ca8ab4012273b1ef
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/TutorialLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ee49a0a42f4f64206b73506b8e35fc28
+    m_importFrom: Assets/Scripts/Config/msgpack/strings/zh/WeaponLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9bb60caf99c5a441694e141962e6f909
+    m_importFrom: Assets/GameRes/effects/ui/ui_common_clicks
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dd6f348362f13e84db03f7f8cf0ae1d5
+    m_importFrom: Assets/GameRes/effects/common/textures/glow/glow_002_a.png
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d5e0083ee7957cc438c0bf3f35ccf495
+    m_importFrom: Assets/GameRes/effects/common/textures/ring/ring_929.png
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 138f948494e60448b927f6846891d456
+    m_importFrom: Assets/GameRes/ui/img/beeanimation.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4ff6974fc5fb9e646899a5201b86a0b1
+    m_importFrom: Assets/GameRes/ui/img/common.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 02ad6f1c258a215408aaaae9213545f5
+    m_importFrom: Assets/GameRes/ui/img/common_big.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2e094ed77e2995a4b87bf69407e3c589
+    m_importFrom: Assets/GameRes/ui/img/debug.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ad7f8b8b02d784fc6aabd88d47e40812
+    m_importFrom: Assets/GameRes/ui/img/guide.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 366b6a08bbe2ad04bb63352c5ba43eb6
+    m_importFrom: Assets/GameRes/ui/img/login.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c69ec5fa283b08f48949c4536835af14
+    m_importFrom: Assets/GameRes/ui/img/number.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3a7bbc48d04264852bce673753da9deb
+    m_importFrom: Assets/GameRes/ui/img/word.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1dc96bc54b20d9649b5118287545af48
+    m_importFrom: Assets/GameRes/ui/img/language/cn.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3013b85ee7daad84b9343205ad0969c0
+    m_importFrom: Assets/GameRes/ui/img/language/en.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d7387656bac990547896274eb202e3a1
+    m_importFrom: Assets/GameRes/ui/img/language/ja.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 88335f642dc2ace429dfd53a7e5ece49
+    m_importFrom: Assets/GameRes/ui/img/language/ko.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f766106e9f26a214abd83ea4b6519c7a
+    m_importFrom: Assets/GameRes/ui/img/language/skill_cn.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 072ab70ace4672146848288abaa8baa7
+    m_importFrom: Assets/GameRes/ui/img/language/skill_en.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ce9f7ad545266a145ba50a48406dc81f
+    m_importFrom: Assets/GameRes/ui/img/language/skill_ja.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a93eeadb6eb050b428396dfa45d8b171
+    m_importFrom: Assets/GameRes/ui/img/language/skill_ko.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 72706e5d746c8ca4db5867aaf710af54
+    m_importFrom: Assets/GameRes/ui/img/language/skill_zh.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1bab325d98a7fa14eb30523bef32a385
+    m_importFrom: Assets/GameRes/ui/img/language/zh.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d9b2d8f12c3c74d76bc2456f2c3a21ed
+    m_importFrom: Assets/GameRes/localization/battle/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7b844faf42c414416990d39aa92daee7
+    m_importFrom: Assets/GameRes/localization/battle/materials/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a977ba40ad0c946ea9a3b8a9842a4a68
+    m_importFrom: Assets/GameRes/localization/battle.ttf
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8384d5d3c53044be2b9756b991cc30da
+    m_importFrom: Assets/GameRes/localization/cn/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 440935b7813994a30b4c14822d1167e7
+    m_importFrom: Assets/GameRes/localization/cn/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ee4973c480e5a4dec97cd68ff6202a9e
+    m_importFrom: Assets/GameRes/localization/cn/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 22a5964d6238e429ba2d56f06c366185
+    m_importFrom: Assets/GameRes/localization/cn/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 814bed00fdf3b4ae1ad877559d483d82
+    m_importFrom: Assets/GameRes/localization/Dynamic/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fb087c3624ea74323b4f5d624925972a
+    m_importFrom: Assets/GameRes/localization/Dynamic/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9cfc57274412d464592d02ccc9b00607
+    m_importFrom: Assets/GameRes/localization/Dynamic/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4f78e48bbe8c74d6893e070a39ac3890
+    m_importFrom: Assets/GameRes/localization/en/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bbf5d4a16e6cb410eb3d2a428ce28fd7
+    m_importFrom: Assets/GameRes/localization/en/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6dd98dae23cd1435f990e59c6469597e
+    m_importFrom: Assets/GameRes/localization/en/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: faa49cdabcb6a4b4eb043c188be50f94
+    m_importFrom: Assets/GameRes/localization/en.OTF
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9a178432f0f284702892cee23c1db698
+    m_importFrom: Assets/GameRes/localization/es/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a6b4dac265b7e4a009c31694e97aa103
+    m_importFrom: Assets/GameRes/localization/es/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5c11f36b5a9c148c7bbdadc29211cb91
+    m_importFrom: Assets/GameRes/localization/es/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7cf5019b2e70842e5b1b962152d7a917
+    m_importFrom: Assets/GameRes/localization/es/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 650485805bc24467b90d70493449ac8a
+    m_importFrom: Assets/GameRes/localization/font_all_lan.ttf
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ed881bf3828a24976bab7667e3aa6eb3
+    m_importFrom: Assets/GameRes/localization/ja/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6c70d72a118b440689db3103bd4b8482
+    m_importFrom: Assets/GameRes/localization/ja/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7f57f921a1db84b4484b1d5857aa2dbf
+    m_importFrom: Assets/GameRes/localization/ja/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 41aa10ccfee5540b1bae7fd819cc0fc1
+    m_importFrom: Assets/GameRes/localization/ja/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7d516a1c1d8c54ba89d6746a1b592e70
+    m_importFrom: Assets/GameRes/localization/ko/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dd5ef5a17c07543a9afae67ed1c01cf8
+    m_importFrom: Assets/GameRes/localization/ko/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f2e2a55bbc9e147989f5481cd0d9d2c1
+    m_importFrom: Assets/GameRes/localization/ko/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 10e9ba6f6a4c24d38a4bbd4d1be88658
+    m_importFrom: Assets/GameRes/localization/ko/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 414db922b2b9410438f3f02c83d04166
+    m_importFrom: Assets/GameRes/localization/MiSans-Heavy.otf
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8db54e0c4a9004be48306ccd3311433a
+    m_importFrom: Assets/GameRes/localization/pt/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 398f84adb7988450f8e15b62c121d66a
+    m_importFrom: Assets/GameRes/localization/pt/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d7681f7177d2d4005a809452f9fd57e5
+    m_importFrom: Assets/GameRes/localization/pt/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 72355c06058f34cf7a1dc7249d831b39
+    m_importFrom: Assets/GameRes/localization/pt/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9d001450c069d4e5d8a9f9fadfa3ca13
+    m_importFrom: Assets/GameRes/localization/th/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f556bea6776d44276ac981cb5b9c4188
+    m_importFrom: Assets/GameRes/localization/th/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a3b63dd6dffc34e79ac3f8474314d7ea
+    m_importFrom: Assets/GameRes/localization/th/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9b3befd16ac0548c8b1560a4a5a7fef3
+    m_importFrom: Assets/GameRes/localization/th/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 39391447f2b8f4b948c54ee02eaac144
+    m_importFrom: Assets/GameRes/localization/title_en.ttf
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1ff3c397b39f84123b411381e8bdf030
+    m_importFrom: Assets/GameRes/localization/zh/fonts/lan.txt
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 73ad5aef31da249eeba2640edd4b66b3
+    m_importFrom: Assets/GameRes/localization/zh/fonts/text.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9dd47d385920346f9b942960344bfe29
+    m_importFrom: Assets/GameRes/localization/zh/materials/text/btn_heavy.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d2544fffb08db4529836803a813b131d
+    m_importFrom: Assets/GameRes/localization/zh/materials/text/no_underlay.mat
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6501a67272478449c97122ef5b9304e7
+    m_importFrom: Assets/GameRes/prefabs/ui/ui_root.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8941a8cf20e6c0f409b0dfda33b32c11
+    m_importFrom: Assets/GameRes/prefabs/ui/ui_transcene.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 76e39c182c64b411ba4b9d7cef1b4443
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_des_tips_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c8d651261f6ee4e71b941a5a85aeaa87
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_edit_pop_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 60f390f7ba45740b1b4e0a928a7e307b
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_icon_tips_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: df13a7397cdcb44309ee2bd0101b3deb
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_item_multi_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3e51c5558a61f4849be94a9ded280bc6
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_joy_stick_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: deaee5872919f43e2b1f7f680446a081
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_pop_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4cabec57c59a47a46aed4aa0c9ebea3c
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_random_box_preview_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7e6580852359445c381c66765eef68f1
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_reward_tips_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 95b8d042bbdf941b2a6bf1c70f2d9184
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_rewards_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cfd5f6f692f37904bb64dc6fca1eabd0
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_sellConfirm_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 99f7c35727b5a654187bc8c4c2e39296
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_skill_cell_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a3019c3a2ea12aa41a6e4b70f2dbb857
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_skill_img.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dc0350dbbba0a489a80fb76756ff53c5
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_skill_tips_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: af489b89ad5a47546bcd66a740998ca3
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_small_tips_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1ad2f0b4fdac046ab9a9418cb754939e
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_tips_msg_pop_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 575ab334fc1ad4660819312a5b081578
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_tips_pop_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2a0842642b5ba6a4c85a69015a8277b1
+    m_importFrom: Assets/GameRes/prefabs/ui/common/common_type_num_img.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c4be2be67fab440e8b45b16e651f775a
+    m_importFrom: Assets/GameRes/prefabs/ui/common/guild_manage_tip_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0eae5a143e6a14526a8b47aec8343484
+    m_importFrom: Assets/GameRes/prefabs/ui/common/tagBtn.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: be05a5670678fe741acc6c43172781f1
+    m_importFrom: Assets/GameRes/prefabs/ui/debug/Debug.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c6c4a831c6ef5c0288e73bbe33950ba2
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d625bd6995055609bbc1f6ddee967f6c
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_bee_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b538709d02d540f2a3dd262a3ce2a713
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_block_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2513f57d5ef152c3aecfc6fb74010cb2
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_gap_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f82340eb80e05185a3274b8841cabdb6
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_letter_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 054241b25b5d58f898079994efc22046
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_slot_obj.prefab
     m_exportTo: 
     m_variantName: 
   - m_assetDatabaseId: b8e63912d16a527e99357d2d95b626f4
     m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_tile_obj.prefab
     m_exportTo: 
     m_variantName: 
-  - m_assetDatabaseId: 57ba358b177b142e58c3eee832a78b2e
-    m_importFrom: Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainGridObj.cs
+  - m_assetDatabaseId: 5ea2bdd2f7195b9391a45424bfea1ac4
+    m_importFrom: Assets/GameRes/prefabs/ui/gamemain/gm_tool_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dbc75713743114daabe86406199aac28
+    m_importFrom: Assets/GameRes/prefabs/ui/gm/battle_gm_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 95dd47ca429f946509222eca1d4e3659
+    m_importFrom: Assets/GameRes/prefabs/ui/gm/gm_send_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 51066f149c31b48cb9294682358ca478
+    m_importFrom: Assets/GameRes/prefabs/ui/gm/gm_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5f04ee4b3b90a41d8af0688a7d83ee24
+    m_importFrom: Assets/GameRes/prefabs/ui/login/login_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 724ce0d49cd884650b85e98be568c6f7
+    m_importFrom: Assets/GameRes/prefabs/ui/setting/setting_rename_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 860fb8194ee6c417296259265bfd4938
+    m_importFrom: Assets/GameRes/prefabs/ui/setting/setting_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fae9c63990d78492b8263374abfff577
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/shop_buy_multi_ui.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5a6645b5bb6f99040a51eff7b258ad8a
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/shop_main_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 72a159434ac2a4252b962a838a39a9e7
+    m_importFrom: Assets/GameRes/prefabs/ui/common/Point/redPoint.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 60524d851a9db412abfd36e797a04869
+    m_importFrom: Assets/GameRes/prefabs/ui/common/Point/ui_red_point.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c473c340f20f24857b798243c275fa7d
+    m_importFrom: Assets/GameRes/prefabs/ui/common/cell/common_res1_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 40264426b0f0343c9ab01ef2475acdca
+    m_importFrom: Assets/GameRes/prefabs/ui/common/cell/common_res2_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f71f1e3dfbb03e14987e50be7b6a64ff
+    m_importFrom: Assets/GameRes/prefabs/ui/common/cell/common_res3_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 04a6fdfe981ca47a6b626f19af4d4862
+    m_importFrom: Assets/GameRes/prefabs/ui/common/cell/common_res_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8bf3a46152b21419c9e8eaeb167d820b
+    m_importFrom: Assets/GameRes/prefabs/ui/common/item/attri_txt_item.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1c6e87811de4844baa9d0cfcc9e801f5
+    m_importFrom: Assets/GameRes/prefabs/ui/common/item/common_equip_cell_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 126ce44344608460d8c5a92fbea779e0
+    m_importFrom: Assets/GameRes/prefabs/ui/common/item/e_reward_cell_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c9fafe17f71eb4e91aedc3217f0d2669
+    m_importFrom: Assets/GameRes/prefabs/ui/common/item/rewardScrollView.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a555151ff1c294442837b8755be82aaa
+    m_importFrom: Assets/GameRes/prefabs/ui/common/item/rewardScrollViewGrid.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a1fd0ba4663634b69a851313189c6e40
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/avatar_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f6365a0b463f5c64fbce5e0cf2e5e0a9
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_item2_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ff1368379bc27d04f8461d16aa2574d9
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_item3_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 4e5aedaef4dd8eb46b7abbee0bb9d172
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_item4_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b06c462a07a967a4e98b1228e4a27cec
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_item5_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5b7c199f4a69a354dbc078c1839b742a
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1dbb73ade9813294d820aeb9f961a093
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_role_ui_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 658cef52eda375e4bb96d67fabd63e9a
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_strength_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c2d570d6220c618458bf6ffa3327bc82
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_attr_upgrade_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 58dce86fa61af4f39ba14e8a8a0c55ed
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_bottom_pages_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9fecf3f68e23efc40b1ab80cb227dc07
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_bottom_tabs_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7d5b69ec3051b46a9997859462c8cc75
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_compare_attr_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 500fce5adb7aaf44c925841524f54982
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_consume2_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3708bfccb73d44e78a3785534f8f9538
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_consume_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: ada5c86677786154cb73af4ac2214f4d
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_equip_attr_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7ff1df7b84e0d914e958596337cd168a
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_equip_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2cd6a31c6dfbdf84bad9046c1fe7d220
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_guide_finger.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6b5a1104e9fa63e499a149ae61d76708
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_head_info_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cb5bf98167c2e3e4e80c853c0fdd3a02
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_head_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dfd90b8c2d378ec42afc2ff006efe791
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_head_r_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6443d18db837340eea586ab21afb9d98
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14647e28d327f1f4d97955add4ef83d8
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_multi_attr_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 185b03b642678ab4f90bfd05d69afcd5
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_normal_attr_item_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f2b07cb66efa45048b5d8b025f2fd34b
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_player_data_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: aed29fd02ee6e93409e3fd028a484d7f
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_rank_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3b83efa1bef98964bb9801e604206d9c
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_reward_item2_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c56be60f2e44d8449b30e7a7b7a6fd58
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_rewards_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 25d5cb42f2742624bb1bfd65ba5d5a52
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_star_h_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 90d18181f054d4e47adaa79cf7402dc3
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_success_tips_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 15b15177cc7680b478d71014e8efcb62
+    m_importFrom: Assets/GameRes/prefabs/ui/common/object/common_summon_btns_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b68a733c47194d049b7f28f844c7e364
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/gift/shop_gift_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5d15e341d58ed0d4e9eb2182ab2ff405
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/gift/shop_gift_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c98dd75d3bb8e3943bb36dbf5cbfd485
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/monthCard/shop_monthCard_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a874dbb77e93bb04c9336b263f54dd30
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/normal/shop_normal_grocery_cell.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: aa1612ed86d433b469c083bd56a284ae
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/normal/shop_normal_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 7aa97fc4da9e6ac458ee4287f11a1d65
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/obj/shop_card_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 50bfa640b20b54341aff34cc4b9e38e9
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/obj/shop_pass_tab_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 787b0c3d19234be4b94ab6cc8d4b9d6f
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/obj/shop_time_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8d178eda49d3f494d86dbf131675cb74
+    m_importFrom: Assets/GameRes/prefabs/ui/shop/pass/shop_pass_obj.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f7b20de0f6e704aeb94796aa2c087183
+    m_importFrom: Assets/GameRes/Scenes/battle_scene.unity
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fcbd8f780063d42169b04dae1f1050e8
+    m_importFrom: Assets/GameRes/Scenes/empty_scene.unity
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fc09e518530224aea93095f0ad470b26
+    m_importFrom: Assets/GameRes/Scenes/main_scene.unity
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fa9482c9f31cb4bb5a74dc25c009b902
+    m_importFrom: Assets/GameRes/Scenes/relogin_scene.unity
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 09e8b431e59214e95af9b8559243cb0f
+    m_importFrom: Assets/GameRes/Scenes/test_battle_scene.unity
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1e5538af9a140464eb2ed2f48101d085
+    m_importFrom: Assets/GameRes/shaders/effect/BaseTransparent.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0be28acae7aaffa4f8258f6a65481e55
+    m_importFrom: Assets/GameRes/shaders/effect/Blend.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b7c95c75bdc2b45fdb7085108fc4456f
+    m_importFrom: Assets/GameRes/shaders/effect/Blend2.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 139760b83a4d59b41b38346f5ada49bd
+    m_importFrom: Assets/GameRes/shaders/effect/BlendBase.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6cc30efc08f045b6a50cfeee06b256b8
+    m_importFrom: Assets/GameRes/shaders/effect/DistortMask.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b24fa16a9fc2cd94388e564fa5b27478
+    m_importFrom: Assets/GameRes/shaders/effect/Fresnel.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f5d822063ed97d64bbb528530db350f8
+    m_importFrom: Assets/GameRes/shaders/effect/HotDistortion.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 9590d12b709b594498efb72762c91fab
+    m_importFrom: Assets/GameRes/shaders/effect/LightBase.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 743a070a991e62e46ba4cf5a0fc4170c
+    m_importFrom: Assets/GameRes/shaders/effect/UIBlend.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: decee00deb12a5c44805303dfdd5b3b6
+    m_importFrom: Assets/GameRes/shaders/effect/UIBlendBase.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 81969206a6a0e4d049710fed0cf760a9
+    m_importFrom: Assets/GameRes/shaders/frame/InnerOutline222.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 634d0be1593d2427db5915febe7cacd7
+    m_importFrom: Assets/GameRes/shaders/frame/OuterOutline.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 019abd49438ac44f39641c095c9d1c12
+    m_importFrom: Assets/GameRes/shaders/frame/StrongTint.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c472b0cae19344a8a040d655ed476683
+    m_importFrom: Assets/GameRes/shaders/guide/GuideMask.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f1df1022beb5147f8b399355fc0b00de
+    m_importFrom: Assets/GameRes/shaders/post_process/ScreenDistort.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 11b4876894699204dae12f4c30957942
+    m_importFrom: Assets/GameRes/shaders/ui/ImageGaussian.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 85cafeb2bea3a5b3dd62de7467ac47b0
+    m_importFrom: Assets/GameRes/shaders/ui/ui_bee_tint.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3a38de6fd1d644f6188da4e7ebbf5d95
+    m_importFrom: Assets/GameRes/shaders/ui/ui_blur.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: b341a508e80764c07943878b6f483e81
+    m_importFrom: Assets/GameRes/shaders/ui/ui_grey.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 223566cd1231748a796af6f77fe7a460
+    m_importFrom: Assets/GameRes/shaders/force_compile.shadervariants
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 48bb5f55d8670e349b6e614913f9d910
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1e3b057af24249748ff873be7fafee47
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 128e987d567d4e2c824d754223b3f3b0
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dd89cf5b9246416f84610a006f916af7
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14eb328de4b8eb245bb7cea29e4ac00b
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bc1ede39bf3643ee8e493720e4259791
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: a02a7d8c237544f1962732b55a9aebf1
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c8d12adcee749c344b8117cf7c7eb912
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: fe393ace9b354375a9cb14cdbbc28be4
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 85187c2149c549c5b33f0cdb02836b17
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f7ada0af4f174f0694ca6a487b8f543d
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 68e6db2ebdc24f95958faec2be5558d6
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: cf81c85f95fe47e1a27f6ae460cf182c
+    m_importFrom: Assets/TextMesh Pro/Shaders/TMP_Sprite.shader
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 3fe12e99201a520489a54d4a699be176
+    m_importFrom: Assets/GameRes/sound/music/bgm_login.mp3
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 195739b23a093e54c91e5371df5cd109
+    m_importFrom: Assets/GameRes/sound/sfx/ui/ui_button.mp3
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 14ece4e7001d44b99a26fbcbad35d61b
+    m_importFrom: Assets/GameRes/Startup/MessageDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: f06ca54f5cbd14ac0a511da9a8bdcc46
+    m_importFrom: Assets/GameRes/Startup/StartupMainDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 6c95d9d30ad554afeb59fa3ccd8d35af
+    m_importFrom: Assets/GameRes/Startup/UserAgreementDlg.prefab
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 67a54f15c06a44e0b97f2efd3e179fcb
+    m_importFrom: Assets/GameRes/Startup/Config/bson/cn/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 63a2dd28ee6004f4fbedcb4aa9de364a
+    m_importFrom: Assets/GameRes/Startup/Config/bson/en/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 5b31d29e253d84e87b7ae0ed12c796e6
+    m_importFrom: Assets/GameRes/Startup/Config/bson/es/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d51d3996330e84cc39215981e08021ad
+    m_importFrom: Assets/GameRes/Startup/Config/bson/ja/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: bd6995f6e285e4e598e0d81c76957bb6
+    m_importFrom: Assets/GameRes/Startup/Config/bson/ko/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1bac3a6402b2249be8fc1ae690cb29e8
+    m_importFrom: Assets/GameRes/Startup/Config/bson/pt/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: d1def83fed0e94b168e356a4fdf41a38
+    m_importFrom: Assets/GameRes/Startup/Config/bson/th/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0d9ce7cbc7b294d4f8c21e16e18a6cf6
+    m_importFrom: Assets/GameRes/Startup/Config/bson/zh/StartupLanguage.bytes
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 065a71b97c4ce45e8acc517e09ec886f
+    m_importFrom: Assets/GameRes/Startup/Localization/LocalizationConfig.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 809998da868ff4f528e67612c3833042
+    m_importFrom: Assets/GameRes/Startup/startup.spriteatlas
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 25ee84277fa0a4180bf8a3fb939f016f
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/scene_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 11b256c6ab7da4d80be3f0a1b9ff39cb
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/shader_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 913dcea03bef5449b9b3d85356a74627
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/shader.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 962756d68b85f413783681e2b5719357
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/sound_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 0c7f3d880c0d9468793611a13d882826
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/LocalizationFont_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: db84e18fdf119470a94acb6ced7714ec
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/prefabs_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2d54ade907e1640b597ef0f69771d2f5
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/chat_prefab_group_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 27b3e725dc8ea4fbfb6883bec797bfc9
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/LocalizationMaterial_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c2cdc4735d5e744028b2ce31c6212936
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/img_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: edadeccc6fb23462998d8e1c3d45d161
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/prefabs.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: dcb039bfebcfc4395aacd7d2f9a6bc12
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/scene.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 402a3ff5d0fdc4562a39499ca4a0290e
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/effects_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: c4f0217b36949419fbea00c726cb809e
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/config_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 2ec7e9fa83da14753b113e480635f132
+    m_importFrom: Assets/AddressableAssetsData/AssetGroups/Schemas/StartupGroup_BundledAssetGroupSchema.asset
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 1570c4674d8cc4b46a42b8650b1b5d07
+    m_importFrom: Assets/Scripts/Game/Login/Controller/LoginController.cs
+    m_exportTo: 
+    m_variantName: 
+  - m_assetDatabaseId: 8a8e6b4fed28d4207a0d4868c179453a
+    m_importFrom: Assets/Scripts/Game/Main/Scene/MainScene.cs
     m_exportTo: 
     m_variantName: 
   m_version: 2

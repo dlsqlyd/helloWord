@@ -93,8 +93,19 @@ namespace Slot.Game
 
         public void OpenLoginUI(Action<LoginUI> callback = null)
         {
-            DHFramework.DHLog.Debug($"[Laucher] OpenLoginUI: {Time.time}");
-            ManagerCenter.UiMgr.OpenUI<LoginUI>(LoginUIPath, callback);
+            // DHFramework.DHLog.Debug($"[Laucher] OpenLoginUI: {Time.time}");
+            ManagerCenter.UiMgr.OpenUI<LoginLoadingUI>("prefabs/ui/login/login_loading_ui.prefab", callback);
+            ManagerCenter.SceneMgr.ChangeScene<MainScene>("main_scene.unity", (scene) =>
+            {
+                
+            }); 
+            RETime.Instance.CreateSchedule(() =>
+            {
+                ManagerCenter.UiMgr.OpenUI<GamemainUI>("prefabs/ui/gamemain/gamemain_ui.prefab", callback);
+            }, 2.5f);
+            //todo 不加载登陆界面
+            // 1、大楷加载界面（2-3秒）动画
+            //2、加载后进入main场景 大楷gamemainui
         }
 
         /// <summary>

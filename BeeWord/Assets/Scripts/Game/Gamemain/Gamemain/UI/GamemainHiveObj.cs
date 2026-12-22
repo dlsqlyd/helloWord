@@ -7,7 +7,7 @@ namespace Slot.Game
 {
 	public class GamemainHiveObj : UIObject
 	{
-		
+		public Hive HiveData;
 		public override void Init()
 		{
 		}

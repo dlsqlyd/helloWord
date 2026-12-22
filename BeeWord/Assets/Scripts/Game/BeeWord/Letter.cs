@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 字母实例状态：在蜂巢 -> 释放 -> 飞行 -> 落位；无匹配空位时：释放 -> 等待 -> 转花粉
     public enum LetterState

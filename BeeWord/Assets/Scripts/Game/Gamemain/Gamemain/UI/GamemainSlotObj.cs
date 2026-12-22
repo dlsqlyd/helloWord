@@ -10,7 +10,8 @@ namespace Slot.Game
 		public Image bg;
 		public Transform gridRoot;
 		public Transform beeRoot;
-
+		public BeeSlot BeeSlotData;
+		
 		public override void Init()
 		{
 		}

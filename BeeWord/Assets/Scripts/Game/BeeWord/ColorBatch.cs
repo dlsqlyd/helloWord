@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 颜色格（仓格 / 颜色批次）状态：可用 -> 按下（0.1s）-> 派发（数字 -1）-> 空 -> 补位
     public enum ColorBatchState

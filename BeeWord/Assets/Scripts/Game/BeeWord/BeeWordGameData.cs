@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 一局蜂巢拼词的运行时数据根：把 8 类实体收在一处，供逻辑层与表现层共享
     // 实体关系：

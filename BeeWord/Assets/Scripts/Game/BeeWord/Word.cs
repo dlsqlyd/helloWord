@@ -1,6 +1,6 @@
 using System;
 
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 单词状态：待拼 -> 拼写中 -> 完成中（消除动画）-> 已替换
     public enum WordState

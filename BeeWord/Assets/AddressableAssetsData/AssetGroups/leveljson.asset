@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: leveljson
+  m_EditorClassIdentifier: 
+  m_GroupName: leveljson
+  m_Data:
+    m_SerializedData: []
+  m_GUID: a4f66d93816cf4071a1c804452ae83a6
+  m_SerializeEntries:
+  - m_GUID: 8b0e66592d0e24f3aaffd148ed8a4815
+    m_Address: BeeWord_Level_001.json
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: e75486b0b96bc4503a1bbea7a749ec5a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 552ec09b8a9ac4f14900e98eb7ae05f6, type: 2}
+    - {fileID: 11400000, guid: 2ec55f3539f7343139dad6f89fbb8812, type: 2}

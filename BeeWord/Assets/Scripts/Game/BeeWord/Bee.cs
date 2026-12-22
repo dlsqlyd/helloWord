@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 蜜蜂状态：在池 -> 待发位 -> 盘旋（0.25s）-> 飞行（0.4s）-> 采集 -> 回收
     public enum BeeState

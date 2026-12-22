@@ -8,7 +8,7 @@ namespace Slot.Game
 	public class GamemainBeeObj : UIObject
 	{
 		public Animator animation;
-
+		public Bee BeeData;
 		public override void Init()
 		{
 		}

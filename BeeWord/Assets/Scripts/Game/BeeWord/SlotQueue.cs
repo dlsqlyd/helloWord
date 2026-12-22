@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 待发位（白色格子）槽状态：空 -> 占用 -> 就绪（盘旋完可出发）-> 释放
     public enum SlotState

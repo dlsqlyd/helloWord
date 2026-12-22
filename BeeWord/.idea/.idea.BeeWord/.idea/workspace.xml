@@ -2,74 +2,128 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="334b4728-0bb7-412a-9944-726b761e09cf" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/leveljson_BundledAssetGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/leveljson_BundledAssetGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/leveljson_ContentUpdateGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/leveljson_ContentUpdateGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/leveljson.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/leveljson.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AssetGraph/Cache.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AssetGraph/Cache/AssetBundleBuildMap.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AssetGraph/Cache/AssetBundleBuildMap.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AssetGraph/Flow/Import/Manually/json_group.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AssetGraph/Flow/Import/Manually/json_group.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/login/login_loading_ui.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/login/login_loading_ui.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/logo_beeWord.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/logo_beeWord.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/progress_bg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/progress_bg.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/progress_fill.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/progress_fill.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/splash_bg_1444x2558.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameRes/ui/img/loading/splash_bg_1444x2558.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Login/UI/LoginLoadingUI.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Login/UI/LoginLoadingUI.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BeeWord/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BeeWord/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/prefabs.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/prefabs.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_108.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_108.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_108_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_108_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_162.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_162.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_162_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_162_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_216.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_216.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_216_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_216_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_324.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_324.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_324_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_324_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_432.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_432.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_432_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_432_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_512.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_512.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_512_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_512_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_81.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_81.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_81_bkg.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android8/icon_81_bkg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_1024.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_1024.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_108.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_108.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_114.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_114.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_144.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_144.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_192.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_192.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_28.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_28.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_36.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_36.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_48.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_48.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_512.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_512.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_72.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_72.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_96.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/android_normal/icon_96.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-167.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-167.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-60@3x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-72.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-72.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-72@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-72@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-76.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-76.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-76@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-76@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@3x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@4x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-40@4x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-50.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-50.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-50@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small-50@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@3x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@4x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon-Small@4x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/Icon@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/iTunesArtwork.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/iTunesArtwork.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/iTunesArtwork@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/iTunesArtwork@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AppIcon/ios/icon-20.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AppIcon/ios/icon-20.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/AssetGraph/AssetBundles/Cache/TemporalSettingFiles/AssetReferenceDB.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AssetGraph/AssetBundles/Cache/TemporalSettingFiles/AssetReferenceDB.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameRes/Scenes/main_scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/Scenes/main_scene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameRes/localization/Dynamic/fonts/text.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/localization/Dynamic/fonts/text.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gamemain_ui.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_bee_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_bee_obj.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_a_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_a_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_b_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_b_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_c_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_c_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_d_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_d_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_e_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_e_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_f_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_f_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_g_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_g_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_h_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_h_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_i_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_i_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_j_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_j_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_k_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_k_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_l_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_l_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_m_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_m_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_n_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_n_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_o_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_o_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_p_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_p_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_q_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_q_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_r_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_r_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_s_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_s_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_t_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_t_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_u_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_u_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_v_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_v_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_w_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_w_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_x_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_x_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_y_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_y_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_z_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_block_z_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_hex_obj.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_hex_obj.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_letter_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_letter_obj.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_slot_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_slot_obj.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_tile_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_tile_obj.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/GameMain.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/GameMain/HiveGridGraphic.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/GameMain/HiveGridGraphic.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/GameMain/HiveSectorGraphic.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/GameMain/HiveSectorGraphic.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_tool_obj.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameRes/prefabs/ui/gamemain/gm_tool_obj.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Bee.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Bee.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeWordDefine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeWordDefine.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeWordGameData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/BeeWordGameData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Cell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Cell.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/ColorBatch.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/ColorBatch.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Hive.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Hive.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Letter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Letter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/SlotQueue.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/SlotQueue.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Word.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/Word.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/WordBar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/BeeWord/WordBar.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainBeeObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainBeeObj.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainHiveObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainHiveObj.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainLetterObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainLetterObj.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainSlotObj.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainSlotObj.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/HiveGridGraphic.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/HiveGridGraphic.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Login/Controller/LoginController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Login/Controller/LoginController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Main/Scene/MainScene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Main/Scene/MainScene.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/StreamingAssets/build_info" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/StreamingAssets/build_info" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Logs/shadercompiler-UnityShaderCompiler0.log" beforeDir="false" afterPath="$PROJECT_DIR$/Logs/shadercompiler-UnityShaderCompiler0.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/BuildConfig.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/keystore/Sign" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/keystore/wa.jks" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/buglyqq-upload-symbol.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/icon_bg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/icon_fg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/push.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.dev/res/res/values/strings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/keystore/Sign" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/keystore/wa.jks" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/buglyqq-upload-symbol.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/google-services.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/icon_bg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/icon_fg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/push.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SDK/com.droidhang.fa.android.google/res/values/strings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +133,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainBeeObj.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Game/Gamemain/Gamemain/UI/GamemainGridObj.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Game/Login/UI/LoginLoadingUI.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -153,7 +208,7 @@
       <workItem from="1797817841372" duration="454000" />
       <workItem from="1797819062167" duration="2858000" />
       <workItem from="1797834624276" duration="5072000" />
-      <workItem from="1797855821382" duration="2706000" />
+      <workItem from="1797855821382" duration="5812000" />
     </task>
     <servers />
   </component>

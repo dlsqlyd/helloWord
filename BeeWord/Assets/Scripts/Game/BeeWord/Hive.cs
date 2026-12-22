@@ -1,6 +1,6 @@
 using System;
 
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 大六边形状态：正常 -> 被遮挡（压暗 30% + 锁描边，不可采）-> 采集中 -> 清空中（0.35s 淡出）-> 已消失
     public enum HiveState

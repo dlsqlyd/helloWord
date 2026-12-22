@@ -1,4 +1,4 @@
-namespace Slot.Game.BeeWord
+namespace Slot.Game
 {
     // 小六边形格状态：未采 -> 已锁定（有蜂认领）-> 采集中 -> 已采
     public enum CellState
