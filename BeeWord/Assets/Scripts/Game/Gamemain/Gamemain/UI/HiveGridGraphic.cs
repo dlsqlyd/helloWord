@@ -133,7 +133,7 @@ namespace Slot.Game
 
         // The prefab defines all six sectors. The shared center defaults to sector zero.
         private byte[] sectorByCell;
-        private int SectorOf(int index)
+        internal int SectorOf(int index)
         {
             if (sectorByCell == null)
             {
@@ -144,7 +144,9 @@ namespace Slot.Game
             return sectorByCell[index];
         }
 
-        private bool IsStroke(int index)
+        private bool IsStroke(int index) => IsStroke(index, letterIndex);
+
+        internal static bool IsStroke(int index, int letterIndex)
         {
             var p = Cells[index];
             int row = p.y + 5;
@@ -175,8 +177,24 @@ namespace Slot.Game
             SetVerticesDirty();
         }
 
+        // 一次绑定整盘小格，仅触发一次网格刷新。
+        internal void BindCells(Hive hive, BeeWordGameData data, BeeColor inkColor, BeeColor baseColor)
+        {
+            SetLetter(hive.letter, inkColor, baseColor);
+            for (int i = 0; i < hive.cellIds.Length; i++)
+                overrides[i] = data.GetCell(hive.cellIds[i]).color;
+        }
+
+        private CanvasGroup faceOpacity;
+        private const float CoveredOpacity = 0.6f;
+
         public void SetCovered(bool value)
         {
+            // 底图包含中心格和六个扇区。首次绑定时预制体可能已经是 covered。
+            if (!faceOpacity && value && transform.parent)
+                faceOpacity = transform.parent.gameObject.AddComponent<CanvasGroup>();
+            if (faceOpacity) faceOpacity.alpha = value ? CoveredOpacity : 1f;
+            if (covered == value) return;
             covered = value;
             SetVerticesDirty();
         }
@@ -219,8 +237,9 @@ namespace Slot.Game
             Color tint = new Color32(rgb.r, rgb.g, rgb.b, 255);
             if (covered)
             {
-                tint = Color.Lerp(tint, Color.white, .65f) * (1f - BeeWordConst.CoveredDimAlpha);
-                tint.a = 1;
+                // Keep the glyph readable even when different hues have similar luminance.
+                float gray = (IsStroke(i) ? .55f : .92f) * (1f - BeeWordConst.CoveredDimAlpha);
+                tint = new Color(gray, gray, gray, 1f);
             }
             Color32 shade = tint * color;
             int start = mesh.currentVertCount;

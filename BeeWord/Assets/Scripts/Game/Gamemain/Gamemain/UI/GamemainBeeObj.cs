@@ -5,6 +5,7 @@ using SP.Framework;
 using TMPro;
 namespace Slot.Game
 {
+	//小蜜蜂
 	public class GamemainBeeObj : UIObject
 	{
 		public Animator animation;

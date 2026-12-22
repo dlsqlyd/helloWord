@@ -50,6 +50,7 @@ namespace Slot.Game
 
         // 当前状态
         public HiveState state;
+        public event Action<bool> CoveredChanged;
 
         public Hive(int id, char letter, int layer, int[] cellIds)
         {
@@ -173,7 +174,10 @@ namespace Slot.Game
                 return true;
             if (!CanTransit(state, next))
                 return false;
+            bool wasCovered = state == HiveState.Covered;
             state = next;
+            if (wasCovered != (next == HiveState.Covered))
+                CoveredChanged?.Invoke(next == HiveState.Covered);
             return true;
         }
     }

@@ -5,6 +5,7 @@ using SP.Framework;
 using TMPro;
 namespace Slot.Game
 {
+	//白色插槽
 	public class GamemainSlotObj : UIObject
 	{
 		public Image bg;

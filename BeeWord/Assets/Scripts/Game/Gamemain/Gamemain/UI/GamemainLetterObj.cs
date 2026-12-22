@@ -5,6 +5,7 @@ using SP.Framework;
 using TMPro;
 namespace Slot.Game
 {
+	//字母
 	public class GamemainLetterObj : UIObject
 	{
 		public Image letter;
