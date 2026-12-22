@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，登录界面整体注解
 using UnityEngine;
 using SP.Framework;
 using Slot.Config;
@@ -33,3 +34,4 @@ namespace Slot.Game
         }
     }
 }
+#endif  // [disabled]

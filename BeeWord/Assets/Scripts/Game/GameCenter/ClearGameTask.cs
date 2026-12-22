@@ -6,7 +6,8 @@ namespace Slot.Game
     {
         public override void StartTask()
         {
-            GameEvent.Clear();
+            // GameEvent（GameEvent 目录）已整体注解
+            // GameEvent.Clear();
             IsDone = true;
         }
     }

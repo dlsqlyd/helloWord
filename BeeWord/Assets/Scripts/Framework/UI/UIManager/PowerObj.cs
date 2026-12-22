@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using SP.Framework;
 using TMPro;
 using SP.Base;
-using Slot.Config;
 namespace Slot.Game
 {
     public class PowerObj : PowerObjBase
@@ -29,7 +28,8 @@ namespace Slot.Game
             this.gameObject.SetActive(false);
             this.gameObject.SetActive(true);
             //long addPower = power - heroPower;
-            e_basePowerTxt.text = $"{ConfigCenter.GetGlobalString(GlobalLanguageId.ConfPower)}{power}";
+            // Config 已删除
+            //e_basePowerTxt.text = $"{ConfigCenter.GetGlobalString(GlobalLanguageId.ConfPower)}{power}";
             //e_addPowerTxt.text = (addPower > 0 ? "+":"")+addPower.ToString();
             //         string imageCommonPath = "ui/img/common.spriteatlas[{0}]";
             //baseUI.SetImageSprite(e_powerUpImg,imageCommonPath,(addPower > 0 ? "common_icon_up":"common_icon_down"));

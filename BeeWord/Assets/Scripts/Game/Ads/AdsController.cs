@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+using System;
 using System.Collections.Generic;
 using DH;
 #if BEEWORD_DH_ONLINE
@@ -372,3 +373,4 @@ namespace Slot.Game
 #endif
     }
 }
+#endif  // [disabled]

@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using Slot.Config;
 using Slot.Data;
 using UnityEngine;
@@ -40,3 +41,4 @@ namespace Slot.Game
     }
 
 }
+#endif  // [disabled]

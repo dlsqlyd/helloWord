@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
 using SP.Framework;
 using Qd.Proto;
 using System.Collections.Generic;
@@ -22,3 +23,5 @@ namespace Slot.Game
 // TODO Method
     }
 }
+
+#endif  // [disabled]

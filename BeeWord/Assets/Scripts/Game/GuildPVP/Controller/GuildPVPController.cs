@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using SP.Framework;
 using Qd.Proto;
 using System.Collections.Generic;
@@ -309,3 +310,5 @@ namespace Slot.Game
         }
     }
 }
+
+#endif  // [disabled]

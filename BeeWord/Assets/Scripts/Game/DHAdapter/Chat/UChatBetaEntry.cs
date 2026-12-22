@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using SP.Framework;
 using UnityEngine;
 using Slot.Config;
@@ -27,3 +28,5 @@ public class UChatBetaEntry : MonoBehaviour
         ChatGuildBridge.RefreshRedPoint(false);
     }
 }
+
+#endif  // [disabled]

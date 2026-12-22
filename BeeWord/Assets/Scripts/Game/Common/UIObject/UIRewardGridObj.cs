@@ -1,4 +1,5 @@
-﻿/// <summary>
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+/// <summary>
 /// Author: Junie (adapted from UIPreRewardsObj)
 /// Created: 2026/03/27
 /// Desc: 通用奖励预览组件 - 网格版
@@ -167,3 +168,5 @@ namespace Slot.Game
         }
     }
 }
+
+#endif  // [disabled]

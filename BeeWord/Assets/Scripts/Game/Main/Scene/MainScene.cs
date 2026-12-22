@@ -2,13 +2,13 @@
 using SP.Framework;
 using UnityEngine; 
 using UnityEngine.Rendering.Universal; 
-using BGame.Battle; 
-using BGame.Battle.Client;
+// using BGame.Battle;
+// using BGame.Battle.Client;
 using Google.Protobuf;
-using Qd.Proto;
+// using Qd.Proto;
 using SP.Base;
-using Slot.Config;
-using Slot.Data;
+// using Slot.Config;
+// using Slot.Data;
 
 namespace Slot.Game
 {
@@ -16,10 +16,10 @@ namespace Slot.Game
     {
         public Camera mainCamera;
         public float cameraSize = 9.2f;
-        public BgLayer bgLayer;
+        // public BgLayer bgLayer;
         public Transform battleRoot; 
         public Transform heroLayer; // 战斗英雄层hero_layer 在Main场景上赋值
-        public Simulation Sim;
+        // public Simulation Sim;
         private float GameSpeed = 1;
         private float FrameLength;              // 每帧长度 
         private float totalLogicTime = 0;       // 累计逻辑帧运行的时间
@@ -30,7 +30,7 @@ namespace Slot.Game
         private int timeId;
         private int battleEpoch;
         private bool settlementScheduled;
-        private Simulation settlementSimulation;
+        // private Simulation settlementSimulation;
         public override void Init()
         {
             ManagerCenter.SoundMgr.PlayMainBgm();
@@ -56,13 +56,8 @@ namespace Slot.Game
             AddCameraStack(ManagerCenter.UiMgr.uiCamera);
         }
         
-        private void SyncGameSpeed(float speed)   
-        {
-            GameSpeed = speed / BattleConst.INIT_GAME_SPEED;
-            BattleConst.USE_FRAME_SPEED = (int)(1.0f * BattleConst.FRAME_SPEED);
-            BattleConst.USE_ONE_FRAME_TIME = (int)(1.0f * BattleConst.ONE_FRAME_TIME);
-            FrameLength = 1.0f / BattleConst.USE_FRAME_SPEED;
-        }
+        // BattleConst 已随 Config/Data 删除，注解
+        // private void SyncGameSpeed(float speed) { ... }
         
         public void AddCameraStack(Camera camera)
         {

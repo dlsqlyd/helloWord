@@ -1,7 +1,6 @@
 using UnityEngine;
 using TMPro;
 using System;
-using Slot.Config;
 
 namespace SP.Framework
 {
@@ -57,9 +56,10 @@ namespace SP.Framework
             okText.text = "确定";
             cancelText.text = "取消";
 #else
-            title.text = ConfigCenter.GetGlobalString(GlobalLanguageId.ConfTips);
-            okText.text = ConfigCenter.GetGlobalString(GlobalLanguageId.ConfOk);
-            cancelText.text = ConfigCenter.GetGlobalString(GlobalLanguageId.ConfCancel);
+            // Config 已删除，使用默认文案
+            title.text = "提示";
+            okText.text = "确定";
+            cancelText.text = "取消";
 #endif
 
             if (param.boxType == MessageBoxType.OkCancel)

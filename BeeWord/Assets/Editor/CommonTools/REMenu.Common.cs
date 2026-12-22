@@ -15,7 +15,8 @@ namespace Slot.Editor
         [MenuItem("RE工具/导表", priority = 201)]
         private static void ExprotExcelForDesign()
         {
-            ExportExcelTools.Execute();
+            // ExportExcelTools 依赖已删除的 Config/Proto/Data，整体注解
+            // ExportExcelTools.Execute();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Thread.Sleep(2000);

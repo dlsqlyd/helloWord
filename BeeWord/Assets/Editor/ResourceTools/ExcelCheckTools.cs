@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
 using UnityEngine;
 using UnityEditor;
 using System.IO;
@@ -48,3 +49,4 @@ namespace Slot.Editor
 
     }
 }
+#endif  // [disabled]

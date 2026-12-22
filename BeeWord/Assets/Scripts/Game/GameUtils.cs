@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板工具类整体注解
 using UnityEngine;
 using DG.Tweening;
 using Qd.Proto;
@@ -2088,3 +2089,5 @@ namespace Slot.Game
         }
     }
 }
+
+#endif  // [disabled]

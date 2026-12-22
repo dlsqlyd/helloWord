@@ -1,4 +1,5 @@
-﻿using System.Runtime.Remoting.Messaging;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+using System.Runtime.Remoting.Messaging;
 using Qd.Proto;
 using UnityEngine;
 using UnityEngine.UI;
@@ -147,3 +148,4 @@ namespace Slot.Game
         }
     }
 }
+#endif  // [disabled]

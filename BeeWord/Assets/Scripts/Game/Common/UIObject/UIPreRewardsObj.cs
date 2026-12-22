@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 /// <summary>
 /// Author: ydli
 /// Created: 2023/04/17
@@ -224,3 +225,4 @@ namespace Slot.Game
         }
     }
 }
+#endif  // [disabled]

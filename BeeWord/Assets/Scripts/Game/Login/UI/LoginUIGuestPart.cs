@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，登录界面整体注解
 #if BEEWORD_DH_ONLINE
 using DH.NativeCore;
 #endif
@@ -48,3 +49,4 @@ namespace Slot.Game
         }
     }
 }
+#endif  // [disabled]

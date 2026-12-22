@@ -44,7 +44,8 @@ namespace BGame.Battle
                     break;
                 //casetemp:
                 default:
-                    BattleLog.LogError("ComponentTypeBase GetComponentIndex error name = " + name);
+                    // BattleLog 已随 Config/Proto/Data 删除
+                    UnityEngine.Debug.LogError("ComponentTypeBase GetComponentIndex error name = " + name);
                     break;
             }
             return index;

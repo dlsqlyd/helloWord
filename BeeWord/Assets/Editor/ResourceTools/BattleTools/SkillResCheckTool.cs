@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -699,3 +700,5 @@ namespace Slot.Editor
         #endregion
     }
 }
+
+#endif  // [disabled]

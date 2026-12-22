@@ -1,5 +1,4 @@
 using SP.Framework;
-using Slot.Data;
 
 namespace Slot.Game
 {
@@ -7,9 +6,7 @@ namespace Slot.Game
     {
         public override void StartTask()
         {
-            DataCenter.Clear();
-            DataEvent.Clear();
-
+            // Slot.Data 已删除，清理数据逻辑注解
             IsDone = true;
         }
     }

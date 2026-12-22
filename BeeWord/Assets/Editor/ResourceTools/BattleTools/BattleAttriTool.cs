@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -494,3 +495,5 @@ public class BattleAttriTool  : EditorWindow
         UPAttrdata();
     }
 }
+
+#endif  // [disabled]

@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using System;
 #if BEEWORD_DH_ONLINE
 using DH.Launch;
@@ -624,3 +625,4 @@ targetPrice = cfg.Price;
 #endif
     }
 }
+#endif  // [disabled]

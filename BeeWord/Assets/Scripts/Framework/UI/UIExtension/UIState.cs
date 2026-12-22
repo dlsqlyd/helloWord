@@ -8,7 +8,6 @@ using System.IO;
 #if BEEWORD_DH_ONLINE
 using DH.Asset;
 #endif
-using Slot.Config;
 using UnityEngine.AddressableAssets;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -222,11 +221,8 @@ public class UIState : MonoBehaviour
             }
             else
             {
-                var config = ConfigCenter.GlobalLanguageCfgColl.GetDataById(item.languageId);
-                if (config != null)
-                    item.text.text = config.Name;
-                else
-                    item.text.text = item.content;
+                // Config 已删除，直接显示原始文本
+                item.text.text = item.content;
             }
         }
     }
@@ -298,11 +294,8 @@ public class UIState : MonoBehaviour
             item.text.fontSize = item.sizeTemp;
             if (Application.isPlaying)
             {
-                var config = ConfigCenter.GlobalLanguageCfgColl.GetDataById(item.languageId);
-                if (config != null)
-                    item.text.text = config.Name;
-                else
-                    item.text.text = item.contentTemp;
+                // Config 已删除，直接显示原始文本
+                item.text.text = item.contentTemp;
             }
         }
     }

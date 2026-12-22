@@ -1,4 +1,3 @@
-using Slot.Data;
 using SP.Framework;
 
 namespace Slot.Game
@@ -7,8 +6,7 @@ namespace Slot.Game
     {
         public override void StartTask()
         {
-            DataCenter.Init();
-
+            // Slot.Data 已删除，数据初始化逻辑注解
             IsDone = true;
         }
     }

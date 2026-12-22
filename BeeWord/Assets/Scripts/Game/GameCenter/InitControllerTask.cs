@@ -1,5 +1,4 @@
 using Slot.Game;
-using Slot.Data;
 
 namespace SP.Framework
 {
@@ -9,10 +8,12 @@ namespace SP.Framework
         {
             ManagerCenter.ControllerMgr.Init();
             //初始化UI控制器
-            _ = CommonPopUIController.Instance;
+            // CommonPopUIController 在 Common 目录，已随 Config/Data 删除整体注解
+            // _ = CommonPopUIController.Instance;
 
-            var roleController = RoleInfoController.Instance;
-            DataCenter.RoleData.SetSyncCampDigestAction(roleController.SendSyncCampDigest);
+            // Slot.Data 已删除，以下逻辑注解
+            // var roleController = RoleInfoController.Instance;
+            // DataCenter.RoleData.SetSyncCampDigestAction(roleController.SendSyncCampDigest);
             IsDone = true;
         }
     }

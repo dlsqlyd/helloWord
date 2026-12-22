@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，导表工具注解
+using System.IO;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
@@ -449,3 +450,4 @@ namespace Slot.Editor
         }
     }
 }
+#endif  // [disabled]

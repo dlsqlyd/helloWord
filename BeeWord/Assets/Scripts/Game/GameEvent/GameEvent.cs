@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using SP.Base;
 using Qd.Proto; 
 
@@ -41,3 +42,4 @@ namespace Slot.Game
         }
     }
 }
+#endif  // [disabled]

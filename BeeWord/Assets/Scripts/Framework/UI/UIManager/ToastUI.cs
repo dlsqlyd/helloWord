@@ -1,8 +1,6 @@
 ﻿using UnityEngine;
 using TMPro;
 using DG.Tweening;
-using Google.Protobuf;
-using Qd.Proto;
 using SP.Base;
 using UnityEngine.UI;
 using Slot.Game;

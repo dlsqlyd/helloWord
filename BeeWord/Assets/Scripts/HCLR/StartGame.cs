@@ -34,7 +34,8 @@ public static class StartGame
     public static async UniTaskVoid Main()
     {
 #if !WECHAT_MINI
-        DataTableManager.SetMessagePackSerializerOptions(Slot.MsgPack.Resolvers.GeneratedResolver.Instance);
+        // Slot.Proto(Slot.MsgPack) 已删除，MessagePack 序列化配置注解
+        // DataTableManager.SetMessagePackSerializerOptions(Slot.MsgPack.Resolvers.GeneratedResolver.Instance);
 #endif
         
         Debug.Log("force_compile begin");

@@ -1,4 +1,5 @@
-﻿namespace Slot.Game
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+namespace Slot.Game
 {
     /// <summary>
     /// 战斗事件类型
@@ -157,3 +158,5 @@
         FormationChanged, // 冒险阵容变更
     }
 }
+
+#endif  // [disabled]

@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using System;
 using Google.Protobuf.WellKnownTypes;
 using Slot.Config;
@@ -111,3 +112,5 @@ public class CommonRes3Obj : UIObject
         HandleTimeTick();
     }  
 }
+
+#endif  // [disabled]

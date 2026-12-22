@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -315,3 +316,5 @@ public class LoopSingle : LoopBase
     }
 }
 
+
+#endif  // [disabled]

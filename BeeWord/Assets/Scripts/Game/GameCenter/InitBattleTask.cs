@@ -1,7 +1,4 @@
 using SP.Framework;
-using Qd.Proto;
-using Slot.Data;
-using Google.Protobuf;
 
 namespace Slot.Game
 {
@@ -9,15 +6,8 @@ namespace Slot.Game
     {
         public override void StartTask()
         {
-            //ManagerCenter.BattleMgr.Init(OnReceiveMessage);
-
+            // Qd.Proto/Slot.Data 已删除，战斗初始化逻辑注解
             IsDone = true;
-        }
-
-        private void OnReceiveMessage(RspBattleMsg messageType, IMessage message)
-        {
-            DataCenter.BattleMsgContainer.TriggerEvent(messageType, message);
-            GameEvent.BattleMsgContainer.TriggerEvent(messageType, message);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板工具类整体注解
+using System.Collections.Generic;
 using Slot.Config;
 
 namespace Slot.Game
@@ -283,3 +284,5 @@ namespace Slot.Game
         };
     }
 }
+
+#endif  // [disabled]

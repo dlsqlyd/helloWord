@@ -1,5 +1,4 @@
 using SP.Framework;
-using Slot.Config;
 
 namespace Slot.Game
 {
@@ -7,8 +6,7 @@ namespace Slot.Game
     {
         public override void StartTask()
         {
-            ConfigCenter.Clear();
-
+            // Slot.Config 已删除，清理配置逻辑注解
             IsDone = true;
         }
     }

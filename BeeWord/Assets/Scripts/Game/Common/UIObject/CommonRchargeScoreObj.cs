@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using System.Collections;
 using System.Collections.Generic;
 using Slot.Config;
@@ -85,3 +86,4 @@ public class CommonRchargeScoreObj : UIObject
         e_countTxt.text = "+" + count;
     }
 }
+#endif  // [disabled]

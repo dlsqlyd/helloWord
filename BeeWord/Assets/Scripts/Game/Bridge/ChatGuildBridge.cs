@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+using UnityEngine;
 using System;
 using Qd.Proto;
 using System.Collections.Generic;
@@ -219,3 +220,4 @@ namespace Slot.Game
 #endif
     }
 }
+#endif  // [disabled]

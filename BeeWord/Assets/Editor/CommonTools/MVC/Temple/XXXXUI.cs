@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
 using SP.Framework;
 using Slot.Config;
 using Slot.Data;
@@ -24,3 +25,5 @@ namespace Slot.Game
         }
     }
 }
+
+#endif  // [disabled]

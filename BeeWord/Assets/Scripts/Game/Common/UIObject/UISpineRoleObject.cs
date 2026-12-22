@@ -1,4 +1,5 @@
-﻿using Spine;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
+using Spine;
 using SP.Base;
 using Spine.Unity;
 using SP.Framework;
@@ -179,3 +180,5 @@ namespace Slot.Game
 
     }
 }
+
+#endif  // [disabled]

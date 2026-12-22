@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿#if false  // [disabled] Config/Proto/Data 已删除，老工具脚本注解
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using BGame.Battle.Client;
@@ -24,3 +25,4 @@ namespace BGame.Battle
         }
     }
 }
+#endif  // [disabled]

@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using BGame.Battle;
 using Slot.Config;
 using Slot.Game;
@@ -47,3 +48,5 @@ namespace Slot.Battle
         }
     } 
 }
+
+#endif  // [disabled]

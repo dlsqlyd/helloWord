@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using Slot.Config;
 using Slot.Data;
 using Slot.Game;
@@ -108,3 +109,5 @@ public class CommonRes2Obj : UIObject
         } 
     }   
 }
+
+#endif  // [disabled]

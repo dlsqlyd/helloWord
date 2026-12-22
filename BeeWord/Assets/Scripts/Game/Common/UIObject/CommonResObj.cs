@@ -1,3 +1,4 @@
+#if false  // [disabled] Config/Proto/Data 已删除，模板功能整体注解
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -138,3 +139,5 @@ public class CommonResObj : UIObject
         e_itemNumTxt.text = txt;
     }
 }
+
+#endif  // [disabled]

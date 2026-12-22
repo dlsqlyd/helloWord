@@ -76,7 +76,8 @@ namespace Slot.Editor
         [MenuItem("资源工具/表工具/检查宠物技能", priority = 307)]
         private static void CheckSpriteTool()
         {
-            ExcelCheckTools.CheckSpriteTool();
+            // ExcelCheckTools 依赖已删除的 Config/Proto/Data，整体注解
+            // ExcelCheckTools.CheckSpriteTool();
         }
         
         [MenuItem("资源工具/检查UIState组件使用情况", priority = 308)]
@@ -93,13 +94,15 @@ namespace Slot.Editor
         [MenuItem("资源工具/表工具/检查技能特效资源", priority = 313)]
         private static void CheckSkillEffectRes()
         {
-            SkillResCheckTool.OpenWindow();
+            // SkillResCheckTool 依赖已删除的 Config/Proto/Data，整体注解
+            // SkillResCheckTool.OpenWindow();
         }
 
         [MenuItem("资源工具/表工具/检查引导路径", priority = 314)]
         private static void CheckGuidePath()
         {
-            GuidePathCheckTool.OpenWindow();
+            // GuidePathCheckTool 依赖已删除的 Config/Proto/Data，整体注解
+            // GuidePathCheckTool.OpenWindow();
         }
 
         //根据组件的文件名自动生成部分代码
