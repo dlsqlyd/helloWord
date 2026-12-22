@@ -24,15 +24,31 @@ namespace Slot.Game
             for (int i = 0; i < nodes.Count; i++)
             {
                 var node = nodes[(first+i)%nodes.Count];
-                if (!node) continue;
+                if (!node || !node.mActive || !node.isActiveAndEnabled) continue;
                 var position = bounds.InverseTransformPoint(node.mPosition);
                 float distance = Vector3.Distance(from, position);
                 if (!bounds.rect.Contains(position) || distance < (pass == 0 ? 220f : 8f)) continue;
                 if (pass == 0 && roamTargets.ContainsValue(node)) continue;
                 float duration = Mathf.Clamp(distance / 560f, .55f, 2.6f);
-                if (!view.FlyTo(e_beeRtf, node.mPosition, duration)) continue;
-                roamTargets[view.BeeData.beeId] = node;
-                view.PlayAction("fly");
+                var request = refreshVersion;
+                var bee = view.BeeData;
+                if (!view.FlyTo(e_beeRtf, node.mPosition, duration, () =>
+                {
+                    if (!this || !isActiveAndEnabled || request != refreshVersion ||
+                        !view || !view.isActiveAndEnabled || view.BeeData != bee ||
+                        bee.state != BeeState.Spinning || round != BeeGameManager.Instance.Round) return;
+
+                    // 到站立即转采集或续飞，途中仍由 Update 抢占巡游。
+                    int before = round.Active;
+                    if ((!held || before >= 0) && round.Claim(bee))
+                    {
+                        if (before != round.Active) Thaw();
+                        FlyBee(view);
+                    }
+                    else Roam(view);
+                }, roaming: true)) continue;
+                if (!roamTargets.ContainsKey(bee.beeId)) view.PlayAction("fly");
+                roamTargets[bee.beeId] = node;
                 return;
             }
         }
@@ -148,7 +164,7 @@ namespace Slot.Game
         private IEnumerator Deliver(Hive hive, Vector3 source)
         {
             var target=letters[hive.id];
-            var image=BeeFeedback.ImageAt(e_beeRtf,"LetterFlight",new Vector2(80,95),target.Ink,target.letter.sprite);
+            var image=BeeFeedback.ImageAt(e_beeRtf,"LetterFlight",new Vector2(80,95),BeeSurface.Gold,target.letter.sprite);
             image.transform.position=source;
             var start=image.transform.localPosition;
             var end=e_beeRtf.InverseTransformPoint(target.transform.position);

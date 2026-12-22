@@ -12,7 +12,7 @@ namespace Slot.Game
     {
         [SerializeField] private RectTransform leftEntrance;
         [SerializeField] private RectTransform rightEntrance;
-        [SerializeField, Min(1)] private int hoverLimit = 20;
+        [SerializeField, Min(1)] private int hoverLimit = 30;
         [SerializeField, Min(.02f)] private float launchInterval = .075f;
         private int refreshVersion;
         private BeeRound round;

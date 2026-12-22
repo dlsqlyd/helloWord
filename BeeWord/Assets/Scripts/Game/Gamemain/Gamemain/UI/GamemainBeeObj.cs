@@ -75,17 +75,19 @@ namespace Slot.Game
         private PathNodeWalker walker;
 
         // 起点使用蜜蜂当前世界坐标，落点可以来自任意 UI 父节点。
-        public bool FlyTo(Transform flightRoot, Vector3 destination, float seconds, Action onArrival = null, float endRadius = 4f)
+        public bool FlyTo(Transform flightRoot, Vector3 destination, float seconds, Action onArrival = null, float endRadius = 4f, bool roaming = false)
         {
             if (!flightRoot || !isActiveAndEnabled || seconds <= 0) return false;
             var manager = PathNodeManager.Instance;
             var bounds = manager.Root as RectTransform;
             if (!bounds) return false;
             Vector3 start = transform.position;
-            if (!bounds.rect.Contains(bounds.InverseTransformPoint(start)) ||
+            if ((!roaming && !bounds.rect.Contains(bounds.InverseTransformPoint(start))) ||
                 !bounds.rect.Contains(bounds.InverseTransformPoint(destination))) return false;
             var route = manager.FindPath(1, start, destination, varyRoute: true);
-            if (route == null) return false;
+            if (route == null && !roaming) return false;
+            // 图暂时断开时，仍沿短弧飞到选中的有效路点。
+            route ??= new List<PathNode>();
 
             var from = flightRoot.InverseTransformPoint(start);
             var to = flightRoot.InverseTransformPoint(destination);
@@ -111,6 +113,7 @@ namespace Slot.Game
             if ((from - to).sqrMagnitude < .001f)
             {
                 transform.localPosition = to;
+                if (roaming) return false;
                 onArrival?.Invoke();
                 return true;
             }
@@ -119,10 +122,14 @@ namespace Slot.Game
             walker.timeValue = PathNodeWalker.TimeValue.time;
             walker.speed = seconds / FlightSpeedMultiplier;
             walker.pathMode = PathMode.Ignore;
-            walker.easeType = Ease.InOutSine;
+            walker.easeType = roaming ? Ease.Linear : Ease.InOutSine;
             walker.StartMove(points.ToArray(), points.Count > 2 ? PathType.CatmullRom : PathType.Linear);
-            walker.tween.OnComplete(() =>
+            var segment = walker.tween;
+            segment.OnComplete(() =>
             {
+                if (!this || !walker || walker.tween != segment) return;
+                // 下一段可在同一帧启动，避免 Stop 再次 Kill 正在完成的 tween。
+                walker.tween = null;
                 transform.localPosition = to;
                 onArrival?.Invoke();
             });

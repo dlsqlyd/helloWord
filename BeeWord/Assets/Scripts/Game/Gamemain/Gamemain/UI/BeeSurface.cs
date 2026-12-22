@@ -7,13 +7,21 @@ namespace Slot.Game
     public sealed class BeeSurface : BaseMeshEffect
     {
         private readonly UIVertex[] corners = new UIVertex[4];
-        private float fill = 1, dissolve;
+        public static readonly Color Gold = new Color(1f,.72f,.055f);
+        private static readonly Color Amber = new Color(.96f,.46f,.015f);
+        private static readonly Color Glint = new Color(1f,.96f,.64f);
+        private float fill, goal, dissolve, phase;
         private Color ink = Color.white;
         private bool water;
         public void SetWater(Color color, float progress)
         {
-            water = true;
-            fill = Mathf.Clamp01(progress);
+            goal = Mathf.Clamp01(progress);
+            if (!water)
+            {
+                fill = goal;
+                phase = (GetInstanceID() % 31) * .2f;
+                water = true;
+            }
             ink = color;
             graphic.color = Color.white;
             graphic.SetVerticesDirty();
@@ -27,7 +35,10 @@ namespace Slot.Game
 
         private void Update()
         {
-            if (water && fill > 0 && fill < 1 && dissolve == 0) graphic.SetVerticesDirty();
+            if (!water || dissolve > 0) return;
+            if (goal != fill) fill = Mathf.MoveTowards(fill,goal,Time.deltaTime * Mathf.Max(.12f,8*Mathf.Abs(goal-fill)));
+            else if (fill <= 0 || fill >= 1) return;
+            graphic.SetVerticesDirty();
         }
 
         private UIVertex Vertex(float x, float y, Color color)
@@ -41,12 +52,12 @@ namespace Slot.Game
         }
 
         private void Strip(VertexHelper vh, float x, float end, float bottom, float bottomEnd,
-            float top, float topEnd, Color color)
+            float top, float topEnd, Color color, Color? upper = null)
         {
             int i = vh.currentVertCount;
             vh.AddVert(Vertex(x, bottom, color));
-            vh.AddVert(Vertex(x, top, color));
-            vh.AddVert(Vertex(end, topEnd, color));
+            vh.AddVert(Vertex(x, top, upper ?? color));
+            vh.AddVert(Vertex(end, topEnd, upper ?? color));
             vh.AddVert(Vertex(end, bottomEnd, color));
             vh.AddTriangle(i, i+1, i+2);
             vh.AddTriangle(i, i+2, i+3);
@@ -54,7 +65,9 @@ namespace Slot.Game
 
         private float Wave(float x)
         {
-            return fill + Mathf.Min(.033f, fill, 1-fill) * Mathf.Sin(8*x + Time.time * 4.5f);
+            float t = Time.time * 3.1f + phase;
+            float amplitude = Mathf.Min(.042f, Mathf.Min(fill,1-fill)*.75f);
+            return fill + amplitude * (.72f*Mathf.Sin(6.283f*x+t) + .28f*Mathf.Sin(12.566f*x-1.3f*t));
         }
 
         public override void ModifyMesh(VertexHelper vh)
@@ -72,7 +85,7 @@ namespace Slot.Game
                     float threshold = .58f * y/n + .42f * noise;
                     float alpha = Mathf.Clamp01((threshold - dissolve) * 10 + 1 - dissolve);
                     if (alpha <= 0) continue;
-                    var c = water ? ink : (Color)corners[0].color;
+                    var c = water ? Gold : (Color)corners[0].color;
                     if (alpha < 1) c = Color.Lerp(c, new Color(1,.83f,.34f),.7f);
                     c.a *= alpha;
                     float lo = (float)y/n, hi = (y+1f)/n;
@@ -80,11 +93,27 @@ namespace Slot.Game
                 }
                 return;
             }
-            for (int x=0;x<20;x++)
+            if (fill <= 0)
             {
-                float l=x/20f, r=(x+1)/20f, a=Wave(l), b=Wave(r);
-                if (fill>0) Strip(vh,l,r,0,0,a,b,ink);
-                if (fill<1) Strip(vh,l,r,a,b,1,1,Color.white);
+                Strip(vh,0,1,0,0,1,1,ink);
+                return;
+            }
+            if (fill >= 1)
+            {
+                Strip(vh,0,1,0,0,.7f,.7f,Amber,Gold);
+                Strip(vh,0,1,.7f,.7f,1,1,Gold,new Color(1,.86f,.25f));
+                return;
+            }
+            const int segments = 24;
+            float a = Wave(0);
+            float rim = Mathf.Min(.036f, Mathf.Min(fill,1-fill)*.24f);
+            for (int x=0;x<segments;x++)
+            {
+                float l=(float)x/segments, r=(x+1f)/segments, b=Wave(r);
+                Strip(vh,l,r,0,0,a-rim,b-rim,Amber,Gold);
+                Strip(vh,l,r,a-rim,b-rim,a,b,Gold,Glint);
+                Strip(vh,l,r,a,b,1,1,ink);
+                a=b;
             }
         }
     }

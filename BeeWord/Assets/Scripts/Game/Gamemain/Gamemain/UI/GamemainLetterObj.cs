@@ -11,7 +11,7 @@ namespace Slot.Game
         public Color Ink { get; private set; }
         private BeeSurface wave;
         private BeeSurface key;
-        private Image ice;
+        private BeeIceShell ice;
         private Image keyImage;
         private Vector3 normalScale;
 
@@ -26,28 +26,28 @@ namespace Slot.Game
             shadow.effectColor=new Color(.06f,.18f,.32f,.64f);
             shadow.effectDistance=new Vector2(1,-2);
             if (!frozen) { SetProgress(hive); return; }
-            keyImage.color=new Color(.64f,.88f,1);
-            ice=BeeFeedback.ImageAt(transform,"Ice",new Vector2(64,76),new Color(.68f,.93f,1,.3f),keyImage.sprite);
-            for (int i=0;i<3;i++)
-            {
-                var line=BeeFeedback.ImageAt(ice.transform,"Glint",new Vector2(i==1?3:1.6f,i==0?41:18),
-                    new Color(1,1,1,.74f));
-                line.transform.localPosition=new Vector3(i==2?20:-19+i*4,i==2?-21:12+i*7);
-                line.transform.localRotation=Quaternion.Euler(0,0,-34);
-            }
+            letter.color=Color.white;
+            keyImage.color=new Color(.38f,.72f,.96f);
+            var shell=new GameObject("Ice",typeof(RectTransform),typeof(CanvasRenderer),typeof(BeeIceShell));
+            shell.layer=gameObject.layer;
+            ice=shell.GetComponent<BeeIceShell>();
+            ice.raycastTarget=false;
+            ice.rectTransform.SetParent(transform,false);
+            ice.rectTransform.sizeDelta=keyImage.rectTransform.rect.size;
+            ice.rectTransform.SetSiblingIndex(letter.transform.GetSiblingIndex());
         }
 
         public void Highlight(bool value)
         {
             transform.localScale=normalScale*(value?1.1f:1);
-            keyImage.color=value ? new Color(1,.86f,.35f) : ice ? new Color(.64f,.88f,1) : Color.white;
+            keyImage.color=value ? new Color(1,.86f,.35f) : ice ? new Color(.38f,.72f,.96f) : Color.white;
         }
 
-        public void Thaw(Hive hive,Transform root)
+        public void Thaw(Hive hive)
         {
             if (!ice) return;
-            BeeFeedback.Burst(root,transform.position,true);
-            Destroy(ice.gameObject);
+            ice.transform.SetAsLastSibling();
+            ice.Break();
             ice=null;
             keyImage.color=Color.white;
             SetProgress(hive);

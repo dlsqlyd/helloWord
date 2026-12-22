@@ -52,7 +52,7 @@ namespace Slot.Game
             if (round.Active<0) return;
             foreach (var v in letters.Values)
                 if (v.LetterData.targetWordId==round.Active)
-                    v.Thaw(game.GetHive(v.LetterData.hiveId),e_beeRtf);
+                    v.Thaw(game.GetHive(v.LetterData.hiveId));
             BeeFeedback.IceSound(effects);
         }
 
