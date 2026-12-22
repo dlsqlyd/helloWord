@@ -124,8 +124,9 @@ namespace Slot.Game
             return -1;
         }
 
-        private bool Claim(Bee bee)
+        internal bool Claim(Bee bee)
         {
+            if (bee.state != BeeState.Spinning || Complete || !game.wordBar.CanAcceptPlacement) return false;
             int word = Match(bee.color);
             if (word < 0) return false;
             Hive selected = null;

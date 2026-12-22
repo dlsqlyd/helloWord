@@ -25,7 +25,6 @@ namespace Slot.Game
             get => bee;
             set
             {
-                if (bee != null) bee.HarvestFinished -= ReturnHome;
                 bee = value;
                 if (bee != null)
                 {
@@ -34,26 +33,12 @@ namespace Slot.Game
                     var rgb = BeeColorRgb.Get(bee.color);
                     body.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
                 }
-                if (bee != null && isActiveAndEnabled) bee.HarvestFinished += ReturnHome;
             }
         }
 
-        private void OnEnable()
-        {
-            if (bee != null) bee.HarvestFinished += ReturnHome;
-        }
+        internal bool InMotion => walker && walker.tween != null && walker.tween.IsActive() && walker.tween.IsPlaying();
 
-        private void OnDisable()
-        {
-            if (bee != null) bee.HarvestFinished -= ReturnHome;
-            StopFlight();
-        }
-
-        private void ReturnHome()
-        {
-            var ui = GetComponentInParent<GamemainUI>();
-            if (!ui || !ui.FlyHome(this)) Destroy(gameObject);
-        }
+        private void OnDisable() => StopFlight();
 
         public bool EnterHole(RectTransform flightRoot, RectTransform entrance, Action entered)
         {
@@ -66,7 +51,9 @@ namespace Slot.Game
             if (!FlyTo(flightRoot, destination, duration, () => { entered(); Destroy(gameObject); }, 48f)) return false;
             if (distance.sqrMagnitude < .001f) return true;
 
-            var opacity = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            // 预制体已带 CanvasGroup；这里兜底防止旧 prefab 或运行时缺组件时报错。
+            var opacity = GetComponent<CanvasGroup>();
+            if (!opacity) opacity = gameObject.AddComponent<CanvasGroup>();
             opacity.blocksRaycasts = false;
             var scale = transform.localScale;
             var startAlpha = opacity.alpha;
@@ -118,7 +105,7 @@ namespace Slot.Game
                     UnityEngine.Random.Range(-18f, 18f));
             }
             points.Add(to);
-            if (!walker) walker = GetComponent<PathNodeWalker>() ?? gameObject.AddComponent<PathNodeWalker>();
+            if (!walker && !TryGetComponent(out walker)) walker = gameObject.AddComponent<PathNodeWalker>();
             walker.Stop();
             transform.SetParent(flightRoot, true);
             if ((from - to).sqrMagnitude < .001f)

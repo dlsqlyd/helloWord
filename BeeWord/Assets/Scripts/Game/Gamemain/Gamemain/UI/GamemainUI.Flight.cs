@@ -12,18 +12,51 @@ namespace Slot.Game
         private void Roam(GamemainBeeObj view)
         {
             if (!view || view.BeeData.state!=BeeState.Spinning) return;
-            var t=view.transform;
-            var marker=t.Find("Pollen");
-            if (!marker)
+            var manager = PathNodeManager.Instance;
+            var nodes = manager.GetPathByGroupID(1);
+            var bounds = manager.Root as RectTransform;
+            if (!bounds || nodes == null || nodes.Count == 0) return;
+
+            // 随机起点遍历，避开脚下的路点和其他蜜蜂正在前往的终点。
+            var from = bounds.InverseTransformPoint(view.transform.position);
+            var first = Random.Range(0, nodes.Count);
+            for (int pass = 0; pass < 2; pass++)
+            for (int i = 0; i < nodes.Count; i++)
             {
-                var rgb=BeeColorRgb.Get(view.BeeData.color);
-                var halo=BeeFeedback.ImageAt(t,"Pollen",new Vector2(22,22),new Color32(rgb.r,rgb.g,rgb.b,255));
-                halo.transform.localPosition=new Vector3(0,-35,0);
-                halo.transform.localRotation=Quaternion.Euler(0,0,45);
+                var node = nodes[(first+i)%nodes.Count];
+                if (!node) continue;
+                var position = bounds.InverseTransformPoint(node.mPosition);
+                float distance = Vector3.Distance(from, position);
+                if (!bounds.rect.Contains(position) || distance < (pass == 0 ? 220f : 8f)) continue;
+                if (pass == 0 && roamTargets.ContainsValue(node)) continue;
+                float duration = Mathf.Clamp(distance / 560f, .55f, 2.6f);
+                if (!view.FlyTo(e_beeRtf, node.mPosition, duration)) continue;
+                roamTargets[view.BeeData.beeId] = node;
+                view.PlayAction("fly");
+                return;
             }
-            var destination=e_boardRtf.TransformPoint(new Vector3(Random.Range(-380,380),Random.Range(-335,345)));
-            if (!view.FlyTo(e_beeRtf,destination,Random.Range(1.5f,2.6f),()=>Roam(view)))
-                Debug.LogWarning("悬停蜜蜂没有可用路点");
+        }
+
+        private readonly System.Collections.Generic.Dictionary<int,PathNode> roamTargets = new();
+        private readonly System.Collections.Generic.List<GamemainBeeObj> stopped = new();
+        private float nextMotionCheck;
+
+        private void ResumeStoppedFlights()
+        {
+            if (Time.time < nextMotionCheck) return;
+            nextMotionCheck = Time.time + .08f;
+            stopped.Clear();
+            foreach (var view in airborne.Values)
+                if (view && view.isActiveAndEnabled && !view.InMotion) stopped.Add(view);
+
+            // 归巢可能同步移除实例，不能直接在遍历 airborne 时执行。
+            foreach (var view in stopped)
+            {
+                var bee = view.BeeData;
+                if (bee.state == BeeState.Spinning) Roam(view);
+                else if (bee.state == BeeState.Flying) FlyBee(view);
+                else if (bee.IsDone) FlyHome(view);
+            }
         }
 
         public bool FlyBee(GamemainBeeObj view, Action onArrival=null)
@@ -32,12 +65,8 @@ namespace Slot.Game
             var bee=view.BeeData;
             var target=game.GetCell(bee.targetCellId);
             if (target==null || target.color!=bee.color) return false;
-            var marker=view.transform.Find("Pollen");
-            if (marker)
-            {
-                Destroy(marker.gameObject);
-                view.PlayAction("fly");
-            }
+            if (roamTargets.Remove(bee.beeId)) view.PlayAction("fly");
+            view.StopFlight();
             var request=refreshVersion;
             var distance=Vector2.Distance(e_boardRtf.InverseTransformPoint(view.transform.position),new Vector2(target.posX,target.posY));
             float duration=Mathf.Clamp(distance/990,.32f,1.18f);
@@ -65,6 +94,7 @@ namespace Slot.Game
             view.transform.DOPunchScale(Vector3.one*-.1f,.15f,1).SetLink(view.gameObject);
             yield return new WaitForSeconds(.2f);
             if (!view || !round.Collect(bee)) yield break;
+            FlyHome(view);
             grids[hive.id].SetVerticesDirty();
             if (letters.TryGetValue(hive.id,out var letter)) letter.SetProgress(hive);
             if (hive.state==HiveState.Clearing) StartCoroutine(ClearHive(hive));

@@ -68,7 +68,7 @@ namespace Slot.Game
                     effects.spatialBlend=0;
                 }
                 columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf};
-                hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); slots.Clear();
+                hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); roamTargets.Clear(); slots.Clear();
                 ClearChildren(e_boardRtf);
                 ClearChildren(e_beeRtf);
                 ClearChildren(e_letterRtf);
@@ -158,12 +158,19 @@ namespace Slot.Game
                 shownAir=-1;
             }
             RefreshCount();
+            ResumeStoppedFlights();
             if ((held && round.Active<0) || round.Complete || Time.time<nextLaunch) return;
             int before=round.Active;
+            // 空中蜂重新锁定不消耗起飞间隔，满员时也可同时转向不同小格。
+            foreach (var flying in airborne.Values)
+            {
+                if (!flying || !round.Claim(flying.BeeData)) continue;
+                FlyBee(flying);
+            }
             var bee=round.Dispatch(Time.time>=nextIdle);
             nextLaunch=Time.time+(bee==null ? .06f : launchInterval);
-            if (bee==null) return;
             if (before!=round.Active) Thaw();
+            if (bee==null) return;
             if (!airborne.TryGetValue(bee.beeId,out var view))
             {
                 var slot=slots[bee.slotIndex];
