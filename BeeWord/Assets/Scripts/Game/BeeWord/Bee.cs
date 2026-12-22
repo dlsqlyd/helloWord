@@ -99,6 +99,8 @@ namespace Slot.Game
         }
 
         // 采集完成回收：harvesting -> done
+        public event System.Action HarvestFinished;
+
         public bool Finish()
         {
             if (state != BeeState.Harvesting)
@@ -106,6 +108,7 @@ namespace Slot.Game
             if (!ChangeState(BeeState.Done))
                 return false;
             slotIndex = -1;
+            HarvestFinished?.Invoke();
             return true;
         }
 

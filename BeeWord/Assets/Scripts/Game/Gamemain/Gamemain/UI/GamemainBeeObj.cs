@@ -1,21 +1,126 @@
-//自动生成Base脚本
-using UnityEngine;
-using UnityEngine.UI;
+using System;
+using System.Collections.Generic;
+using DG.Tweening;
 using SP.Framework;
-using TMPro;
+using UnityEngine;
+
 namespace Slot.Game
 {
-	//小蜜蜂
-	public class GamemainBeeObj : UIObject
-	{
-		public Animator animation;
-		public Bee BeeData;
-		public override void Init()
-		{
-		}
-		public override void Refresh()
-		{
-		}
+    public class GamemainBeeObj : UIObject
+    {
+        public new Animator animation;
+        private Bee bee;
+        public Bee BeeData
+        {
+            get => bee;
+            set
+            {
+                if (bee != null) bee.HarvestFinished -= ReturnHome;
+                bee = value;
+                if (bee != null && isActiveAndEnabled) bee.HarvestFinished += ReturnHome;
+            }
+        }
 
-	}
+        private void OnEnable()
+        {
+            if (bee != null) bee.HarvestFinished += ReturnHome;
+        }
+
+        private void OnDisable()
+        {
+            if (bee != null) bee.HarvestFinished -= ReturnHome;
+            StopFlight();
+        }
+
+        private void ReturnHome()
+        {
+            var ui = GetComponentInParent<GamemainUI>();
+            if (!ui || !ui.FlyHome(this)) Destroy(gameObject);
+        }
+
+        public bool EnterHole(RectTransform flightRoot, RectTransform entrance)
+        {
+            Vector3 destination = entrance.position;
+            var distance = flightRoot.InverseTransformPoint(transform.position) -
+                           flightRoot.InverseTransformPoint(destination);
+            float duration = Mathf.Clamp(distance.magnitude / 960f, .34f, 1.12f);
+            if (!FlyTo(flightRoot, destination, duration, () => Destroy(gameObject), 48f)) return false;
+            if (distance.sqrMagnitude < .001f) return true;
+
+            var opacity = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            opacity.blocksRaycasts = false;
+            var scale = transform.localScale;
+            var startAlpha = opacity.alpha;
+            // 只在进入洞口附近时收缩，避免长距离飞行途中提前消失。
+            walker.tween.OnUpdate(() =>
+            {
+                float remaining = Vector3.Distance(transform.localPosition, flightRoot.InverseTransformPoint(destination));
+                float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(remaining / 65f));
+                transform.localScale = scale * size;
+                opacity.alpha = startAlpha * Mathf.Clamp01(remaining / 24f);
+            });
+            return true;
+        }
+        private PathNodeWalker walker;
+
+        // 起点使用蜜蜂当前世界坐标，落点可以来自任意 UI 父节点。
+        public bool FlyTo(Transform flightRoot, Vector3 destination, float seconds, Action onArrival = null, float endRadius = 4f)
+        {
+            if (!flightRoot || !isActiveAndEnabled || seconds <= 0) return false;
+            var manager = PathNodeManager.Instance;
+            var bounds = manager.Root as RectTransform;
+            if (!bounds) return false;
+            Vector3 start = transform.position;
+            if (!bounds.rect.Contains(bounds.InverseTransformPoint(start)) ||
+                !bounds.rect.Contains(bounds.InverseTransformPoint(destination))) return false;
+            var route = manager.FindPath(1, start, destination);
+            if (route == null) return false;
+
+            var from = flightRoot.InverseTransformPoint(start);
+            var to = flightRoot.InverseTransformPoint(destination);
+            var points = new List<Vector3>(route.Count + 2) { from };
+            foreach (var node in route)
+            {
+                var p = flightRoot.InverseTransformPoint(node.mPosition);
+                // 跳过起终点外侧的路点，避免起飞后折返或落地前冲过目标。
+                if (Vector3.Dot(p - from, to - from) <= 0 || Vector3.Dot(p - to, from - to) <= 0) continue;
+                if ((p - points[points.Count - 1]).sqrMagnitude > 16 && (p - to).sqrMagnitude > endRadius * endRadius)
+                    points.Add(p);
+            }
+            points.Add(to);
+            if (!walker) walker = GetComponent<PathNodeWalker>() ?? gameObject.AddComponent<PathNodeWalker>();
+            walker.Stop();
+            transform.SetParent(flightRoot, true);
+            if ((from - to).sqrMagnitude < .001f)
+            {
+                transform.localPosition = to;
+                onArrival?.Invoke();
+                return true;
+            }
+
+            walker.local = true;
+            walker.timeValue = PathNodeWalker.TimeValue.time;
+            walker.speed = seconds;
+            walker.pathMode = PathMode.Ignore;
+            walker.easeType = Ease.InOutSine;
+            walker.StartMove(points.ToArray(), points.Count > 2 ? PathType.CatmullRom : PathType.Linear);
+            walker.tween.OnComplete(() =>
+            {
+                transform.localPosition = to;
+                onArrival?.Invoke();
+            });
+            return true;
+        }
+
+        public bool FlyToCell(Transform flightRoot, Transform board, Cell cell, float seconds, Action onArrival = null)
+        {
+            if (cell == null || !board) return false;
+            return FlyTo(flightRoot, board.TransformPoint(new Vector3(cell.posX, cell.posY, 0)), seconds, onArrival);
+        }
+
+        public void StopFlight()
+        {
+            if (walker) walker.Stop();
+        }
+    }
 }
