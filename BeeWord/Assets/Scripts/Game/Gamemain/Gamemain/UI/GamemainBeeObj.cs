@@ -3,12 +3,22 @@ using System.Collections.Generic;
 using DG.Tweening;
 using SP.Framework;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Slot.Game
 {
     public class GamemainBeeObj : UIObject
     {
         public new Animator animation;
+        internal void PlayAction(string state, float speed = 1f)
+        {
+            if (!animation || !animation.isActiveAndEnabled) return;
+            animation.speed = speed;
+            animation.Play(state, 0, 0);
+        }
+
+        private const float FlightSpeedMultiplier = 1f / 3f;
+        private Image body;
         private Bee bee;
         public Bee BeeData
         {
@@ -17,6 +27,13 @@ namespace Slot.Game
             {
                 if (bee != null) bee.HarvestFinished -= ReturnHome;
                 bee = value;
+                if (bee != null)
+                {
+                    // 只染色蜜蜂主体，避免修改共享材质或悬停标记。
+                    if (!body) body = transform.Find("e_bee_img").GetComponent<Image>();
+                    var rgb = BeeColorRgb.Get(bee.color);
+                    body.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
+                }
                 if (bee != null && isActiveAndEnabled) bee.HarvestFinished += ReturnHome;
             }
         }
@@ -38,13 +55,15 @@ namespace Slot.Game
             if (!ui || !ui.FlyHome(this)) Destroy(gameObject);
         }
 
-        public bool EnterHole(RectTransform flightRoot, RectTransform entrance)
+        public bool EnterHole(RectTransform flightRoot, RectTransform entrance, Action entered)
         {
+            PlayAction("carry");
+            bool entering = false;
             Vector3 destination = entrance.position;
             var distance = flightRoot.InverseTransformPoint(transform.position) -
                            flightRoot.InverseTransformPoint(destination);
             float duration = Mathf.Clamp(distance.magnitude / 960f, .34f, 1.12f);
-            if (!FlyTo(flightRoot, destination, duration, () => Destroy(gameObject), 48f)) return false;
+            if (!FlyTo(flightRoot, destination, duration, () => { entered(); Destroy(gameObject); }, 48f)) return false;
             if (distance.sqrMagnitude < .001f) return true;
 
             var opacity = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
@@ -55,6 +74,11 @@ namespace Slot.Game
             walker.tween.OnUpdate(() =>
             {
                 float remaining = Vector3.Distance(transform.localPosition, flightRoot.InverseTransformPoint(destination));
+                if (remaining < 86f && !entering)
+                {
+                    entering = true;
+                    PlayAction("enter", 2.5f);
+                }
                 float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(remaining / 65f));
                 transform.localScale = scale * size;
                 opacity.alpha = startAlpha * Mathf.Clamp01(remaining / 24f);
@@ -73,7 +97,7 @@ namespace Slot.Game
             Vector3 start = transform.position;
             if (!bounds.rect.Contains(bounds.InverseTransformPoint(start)) ||
                 !bounds.rect.Contains(bounds.InverseTransformPoint(destination))) return false;
-            var route = manager.FindPath(1, start, destination);
+            var route = manager.FindPath(1, start, destination, varyRoute: true);
             if (route == null) return false;
 
             var from = flightRoot.InverseTransformPoint(start);
@@ -86,6 +110,12 @@ namespace Slot.Game
                 if (Vector3.Dot(p - from, to - from) <= 0 || Vector3.Dot(p - to, from - to) <= 0) continue;
                 if ((p - points[points.Count - 1]).sqrMagnitude > 16 && (p - to).sqrMagnitude > endRadius * endRadius)
                     points.Add(p);
+            }
+            if (points.Count == 1 && (to - from).sqrMagnitude > 1600)
+            {
+                var dir = to - from;
+                points.Add((from + to) * .5f + new Vector3(-dir.y, dir.x, 0).normalized *
+                    UnityEngine.Random.Range(-18f, 18f));
             }
             points.Add(to);
             if (!walker) walker = GetComponent<PathNodeWalker>() ?? gameObject.AddComponent<PathNodeWalker>();
@@ -100,7 +130,7 @@ namespace Slot.Game
 
             walker.local = true;
             walker.timeValue = PathNodeWalker.TimeValue.time;
-            walker.speed = seconds;
+            walker.speed = seconds / FlightSpeedMultiplier;
             walker.pathMode = PathMode.Ignore;
             walker.easeType = Ease.InOutSine;
             walker.StartMove(points.ToArray(), points.Count > 2 ? PathType.CatmullRom : PathType.Linear);

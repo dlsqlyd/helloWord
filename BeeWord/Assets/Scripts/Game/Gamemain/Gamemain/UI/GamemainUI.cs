@@ -1,119 +1,296 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using SP.Framework;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Slot.Game
 {
-    public class GamemainUI : GamemainUIBase
+    public partial class GamemainUI : GamemainUIBase
     {
-        private int refreshVersion;
         [SerializeField] private RectTransform leftEntrance;
         [SerializeField] private RectTransform rightEntrance;
+        [SerializeField, Min(1)] private int hoverLimit = 20;
+        [SerializeField, Min(.02f)] private float launchInterval = .075f;
+        private int refreshVersion;
+        private BeeRound round;
+        private BeeWordGameData game;
+        private readonly Dictionary<int,GamemainHiveObj> hives = new();
+        private readonly Dictionary<int,HiveGridGraphic> grids = new();
+        private readonly Dictionary<int,GamemainLetterObj> letters = new();
+        private readonly Dictionary<int,GamemainGridObj> tiles = new();
+        private readonly Dictionary<int,GamemainBeeObj> airborne = new();
+        private readonly Dictionary<int,GamemainSlotObj> slots = new();
+        private RectTransform[] columns;
+        private AudioSource effects;
+        private GamemainGridObj held;
+        private readonly List<int> choices = new();
+        private int preview = -1;
+        private float nextLaunch, nextIdle;
+        private bool rebuilding;
+        private int shownAir = -1;
+        public event Action LevelCompleted;
 
-        internal bool FlyHome(GamemainBeeObj view)
+        private static void ClearChildren(Transform parent)
         {
-            if (!leftEntrance || !rightEntrance || !view) return false;
-            var pos = view.transform.position;
-            var target = (pos - leftEntrance.position).sqrMagnitude <= (pos - rightEntrance.position).sqrMagnitude
-                ? leftEntrance : rightEntrance;
-            return view.EnterHole(e_beeRtf, target);
-        }
-
-        // 由派发逻辑在 Bee.Launch 成功后调用，终点使用棋盘局部坐标。
-        public bool FlyBee(GamemainBeeObj view, Action onArrival = null)
-        {
-            if (!view || view.BeeData == null || view.BeeData.state != BeeState.Flying) return false;
-            var bee = view.BeeData;
-            var game = BeeGameManager.Instance.levelData;
-            var cell = game?.GetCell(bee.targetCellId);
-            if (cell == null) return false;
-            bool claimed = false;
-            if (onArrival == null)
+            for (int i=parent.childCount-1;i>=0;i--)
             {
-                var hive = game.GetHive(cell.hiveId);
-                if (hive == null || !hive.CanBeHarvested || !hive.HasRemainingCells || bee.color != cell.color)
-                    return false;
-                if (cell.state == CellState.Idle) claimed = cell.Lock(bee.beeId);
-                if (cell.state != CellState.Locked || cell.lockOwner != bee.beeId) return false;
-            }
-            bool started = view.FlyToCell(e_beeRtf, e_boardRtf, cell, BeeWordConst.BeeFlyDuration, () =>
-            {
-                if (!this || !view || view.BeeData != bee || game != BeeGameManager.Instance.levelData ||
-                    bee.targetCellId != cell.id || !bee.BeginHarvest()) return;
-                // 自定义采集回调负责结算并调用 Finish，默认流程只处理本蜂认领的小格。
-                if (onArrival != null) onArrival();
-                else StartCoroutine(CompleteHarvest(view, bee, game, cell));
-            });
-            if (!started && claimed) cell.ReleaseLock();
-            return started;
-        }
-
-        private System.Collections.IEnumerator CompleteHarvest(GamemainBeeObj view, Bee bee, BeeWordGameData game, Cell cell)
-        {
-            if (cell.lockOwner != bee.beeId) yield break;
-            if (cell.state == CellState.Locked) cell.BeginHarvest();
-            yield return new WaitForSeconds(.18f);
-            if (!this || !view || view.BeeData != bee || game != BeeGameManager.Instance.levelData ||
-                bee.state != BeeState.Harvesting || bee.targetCellId != cell.id ||
-                cell.lockOwner != bee.beeId || cell.state != CellState.Harvesting) yield break;
-            var hive = game.GetHive(cell.hiveId);
-            if (hive == null || !hive.CanBeHarvested || !hive.HasRemainingCells || !cell.Collect()) yield break;
-            hive.OnCellCollected();
-            bee.Finish();
-        }
-
-        // 恢复飞行中的蜜蜂时，等旧槽位销毁、布局计算完成后再读取起点。
-        private System.Collections.IEnumerator RestoreFlights(int request)
-        {
-            yield return null;
-            if (request != refreshVersion) yield break;
-            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)e_trayGo.transform);
-            var slots = e_trayGo.GetComponentsInChildren<GamemainSlotObj>();
-            foreach (var view in e_beeRtf.GetComponentsInChildren<GamemainBeeObj>())
-            {
-                var bee = view.BeeData;
-                if (bee == null || bee.state != BeeState.Flying) continue;
-                foreach (var slot in slots)
-                {
-                    if (slot.BeeSlotData?.slotIndex != bee.slotIndex || !slot.beeRoot) continue;
-                    view.transform.position = slot.beeRoot.position;
-                    FlyBee(view);
-                    break;
-                }
+                var child=parent.GetChild(i);
+                child.gameObject.SetActive(false);
+                child.SetParent(null,false);
+                Destroy(child.gameObject);
             }
         }
 
         public override async void Refresh()
         {
-            int request = ++refreshVersion;
-            var manager = BeeGameManager.Instance;
+            int request=++refreshVersion;
+            rebuilding=true;
+            CancelPreview();
+            var manager=BeeGameManager.Instance;
             if (manager.Ready == null || manager.Ready.IsFaulted || manager.Ready.IsCanceled)
                 manager.ParseLevelJson(manager.levelData?.levelId ?? 1);
-            var loading = manager.Ready;
+            var loading=manager.Ready;
             try
             {
                 await loading;
-                if (!this || request != refreshVersion || loading != manager.Ready) return;
-                var columns = new[] { e_colorGrid1Rtf, e_colorGrid2Rtf, e_colorGrid3Rtf, e_colorGrid4Rtf, e_colorGrid5Rtf };
-                GameUtils.RemoveAllChildren(e_boardRtf);
-                GameUtils.RemoveAllChildren(e_beeRtf);
-                GameUtils.RemoveAllChildren(e_letterRtf);
-                GameUtils.RemoveAllChildren(e_trayGo.transform);
-                manager.CreateHive(e_boardRtf);
-                manager.CreateLetter(e_letterRtf);
-                manager.CreateSlot(e_trayGo.transform);
-                manager.CreateBee(e_beeRtf);
-                if (isActiveAndEnabled && manager.levelData.bees.Exists(b => b.state == BeeState.Flying))
-                    StartCoroutine(RestoreFlights(request));
-                for (int i = 0; i < columns.Length; i++)
+                if (!this || request!=refreshVersion || loading!=manager.Ready) return;
+                StopAllCoroutines();
+                game=manager.levelData;
+                round=manager.Round;
+                round.Limit=Mathf.Max(1,hoverLimit);
+                if (!effects)
                 {
-                    GameUtils.RemoveAllChildren(columns[i]);
-                    manager.CreateGrid(columns[i], i + 1);
+                    effects=gameObject.AddComponent<AudioSource>();
+                    effects.playOnAwake=false;
+                    effects.spatialBlend=0;
+                }
+                columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf};
+                hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); slots.Clear();
+                ClearChildren(e_boardRtf);
+                ClearChildren(e_beeRtf);
+                ClearChildren(e_letterRtf);
+                ClearChildren(e_trayGo.transform);
+                foreach (var col in columns) ClearChildren(col);
+                e_beeRtf.SetAsLastSibling();
+                manager.CreateHive(e_boardRtf);
+                foreach (var view in e_boardRtf.GetComponentsInChildren<GamemainHiveObj>())
+                {
+                    hives.Add(view.HiveData.id,view);
+                    grids.Add(view.HiveData.id,view.GetComponentInChildren<HiveGridGraphic>());
+                }
+                BuildTargets(null);
+                manager.CreateSlot(e_trayGo.transform);
+                foreach (var slot in e_trayGo.GetComponentsInChildren<GamemainSlotObj>())
+                {
+                    slots.Add(slot.BeeSlotData.slotIndex,slot);
+                    var tile=slot.gridRoot.GetComponentInChildren<GamemainGridObj>();
+                    if (tile) tiles.Add(tile.ColorBatchData.batchId,tile);
+                }
+                for(int i=0;i<columns.Length;i++)
+                {
+                    manager.CreateGrid(columns[i],i+1);
+                    foreach (var tile in columns[i].GetComponentsInChildren<GamemainGridObj>())
+                    {
+                        tiles.Add(tile.ColorBatchData.batchId,tile);
+                        tile.eBtn.AddTouchEventListener((type,x,y)=>Touch(tile,type,x,y));
+                    }
+                }
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)e_trayGo.transform);
+                manager.CreateBee(e_beeRtf);
+                shownAir=-1;
+                RefreshCount();
+                StartCoroutine(ResumeRound(request));
+            }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        private IEnumerator ResumeRound(int request)
+        {
+            yield return null;
+            if (request!=refreshVersion) yield break;
+            foreach (var view in e_beeRtf.GetComponentsInChildren<GamemainBeeObj>())
+            {
+                var b=view.BeeData;
+                airborne[b.beeId]=view;
+                view.transform.localScale=Vector3.one*.61f;
+                view.PlayAction("fly");
+                if (b.IsDone) FlyHome(view);
+                else if (b.state==BeeState.Spinning) Roam(view);
+                else if (b.state==BeeState.Harvesting) StartCoroutine(Collect(view));
+                else if (b.state==BeeState.Flying)
+                {
+                    view.transform.position=slots[b.slotIndex].beeRoot.position;
+                    FlyBee(view);
                 }
             }
-            catch (Exception e)
+            foreach (var h in game.hives)
             {
-                Debug.LogException(e);
+                if (h.state==HiveState.Clearing) StartCoroutine(ClearHive(h));
+                else if (h.state==HiveState.Removed && game.GetLetter(h.id).state==LetterState.Flying)
+                    StartCoroutine(Deliver(h, e_boardRtf.TransformPoint(CellCenter(h))));
             }
+            if (game.wordBar.isRefreshing) StartCoroutine(ReplaceWord());
+            rebuilding=false;
+        }
+
+        private Vector3 CellCenter(Hive hive)
+        {
+            var cell=game.GetCell(hive.cellIds[hive.cellIds.Length/2]);
+            return new Vector3(cell.posX,cell.posY);
+        }
+
+        private void RefreshCount()
+        {
+            if (shownAir==round.Airborne) return;
+            shownAir=round.Airborne;
+            e_countTxt.text=$"{shownAir}/{round.Limit}";
+        }
+
+        private void Update()
+        {
+            if (round==null || rebuilding || round!=BeeGameManager.Instance.Round) return;
+            if (round.Limit!=Mathf.Max(1,hoverLimit))
+            {
+                round.Limit=Mathf.Max(1,hoverLimit);
+                shownAir=-1;
+            }
+            RefreshCount();
+            if ((held && round.Active<0) || round.Complete || Time.time<nextLaunch) return;
+            int before=round.Active;
+            var bee=round.Dispatch(Time.time>=nextIdle);
+            nextLaunch=Time.time+(bee==null ? .06f : launchInterval);
+            if (bee==null) return;
+            if (before!=round.Active) Thaw();
+            if (!airborne.TryGetValue(bee.beeId,out var view))
+            {
+                var slot=slots[bee.slotIndex];
+                var tile=slot.gridRoot.GetComponentInChildren<GamemainGridObj>();
+                var batch=tile.ColorBatchData;
+                tile.e_numberTxt.text=batch.count.ToString();
+                if (batch.count==0)
+                {
+                    tiles.Remove(batch.batchId);
+                    tile.gameObject.SetActive(false);
+                    Destroy(tile.gameObject);
+                }
+                view=BeeGameManager.Instance.Spawn<GamemainBeeObj>("bee",e_beeRtf);
+                view.BeeData=bee;
+                view.PlayAction("takeoff",1.3f);
+                airborne.Add(bee.beeId,view);
+                view.transform.position=slot.beeRoot.position;
+                view.transform.localScale=Vector3.one*.24f;
+                view.transform.DOScale(.61f,.18f).SetEase(Ease.OutBack).SetLink(view.gameObject);
+            }
+            if (bee.state==BeeState.Spinning)
+            {
+                nextIdle=Time.time+.38f;
+                Roam(view);
+            }
+            else FlyBee(view);
+            RefreshCount();
+        }
+
+        private void Touch(GamemainGridObj tile, UITouchEventType type, float x, float y)
+        {
+            if (rebuilding || round==null || round.Complete || game.wordBar.isRefreshing) return;
+            var batch=tile.ColorBatchData;
+            if (type==UITouchEventType.Down)
+            {
+                if (held || !batch.CanPress || game.slotQueue.IsFull) return;
+                held=tile;
+                round.Choices(batch.color,choices);
+            }
+            if (held!=tile) return;
+            if (type==UITouchEventType.Down || type==UITouchEventType.Drag)
+            {
+                var rect=(RectTransform)tile.transform;
+                var canvas=tile.e_bgImg.canvas;
+                var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(rect,new Vector2(x,y),camera,out var local);
+                float fraction=Mathf.InverseLerp(rect.rect.xMin,rect.rect.xMax,local.x);
+                int selected=choices.Count==0?-1:choices[Mathf.Min((int)(fraction*choices.Count),choices.Count-1)];
+                if (type==UITouchEventType.Down || selected!=preview)
+                {
+                    preview=selected;
+                    ShowPreview(batch.color,preview);
+                }
+                return;
+            }
+            int choice=preview;
+            CancelPreview();
+            int before=round.Active;
+            if (type!=UITouchEventType.UpInside || !round.Commit(batch,choice)) return;
+            if (before!=round.Active) Thaw();
+            MoveToSlot(tile);
+        }
+
+        private void CancelPreview()
+        {
+            if (held) ShowPreview(held.ColorBatchData.color,-1);
+            held=null;
+            preview=-1;
+            choices.Clear();
+        }
+
+        private void MoveToSlot(GamemainGridObj view)
+        {
+            var batch=view.ColorBatchData;
+            var col=columns[batch.column-1];
+            var slot=slots[batch.slotIndex];
+            view.eBtn.enabled=false;
+            view.e_bgImg.raycastTarget=false;
+            var rect=(RectTransform)view.transform;
+            rect.SetParent(e_beeRtf,true);
+            var end=e_beeRtf.InverseTransformPoint(slot.gridRoot.position);
+            var request=refreshVersion;
+            var seq=DOTween.Sequence().SetLink(view.gameObject,LinkBehaviour.KillOnDisable);
+            seq.Append(rect.DOLocalMove(end,.24f).SetEase(Ease.OutCubic));
+            seq.Join(rect.DOScale(.76f,.24f));
+            seq.OnComplete(() =>
+            {
+                if (!this || request!=refreshVersion || !slot || !view) return;
+                rect.SetParent(slot.gridRoot,false);
+                rect.localPosition=Vector3.zero;
+                game.slotQueue.MarkReady(batch.slotIndex);
+            });
+            // 布局组管理根节点，子图承担上移，避免布局系统覆盖动画坐标。
+            LayoutRebuilder.ForceRebuildLayoutImmediate(col);
+            for (int i=0;i<Mathf.Min(4,col.childCount);i++)
+            {
+                var next=col.GetChild(i).GetComponent<GamemainGridObj>();
+                next.eBtn.enabled=i==0;
+                next.e_bgImg.raycastTarget=i==0;
+                SlideUp(next.e_bgImg.rectTransform,rect.rect.height);
+                SlideUp(next.e_numberTxt.rectTransform,rect.rect.height);
+            }
+        }
+
+        private static void SlideUp(RectTransform content,float height)
+        {
+            content.DOKill(true);
+            content.localPosition+=Vector3.down*height;
+            content.DOLocalMoveY(content.localPosition.y+height,.17f).SetEase(Ease.OutQuad).SetLink(content.gameObject);
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) CancelPreview();
+        }
+
+        private void OnDisable()
+        {
+            ++refreshVersion;
+            rebuilding=true;
+            CancelPreview();
+            StopAllCoroutines();
+        }
+
+        private void OnEnable()
+        {
+            if (round!=null && rebuilding) Refresh();
         }
     }
 }

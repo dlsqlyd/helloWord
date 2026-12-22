@@ -14,7 +14,8 @@ namespace Slot.Game
     {
         public static BeeGameManager Instance { get; } = new BeeGameManager();
         public BeeWordGameData levelData;
-        private const int BarWidth = 15, WordGap = 2;
+        private const int BarWidth = BeeRound.Width, WordGap = BeeRound.Gap;
+        public BeeRound Round { get; private set; }
         private readonly Dictionary<string, GameObject> prefabs = new();
         private readonly Dictionary<char, Sprite> sprites = new();
         private readonly Dictionary<int, Transform> beeRoots = new();
@@ -133,7 +134,6 @@ namespace Slot.Game
             }
             if (assigned.Count != hexes.Count) throw new FormatException("存在未绑定单词的蜂巢");
             game.wordBar.Start();
-            BindWords(game);
 
             var batchIds = new HashSet<int>();
             var columns = new HashSet<int>();
@@ -144,7 +144,7 @@ namespace Slot.Game
                 for (int i = 0; i < col.tiles.Length; i++)
                 {
                     var t = col.tiles[i];
-                    if (!batchIds.Add(t.id) || t.count < 10 || t.count > 36 || (uint)t.color >= balance.Length)
+                    if (!batchIds.Add(t.id) || t.count < BeeWordConst.ColorBatchMinCount || t.count > BeeWordConst.ColorBatchMaxCount || (uint)t.color >= balance.Length)
                         throw new FormatException($"色块配置错误 {t.id}");
                     game.colorBatches.Add(new ColorBatch(t.id, t.color, t.count, col.column) { inVisibleWindow = i == 0 });
                     balance[(int)t.color] -= t.count;
@@ -153,25 +153,12 @@ namespace Slot.Game
             for (int i = 0; i < balance.Length; i++)
                 if (balance[i] != 0) throw new FormatException($"关卡 {levelId} 颜色 {(BeeColor)i} 供需差 {balance[i]}");
             game.RebuildIndex();
+            Round = new BeeRound(game);
             layout = hexes;
             levelData = game;
         }
 
-        private static void BindWords(BeeWordGameData game)
-        {
-            int used = 0, index = 0;
-            var slots = game.wordBar.slots;
-            foreach (var slot in slots) slot.Clear();
-            foreach (var word in game.words)
-            {
-                if (!word.isLevelRemaining) continue;
-                if (index == slots.Length || used + word.Length > BarWidth) break;
-                slots[index++].Bind(word);
-                used += word.Length + WordGap;
-            }
-        }
-
-        private T Spawn<T>(string name, Transform parent) where T : UIObject
+        internal T Spawn<T>(string name, Transform parent) where T : UIObject
         {
             var view = Object.Instantiate(prefabs[name], parent, false).GetComponent<T>();
             view.Init();
@@ -195,7 +182,7 @@ namespace Slot.Game
 
         public void CreateLetter(Transform parent)
         {
-            BindWords(levelData);
+
             var words = levelData.wordBar.slots.Where(s => !s.IsEmpty).ToArray();
             if (words.Length == 0) return;
             int width = words.Sum(s => s.wordLength) + (words.Length - 1) * WordGap;
@@ -237,6 +224,14 @@ namespace Slot.Game
                 view.BeeSlotData = slot;
                 beeRoots[slot.slotIndex] = view.beeRoot;
                 view.Refresh();
+                if (!slot.IsEmpty)
+                {
+                    var batch = levelData.GetColorBatch(slot.batchId);
+                    var tile = CreateTile(view.gridRoot, batch);
+                    tile.transform.localScale = Vector3.one * .76f;
+                    tile.transform.localPosition = Vector3.zero;
+                    if (slot.state == SlotState.Occupied) levelData.slotQueue.MarkReady(slot.slotIndex);
+                }
             }
         }
 
@@ -245,8 +240,8 @@ namespace Slot.Game
             // 开局没有已派发的蜜蜂，按运行时列表恢复已有实例。
             foreach (var bee in levelData.bees)
             {
-                if (bee.IsDone || bee.state == BeeState.Pooled) continue;
-                bool waiting = bee.state == BeeState.Queued || bee.state == BeeState.Spinning;
+                if (bee.state == BeeState.Pooled) continue;
+                bool waiting = bee.state == BeeState.Queued;
                 var root = waiting && beeRoots.TryGetValue(bee.slotIndex, out var slot) && slot ? slot : parent;
                 var view = Spawn<GamemainBeeObj>("bee", root);
                 ((RectTransform)view.transform).anchoredPosition = Vector2.zero;
@@ -267,18 +262,25 @@ namespace Slot.Game
                 rect.anchoredPosition = new Vector2((column - 3) * pitch, rect.anchoredPosition.y);
             }
             bool first = true;
-            foreach (var batch in levelData.colorBatches.Where(b => b.column == column))
+            foreach (var batch in levelData.colorBatches.Where(b => b.column == column && b.slotIndex < 0 && b.count > 0))
             {
                 batch.inVisibleWindow = first;
-                var view = Spawn<GamemainGridObj>("tile", parent);
-                view.ColorBatchData = batch;
-                var rgb = BeeColorRgb.Get(batch.color);
-                view.e_bgImg.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
-                view.e_numberTxt.text = batch.count.ToString();
-                view.eBtn.enabled = batch.CanPress;
-                view.Refresh();
+                CreateTile(parent, batch);
                 first = false;
             }
+        }
+
+        private GamemainGridObj CreateTile(Transform parent, ColorBatch batch)
+        {
+            var view = Spawn<GamemainGridObj>("tile", parent);
+            view.ColorBatchData = batch;
+            var rgb = BeeColorRgb.Get(batch.color);
+            view.e_bgImg.color = new Color32(rgb.r, rgb.g, rgb.b, 255);
+            view.e_numberTxt.text = batch.count.ToString();
+            view.eBtn.enabled = batch.CanPress;
+            view.e_bgImg.raycastTarget = batch.CanPress;
+            view.Refresh();
+            return view;
         }
     }
 }

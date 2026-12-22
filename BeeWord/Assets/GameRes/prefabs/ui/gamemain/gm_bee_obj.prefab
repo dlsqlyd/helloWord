@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 102}
   - component: {fileID: 6694798472928655557}
   - component: {fileID: 2788983391245752342}
+  - component: {fileID: 2788983391245752999}
   m_Layer: 5
   m_Name: gm_bee_obj
   m_TagString: Untagged
@@ -76,6 +77,18 @@ MonoBehaviour:
   Param1: 0
   Param2: 0
   animation: {fileID: 6694798472928655557}
+--- !u!225 &2788983391245752999
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &103
 GameObject:
   m_ObjectHideFlags: 0

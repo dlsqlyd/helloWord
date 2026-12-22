@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public static class BuildBeeAnimations
 {
-    const string SpriteDir = "Assets/GameRes/ui/img/gamemain/bee";
+    const string SpriteDir = "Assets/GameRes/ui/img/beeanimation";
     const string AnimDir = "Assets/GameRes/anims/bee";
     const string ControllerPath = AnimDir + "/bee.controller";
     const string PrefabPath = "Assets/GameRes/prefabs/ui/gamemain/gm_bee_obj.prefab";
@@ -41,7 +41,9 @@ public static class BuildBeeAnimations
     [InitializeOnLoadMethod]
     static void AutoRun()
     {
-        if (File.Exists(Marker)) return;
+        // 完整资源已有稳定 GUID，清理 Temp 后也不自动删除重建。
+        if (File.Exists(Marker) || (File.Exists(ControllerPath) && File.Exists(PrefabPath) &&
+            Array.TrueForAll(Defs, d => File.Exists(AnimDir + "/" + d.prefix + ".anim")))) return;
         EditorApplication.delayCall += () =>
         {
             if (File.Exists(Marker)) return;

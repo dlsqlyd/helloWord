@@ -148,7 +148,7 @@ public class PathNodeManager
     }
 
     // A*：对角边按真实长度计费，已入队节点仍允许更短路线更新。
-    public List<PathNode> FindPath(int groupID, Vector3 startPos, Vector3 endPos, int maxLen = -1)
+    public List<PathNode> FindPath(int groupID, Vector3 startPos, Vector3 endPos, int maxLen = -1, bool varyRoute = false)
     {
         var start = Nearest(groupID, startPos);
         var end = Nearest(groupID, endPos);
@@ -176,6 +176,8 @@ public class PathNodeManager
             {
                 if (!Available(n, groupID) || closed.Contains(n)) continue;
                 float cost = current.Cost + Vector3.Distance(n.mPosition,current.mPosition) * Mathf.Max(1,n.mValue);
+                // 各次飞行独立扰动边权，保持沿合法连线行进。
+                if (varyRoute) cost = current.Cost + (cost - current.Cost) * Random.Range(1f, 2.4f);
                 if (!open.Contains(n)) open.Add(n);
                 else if (cost >= n.Cost) continue;
                 n.Parent = current;

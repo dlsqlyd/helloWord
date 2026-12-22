@@ -28,11 +28,12 @@ namespace Slot.Game
         // 颜色
         public BeeColor color;
 
-        // 剩余可派发数量（1~5）
+        // 剩余可派发数量
         public int count;
 
         // 列号（5 列仓库中的第几列）
         public int column;
+        public int slotIndex = -1;
 
         // 是否在当前可见窗口内（仓库可上下滚动，只派发可见的）
         public bool inVisibleWindow;
@@ -65,10 +66,16 @@ namespace Slot.Game
                     return false;
                 if (!inVisibleWindow)
                     return false;
-                if (noTarget)
+                if (slotIndex >= 0)
                     return false;
                 return true;
             }
+        }
+
+        internal bool LaunchOne()
+        {
+            if (slotIndex < 0 || state != ColorBatchState.Usable || count <= 0) return false;
+            return ChangeState(ColorBatchState.Pressed) && Dispatch() && SettleDispatch();
         }
 
         // 按下：usable -> pressed（0.1s）

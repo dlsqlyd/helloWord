@@ -9,10 +9,10 @@ namespace Slot.Game
         // 占用：刚被派发过来的蜜蜂占住
         Occupied,
 
-        // 就绪：盘旋完成，可随时起飞
+        // 就绪：色块到位，可随时起飞
         Ready,
 
-        // 释放：蜜蜂已飞出，槽位回收中
+        // 释放：色块已耗尽，槽位回收中
         Releasing,
     }
 
@@ -22,8 +22,8 @@ namespace Slot.Game
         // 槽位下标 0~4
         public int slotIndex;
 
-        // 占用该槽的蜜蜂 id，-1 表示空槽
-        public int beeId;
+        // 占用该槽的色块 id，-1 表示空槽
+        public int batchId;
 
         // 槽状态
         public SlotState state;
@@ -31,7 +31,7 @@ namespace Slot.Game
         public BeeSlot(int slotIndex)
         {
             this.slotIndex = slotIndex;
-            beeId = -1;
+            batchId = -1;
             state = SlotState.Empty;
         }
 
@@ -42,19 +42,19 @@ namespace Slot.Game
         }
 
         // 占用：empty -> occupied
-        public bool Occupy(int beeId)
+        public bool Occupy(int batchId)
         {
             if (state != SlotState.Empty)
                 return false;
-            if (beeId < 0)
+            if (batchId < 0)
                 return false;
             if (!ChangeState(SlotState.Occupied))
                 return false;
-            this.beeId = beeId;
+            this.batchId = batchId;
             return true;
         }
 
-        // 盘旋完成就绪：occupied -> ready
+        // 色块到位就绪：occupied -> ready
         public bool MarkReady()
         {
             if (state != SlotState.Occupied)
@@ -62,7 +62,7 @@ namespace Slot.Game
             return ChangeState(SlotState.Ready);
         }
 
-        // 蜜蜂起飞释放槽位：ready / occupied -> releasing
+        // 色块耗尽释放槽位：ready / occupied -> releasing
         public bool BeginRelease()
         {
             if (state != SlotState.Ready && state != SlotState.Occupied)
@@ -77,7 +77,7 @@ namespace Slot.Game
                 return false;
             if (!ChangeState(SlotState.Empty))
                 return false;
-            beeId = -1;
+            batchId = -1;
             return true;
         }
 
@@ -149,8 +149,8 @@ namespace Slot.Game
             return -1;
         }
 
-        // 入队一只蜜蜂：自动找空槽占用，满员或锁输入时拒绝
-        public bool Enqueue(int beeId, out int slotIndex)
+        // 入队一个色块：自动找空槽占用，满员或锁输入时拒绝
+        public bool Enqueue(int batchId, out int slotIndex)
         {
             slotIndex = -1;
             if (locksInput)
@@ -158,14 +158,14 @@ namespace Slot.Game
             int index = FindEmptySlot();
             if (index < 0)
                 return false;
-            if (!slots[index].Occupy(beeId))
+            if (!slots[index].Occupy(batchId))
                 return false;
             slotIndex = index;
             RefreshQueueState();
             return true;
         }
 
-        // 盘旋结束，该槽就绪
+        // 移动结束，该槽就绪
         public bool MarkReady(int slotIndex)
         {
             if (slotIndex < 0 || slotIndex >= slots.Length)

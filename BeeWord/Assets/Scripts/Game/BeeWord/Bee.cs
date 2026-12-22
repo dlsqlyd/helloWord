@@ -23,7 +23,7 @@ namespace Slot.Game
     }
 
     // 蜜蜂（Bee）：一只采集用的小蜂
-    // 说明：按 v0.3 规则，派发前会先校验同色可采格，没有目标就不派，因此不存在“飞出去没目标”的状态
+    // 说明：没有目标时保持 Spinning，自由飞行直到成功认领小格
     public sealed class Bee
     {
         // 蜜蜂唯一 id

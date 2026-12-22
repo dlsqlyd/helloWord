@@ -178,11 +178,16 @@ namespace Slot.Game
         }
 
         // 一次绑定整盘小格，仅触发一次网格刷新。
+        private Cell[] boundCells;
         internal void BindCells(Hive hive, BeeWordGameData data, BeeColor inkColor, BeeColor baseColor)
         {
             SetLetter(hive.letter, inkColor, baseColor);
+            boundCells = new Cell[hive.cellIds.Length];
             for (int i = 0; i < hive.cellIds.Length; i++)
-                overrides[i] = data.GetCell(hive.cellIds[i]).color;
+            {
+                boundCells[i] = data.GetCell(hive.cellIds[i]);
+                overrides[i] = boundCells[i].color;
+            }
         }
 
         private CanvasGroup faceOpacity;
@@ -231,6 +236,7 @@ namespace Slot.Game
 
         internal void DrawCell(VertexHelper mesh, int i)
         {
+            if (boundCells != null && boundCells[i].state == CellState.Collected) return;
             float dx = Width * Scale / 2, dy = Radius * Scale;
             var p = GetCellCenter(i);
             var rgb = BeeColorRgb.Get(GetCellColor(i));

@@ -5,7 +5,7 @@ namespace Slot.Game
     // 一局蜂巢拼词的运行时数据根：把 8 类实体收在一处，供逻辑层与表现层共享
     // 实体关系：
     //   Hive 1:N Cell；Hive 1:1 Letter；WordBar 1:3 Word；
-    //   Bee 指向一个 Cell（targetCellId）；SlotQueue 5 个槽各放一只 Bee；ColorBatch 派发出 Bee
+    //   Bee 指向一个 Cell（targetCellId）；SlotQueue 5 个槽各放一块 ColorBatch；ColorBatch 派发出 Bee
     public sealed class BeeWordGameData
     {
         // 关卡 id
@@ -101,6 +101,18 @@ namespace Slot.Game
         {
             Letter v;
             return _letterMap.TryGetValue(id, out v) ? v : null;
+        }
+
+        internal void Track(Bee bee)
+        {
+            bees.Add(bee);
+            _beeMap.Add(bee.beeId, bee);
+        }
+
+        internal void Retire(Bee bee)
+        {
+            bees.Remove(bee);
+            _beeMap.Remove(bee.beeId);
         }
 
         public Bee GetBee(int id)

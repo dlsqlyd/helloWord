@@ -128,9 +128,9 @@ namespace Slot.Game
         // 待发位（白色格子）数量
         public const int SlotCapacity = 5;
 
-        // 仓格单批数量范围（1~5）
-        public const int ColorBatchMinCount = 1;
-        public const int ColorBatchMaxCount = 5;
+        // 仓格单批数量范围（10~36）
+        public const int ColorBatchMinCount = 10;
+        public const int ColorBatchMaxCount = 36;
 
         // 单词拼满 -> 消除动画 -> 0.2s 后替换为下一词
         public const float WordReplaceDelay = 0.2f;
