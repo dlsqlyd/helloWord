@@ -181,6 +181,36 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         const track = win.getChildByName("Goal");
         track.active = !!goal;
         this.onLayout();
+        this.pop(win.getChildByName("Sprite-009"), 0, .45);
+        this.pop(win.getChildByName("star_l"), .13);
+        this.pop(win.getChildByName("star_r"), .22);
+        this.pop(win.getChildByName("titlebg"), .25);
+        this.pop(win.getChildByName("Halo"), 0, .48);
+        const enabled = game.feedback.enabled;
+        stats.active = enabled;
+        win.getChildByName("Praise").active = enabled;
+        if (enabled) this.presentStats(game, main, stats);
+        const goalDelay = enabled ? 1.63 : .63;
+        if (goal) {
+            this.drawGoal(goal, goalDelay + .34);
+            this.pop(track, goalDelay);
+            track.getChildByName("Gift").on(Node.EventType.TOUCH_END, this.previewGift, this);
+        }
+        const buttons = goal ? goalDelay + .53 : 1.45;
+        this.pop(win.getChildByName("btn_next"), buttons);
+        this.pop(win.getChildByName("HomePlate"), buttons + (main ? .14 : 0));
+        this.pop(win.getChildByName("btn_home"), buttons + (main ? .14 : 0));
+        tween(win).delay(buttons + .47).call(() => {
+            this.presenting = false;
+            if (goal && goal.count === goal.target) {
+                const next = game.claimWinGift();
+                if (next) this.showGift(goal, next);
+            }
+        }).start();
+    }
+
+    private presentStats(game: GameDataManager, main: boolean, stats: Node) {
+        const win = this.win;
         const sec = Math.floor(game.feedback.elapsed);
         const pad = (v: number) => ("0" + v).slice(-2);
         const time = pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
@@ -191,10 +221,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             ["Steps", "步数", "Moves", String(game.moves), moveRank],
             ["Streak", "连胜", "Streak", main ? String(LevelFeedback.streak) : "", ""]
         ];
-        this.pop(win.getChildByName("Sprite-009"), 0, .45);
-        this.pop(win.getChildByName("star_l"), .13);
-        this.pop(win.getChildByName("star_r"), .22);
-        this.pop(win.getChildByName("titlebg"), .25);
         cards.forEach(([name, zh, en, value, rank], i) => {
             const card = stats.getChildByName(name);
             card.active = main || i < 2;
@@ -209,35 +235,32 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             if (rank) for (const child of badge.children) child.active = child.name === rank;
             this.pop(badge, delay + .25);
         });
-        const quotes = [
+        const speed = [
             ["你比99%的玩家都快！", "Faster than 99% of players!"],
+            ["时间魔术师！你的用时超过了99%的玩家！", "Time wizard! Faster than 99% of players!"],
+            ["神速！你的用时超过了99%的玩家！", "Lightning fast! You beat 99% of players on time!"],
+            ["最速传送！你的速度傲视群雄，超过99%的玩家！", "Warp speed! You outpaced 99% of players!"],
+            ["闪电归家！狗狗们一眨眼就到家啦！", "Home in a flash! Every pup made it back!"],
+            ["快如疾风！连小狗的尾巴都追不上你！", "Faster than a wagging tail!"],
+            ["争分夺秒！你把倒计时甩在了身后！", "You left the clock in the dust!"],
+            ["一路飞奔！这趟回家之旅快得惊人！", "What a sprint! Those pups flew home!"],
+            ["快爪冠军！你的速度超过了99%的玩家！", "Speedy paws! Faster than 99% of players!"]
+        ];
+        const strategy = [
             ["策略典范！你的步数超过了99%的玩家！", "Master strategist! Fewer moves than 99% of players!"],
             ["解密天才！你的步数超过了99%的玩家！", "Puzzle genius! Fewer moves than 99% of players!"],
-            ["时间魔术师！你的用时超过了99%的玩家！", "Time wizard! Faster than 99% of players!"],
-            ["神速！你的用时超过了99%的玩家！", "Lightning fast! You beat 99% of players on time!"]
+            ["妙手调度！每只狗狗都找到了自己的队伍！", "Perfect lineup! Every pup found its pack!"],
+            ["步步精准！狗狗们为你摇起了尾巴！", "Smart moves! Those tails are wagging for you!"],
+            ["眼光独到！再乱的队伍也难不倒你！", "Sharp eyes! No mixed-up pack can stump you!"],
+            ["排队高手！这条回家路线真漂亮！", "Pack leader! What a clever route home!"],
+            ["神来一手！最后一步让全场欢呼！", "That last move deserves a round of a-paws!"]
         ];
         const ranks = ["A", "S", "Plus"];
         const delta = ranks.indexOf(moveRank) - ranks.indexOf(timeRank);
-        const choices = delta > 0 ? [1, 2] : delta < 0 ? [0, 3, 4] : [0, 1, 2, 3, 4];
-        const quote = quotes[choices[Math.floor(Math.random() * choices.length)]];
+        const pool = delta > 0 ? strategy : delta < 0 ? speed : speed.concat(strategy);
+        const quote = pool[Math.floor(Math.random() * pool.length)];
         this.say(win, "Praise", quote[0], quote[1]);
         this.pop(win.getChildByName("Praise"), main ? 1.35 : 1.1);
-        if (goal) {
-            this.drawGoal(goal, true);
-            this.pop(track, 1.63);
-            track.getChildByName("Gift").on(Node.EventType.TOUCH_END, this.previewGift, this);
-        }
-        const buttons = goal ? 2.16 : 1.45;
-        this.pop(win.getChildByName("btn_next"), buttons);
-        this.pop(win.getChildByName("HomePlate"), buttons + (main ? .14 : 0));
-        this.pop(win.getChildByName("btn_home"), buttons + (main ? .14 : 0));
-        tween(win).delay(buttons + .47).call(() => {
-            this.presenting = false;
-            if (goal && goal.count === goal.target) {
-                const next = game.claimWinGift();
-                if (next) this.showGift(goal, next);
-            }
-        }).start();
     }
 
     private setItems(panel: Node, goal: Goal) {
@@ -248,7 +271,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         });
     }
 
-    private drawGoal(goal: Goal, animate: boolean) {
+    private drawGoal(goal: Goal, fillDelay: number) {
         const group = this.win.getChildByName("Goal");
         const track = group.getChildByName("Track");
         const pitch = (track.getComponent(UITransform).width - 16) / goal.target;
@@ -259,7 +282,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             slot.setScale((pitch - 7) / 40, 1, 1);
             const fill = slot.getChildByName("Fill");
             fill.active = i < goal.count;
-            if (animate && i === goal.count - 1) this.pop(fill, 1.97);
+            if (fillDelay && i === goal.count - 1) this.pop(fill, fillDelay);
         });
         const left = goal.target - goal.count;
         this.say(group, "Hint", left ? "再完成 " + left + " 个关卡" : "奖励已解锁！",
@@ -279,14 +302,19 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     }
 
     private showGift(earned: Goal, next: Goal) {
-        this.drawGoal(next, false);
+        this.drawGoal(next, 0);
         const card = this.reward.getChildByName("Card");
         this.setItems(card.getChildByName("Tray"), earned);
         this.say(card, "Title", "通关奖励！", "Level Rewards!");
         this.say(card, "Dismiss", "点击任意位置继续", "Tap anywhere to continue");
         this.reward.active = true;
         this.pop(card, 0, .38);
-        this.pop(card.getChildByName("Tray"), .19);
+        this.pop(card.getChildByName("Title"), .18);
+        this.pop(card.getChildByName("Tray"), .36);
+        this.pop(card.getChildByName("Dismiss"), .56);
+        ["StarL", "StarR", "StarMini"].forEach((key, i) => this.pop(card.getChildByName(key), .24 + i * .07));
+        for (const key of ["Item0", "Qty0", "Item1", "Qty1"])
+            this.pop(card.getChildByName("Tray").getChildByName(key), key.endsWith("0") ? .47 : .58);
         const lid = card.getChildByName("Gift").getChildByName("Lid");
         lid.setPosition(0, 24, 0);
         lid.angle = 0;
@@ -325,8 +353,12 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             this.reward.setScale(fit, fit, 1);
             this.reward.setPosition(centerX, area.centerY, 0);
             const main = GameDataManager.instance.gameMode === BattleMode.Main;
-            group.getChildByName("HomePlate").setPosition(0, main ? -718 : -343, 0);
-            group.getChildByName("btn_home").setPosition(0, main ? -718 : -343, 0);
+            const early = !GameDataManager.instance.feedback.enabled;
+            const homeY = main ? (early ? -550 : -718) : -343;
+            group.getChildByName("Goal").setPosition(0, early ? -3 : -253, 0);
+            group.getChildByName("btn_next").setPosition(0, early ? -323 : -535, 0);
+            group.getChildByName("HomePlate").setPosition(0, homeY, 0);
+            group.getChildByName("btn_home").setPosition(0, homeY, 0);
             this.node.getChildByName("Confetti")?.setPosition(centerX, area.top + area.margin - 960, 0);
             RatePopup.onLayout(this.node);
             return;

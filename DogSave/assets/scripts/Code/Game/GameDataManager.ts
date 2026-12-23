@@ -1210,7 +1210,7 @@ export class GameDataManager implements IManager {
                 this.FinishLevel(true);
             return;
         }
-        this.feedback.elapsed += Math.min(deltaTime, this.curTime);
+        if (this.feedback.enabled) this.feedback.elapsed += Math.min(deltaTime, this.curTime);
         this.curTime = Math.max(0, this.curTime - deltaTime);
         if (!this.curTime) this.FinishLevel(false);
     }
@@ -1540,7 +1540,7 @@ export class GameDataManager implements IManager {
      */
     public OnResultButton(isNext: boolean): void
     {
-        if (!isNext && this.gameMode === BattleMode.Main) LevelFeedback.resetStreak();
+        if (!isNext && this.feedback.enabled && this.gameMode === BattleMode.Main) LevelFeedback.resetStreak();
         this.SetLevelCfgById(isNext ? this.curFightLevelId + 1 : this.curFightLevelId);
     }
 
@@ -1633,7 +1633,7 @@ export class GameDataManager implements IManager {
 
     private RememberMove(ids: number[], roomId = 0): void {
         // 同色批量搬动算一步。撤销栈会在消除时清空，实际操作次数单独保留。
-        this.moves++;
+        if (this.feedback.enabled) this.moves++;
         const chairs = ids.map(id => {
             const dogs = this.curLevelConfig.chairs[id].dogs.slice();
             return { id, dogs, flags: dogs.map((_, slot) => this.GetSlotFlag(id, slot)) };
@@ -1893,7 +1893,7 @@ export class GameDataManager implements IManager {
                 }); 
                 if (isOk)
                 {
-                    this.gameMainObj.feedbackView.updateIQ(this.feedback.eliminate(chairData.dogs.length));
+                    if (this.feedback.enabled) this.gameMainObj.feedbackView.updateIQ(this.feedback.eliminate(chairData.dogs.length));
                     this.moveHistory.length = 0;
                     // 抱锤子的狗被消除 ⇒ 锤子飞向同色的冰晶狗、把它砸开。
                     // 必须在**清数据之前**把槽位号交给界面：清完 dogs/flags 就找不到这只狗了。

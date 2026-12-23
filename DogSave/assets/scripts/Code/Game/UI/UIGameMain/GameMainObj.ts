@@ -46,6 +46,8 @@ export class GameMainObj extends Component {
     @property(Prefab)
     public introFeedbackPrefab: Prefab;
     @property(Prefab)
+    public hardFeedbackPrefab: Prefab;
+    @property(Prefab)
     public recordFeedbackPrefab: Prefab;
 
     @property(Prefab)
@@ -941,9 +943,10 @@ export class GameMainObj extends Component {
         this.warningVibrated = false;
         GameDataManager.instance.StartLevel();
         const session = GameDataManager.instance;
-        this.feedbackView.start(find("bg/TopNode", this.node), session.feedback.hard);
-        if (session.gameMode === BattleMode.Main && LevelFeedback.streak >= 2)
-            this.feedbackView.celebrate(this.node, { streak: LevelFeedback.streak }, true);
+        const { enabled, hard } = session.feedback;
+        this.feedbackView.start(find("bg/TopNode", this.node), hard, enabled);
+        if (enabled) this.feedbackView.showEntry(this.node, hard ? session.curLevelConfig.difficulty : 0,
+            session.gameMode === BattleMode.Main ? LevelFeedback.streak : 0);
         this.RefreshTimeText();
         // ⚠️ 必须在**铺完盘之后**：GenerateCrystalPairs 读的是 curLevelConfig.chairs[*].dogs，
         //    而 flags 数组是这里现建的（关卡表里没有这个字段，见 LevelChairData.flags）。
@@ -1014,7 +1017,7 @@ export class GameMainObj extends Component {
         const data = GameDataManager.instance;
         if (this.feedbackView.blocking || data.levelState !== LevelState.Playing || data.isFinalDelivery()) return;
         const exit = () => data.FinishLevel(false, { skipInterstitial: true });
-        if (data.gameMode === BattleMode.Main)
+        if (data.feedback.enabled && data.gameMode === BattleMode.Main)
             this.feedbackView.confirm(this.node, LevelFeedback.streak, exit);
         else exit();
     }

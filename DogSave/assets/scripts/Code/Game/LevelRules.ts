@@ -1,5 +1,7 @@
 /** 主线关卡配置。AFTER 表示通关后解锁，FROM / START 表示包含该关。 */
 export const LevelRules = {
+    /** 主线通过该关后启用成绩、IQ、连胜及困难提示。通关礼包从第一关开始累计。 */
+    FEEDBACK_AFTER: 6,
     /** 从该关起，狗狗全部归位后加速飞回房子。此前的关卡也暂停倒计时。 */
     FINAL_DELIVERY_FROM: 4,
     /** 收尾阶段的引擎播放倍率。 */

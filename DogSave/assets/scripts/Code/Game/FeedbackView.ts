@@ -30,7 +30,7 @@ export class FeedbackView {
     private readonly iqDisplay = { value: 60, fraction: 0 };
     get blocking() { return !!this.modal; }
 
-    start(top: Node, hard: boolean) {
+    start(top: Node, hard: boolean, enabled: boolean) {
         this.close();
         hardTag(top, hard);
         const hud = this.board.iqValue.node.parent;
@@ -38,8 +38,9 @@ export class FeedbackView {
         for (const child of top.children) {
             if (child.name === "IQ" && child !== hud) child.active = false;
         }
-        this.updateIQ(60, false);
-        hud.active = true;
+        hud.active = enabled;
+        if (enabled) this.updateIQ(60, false);
+        else this.stopIQ();
     }
 
     stopIQ() {
@@ -133,6 +134,35 @@ export class FeedbackView {
         bind("Cancel", tr("取消", "Cancel"));
     }
 
+    showEntry(root: Node, difficulty: number, streak: number) {
+        const next = () => {
+            if (streak >= 2) this.celebrate(root, { streak }, true);
+        };
+        if (!difficulty) return next();
+        const panel = this.open(root, this.board.hardFeedbackPrefab);
+        const mask = this.modal;
+        const opacity = mask.getComponent(UIOpacity);
+        const badge = panel.getChildByName("Badge");
+        text(panel, "Title", tr("困难关卡", "Hard Level"));
+        text(panel, "Score", tr("难度  ", "Difficulty  ") + difficulty.toFixed(1) + " / 100");
+        text(panel, "Hint", tr("提前规划，记得留出空位！", "Plan ahead and save a free seat!"));
+        opacity.opacity = 0;
+        panel.setScale(1, .04, 1);
+        tween(opacity).to(.14, { opacity: 255 }).start();
+        tween(panel).to(.28, { scale: Vec3.ONE }, { easing: "backOut" }).start();
+        this.appear(badge, .17, .32, 58);
+        this.appear(panel.getChildByName("Score"), .25, .24, 14);
+        this.appear(panel.getChildByName("Hint"), .36, .25, 14);
+        tween(mask).delay(1.78).call(() => {
+            tween(opacity).to(.22, { opacity: 0 }).start();
+            tween(panel).to(.22, { scale: new Vec3(1, .1, 1) }, { easing: "quadIn" }).start();
+        }).delay(.22).call(() => {
+            if (mask !== this.modal) return;
+            this.close();
+            next();
+        }).start();
+    }
+
     private appear(node: Node, delay: number, duration: number, rise: number) {
         const end = node.position.clone();
         node.setPosition(end.x, end.y - rise, 0);
@@ -192,7 +222,15 @@ export class FeedbackView {
         fade.opacity = 0;
         tween(fade).to(.15, { opacity: 255 }).start();
         const hero = panel.getChildByName("Hero");
-        this.appear(hero, 0, intro ? .31 : .42, 115);
+        if (intro) this.appear(hero, 0, .31, 115);
+        else {
+            hero.setScale(.06, .06, 1);
+            hero.angle = -12;
+            tween(hero).to(.32, { scale: new Vec3(1.16, 1.16, 1), angle: 5 }, { easing: "quadOut" })
+                .to(.15, { scale: Vec3.ONE, angle: 0 }, { easing: "quadInOut" })
+                .by(.48, { position: new Vec3(0, 17, 0) }, { easing: "sineInOut" })
+                .by(.48, { position: new Vec3(0, -17, 0) }, { easing: "sineInOut" }).start();
+        }
         this.appear(panel.getChildByName("LeftStar"), .14, .25, 44);
         this.appear(panel.getChildByName("RightStar"), .19, .25, 44);
         const heading = panel.getChildByName("Heading");
@@ -206,9 +244,7 @@ export class FeedbackView {
             this.appear(hero.getChildByName("Count"), .16, .25, 20);
         } else {
             const row = panel.getChildByName("Result");
-            hero.getChildByName("StreakCup").active = !!data.streak;
-            hero.getChildByName("TimeCup").active = data.seconds != null;
-            hero.getChildByName("Trophy").active = !!data.iq;
+            this.appear(hero.getChildByName("Gem"), .26, .23, 8);
             if (data.streak) {
                 text(row, "Text", tr(data.streak + " 连胜", data.streak + "-win streak"));
             } else if (data.seconds != null) {
@@ -217,11 +253,12 @@ export class FeedbackView {
             } else {
                 text(row, "Text", "IQ  " + data.iq.toFixed(1));
             }
-            this.appear(row, .32, .26, 38);
+            this.appear(row, .46, .26, 38);
         }
         this.burst(panel, intro, duration);
         const exit = intro ? .26 : .30;
         tween(mask).delay(duration - exit).call(() => {
+            if (!intro) tween(hero).to(exit, { scale: new Vec3(.15, .15, 1), angle: 12 }, { easing: "quadIn" }).start();
             tween(panel).by(exit, { position: new Vec3(0, intro ? 94 : 66, 0) }, { easing: "quadIn" }).start();
             tween(panel).to(exit, { scale: new Vec3(.84, .84, 1) }, { easing: "quadIn" }).start();
             tween(fade).to(exit, { opacity: 0 }, { easing: "quadIn" }).start();
