@@ -1020,8 +1020,8 @@ export class GameMainObj extends Component {
         const data = GameDataManager.instance;
         if (this.feedbackView.blocking || data.levelState !== LevelState.Playing || data.isFinalDelivery()) return;
         const exit = () => data.FinishLevel(false, { skipInterstitial: true });
-        if (data.feedback.enabled && data.gameMode === BattleMode.Main)
-            this.feedbackView.confirm(this.node, LevelFeedback.streak, exit);
+        const streak = data.feedback.enabled && data.gameMode === BattleMode.Main ? LevelFeedback.streak : 0;
+        if (streak > 0) this.feedbackView.confirm(this.node, streak, exit);
         else exit();
     }
 
