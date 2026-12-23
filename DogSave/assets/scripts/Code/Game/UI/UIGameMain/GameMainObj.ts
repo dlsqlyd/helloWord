@@ -742,6 +742,7 @@ export class GameMainObj extends Component {
     readonly feedbackView = new FeedbackView(this);
 
     protected onDisable(): void {
+        this.clearTimeBonusFx();
         this.feedbackView.close();
         this.clearKennelTip();
         this.hideGuide();
@@ -1272,6 +1273,65 @@ export class GameMainObj extends Component {
         }, maxDelay + 0.36);
     }
 
+    private flyingClock: Node = null;
+
+    private clearTimeBonusFx(): void {
+        if (this.flyingClock?.isValid) {
+            Tween.stopAllByTarget(this.flyingClock);
+            this.flyingClock.destroy();
+        }
+        this.flyingClock = null;
+        const text = this.timeText?.node.parent?.getChildByName("timeBonusText");
+        if (text) {
+            Tween.stopAllByTarget(text);
+            text.active = false;
+        }
+    }
+
+    public PlayTimeBonus(chairId: number, slot: number, seconds: number): void {
+        this.RefreshTimeText();
+        const bg = this.timeText?.node.parent;
+        const target = bg?.getChildByName("timeIcon");
+        const dog = this.GetDogNodeBySlot(chairId, slot);
+        const source = dog?.dogIcon.node.getChildByName("timeBonus");
+        const start = (source ?? dog?.node)?.worldPosition.clone();
+        dog?.setTimeBonus(false);
+        if (!target) return;
+
+        const arrive = () => {
+            if (GameDataManager.instance.curTime > GameMainObj.WARNING_SECONDS) this.PlayTimeAddAnim();
+            const text = bg.getChildByName("timeBonusText");
+            if (!text) return;
+            text.getComponent(Label).string = "+" + seconds + "s";
+            const opacity = text.getComponent(UIOpacity) || text.addComponent(UIOpacity);
+            opacity.opacity = 255;
+            text.active = true;
+            text.setPosition(10, 42, 0);
+            tween(text).to(0.22, {position: new Vec3(10, 78, 0)}, {easing: "backOut"})
+                .delay(0.38).to(0.32, {position: new Vec3(10, 105, 0)}, {
+                    onUpdate: (_, ratio) => { opacity.opacity = 255 * (1 - ratio); }
+                }).call(() => { text.active = false; }).start();
+        };
+        if (!start || !source) { arrive(); return; }
+        const clock = this.flyingClock = instantiate(source);
+        clock.parent = this.node;
+        clock.active = true;
+        clock.setWorldPosition(start);
+        const from = clock.position.clone();
+        const end = this.node.getComponent(UITransform).convertToNodeSpaceAR(target.worldPosition);
+        tween(clock).to(0.52, {scale: new Vec3(0.77, 0.77, 1)}, {
+            onUpdate: (_, t) => {
+                clock.setPosition(from.x + (end.x - from.x) * t,
+                    from.y + (end.y - from.y) * t + 360 * t * (1 - t), 0);
+                clock.angle = -18 * Math.sin(Math.PI * t);
+            }
+        }).call(() => {
+            clock.destroy();
+            this.flyingClock = null;
+            arrive();
+        }).start();
+    }
+
     /**
      * 「+20 秒」按钮。
      *
@@ -1594,6 +1654,7 @@ export class GameMainObj extends Component {
      */
     public ApplyCrystalPairs(): void
     {
+        this.clearTimeBonusFx();
         const gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null) return;
         const n: number = gdm.GenerateCrystalPairs();
@@ -1612,6 +1673,7 @@ export class GameMainObj extends Component {
         //    六只狗画好了，函数末尾这一次刷新才会把 `flag == Bomb -> dog.ShowBomb()`
         //    真正执行到。先刷后抽的话，数据上有炸弹、画面上却看不到。
         gdm.GenerateBomb();
+        gdm.GenerateTimeBonus();
         this.RefreshCrystalOverlays();
     }
 
@@ -1650,6 +1712,7 @@ export class GameMainObj extends Component {
                 // 炸弹：普通槽位上挂 5 帧循环动画；搬椅子/进窝由 flags 带着走
                 if (hasDog && flag == SlotFlag.Bomb) dog.ShowBomb();
                 else dog.HideBomb();
+                dog.setTimeBonus(hasDog && flag == SlotFlag.TimeBonus);
             }
         }
 
@@ -1664,6 +1727,8 @@ export class GameMainObj extends Component {
                 room.ShowHammer(hammerColor);
             }
             else room.HideHammer();
+            const clock = room.dogIcon.node.getChildByName("timeBonus");
+            if (clock) clock.active = room.sleepDogColor > DogColor.None && gdm.timeBonusInRoom === room.roomIndex;
         }
     }
 
@@ -1932,6 +1997,7 @@ export class GameMainObj extends Component {
         // 炸弹同样要复制：悬浮起来的那只是池子里的节点拷贝
         if (flag == SlotFlag.Bomb) animDog.ShowBomb();
         else animDog.HideBomb();
+        animDog.setTimeBonus(flag == SlotFlag.TimeBonus);
     }
 
     async PlayHoverUpByRoomId(roomId:number) 
@@ -1955,6 +2021,7 @@ export class GameMainObj extends Component {
         else freeDog.HideHammer();
         if (GameDataManager.instance.bombInRoom == roomId) freeDog.ShowBomb();
         else freeDog.HideBomb();
+        freeDog.setTimeBonus(GameDataManager.instance.timeBonusInRoom == roomId);
         DogMoveAudio.select();
         freeDog.PlayHoverUp();
         freeDog.DebugBorrowSnapshot('room' + roomId);

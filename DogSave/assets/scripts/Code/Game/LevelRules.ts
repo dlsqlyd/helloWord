@@ -51,6 +51,8 @@ export const LevelRules = {
 
     /** 从该关起，普通狗有概率携带炸弹。 */
     BOMB_MIN_LEVEL: 20,
+    /** 从第 15 关起，普通狗可携带加时闹钟。 */
+    TIME_BONUS_MIN_LEVEL: 15,
 
     /** 在该关之前，前两扇门初始开放。从该关起，默认只开放第一扇门。 */
     LOCK_START_LEVEL: 2,

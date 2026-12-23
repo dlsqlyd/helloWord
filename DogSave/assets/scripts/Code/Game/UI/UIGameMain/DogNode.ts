@@ -1999,7 +1999,13 @@ export class DogNode extends Component {
         if (this.bombIcon != null && this.bombIcon.node != null) this.bombIcon.node.active = false;
     }
 
-    /** 换关 / 槽位被复用 / 破冰之后，把三个覆盖层一起收掉 */
+    public setTimeBonus(visible: boolean): void
+    {
+        const clock = this.dogIcon?.node.getChildByName("timeBonus");
+        if (clock) clock.active = visible;
+    }
+
+    /** 换关 / 槽位复用时清理道具。 */
     public ClearOverlays(): void
     {
         if (this.crystalIcon != null && this.crystalIcon.node != null)
@@ -2008,6 +2014,7 @@ export class DogNode extends Component {
         this._setFrozen(false, false);
         this.HideHammer();
         this.HideBomb();
+        this.setTimeBonus(false);
     }
 
 

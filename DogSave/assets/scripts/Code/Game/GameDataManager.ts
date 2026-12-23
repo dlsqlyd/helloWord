@@ -87,6 +87,7 @@ export enum SlotFlag
      * 和 Hammer 一样跟着狗搬椅子；被消除时由 CheckDogFlyToCar 摘掉并触发爆炸。
      */
     Bomb = 3,
+    TimeBonus = 4,
 }
 
 /** 一对「冰晶狗 + 抱锤子的狗」。颜色在两对之间保证互不相同。 */
@@ -290,6 +291,7 @@ export class GameDataManager implements IManager {
 
     /** 炸弹狗进了哪号狗窝（1 基，0 = 不在窝里）。跟 hammerInRoom 同一套搬运动画语义。 */
     public bombInRoom: number = 0;
+    public timeBonusInRoom = 0;
 
     /**
      * 抱着锤子的狗被停进狗窝时，锤子跟着进窝。
@@ -920,6 +922,7 @@ export class GameDataManager implements IManager {
         this.crystalPairs = [];
         this.hammerInRoom.clear();
         this.bombInRoom = 0;
+        this.timeBonusInRoom = 0;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return;
         for (let i = 0; i < cfg.chairs.length; i++)
@@ -1095,7 +1098,17 @@ export class GameDataManager implements IManager {
      */
     public GenerateBomb(): boolean
     {
-        if (this.curFightLevelId < BOMB_MIN_LEVEL) return false;
+        return this.generateCarryItem(SlotFlag.Bomb, BOMB_MIN_LEVEL);
+    }
+
+    public GenerateTimeBonus(): boolean
+    {
+        return this.generateCarryItem(SlotFlag.TimeBonus, LevelRules.TIME_BONUS_MIN_LEVEL);
+    }
+
+    private generateCarryItem(item: SlotFlag, minLevel: number): boolean
+    {
+        if (this.curFightLevelId < minLevel) return false;
         if (Math.random() >= BOMB_CHANCE) return false;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return false;
@@ -1107,16 +1120,16 @@ export class GameDataManager implements IManager {
             for (let j = 0; j < ch.dogs.length; j++)
             {
                 if (ch.dogs[j] <= 0) continue;
-                // 已经有炸弹了就不再放第二只
-                if (this.GetSlotFlag(i, j) == SlotFlag.Bomb) return false;
+                // 同类道具每局最多一个
+                if (this.GetSlotFlag(i, j) == item) return false;
                 if (this.GetSlotFlag(i, j) != SlotFlag.Normal) continue;
                 cand.push({c: i, s: j});
             }
         }
         if (cand.length <= 0) return false;
         let got = cand[Math.floor(Math.random() * cand.length)];
-        this.SetSlotFlag(got.c, got.s, SlotFlag.Bomb);
-        console.log(`[Bomb] 第${this.curFightLevelId}关：炸弹放在椅${got.c} 槽${got.s}`);
+        this.SetSlotFlag(got.c, got.s, item);
+        console.log(`[CarryItem] 第${this.curFightLevelId}关：道具${item}放在椅${got.c} 槽${got.s}`);
         return true;
     }
 
@@ -1619,7 +1632,7 @@ export class GameDataManager implements IManager {
     // 只保存搬动涉及的位置。关卡时间、门、解锁状态和道具库存不回滚。
     private readonly moveHistory: {
         chairs: { id: number, dogs: number[], flags: number[] }[],
-        roomId: number, roomColor: DogColor, hammer: number, bombRoom: number
+        roomId: number, roomColor: DogColor, hammer: number, bombRoom: number, timeRoom: number
     }[] = [];
 
     // 广告结束后只允许自动撤销发起广告时的那一步。
@@ -1640,7 +1653,7 @@ export class GameDataManager implements IManager {
         });
         if (this.moveHistory.length >= 3) this.moveHistory.shift();
         this.moveHistory.push({
-            chairs, roomId, bombRoom: this.bombInRoom,
+            chairs, roomId, bombRoom: this.bombInRoom, timeRoom: this.timeBonusInRoom,
             roomColor: roomId ? this.gameMainObj.GetRoomNode(roomId).sleepDogColor : DogColor.None,
             hammer: this.hammerInRoom.get(roomId) || 0
         });
@@ -1669,6 +1682,7 @@ export class GameDataManager implements IManager {
                 if (step.hammer) this.hammerInRoom.set(step.roomId, step.hammer);
                 else this.hammerInRoom.delete(step.roomId);
                 this.bombInRoom = step.bombRoom;
+                this.timeBonusInRoom = step.timeRoom;
                 this.gameMainObj.GetRoomNode(step.roomId).CreateWithColor(step.roomColor);
             }
             this.gameMainObj.RefreshCrystalOverlays();
@@ -1699,6 +1713,11 @@ export class GameDataManager implements IManager {
                     {
                         this.SetSlotFlag(chairId, i, SlotFlag.Hammer);
                         this.hammerInRoom.delete(this.curSelectRoomIdx);
+                    }
+                    if (this.timeBonusInRoom == this.curSelectRoomIdx)
+                    {
+                        this.SetSlotFlag(chairId, i, SlotFlag.TimeBonus);
+                        this.timeBonusInRoom = 0;
                     }
                     // 炸弹狗从窝里搬回椅子：标记跟着狗一起回来
                     if (this.bombInRoom == this.curSelectRoomIdx)
@@ -1822,6 +1841,7 @@ export class GameDataManager implements IManager {
                         this.SetSlotFlag(fromChairId, topSlot, SlotFlag.Normal);
                         if (movedFlag == SlotFlag.Hammer)
                             this.hammerInRoom.set(roomId, movedColor);
+                        if (movedFlag == SlotFlag.TimeBonus) this.timeBonusInRoom = roomId;
                         if (movedFlag == SlotFlag.Bomb)
                             this.bombInRoom = roomId;
                     }
@@ -1903,6 +1923,14 @@ export class GameDataManager implements IManager {
                         if (pair != null) this.gameMainObj.PlayHammerBreakFromChair(i, hammerSlot);
                     }
                     // 同色消除里有炸弹狗 ⇒ 爆炸帧动画 + 喷花（必须在清 flags 之前摘标记）
+                    const clockSlot = chairData.flags?.indexOf(SlotFlag.TimeBonus) ?? -1;
+                    if (clockSlot >= 0)
+                    {
+                        // 先入账，避免飞行期间倒计时归零。
+                        const seconds = 10;
+                        this.curTime += seconds;
+                        this.gameMainObj.PlayTimeBonus(i, clockSlot, seconds);
+                    }
                     const bombSlot: number = this.GetBombSlot(i);
                     if (this.ConsumeBombAt(i))
                     {
