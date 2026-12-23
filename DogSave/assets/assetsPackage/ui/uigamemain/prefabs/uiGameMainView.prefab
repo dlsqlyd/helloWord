@@ -2478,7 +2478,7 @@
       "__id__": 118
     },
     "_children": [],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 120
@@ -2727,8 +2727,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 251,
+      "b": 235,
       "a": 255
     },
     "_string": "Hard",
@@ -2736,15 +2736,18 @@
     "_verticalAlign": 1,
     "_actualFontSize": 32,
     "_fontSize": 32,
-    "_fontFamily": "Arial",
-    "_lineHeight": 39,
+    "_fontFamily": "Baloo 2",
+    "_lineHeight": 38,
     "_overflow": 2,
     "_enableWrapText": false,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "0623745e-10aa-4e9e-a5cf-f200f9f8fad0",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
-    "_isBold": true,
+    "_isBold": false,
     "_isUnderline": false,
     "_underlineHeight": 2,
     "_cacheMode": 0,
@@ -2753,10 +2756,10 @@
       "__type__": "cc.Color",
       "r": 255,
       "g": 247,
-      "b": 232,
+      "b": 230,
       "a": 255
     },
-    "_outlineWidth": 2,
+    "_outlineWidth": 0,
     "_enableShadow": false,
     "_shadowColor": {
       "__type__": "cc.Color",
@@ -2855,16 +2858,16 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 164,
-      "g": 38,
-      "b": 33,
+      "r": 255,
+      "g": 107,
+      "b": 87,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "6290315d-69dc-4ef6-98d3-8222017e01fa@f9941",
+      "__uuid__": "4212c683-5123-4ca6-86ae-44dfb482614f@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_type": 1,
+    "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,
     "_fillCenter": {
@@ -3036,8 +3039,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
+      "x": 0.25,
+      "y": 0.25,
       "z": 1
     },
     "_mobility": 0,
@@ -3064,8 +3067,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 500,
-      "height": 40
+      "width": 2480,
+      "height": 216
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3096,12 +3099,12 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 237,
-      "b": 199,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "6290315d-69dc-4ef6-98d3-8222017e01fa@f9941",
+      "__uuid__": "fe8bb3f0-54df-45de-9581-47593ff7c6b4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -3254,9 +3257,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 135,
-      "g": 67,
-      "b": 28,
+      "r": 142,
+      "g": 76,
+      "b": 33,
       "a": 255
     },
     "_spriteFrame": {
@@ -3414,8 +3417,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 181,
-      "b": 19,
+      "g": 175,
+      "b": 23,
       "a": 255
     },
     "_spriteFrame": {
@@ -3890,18 +3893,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 109,
-      "g": 43,
-      "b": 17,
+      "r": 99,
+      "g": 45,
+      "b": 28,
       "a": 255
     },
     "_string": "60",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 40,
-    "_fontSize": 40,
-    "_fontFamily": "Arial",
-    "_lineHeight": 44,
+    "_actualFontSize": 24,
+    "_fontSize": 24,
+    "_fontFamily": "Baloo 2",
+    "_lineHeight": 28,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -3920,10 +3923,10 @@
       "__type__": "cc.Color",
       "r": 255,
       "g": 247,
-      "b": 232,
+      "b": 230,
       "a": 255
     },
-    "_outlineWidth": 2,
+    "_outlineWidth": 0,
     "_enableShadow": false,
     "_shadowColor": {
       "__type__": "cc.Color",
@@ -4075,18 +4078,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 109,
-      "g": 43,
-      "b": 17,
+      "r": 99,
+      "g": 45,
+      "b": 28,
       "a": 255
     },
     "_string": "210",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 40,
-    "_fontSize": 40,
-    "_fontFamily": "Arial",
-    "_lineHeight": 44,
+    "_actualFontSize": 24,
+    "_fontSize": 24,
+    "_fontFamily": "Baloo 2",
+    "_lineHeight": 28,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -4105,10 +4108,10 @@
       "__type__": "cc.Color",
       "r": 255,
       "g": 247,
-      "b": 232,
+      "b": 230,
       "a": 255
     },
-    "_outlineWidth": 2,
+    "_outlineWidth": 0,
     "_enableShadow": false,
     "_shadowColor": {
       "__type__": "cc.Color",
@@ -4260,18 +4263,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 109,
-      "g": 43,
-      "b": 17,
+      "r": 99,
+      "g": 45,
+      "b": 28,
       "a": 255
     },
     "_string": "111",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 40,
-    "_fontSize": 40,
-    "_fontFamily": "Arial",
-    "_lineHeight": 44,
+    "_actualFontSize": 32,
+    "_fontSize": 32,
+    "_fontFamily": "Baloo 2",
+    "_lineHeight": 38,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -4290,10 +4293,10 @@
       "__type__": "cc.Color",
       "r": 255,
       "g": 247,
-      "b": 232,
+      "b": 230,
       "a": 255
     },
-    "_outlineWidth": 2,
+    "_outlineWidth": 0,
     "_enableShadow": false,
     "_shadowColor": {
       "__type__": "cc.Color",

@@ -176,16 +176,18 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         const win = this.win;
         this.presenting = true;
         this._pop.playShow();
-        win.getChildByName("levelBg").active = false;
+        const level = win.getChildByName("levelBg");
+        level.active = main;
+        if (main) this.say(level, "level_txt", "第" + game.curFightLevelId + "关", "LEVEL " + game.curFightLevelId);
         const stats = win.getChildByName("Stats");
         const track = win.getChildByName("Goal");
         track.active = !!goal;
         this.onLayout();
-        this.pop(win.getChildByName("Sprite-009"), 0, .45);
-        this.pop(win.getChildByName("star_l"), .13);
-        this.pop(win.getChildByName("star_r"), .22);
-        this.pop(win.getChildByName("titlebg"), .25);
-        this.pop(win.getChildByName("Halo"), 0, .48);
+        this.pop(win.getChildByName("titlebg"), 0);
+        if (main) this.pop(level, .11);
+        this.pop(win.getChildByName("Sprite-009"), .19, .37);
+        this.pop(win.getChildByName("star_l"), .26);
+        this.pop(win.getChildByName("star_r"), .34);
         const enabled = game.feedback.enabled;
         stats.active = enabled;
         win.getChildByName("Praise").active = enabled;
@@ -198,7 +200,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         }
         const buttons = goal ? goalDelay + .53 : 1.45;
         this.pop(win.getChildByName("btn_next"), buttons);
-        this.pop(win.getChildByName("HomePlate"), buttons + (main ? .14 : 0));
         this.pop(win.getChildByName("btn_home"), buttons + (main ? .14 : 0));
         tween(win).delay(buttons + .47).call(() => {
             this.presenting = false;
@@ -231,8 +232,13 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             label.string = value;
             const delay = .55 + i * .23;
             this.pop(card, delay);
-            const badge = card.getChildByName(rank ? "Grade" : "Crown");
-            if (rank) for (const child of badge.children) child.active = child.name === rank;
+            if (!rank) return;
+            const badge = card.getChildByName("Grade");
+            // 外层播放等比弹出动画，内层抵消页面根节点的横向压缩。
+            for (const child of badge.children) {
+                child.active = child.name === rank;
+                if (child.active) child.setScale(this.node.scale.y / this.node.scale.x, 1, 1);
+            }
             this.pop(badge, delay + .25);
         });
         const speed = [
@@ -266,8 +272,13 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     private setItems(panel: Node, goal: Goal) {
         const icons = this.win.getChildByName("ItemIcons");
         goal.items.forEach((id, i) => {
-            panel.getChildByName("Item" + i).getComponent(Sprite).spriteFrame =
-                icons.getChildByName(String(id)).getComponent(Sprite).spriteFrame;
+            const item = panel.getChildByName("Item" + i);
+            const frame = icons.getChildByName(String(id)).getComponent(Sprite).spriteFrame;
+            item.getComponent(Sprite).spriteFrame = frame;
+            // 预制体给出图标高度。抵消旧版整页的横向压缩，保持原图比例。
+            const bounds = item.getComponent(UITransform);
+            const size = frame.originalSize;
+            bounds.width = bounds.height * size.width / size.height * this.node.scale.y / this.node.scale.x;
         });
     }
 
@@ -354,11 +365,17 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
             this.reward.setPosition(centerX, area.centerY, 0);
             const main = GameDataManager.instance.gameMode === BattleMode.Main;
             const early = !GameDataManager.instance.feedback.enabled;
-            const homeY = main ? (early ? -550 : -718) : -343;
-            group.getChildByName("Goal").setPosition(0, early ? -3 : -253, 0);
-            group.getChildByName("btn_next").setPosition(0, early ? -323 : -535, 0);
-            group.getChildByName("HomePlate").setPosition(0, homeY, 0);
-            group.getChildByName("btn_home").setPosition(0, homeY, 0);
+            // 前五关用大狗狗填补成绩区域；活动没有主线关卡牌和礼包。
+            const puppy = group.getChildByName("Sprite-009");
+            puppy.getComponent(UITransform).setContentSize(early ? 560 : main ? 386 : 474, early ? 509 : main ? 351 : 431);
+            puppy.setPosition(0, early ? 112 : main ? 233 : 281, 0);
+            group.getChildByName("titlebg").setPosition(0, early ? 662 : 681, 0);
+            group.getChildByName("levelBg").setPosition(0, early ? 433 : 478, 0);
+            group.getChildByName("star_l").setPosition(early ? -325 : -261, early ? 213 : 282, 0);
+            group.getChildByName("star_r").setPosition(early ? 320 : 255, early ? 61 : 155, 0);
+            group.getChildByName("Goal").setPosition(0, early ? -247 : -386, 0);
+            group.getChildByName("btn_next").setPosition(0, early ? -518 : -614, 0);
+            group.getChildByName("btn_home").setPosition(0, main ? (early ? -706 : -766) : -512, 0);
             this.node.getChildByName("Confetti")?.setPosition(centerX, area.top + area.margin - 960, 0);
             RatePopup.onLayout(this.node);
             return;
