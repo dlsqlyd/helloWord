@@ -8,9 +8,9 @@ export const LevelRules = {
     FINAL_DELIVERY_SPEED: 1.5,
 
     /** 通关第几关后，主线开始出现偷狗贼。 */
-    THIEF_AFTER: 10,
+    THIEF_AFTER: 25,
     /** 偷狗贼刷新判定间隔（秒）。 */
-    THIEF_INTERVAL: 10,
+    THIEF_INTERVAL: 20,
     /** 单个偷狗贼最多寻找目标的秒数，超时后步行离场。 */
     THIEF_SEARCH_SECONDS: 30,
     /** 从屏外入场算起，首次尝试偷狗的秒数。 */
@@ -20,7 +20,7 @@ export const LevelRules = {
     /** 每轮判定前停下思考的概率，仅控制动画。 */
     THIEF_THINK_CHANCE: 0.3,
     /** 第一阶段：首次决定出手的概率，与思考动画独立。 */
-    THIEF_STEAL_CHANCE: 0.2,
+    THIEF_STEAL_CHANCE: 0.1,
     /** 每轮增加的出手概率，最多 100%。 */
     THIEF_CHANCE_STEP: 0.1,
     /** 第二阶段：出手后，每只末端落单狗独立入选的概率。 */
@@ -47,10 +47,10 @@ export const LevelRules = {
     INTERSTITIAL_FROM_LEVEL: 6,
 
     /** 从该关起，关卡中可以生成水晶。 */
-    CRYSTAL_START_LEVEL: 20,
+    CRYSTAL_START_LEVEL: 10,
 
     /** 从该关起，普通狗有概率携带炸弹。 */
-    BOMB_MIN_LEVEL: 30,
+    BOMB_MIN_LEVEL: 20,
 
     /** 在该关之前，前两扇门初始开放。从该关起，默认只开放第一扇门。 */
     LOCK_START_LEVEL: 2,
