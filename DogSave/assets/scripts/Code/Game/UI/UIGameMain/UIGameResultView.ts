@@ -1,4 +1,7 @@
-import { Button, Label, Node, ParticleSystem2D, UITransform } from "cc";
+import { LangType } from "../../../Module/Const/LangType";
+import { LevelFeedback } from "../../LevelFeedback";
+import { grade, Goal } from "../../VictoryStats";
+import { Sprite, Tween, tween, Vec3, Button, Label, Node, ParticleSystem2D, UITransform } from "cc";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { PuzzleProgress } from "../UIPuzzle/PuzzleProgress";
 import { BattleMode, GameDataManager } from "../../GameDataManager";
@@ -111,7 +114,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         UIFit.fitBg(this.node, "bg");
         this._pop = new PopupAnim(this.node, {
             // 每次 playShow 都重新取 —— win/fail 切换后生效的按钮会变，不能在构造时取一次
-            extraTargets: () => this.activeButtonNodes(),
+            extraTargets: () => this.isWinShown() ? [] : this.activeButtonNodes(),
         });
         this._pop.resolve();
 
@@ -146,6 +149,163 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         this.playShow();
     }
 
+    private presenting = false;
+    private get win(): Node { return this.node.getChildByName("win_node"); }
+    private get reward(): Node { return this.node.getChildByName("Reward"); }
+
+    private say(parent: Node, name: string, zh: string, en: string) {
+        const label = parent.getChildByName(name).getComponent(Label);
+        const chinese = I18NManager.instance?.curLangType === LangType.Chinese;
+        if (chinese && label.font) {
+            label.useSystemFont = true;
+            label.isBold = true;
+        }
+        label.string = chinese ? zh : en;
+    }
+
+    private pop(n: Node, delay: number, duration = .31) {
+        Tween.stopAllByTarget(n);
+        n.setScale(0, 0, 1);
+        tween(n).delay(delay).to(duration, { scale: Vec3.ONE }, { easing: "backOut" }).start();
+    }
+
+    private presentVictory() {
+        const game = GameDataManager.instance;
+        const main = game.gameMode === BattleMode.Main;
+        const goal = main ? game.victoryGoal : null;
+        const win = this.win;
+        this.presenting = true;
+        this._pop.playShow();
+        win.getChildByName("levelBg").active = false;
+        const stats = win.getChildByName("Stats");
+        const track = win.getChildByName("Goal");
+        track.active = !!goal;
+        this.onLayout();
+        const sec = Math.floor(game.feedback.elapsed);
+        const pad = (v: number) => ("0" + v).slice(-2);
+        const time = pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
+        const timeRank = grade(game.feedback.elapsed, game.curLevelConfig.time, true);
+        const moveRank = grade(game.moves, game.curLevelConfig.steps, false);
+        const cards = [
+            ["Time", "时间", "Time", time, timeRank],
+            ["Steps", "步数", "Moves", String(game.moves), moveRank],
+            ["Streak", "连胜", "Streak", main ? String(LevelFeedback.streak) : "", ""]
+        ];
+        this.pop(win.getChildByName("Sprite-009"), 0, .45);
+        this.pop(win.getChildByName("star_l"), .13);
+        this.pop(win.getChildByName("star_r"), .22);
+        this.pop(win.getChildByName("titlebg"), .25);
+        cards.forEach(([name, zh, en, value, rank], i) => {
+            const card = stats.getChildByName(name);
+            card.active = main || i < 2;
+            if (!card.active) return;
+            card.setPosition((i - (main ? 1 : .5)) * 302, 0, 0);
+            this.say(card, "Title", zh, en);
+            const label = card.getChildByName("Value").getComponent(Label);
+            label.string = value;
+            const delay = .55 + i * .23;
+            this.pop(card, delay);
+            const badge = card.getChildByName(rank ? "Grade" : "Crown");
+            if (rank) for (const child of badge.children) child.active = child.name === rank;
+            this.pop(badge, delay + .25);
+        });
+        const quotes = [
+            ["你比99%的玩家都快！", "Faster than 99% of players!"],
+            ["策略典范！你的步数超过了99%的玩家！", "Master strategist! Fewer moves than 99% of players!"],
+            ["解密天才！你的步数超过了99%的玩家！", "Puzzle genius! Fewer moves than 99% of players!"],
+            ["时间魔术师！你的用时超过了99%的玩家！", "Time wizard! Faster than 99% of players!"],
+            ["神速！你的用时超过了99%的玩家！", "Lightning fast! You beat 99% of players on time!"]
+        ];
+        const ranks = ["A", "S", "Plus"];
+        const delta = ranks.indexOf(moveRank) - ranks.indexOf(timeRank);
+        const choices = delta > 0 ? [1, 2] : delta < 0 ? [0, 3, 4] : [0, 1, 2, 3, 4];
+        const quote = quotes[choices[Math.floor(Math.random() * choices.length)]];
+        this.say(win, "Praise", quote[0], quote[1]);
+        this.pop(win.getChildByName("Praise"), main ? 1.35 : 1.1);
+        if (goal) {
+            this.drawGoal(goal, true);
+            this.pop(track, 1.63);
+            track.getChildByName("Gift").on(Node.EventType.TOUCH_END, this.previewGift, this);
+        }
+        const buttons = goal ? 2.16 : 1.45;
+        this.pop(win.getChildByName("btn_next"), buttons);
+        this.pop(win.getChildByName("HomePlate"), buttons + (main ? .14 : 0));
+        this.pop(win.getChildByName("btn_home"), buttons + (main ? .14 : 0));
+        tween(win).delay(buttons + .47).call(() => {
+            this.presenting = false;
+            if (goal && goal.count === goal.target) {
+                const next = game.claimWinGift();
+                if (next) this.showGift(goal, next);
+            }
+        }).start();
+    }
+
+    private setItems(panel: Node, goal: Goal) {
+        const icons = this.win.getChildByName("ItemIcons");
+        goal.items.forEach((id, i) => {
+            panel.getChildByName("Item" + i).getComponent(Sprite).spriteFrame =
+                icons.getChildByName(String(id)).getComponent(Sprite).spriteFrame;
+        });
+    }
+
+    private drawGoal(goal: Goal, animate: boolean) {
+        const group = this.win.getChildByName("Goal");
+        const track = group.getChildByName("Track");
+        const pitch = (track.getComponent(UITransform).width - 16) / goal.target;
+        track.children.forEach((slot, i) => {
+            slot.active = i < goal.target;
+            if (!slot.active) return;
+            slot.setPosition((i - (goal.target - 1) / 2) * pitch, 0, 0);
+            slot.setScale((pitch - 7) / 40, 1, 1);
+            const fill = slot.getChildByName("Fill");
+            fill.active = i < goal.count;
+            if (animate && i === goal.count - 1) this.pop(fill, 1.97);
+        });
+        const left = goal.target - goal.count;
+        this.say(group, "Hint", left ? "再完成 " + left + " 个关卡" : "奖励已解锁！",
+            left ? left + (left === 1 ? " level to go" : " levels to go") : "Reward unlocked!");
+        const preview = group.getChildByName("Preview");
+        preview.active = false;
+        this.setItems(preview, goal);
+    }
+
+    private previewGift() {
+        if (this.reward.active || this._closing) return;
+        const bubble = this.win.getChildByName("Goal").getChildByName("Preview");
+        bubble.active = !bubble.active;
+        if (!bubble.active) return;
+        this.pop(bubble, 0, .2);
+        tween(bubble).delay(2.5).call(() => { bubble.active = false; }).start();
+    }
+
+    private showGift(earned: Goal, next: Goal) {
+        this.drawGoal(next, false);
+        const card = this.reward.getChildByName("Card");
+        this.setItems(card.getChildByName("Tray"), earned);
+        this.say(card, "Title", "通关奖励！", "Level Rewards!");
+        this.say(card, "Dismiss", "点击任意位置继续", "Tap anywhere to continue");
+        this.reward.active = true;
+        this.pop(card, 0, .38);
+        this.pop(card.getChildByName("Tray"), .19);
+        const lid = card.getChildByName("Gift").getChildByName("Lid");
+        lid.setPosition(0, 24, 0);
+        lid.angle = 0;
+        tween(lid).delay(.28).to(.28, { position: new Vec3(12, 66, 0), angle: -13 }, { easing: "backOut" }).start();
+        tween(card.getChildByName("Rays")).by(6, { angle: 75 }).start();
+        this.reward.once(Node.EventType.TOUCH_END, this.dismissGift, this);
+    }
+
+    private dismissGift() {
+        this.reward.off(Node.EventType.TOUCH_END, this.dismissGift, this);
+        this.stopEffects(this.reward);
+        this.reward.active = false;
+    }
+
+    private stopEffects(n: Node) {
+        Tween.stopAllByTarget(n);
+        for (const child of n.children) this.stopEffects(child);
+    }
+
     public onLayout(): void
     {
         // 背景正在播放 PopupAnim 时只更新铺满尺寸，保留当前的弹出进度。
@@ -158,6 +318,19 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         const centerX = (area.left + area.right) / 2;
         const win = this.isWinShown();
         const group = this.node.getChildByName(win ? "win_node" : "fail_node");
+        if (win) {
+            const fit = Math.min(1, area.height / 1710, (area.right - area.left) / 1030);
+            group.setScale(fit, fit, 1);
+            group.setPosition(centerX, area.centerY, 0);
+            this.reward.setScale(fit, fit, 1);
+            this.reward.setPosition(centerX, area.centerY, 0);
+            const main = GameDataManager.instance.gameMode === BattleMode.Main;
+            group.getChildByName("HomePlate").setPosition(0, main ? -718 : -343, 0);
+            group.getChildByName("btn_home").setPosition(0, main ? -718 : -343, 0);
+            this.node.getChildByName("Confetti")?.setPosition(centerX, area.top + area.margin - 960, 0);
+            RatePopup.onLayout(this.node);
+            return;
+        }
         const puppy = group.getChildByName(win ? "Sprite-009" : "Sprite-010");
         // 预制体在 1640 高时能留出狗狗上下的空隙，1030 宽可容纳按钮的 1.08 倍回弹。
         // 缩放整组，保留按钮自身的动画、狗狗和周围星星及爪印的相对位置。
@@ -195,6 +368,10 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
     public onDisable()
     {
+        this.presenting = false;
+        this.win.getChildByName("Goal").getChildByName("Gift").off(Node.EventType.TOUCH_END, this.previewGift, this);
+        this.stopEffects(this.win);
+        this.dismissGift();
         this._pop.stop();
         // 礼花必须**显式停**：粒子是 FREE（世界坐标烘焙）的，节点停用只是不再更新，
         // 粒子会停在半空；下次打开如果只 reset 不 stop，就会先闪一帧"上次那一屏"。
@@ -213,7 +390,8 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
     public playShow()
     {
-        this._pop.playShow();
+        if (this.isWinShown()) this.presentVictory();
+        else this._pop.playShow();
     }
 
     public playHide(onComplete?: () => void)
@@ -249,6 +427,10 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
      * 所以返回键按"默认那个按钮"处理 —— 赢了当「下一关」、输了当「重玩」。
      */
     public onInputKeyBack(): Promise<void> {
+        if (this.reward.active) {
+            this.dismissGift();
+            return Promise.resolve();
+        }
         return this.onResultButton(this._lastIsWin);
     }
 
@@ -369,6 +551,7 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
      */
     private async onResultButton(isNext: boolean)
     {
+        if (this.presenting || this.reward.active || this._closing) return;
         console.log("[UIGameResultView] 点击 " + (isNext ? "btn_next" : "btn_replay"));
         const game = GameDataManager.instance;
         if (isNext && game?.gameMode === BattleMode.Puzzle && game.getAlbumCount() >= PuzzleProgress.DOGS) {
@@ -413,7 +596,8 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         if (GameDataManager.instance != null) GameDataManager.instance.ReviveLevel();
     }
 
-    private async onClickHome() { 
+    private async onClickHome() {
+        if (this.presenting || this.reward.active || this._closing) return;
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
         await this.closeSelf();

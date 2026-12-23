@@ -1,3 +1,4 @@
+import { Goal, WinRewards } from "./VictoryStats";
 import { LevelFeedback } from "./LevelFeedback";
 import { LevelRules } from "./LevelRules";
 import { Camera, find, Mat4, Node, UITransform, Vec3, _decorator, view, Vec2, Layers, game } from 'cc';
@@ -318,6 +319,7 @@ export class GameDataManager implements IManager {
         //    没有这一步的话 `itemdict` 每次启动都是空的（纯内存 Map），
         //    玩家攒的道具重启就没了，只能一直看广告。
         this.LoadItemsFromCache();
+        this.claimWinGift();
 
         // 沿用原领取标记，老玩家重启或库存清零时不重复发放。
         if (CacheManager.instance.getInt(GameDataManager.KEY_FIRST_GIFT, 0) === 0)
@@ -578,6 +580,14 @@ export class GameDataManager implements IManager {
     }
 
     readonly feedback = new LevelFeedback();
+    public victoryGoal: Goal = null;
+    public moves = 0;
+
+    public claimWinGift(): Goal {
+        const next = WinRewards.claim(id => this.AddItemNum(id, 1));
+        if (next) this.victoryGoal = next;
+        return next;
+    }
 
     public StartLevel(): void
     {
@@ -592,6 +602,8 @@ export class GameDataManager implements IManager {
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
         this._levelHasDogs = !this.IsBoardClear();
+        this.moves = 0;
+        this.victoryGoal = null;
         this.feedback.begin(this.curLevelConfig, this.gameMode === BattleMode.Calendar ? "Calendar"
             : this.gameMode === BattleMode.Puzzle ? "Puzzle" : "Main");
         this.levelState = LevelState.Playing;
@@ -1350,6 +1362,7 @@ export class GameDataManager implements IManager {
         this.curSelectRoomIdx = -1;
         this.gameMainObj.unscheduleAllCallbacks();
         const records = this.feedback.finish(isWin);
+        if (isWin && this.gameMode === BattleMode.Main) this.victoryGoal = WinRewards.advance();
         const show = () => this.ShowResult(isWin, options.skipInterstitial === true);
         const view = this.gameMainObj.feedbackView;
         view.close();
@@ -1619,6 +1632,8 @@ export class GameDataManager implements IManager {
     }
 
     private RememberMove(ids: number[], roomId = 0): void {
+        // 同色批量搬动算一步。撤销栈会在消除时清空，实际操作次数单独保留。
+        this.moves++;
         const chairs = ids.map(id => {
             const dogs = this.curLevelConfig.chairs[id].dogs.slice();
             return { id, dogs, flags: dogs.map((_, slot) => this.GetSlotFlag(id, slot)) };
