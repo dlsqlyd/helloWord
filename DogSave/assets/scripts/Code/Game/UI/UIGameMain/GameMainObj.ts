@@ -1,3 +1,5 @@
+import { FeedbackView } from "../../FeedbackView";
+import { LevelFeedback } from "../../LevelFeedback";
 import { CacheKeys } from "../../../Module/Const/CacheKeys";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { LangType } from "../../../Module/Const/LangType";
@@ -35,6 +37,16 @@ export class GameMainObj extends Component {
 
     @property(Prefab)
     public itemHelpPrefab: Prefab;
+    @property(Label)
+    public iqValue: Label;
+    @property(Sprite)
+    public iqProgress: Sprite;
+    @property(Prefab)
+    public resetFeedbackPrefab: Prefab;
+    @property(Prefab)
+    public introFeedbackPrefab: Prefab;
+    @property(Prefab)
+    public recordFeedbackPrefab: Prefab;
 
     @property(Prefab)
     public guideHandPrefab: Prefab;
@@ -414,7 +426,7 @@ export class GameMainObj extends Component {
         const target = shelfWidth / GameMainObj.SHELF_DESIGN_WIDTH;
         const intervals = rows - 1;
         // 高度从原狗屋下沿量到托盘锚点。狗屋最多上移 46，屋顶距顶栏仍有 23。
-        const doorTravel = 46;
+        const doorTravel = 12;
         const regular = 140 + (162 + 54 + intervals * 168) * target;
         // 紧凑模式的最后一排需避开托盘选中态和墙脚线，二者取较高者。
         const compactRows = 139 + intervals * 152;
@@ -482,7 +494,7 @@ export class GameMainObj extends Component {
         // 行序由关卡表定义。不能用当前可见的椅子数，消除后剩余的狗应留在原位。
         const rowOrder = [3, 1, 0, 2, 4].filter(p => p < rows);
         const safeWidth = area.right - area.left + 2 * area.margin / (this.node.scale.x || 1);
-        const doorBottom = area.headerY - 286;
+        const doorBottom = area.headerY - 315;
         // 给狗窝上方的待补数量留出空间，队列清空前后保持同一套行距。
         const boardBottom = trayAnchorY + (this.reserveChairBadge ? 68 : 0);
         const available = doorBottom - boardBottom;
@@ -492,7 +504,7 @@ export class GameMainObj extends Component {
         // 以预制体位置为基准，旋转、回前台及换关不会累积偏移。
         for (const door of this.doorNodes) {
             const pos = door.node.position;
-            door.node.setPosition(pos.x, -208.9 + doorLift, pos.z);
+            door.node.setPosition(pos.x, -237.9 + doorLift, pos.z);
         }
         const pitch = this.rowPitch = fit.pitch / scale;
         // 悬浮最大抬升约 34，行距从 168 收到 152 时同步减去 16。
@@ -722,7 +734,10 @@ export class GameMainObj extends Component {
         this.itemHelp = null;
     }
 
+    readonly feedbackView = new FeedbackView(this);
+
     protected onDisable(): void {
+        this.feedbackView.close();
         this.clearKennelTip();
         this.hideGuide();
         this.resetTimerWarning();
@@ -732,6 +747,7 @@ export class GameMainObj extends Component {
     }
 
     protected onDestroy(): void {
+        this.feedbackView.stopIQ();
         this.setDeliverySpeed(1);
         for (const clip of this.extraPraise) ResourceManager.instance?.releaseAsset(clip);
     }
@@ -740,6 +756,8 @@ export class GameMainObj extends Component {
         this.hideItemHelp();
         this.setDeliverySpeed(1);
         this.resetTimerWarning();
+        const previous = GameDataManager.instance.gameMainObj;
+        if (previous?.isValid && previous !== this) previous.feedbackView.hideIQ();
         GameDataManager.instance.gameMainObj = this;
 
         // 静态狗脸先预热：池子里的拷贝借出来那一刻必须**同步**换色（`DogNode._forceColorNow`），
@@ -922,6 +940,10 @@ export class GameMainObj extends Component {
         // 所以这里同时也是"重开一关时把倒计时重置"的地方。
         this.warningVibrated = false;
         GameDataManager.instance.StartLevel();
+        const session = GameDataManager.instance;
+        this.feedbackView.start(find("bg/TopNode", this.node), session.feedback.hard);
+        if (session.gameMode === BattleMode.Main && LevelFeedback.streak >= 2)
+            this.feedbackView.celebrate(this.node, { streak: LevelFeedback.streak }, true);
         this.RefreshTimeText();
         // ⚠️ 必须在**铺完盘之后**：GenerateCrystalPairs 读的是 curLevelConfig.chairs[*].dogs，
         //    而 flags 数组是这里现建的（关卡表里没有这个字段，见 LevelChairData.flags）。
@@ -989,7 +1011,12 @@ export class GameMainObj extends Component {
         console.log('onClickEvent setting');
         if (SoundManager.instance != null) 
             SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        GameDataManager.instance.FinishLevel(false, { skipInterstitial: true });
+        const data = GameDataManager.instance;
+        if (this.feedbackView.blocking || data.levelState !== LevelState.Playing || data.isFinalDelivery()) return;
+        const exit = () => data.FinishLevel(false, { skipInterstitial: true });
+        if (data.gameMode === BattleMode.Main)
+            this.feedbackView.confirm(this.node, LevelFeedback.streak, exit);
+        else exit();
     }
 
     // ------------------------------------------------------------ 道具（数量 / 扣减）
@@ -1474,7 +1501,7 @@ export class GameMainObj extends Component {
 
     update(deltaTime: number) {
         const gdm = GameDataManager.instance;
-        if (this.itemHelp || gdm?.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) {
+        if (this.feedbackView.blocking || this.itemHelp || gdm?.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) {
             if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
             return;
         }

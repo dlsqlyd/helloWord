@@ -1,3 +1,5 @@
+import { hardTag } from "../../FeedbackView";
+import { LevelFeedback } from "../../LevelFeedback";
 import { LevelRules } from "../../LevelRules";
 import { UIToast } from "../UICommon/UIToast";
 import { Button, Label, Node, Sprite, UITransform } from "cc";
@@ -179,6 +181,13 @@ export class UIGateView extends UIBaseView implements IOnCreate, IOnEnable, IOnD
         this.setCardLocked("card_puzzle", cleared < LevelRules.PUZZLE_AFTER);
         if (this._levelLabel == null) return;
         const level = Math.max(1, GameDataManager.instance.mainLevel);
+        const data = GameDataManager.instance;
+        const play = this.findNode(UIGateView.PATH_BTN_PLAY);
+        data.LoadLevelConfig().then(() => {
+            if (!play?.isValid || level !== data.mainLevel) return;
+            const difficulty = data.GetLevelCfgById(level)?.difficulty;
+            hardTag(play, LevelFeedback.isHard(level, difficulty, "Main"));
+        });
         const title = I18NManager.instance?.tf(I18NKey.Game_Level_Format, level);
         this._levelLabel.string = title && title !== String(I18NKey.Game_Level_Format)
             ? title.toUpperCase()

@@ -1,3 +1,4 @@
+import { LevelFeedback } from "./LevelFeedback";
 import { LevelRules } from "./LevelRules";
 import { Camera, find, Mat4, Node, UITransform, Vec3, _decorator, view, Vec2, Layers, game } from 'cc';
 import { IManager } from "../../Mono/Core/Manager/IManager"
@@ -39,6 +40,8 @@ class LevelDatas {
 
 @JsonType("LevelConfig")
 export class LevelConfig {
+    public difficulty: number;
+    public steps: number;
     /** Id*/
     public id: number;
     /** 时间*/
@@ -460,6 +463,8 @@ export class GameDataManager implements IManager {
         let newCfg:LevelConfig = new LevelConfig();
         newCfg.id = oldCfg.id;
         newCfg.time = oldCfg.time;
+        newCfg.difficulty = oldCfg.difficulty;
+        newCfg.steps = oldCfg.steps;
         newCfg.chairs = new Array<LevelChairData>(oldCfg.chairs.length);
         for (let i = 0; i < oldCfg.chairs.length; i++)
         {
@@ -572,6 +577,8 @@ export class GameDataManager implements IManager {
         return true;
     }
 
+    readonly feedback = new LevelFeedback();
+
     public StartLevel(): void
     {
         this.endRefill();
@@ -585,6 +592,8 @@ export class GameDataManager implements IManager {
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
         this._levelHasDogs = !this.IsBoardClear();
+        this.feedback.begin(this.curLevelConfig, this.gameMode === BattleMode.Calendar ? "Calendar"
+            : this.gameMode === BattleMode.Puzzle ? "Puzzle" : "Main");
         this.levelState = LevelState.Playing;
     }
 
@@ -1189,6 +1198,7 @@ export class GameDataManager implements IManager {
                 this.FinishLevel(true);
             return;
         }
+        this.feedback.elapsed += Math.min(deltaTime, this.curTime);
         this.curTime = Math.max(0, this.curTime - deltaTime);
         if (!this.curTime) this.FinishLevel(false);
     }
@@ -1338,8 +1348,13 @@ export class GameDataManager implements IManager {
 
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
-        this.ShowResult(isWin, options.skipInterstitial === true);
         this.gameMainObj.unscheduleAllCallbacks();
+        const records = this.feedback.finish(isWin);
+        const show = () => this.ShowResult(isWin, options.skipInterstitial === true);
+        const view = this.gameMainObj.feedbackView;
+        view.close();
+        if (Object.keys(records).length) view.celebrate(this.gameMainObj.node, records, false, show);
+        else show();
 
         // 赢了就解锁一片拼图。放在 ShowResult 之后是**故意的**：
         // 结算弹窗的弹出动画和这里的读写没有依赖，先弹窗让玩家更快看到反馈；
@@ -1512,6 +1527,7 @@ export class GameDataManager implements IManager {
      */
     public OnResultButton(isNext: boolean): void
     {
+        if (!isNext && this.gameMode === BattleMode.Main) LevelFeedback.resetStreak();
         this.SetLevelCfgById(isNext ? this.curFightLevelId + 1 : this.curFightLevelId);
     }
 
@@ -1726,9 +1742,9 @@ export class GameDataManager implements IManager {
 
     public SetSelectRoomId(roomId:number)
     {
-        // 补位期间仍可操作其他狗窝，正在接送狗的窝等自己的飞行结束再开放。
+        // 椅子飞行和补位只锁定正在接送狗的窝，洗牌等全局操作仍阻止点击。
         if (this.levelState !== LevelState.Playing || this.undoing || this.busyRoomIds.has(roomId)) return;
-        if (!this.isCanClick && !this.refillingChairs.size) return;
+        if (!this.isCanClick && !this.busyChairIds.size && !this.refillingChairs.size) return;
         const roomNode = this.gameMainObj.GetRoomNode(roomId);
         if (roomNode?.roomState !== RoomState.Free) return;
         if (this.curSelectRoomIdx < 0)
@@ -1862,6 +1878,7 @@ export class GameDataManager implements IManager {
                 }); 
                 if (isOk)
                 {
+                    this.gameMainObj.feedbackView.updateIQ(this.feedback.eliminate(chairData.dogs.length));
                     this.moveHistory.length = 0;
                     // 抱锤子的狗被消除 ⇒ 锤子飞向同色的冰晶狗、把它砸开。
                     // 必须在**清数据之前**把槽位号交给界面：清完 dogs/flags 就找不到这只狗了。
