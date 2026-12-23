@@ -18,8 +18,17 @@ function text(parent: Node, name: string, value: string) {
 
 export function hardTag(parent: Node, visible: boolean) {
     const badge = parent.getChildByName("HardTag");
+    // 刷新关卡或切换语言时，避免在同一个标记上叠加动画。
+    Tween.stopAllByTarget(badge);
+    badge.angle = 0;
     badge.active = visible;
-    if (visible) text(badge, "Text", tr("困难", "Hard"));
+    if (!visible) return;
+    text(badge, "Text", tr("困难", "Hard"));
+    tween(badge).repeatForever(tween<Node>()
+        .to(.09, { angle: -6 }, { easing: "sineOut" })
+        .to(.18, { angle: 6 }, { easing: "sineInOut" })
+        .to(.09, { angle: 0 }, { easing: "sineIn" })
+    ).start();
 }
 
 export class FeedbackView {

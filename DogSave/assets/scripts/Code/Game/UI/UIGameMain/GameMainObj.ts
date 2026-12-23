@@ -484,6 +484,9 @@ export class GameMainObj extends Component {
         const title = top.getChildByName("levelBg").getComponent(UITransform);
         const event = GameDataManager.instance.gameMode !== BattleMode.Main;
         title.setContentSize(event ? 540 : 442, event ? 135 : 128);
+        // 活动关卡标题更宽，右上角标记要避开倒计时。
+        const tagX = Math.min(title.node.position.x + title.width * title.node.scale.x / 2 - 38, timer.position.x - 171);
+        top.getChildByName("HardTag").setPosition(tagX, title.node.position.y + title.height * title.node.scale.y / 2 - 14, 0);
         this.levelText.node.getComponent(UITransform).width = event ? 340 : 280;
         bottom.setPosition(centerX, trayAnchorY, 0);
         // 原图与托盘对齐时 bottomNode 在 -543.33，移动地垫时保留这段距离。

@@ -47,7 +47,7 @@ export class LevelFeedback {
     eliminate(count: number) {
         if (!this.enabled) return 60;
         this.cleared = Math.min(this.total, this.cleared + count);
-        const gain = 15 * Math.sqrt(this.level.difficulty || 0) * this.cleared / Math.max(1, this.total);
+        const gain = 15 * Math.sqrt(this.level.difficulty - 10 || 0) * this.cleared / Math.max(1, this.total);
         const iq = Math.max(60, Math.round((60 + gain - 30 * this.elapsed / this.level.time) * 10) / 10);
         if (iq > this.peak) {
             this.peak = iq;
