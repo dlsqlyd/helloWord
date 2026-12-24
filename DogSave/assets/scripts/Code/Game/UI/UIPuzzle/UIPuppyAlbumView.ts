@@ -1,4 +1,4 @@
-import { Button, Graphics, Label, Mask, Node, ScrollView, UITransform } from "cc";
+import { Button, Color, Graphics, Label, Node, ScrollView, UITransform } from "cc";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { UIFit } from "../../../Module/UI/UIFit";
 import { GameDataManager } from "../../GameDataManager";
@@ -26,15 +26,36 @@ export class UIPuppyAlbumView extends UIBaseView {
         this.scroll.node.on(ScrollView.EventType.SCROLLING, this.updateThumb, this);
         this.cards = Array.from({ length: PuzzleProgress.DOGS }, (_, id) =>
             this.scroll.content.getChildByName("puppy_" + id));
-        this.cards.forEach(card => {
-            const clip = card.getChildByName("clip");
-            const mask = clip.getComponent(Mask) ?? clip.addComponent(Mask);
-            mask.type = Mask.Type.GRAPHICS_STENCIL;
-            const g = clip.getComponent(Graphics);
-            g.clear();
-            g.roundRect(-142, -142, 284, 284, 28);
-            g.fill();
-        });
+        this.cards.forEach(card => this.drawCorners(card.getChildByName("clip")));
+    }
+
+    // 只有 scroll/view 使用模板裁剪。卡片用边框色补齐四角，避免原生端重开时
+    // 内层 Mask 出栈后，后续卡片失去外层 ScrollView 的裁剪。
+    private drawCorners(clip: Node): void {
+        if (clip.getChildByName("frameCorners")) return;
+        const corners = new Node("frameCorners");
+        corners.layer = clip.layer;
+        clip.addChild(corners);
+        const g = corners.addComponent(Graphics);
+        const size = clip.getChildByName("photo").getComponent(UITransform);
+        const x = size.width / 2;
+        const y = size.height / 2;
+        const radius = 28;
+        const control = radius * (1 - 0.55228475);
+        for (const sy of [-1, 1]) {
+            g.fillColor = sy > 0 ? new Color(255, 248, 236) : new Color(255, 239, 218);
+            for (const sx of [-1, 1]) {
+                // 多覆盖一个像素，避免缩放后露出方形图片的边缘。
+                g.moveTo(sx * (x + 1), sy * (y + 1));
+                g.lineTo(sx * (x + 1), sy * (y - radius));
+                g.lineTo(sx * x, sy * (y - radius));
+                g.bezierCurveTo(sx * x, sy * (y - control),
+                    sx * (x - control), sy * y, sx * (x - radius), sy * y);
+                g.lineTo(sx * (x - radius), sy * (y + 1));
+                g.close();
+                g.fill();
+            }
+        }
     }
 
     public onEnable(): void {
