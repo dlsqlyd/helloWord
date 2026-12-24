@@ -149,4 +149,7 @@ export enum I18NKey
     Gate_PuzzleLocked = 106,
     /** 第三关首次将狗狗放进狗窝后的提示 */
     Guide_Kennel = 107,
+    /** 狗窝上方待补椅子数，英文区分单复数。 */
+    Game_PendingChair = 108,
+    Game_PendingChairs = 109,
 }

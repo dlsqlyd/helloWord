@@ -741,7 +741,12 @@ export class GameMainObj extends Component {
 
     readonly feedbackView = new FeedbackView(this);
 
+    protected onEnable(): void {
+        I18NManager.instance?.onLanguageChangeEvt?.subscribe(this.updatePendingChairText);
+    }
+
     protected onDisable(): void {
+        I18NManager.instance?.onLanguageChangeEvt?.unsubscribe(this.updatePendingChairText);
         this.clearTimeBonusFx();
         this.feedbackView.close();
         this.clearKennelTip();
@@ -2461,13 +2466,27 @@ export class GameMainObj extends Component {
     private reserveChairBadge = false;
     private rowPitch = 0;
 
+    private readonly updatePendingChairText = (): void => {
+        const count = GameDataManager.instance?.pendingChairCount;
+        if (!count) return;
+        const label = this.node.getChildByPath("bg/bottomNode/pendingChairs/count").getComponent(Label);
+        const mgr = I18NManager.instance;
+        if (mgr?.isChinese) {
+            label.string = `椅子 ${count}`;
+            return;
+        }
+        const key = count === 1 ? I18NKey.Game_PendingChair : I18NKey.Game_PendingChairs;
+        const text = mgr?.tf(key, count);
+        label.string = text && text !== String(key) ? text : `${count} ${count === 1 ? "Chair" : "Chairs"}`;
+    };
+
     private refreshPendingChairs(): void {
         const badge = this.node.getChildByPath("bg/bottomNode/pendingChairs");
         const count = GameDataManager.instance.pendingChairCount;
         Tween.stopAllByTarget(badge);
         badge.active = count > 0;
         if (!count) return;
-        badge.getChildByName("count").getComponent(Label).string = "椅子 " + count;
+        this.updatePendingChairText();
         badge.setScale(1, 1, 1);
         const pulse = tween<Node>()
             .to(0.78, { scale: new Vec3(1.07, 1.07, 1) }, { easing: "sineInOut" })
