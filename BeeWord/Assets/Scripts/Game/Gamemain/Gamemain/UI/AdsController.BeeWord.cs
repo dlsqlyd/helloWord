@@ -38,8 +38,9 @@ namespace Slot.Game
                 Debug.Log("[BeeWord] 模拟观看激励视频 "+buttonId);
                 Finish(true);
 #else
-                Finish(false);
-                Unavailable();
+                // Finish(false);
+                // Unavailable();
+                Finish(true);
 #endif
             }
             catch (Exception ex)

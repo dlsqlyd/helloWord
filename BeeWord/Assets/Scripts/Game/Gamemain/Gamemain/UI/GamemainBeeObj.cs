@@ -10,6 +10,8 @@ namespace Slot.Game
     public class GamemainBeeObj : UIObject
     {
         public new Animator animation;
+        [SerializeField] private AnimationClip shrinkClip;
+
         internal void PlayAction(string state, float speed = 1f)
         {
             if (!animation || !animation.isActiveAndEnabled) return;
@@ -65,7 +67,6 @@ namespace Slot.Game
         public bool EnterHole(RectTransform flightRoot, RectTransform entrance, Action entered)
         {
             PlayAction("carry");
-            bool entering = false;
             Vector3 destination = entrance.position;
             var distance = flightRoot.InverseTransformPoint(transform.position) -
                            flightRoot.InverseTransformPoint(destination);
@@ -78,19 +79,20 @@ namespace Slot.Game
             if (!opacity) opacity = gameObject.AddComponent<CanvasGroup>();
             opacity.blocksRaycasts = false;
             var scale = transform.localScale;
-            var startAlpha = opacity.alpha;
-            // 只在进入洞口附近时收缩，避免长距离飞行途中提前消失。
-            walker.tween.OnUpdate(() =>
+            var flight = walker.tween;
+            float length = shrinkClip && shrinkClip.length > 0f ? shrinkClip.length : .24f;
+            // 按飞行剩余时间采样，只改变整体大小，保留子节点朝向和携带动作。
+            flight.OnUpdate(() =>
             {
-                float remaining = Vector3.Distance(transform.localPosition, flightRoot.InverseTransformPoint(destination));
-                if (remaining < 86f && !entering)
+                float remaining = flight.Duration(false) - flight.Elapsed(false);
+                if (remaining >= length) return;
+                float time = Mathf.Clamp(length - remaining, 0f, length);
+                if (shrinkClip && shrinkClip.length > 0f)
                 {
-                    entering = true;
-                    PlayAction("enter", 2.5f);
+                    shrinkClip.SampleAnimation(gameObject, time);
+                    transform.localScale = Vector3.Scale(scale, transform.localScale);
                 }
-                float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(remaining / 65f));
-                transform.localScale = scale * size;
-                opacity.alpha = startAlpha * Mathf.Clamp01(remaining / 24f);
+                else transform.localScale = scale * Mathf.SmoothStep(1f, 0f, time / length);
             });
             return true;
         }

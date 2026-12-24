@@ -17,13 +17,100 @@ namespace Slot.Game
         private readonly int[] idleByColor = new int[BeeColorRgb.Count];
         public int IdleLimitPerColor => (Limit + game.slotQueue.slots.Length - 1) / game.slotQueue.slots.Length;
         private int nextId;
-        public int Active { get; private set; } = -1;
+        private readonly List<int> activeWords = new List<int>();
+        private readonly Queue<int> finishedWords = new Queue<int>();
+        public int ReplacingWord => finishedWords.Count == 0 ? -1 : finishedWords.Peek();
+        public bool HasSelection => activeWords.Count != 0 || Completed > 0;
+        private readonly bool[] seenColors = new bool[BeeColorRgb.Count];
+
+        private void SelectFirst(int id)
+        {
+            activeWords.Add(id);
+            ExpandTargets();
+        }
+
+        public const int InitialHoverLimit = 40;
+        public bool AnimateProgressUnlock { get; set; }
+        public int PendingStarWord { get; private set; } = -1;
+
+        public float CollectionProgress
+        {
+            get
+            {
+                if (Complete) return 1f;
+                int total = 0, remaining = 0;
+                foreach (int id in activeWords)
+                {
+                    if (game.GetWord(id).IsFull) continue;
+                    foreach (var hive in byWord[id])
+                    {
+                        total += hive.cellIds.Length;
+                        remaining += hive.remainingCellCount;
+                    }
+                }
+                return total == 0 ? 0f : (float)(total - remaining) / total;
+            }
+        }
+
+        public void LandUnlockStar(int id)
+        {
+            if (id < 0 || PendingStarWord != id) return;
+            PendingStarWord = -1;
+            if (Phase(id) == TargetPhase.Frozen) activeWords.Add(id);
+            ExpandTargets();
+        }
+
+        private bool NeedsMoreTargets(out bool reachedProgress)
+        {
+            Array.Clear(seenColors, 0, seenColors.Length);
+            int letters = 0, colors = 0, total = 0, remaining = 0;
+            foreach (int id in activeWords)
+            {
+                if (game.GetWord(id).IsFull) continue;
+                foreach (var hive in byWord[id])
+                {
+                    total += hive.cellIds.Length;
+                    remaining += hive.remainingCellCount;
+                    if (!hive.CanBeHarvested) continue;
+                    bool free = false;
+                    var lists = available[hive.id];
+                    for (int k = 0; k < lists.Length; k++)
+                    {
+                        if (lists[k] == null || lists[k].Count == 0) continue;
+                        free = true;
+                        if (seenColors[k]) continue;
+                        seenColors[k] = true;
+                        colors++;
+                    }
+                    if (free) letters++;
+                }
+            }
+            reachedProgress = total > 0 && total - remaining >= total * BeeUnlockConfig.ProgressThreshold;
+            return reachedProgress || total == 0 || letters < BeeUnlockConfig.MinAvailableLetters ||
+                colors < BeeUnlockConfig.MinAvailableColors;
+        }
+
+        private void ExpandTargets()
+        {
+            if (PendingStarWord >= 0 || !HasSelection || !game.wordBar.CanAcceptPlacement) return;
+            foreach (var slot in game.wordBar.slots)
+            {
+                if (slot.IsEmpty || activeWords.Contains(slot.wordId)) continue;
+                if (!NeedsMoreTargets(out bool reachedProgress)) break;
+                if (reachedProgress && AnimateProgressUnlock)
+                {
+                    PendingStarWord = slot.wordId;
+                    break;
+                }
+                activeWords.Add(slot.wordId);
+            }
+        }
         public int Completed { get; private set; }
         public const int MaxRewardUses = 3;
         public const int HoverIncrement = 10;
         public int HoverRewards { get; private set; }
         public int SlotRewards => game.slotQueue.slots.Length - BeeWordConst.SlotCapacity;
-        public int BaseLimit { get; set; } = 30;
+        public int BaseLimit { get; set; } = InitialHoverLimit;
         public int Limit => BaseLimit + HoverIncrement * HoverRewards;
 
         public bool TryGrantExpansion(bool hover)
@@ -78,7 +165,7 @@ namespace Slot.Game
             if (!w.isLevelRemaining) return TargetPhase.Removed;
             if (w.IsFull) return TargetPhase.Dissolving;
             if (game.wordBar.FindSlotByWordId(wordId) < 0) return TargetPhase.Waiting;
-            return Active == wordId ? TargetPhase.Collecting : TargetPhase.Frozen;
+            return activeWords.Contains(wordId) ? TargetPhase.Collecting : TargetPhase.Frozen;
         }
 
         public bool Accepts(Hive h, BeeColor color)
@@ -86,9 +173,9 @@ namespace Slot.Game
             if (!h.CanBeHarvested || !game.wordBar.CanAcceptPlacement) return false;
             int word = game.GetLetter(h.id).targetWordId;
             var phase = Phase(word);
-            if (phase != TargetPhase.Collecting && !(Active < 0 && phase == TargetPhase.Frozen)) return false;
+            if (phase != TargetPhase.Collecting && !(!HasSelection && phase == TargetPhase.Frozen)) return false;
             // 避免提前锁定一个必须先消除其他词才能完成的目标。
-            if (Active < 0)
+            if (!HasSelection)
                 foreach (var sibling in byWord[word])
                     foreach (int blocker in sibling.coveredBy)
                         if (game.GetLetter(blocker).targetWordId != word && game.GetHive(blocker).state != HiveState.Removed)
@@ -124,12 +211,20 @@ namespace Slot.Game
                     next.inVisibleWindow = true;
                     break;
                 }
-            if (Active < 0 && previewWord >= 0) Active = previewWord;
+            if (!HasSelection && previewWord >= 0) SelectFirst(previewWord);
             return true;
         }
 
         private int Match(BeeColor color)
         {
+            // 多个词共用颜色时，先满足玩家首选和较早解冻的词。
+            if (HasSelection)
+            {
+                foreach (int id in activeWords)
+                    foreach (var hive in byWord[id])
+                        if (Accepts(hive, color)) return id;
+                return -1;
+            }
             foreach (var slot in game.wordBar.slots)
             {
                 if (slot.IsEmpty) continue;
@@ -154,7 +249,8 @@ namespace Slot.Game
             if (!target.Lock(bee.beeId)) throw new InvalidOperationException("重复认领蜂巢小格");
             cells[i] = cells[cells.Count - 1];
             cells.RemoveAt(cells.Count - 1);
-            Active = word;
+            if (!HasSelection) SelectFirst(word);
+            else if (cells.Count == 0) ExpandTargets();
             return bee.Launch(target.id);
         }
 
@@ -219,6 +315,7 @@ namespace Slot.Game
             if (!hive.CanBeHarvested || !cell.Collect()) return false;
             hive.OnCellCollected();
             bee.Finish();
+            ExpandTargets();
             return true;
         }
 
@@ -242,22 +339,29 @@ namespace Slot.Game
 
         public bool Place(Letter l)
         {
-            if (l.targetWordId != Active || !l.Arrive()) return false;
-            var word = game.GetWord(Active);
+            if (!activeWords.Contains(l.targetWordId) || !l.Arrive()) return false;
+            var word = game.GetWord(l.targetWordId);
             if (!word.Place(l.targetIndex, l.character)) return false;
             game.wordBar.SyncWord(word);
             if (!word.IsFull) return false;
-            game.wordBar.BeginRefresh();
-            return true;
+            // 多个单词可能同时完成。仅第一个启动刷新协程，其余按落位顺序处理。
+            finishedWords.Enqueue(word.id);
+            return game.wordBar.BeginRefresh();
         }
 
         public bool Replace()
         {
-            if (Active < 0 || !game.GetWord(Active).MarkReplaced()) return false;
-            Active = -1;
+            int id = ReplacingWord;
+            if (id < 0 || !game.GetWord(id).MarkReplaced()) return false;
+            finishedWords.Dequeue();
+            activeWords.Remove(id);
             Completed++;
             FillBar();
-            game.wordBar.EndRefresh(!Complete);
+            if (finishedWords.Count == 0)
+            {
+                game.wordBar.EndRefresh(!Complete);
+                ExpandTargets();
+            }
             return true;
         }
     }

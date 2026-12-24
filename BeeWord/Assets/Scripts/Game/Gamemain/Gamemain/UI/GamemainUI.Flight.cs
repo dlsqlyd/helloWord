@@ -39,10 +39,8 @@ namespace Slot.Game
                         bee.state != BeeState.Spinning || round != BeeGameManager.Instance.Round) return;
 
                     // 到站立即转采集或续飞，途中仍由 Update 抢占巡游。
-                    int before = round.Active;
-                    if ((!held || before >= 0) && round.Claim(bee))
+                    if ((!held || round.HasSelection) && round.Claim(bee))
                     {
-                        if (before != round.Active) Thaw();
                         FlyBee(view);
                     }
                     else Roam(view);
@@ -110,6 +108,7 @@ namespace Slot.Game
             view.transform.DOPunchScale(Vector3.one*-.1f,.15f,1).SetLink(view.gameObject);
             yield return new WaitForSeconds(.2f);
             if (!view || !round.Collect(bee)) yield break;
+            UpdateWordHold(cell);
             FlyHome(view);
             grids[hive.id].SetVerticesDirty();
             if (letters.TryGetValue(hive.id,out var letter)) letter.SetProgress(hive);
@@ -183,12 +182,16 @@ namespace Slot.Game
                 }
                 float t=Mathf.Clamp01(elapsed/BeeWordConst.LetterFlyDuration);
                 float f=Mathf.SmoothStep(0,1,t);
+                // 其他单词补位会重建顶部字母，跟随最新落点。
+                target=letters[hive.id];
+                destination=target.letter.rectTransform;
                 end=e_beeRtf.InverseTransformPoint(destination.position);
                 image.transform.localPosition=Vector3.Lerp(Vector3.Lerp(start,control,f),Vector3.Lerp(control,end,f),f);
                 image.transform.localScale=Vector3.Lerp(startScale,Vector3.one*endScale,f)*(1+.32f*Mathf.Sin(t*Mathf.PI));
                 yield return null;
             }
             Destroy(image.gameObject);
+            target=letters[hive.id];
             target.transform.DOPunchScale(Vector3.one*.15f,.2f,2).SetLink(target.gameObject);
             if (round.Place(target.LetterData)) yield return ReplaceWord();
         }

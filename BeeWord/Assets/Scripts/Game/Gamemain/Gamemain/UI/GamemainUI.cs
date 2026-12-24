@@ -12,7 +12,7 @@ namespace Slot.Game
     {
         [SerializeField] private RectTransform leftEntrance;
         [SerializeField] private RectTransform rightEntrance;
-        [SerializeField, Min(1)] private int hoverLimit = 30;
+        [SerializeField, Min(1)] private int hoverLimit = BeeRound.InitialHoverLimit;
         [SerializeField, Min(.02f)] private float launchInterval = .075f;
         private int refreshVersion;
         private BeeRound round;
@@ -25,6 +25,7 @@ namespace Slot.Game
         private readonly Dictionary<int,GamemainSlotObj> slots = new();
         private RectTransform[] columns;
         private AudioSource effects;
+        private float tilePressedAt;
         private GamemainGridObj held;
         private readonly List<int> choices = new();
         private int preview = -1;
@@ -97,6 +98,7 @@ namespace Slot.Game
                     grids.Add(view.HiveData.id,view.GetComponentInChildren<HiveGridGraphic>());
                 }
                 BuildTargets(null);
+                SetupProgress();
                 manager.CreateSlot(e_trayGo.transform);
                 foreach (var slot in e_trayGo.GetComponentsInChildren<GamemainSlotObj>())
                 {
@@ -164,6 +166,16 @@ namespace Slot.Game
             e_countTxt.text=$"{shownAir}/{round.Limit}";
         }
 
+        private void LateUpdate()
+        {
+            if (rebuilding || round==null || round!=BeeGameManager.Instance.Round) return;
+            UpdateProgress();
+            foreach (var slot in game.wordBar.slots)
+                if (!slot.IsEmpty && wordIce.ContainsKey(slot.wordId) &&
+                    round.Phase(slot.wordId)==TargetPhase.Collecting)
+                    Thaw(slot.wordId);
+        }
+
         private void Update()
         {
             FitBoard();
@@ -175,8 +187,7 @@ namespace Slot.Game
             }
             RefreshCount();
             ResumeStoppedFlights();
-            if ((held && round.Active<0) || round.Complete || Time.time<nextLaunch) return;
-            int before=round.Active;
+            if ((held && !round.HasSelection) || round.Complete || Time.time<nextLaunch) return;
             // 空中蜂重新锁定不消耗起飞间隔，满员时也可同时转向不同小格。
             foreach (var flying in airborne.Values)
             {
@@ -185,7 +196,6 @@ namespace Slot.Game
             }
             var bee=round.Dispatch(Time.time>=nextIdle);
             nextLaunch=Time.time+(bee==null ? .06f : launchInterval);
-            if (before!=round.Active) Thaw();
             if (bee==null) return;
             if (!airborne.TryGetValue(bee.beeId,out var view))
             {
@@ -222,8 +232,9 @@ namespace Slot.Game
             var batch=tile.ColorBatchData;
             if (type==UITouchEventType.Down)
             {
-                if (held || !batch.CanPress || game.slotQueue.IsFull) return;
+                if (pressedWord>=0 || held || !batch.CanPress || game.slotQueue.IsFull) return;
                 held=tile;
+                tilePressedAt=Time.unscaledTime;
                 round.Choices(batch.color,choices);
             }
             if (held!=tile) return;
@@ -244,14 +255,14 @@ namespace Slot.Game
             }
             int choice=preview;
             CancelPreview();
-            int before=round.Active;
-            if (type!=UITouchEventType.UpInside || !round.Commit(batch,choice)) return;
-            if (before!=round.Active) Thaw();
+            if (type!=UITouchEventType.UpInside || Time.unscaledTime-tilePressedAt>=WordHoldSeconds) return;
+            if (!round.Commit(batch,choice)) return;
             MoveToSlot(tile);
         }
 
         private void CancelPreview()
         {
+            EndWordHold();
             if (held) ShowPreview(held.ColorBatchData.color,-1);
             held=null;
             preview=-1;
@@ -261,6 +272,7 @@ namespace Slot.Game
         private void MoveToSlot(GamemainGridObj view)
         {
             var batch=view.ColorBatchData;
+            if (view.orbit) view.orbit.Show(false,batch.batchId);
             var col=columns[batch.column-1];
             var slot=slots[batch.slotIndex];
             view.eBtn.enabled=false;

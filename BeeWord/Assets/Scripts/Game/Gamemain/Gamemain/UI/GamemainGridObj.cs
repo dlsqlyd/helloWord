@@ -12,6 +12,7 @@ namespace Slot.Game
 		public Image e_bgImg;
 		public UIClickEvent eBtn;
 		public ColorBatch ColorBatchData;
+        [SerializeField] internal BeeTileOrbit orbit;
 
 		public override void Init()
 		{
