@@ -1607,9 +1607,9 @@ export class GameDataManager implements IManager {
             : (isWin ? "恭喜过关" : "挑战失败");
         const resultView = await UIManager.instance.openBox<UIGameResultView, ResultPara>(UIGameResultView, UIGameResultView.PrefabPath, para);
 
-        // 每关结束的插屏广告：从配置的起始关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
+        // 仅胜利结算时触发插屏广告：从配置的起始关开始，3 分钟 CD（两个条件都在 AdsManager 里判）。
         // 放在结算界面打开之后 —— 先让玩家看到结算，广告关掉后回到的也是结算界面。
-        if (!skipInterstitial && AdsManager.instance != null && this.mainClearedLevel >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
+        if (isWin && !skipInterstitial && AdsManager.instance != null && this.mainClearedLevel >= LevelRules.INTERSTITIAL_FROM_LEVEL - 1)
         {
             AdsManager.instance.OnLevelEnd(this.curFightLevelId);
         }
