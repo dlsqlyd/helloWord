@@ -17,7 +17,6 @@ import { UIGameMainView } from "./UIGameMainView";
 import { SoundManager } from "../../../Module/Resource/SoundManager";
 import { I18NKey } from "../../../Module/Const/I18NKey";
 import { I18NManager } from "../../../Module/I18N/I18NManager";
-import { AdsManager } from "../../Ads/AdsManager";
 import { RatePopup } from "./RatePopup";
 
 /**
@@ -72,7 +71,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     /** 两个按钮的 cc.Button，onEnable 挂、onDisable 摘（节点会被复用，不能挂两次） */
     private _winButton: Button = null;
     private _failButton: Button = null;
-    private _reviveButton: Button = null;
     private _homeButton: Button = null;
     private _homeButton2: Button = null;
 
@@ -556,19 +554,16 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
         const winBtnNode = this.buttonNode("win_node", "btn_next");
         const failBtnNode = this.buttonNode("fail_node", "btn_replay");
-        const reviveBtnNode = this.buttonNode("fail_node", "btn_revive");
         const _homeNode = this.buttonNode("win_node", "btn_home");
         const _homeNode2 = this.buttonNode("fail_node", "btn_home");
 
         this._winButton = winBtnNode != null ? winBtnNode.getComponent(Button) : null;
         this._failButton = failBtnNode != null ? failBtnNode.getComponent(Button) : null;
-        this._reviveButton = reviveBtnNode != null ? reviveBtnNode.getComponent(Button) : null;
         this._homeButton = _homeNode != null ? _homeNode.getComponent(Button) : null;
         this._homeButton2 = _homeNode2 != null ? _homeNode2.getComponent(Button) : null;
 
         if (this._winButton != null) this._winButton.node.on(Button.EventType.CLICK, this.onClickNext, this);
         if (this._failButton != null) this._failButton.node.on(Button.EventType.CLICK, this.onClickReplay, this);
-        if (this._reviveButton != null) this._reviveButton.node.on(Button.EventType.CLICK, this.onClickRevive, this);
         if (this._homeButton != null) this._homeButton.node.on(Button.EventType.CLICK, this.onClickHome, this);
         if (this._homeButton2 != null) this._homeButton2.node.on(Button.EventType.CLICK, this.onClickHome, this);
         this._winButton.node.active = GameDataManager.instance.gameMode == BattleMode.Main;
@@ -578,19 +573,16 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     {
         if (this._winButton != null) this._winButton.node.off(Button.EventType.CLICK, this.onClickNext, this);
         if (this._failButton != null) this._failButton.node.off(Button.EventType.CLICK, this.onClickReplay, this);
-        if (this._reviveButton != null) this._reviveButton.node.off(Button.EventType.CLICK, this.onClickRevive, this);
         if (this._homeButton != null) this._homeButton.node.off(Button.EventType.CLICK, this.onClickHome, this);
         if (this._homeButton2 != null) this._homeButton2.node.off(Button.EventType.CLICK, this.onClickHome, this);
         this._winButton = null;
         this._failButton = null;
-        this._reviveButton = null;
         this._homeButton = null;
         this._homeButton2 = null;
     }
 
     /**
      * 结算弹窗里「下一关 / 重玩」这两个按钮的公共出口。
-     * （第三个按钮「复活」不走这里 —— 它不换关、不重铺，见 onRevive。）
      *
      * 弹窗自己**不认识关卡**（连 curFightLevelId 都不该知道），只把"玩家选了哪个"报上去；
      * 「下一关到底是第几关」交给 GameDataManager —— 只有它同时握着当前关卡号和关卡总数。
@@ -627,24 +619,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
         this.onResultButton(false);
     }
 
-    /**
-     * 「复活」：**不重开本关**，把同一盘棋继续下去，只补时间。
-     *
-     * ⚠️ 原先这里是 `this.onResultButton(false)` —— 和「重玩」一字不差，
-     * 玩家看到「复活」、拿到「重玩」（盘面重铺、进度全丢）。那是**功能缺口**，
-     * 不是按钮绑错；现在改走 GameDataManager.ReviveLevel()：
-     * 盘面原样保留、levelState 回到 Playing、倒计时补一段。
-     *
-     * 顺序和 onResultButton 一致 ——「先收弹窗、再动作」，否则复活后盘面会在
-     * 弹窗底下先动起来，收起动画那 0.2 秒里玩家能看到穿帮。
-     */
-    private async onRevive()
-    {
-        console.log("[UIGameResultView] 点击 btn_revive（复活：补时继续本关）");
-        await this.closeSelf();
-        if (GameDataManager.instance != null) GameDataManager.instance.ReviveLevel();
-    }
-
     private async onClickHome() {
         if (this.presenting || this.reward.active || this._closing) return;
         if (SoundManager.instance != null) 
@@ -677,13 +651,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
     /** 拼图界面在 UIManager 里的注册名 / 预制体路径。这里只用来"回到拼图界面"，不 import 那个类 */
     private static readonly PUZZLE_UI_NAME: string = "UIPuzzleView";
     private static readonly PUZZLE_PREFAB_PATH: string = "ui/uipuzzle/prefabs/uiPuzzleView";
-
-    /** 「复活」：同样要过一次激励广告，看完才补时继续本关 */
-    private onClickRevive() { 
-        if (SoundManager.instance != null) 
-            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-        AdsManager.instance.showRewardAds("result_revive", () => this.onRevive());
-    }
 
     // -----------------------------------------------------------------------
     // 节点取用
@@ -749,16 +716,6 @@ export class UIGameResultView extends UIBaseView implements IOnCreate, IOnEnable
 
     /**
      * 生效的变体（win_node / fail_node）里**所有**可见按钮；两个变体都关着时返回空数组。
-     *
-     * ⚠️ 这里以前只返回**一个**节点：
-     *        return owner.getChildByName(owner === winNode ? "btn_next" : "btn_replay");
-     *   而预制体 `uiGameResultView` 的 fail_node 下挂着**两个**按钮 ——
-     *   `btn_replay`（x=-140，"重玩"）和 `btn_revive`（x=+140，"复活"），同一排并排、
-     *   两个都是 active。于是 `btn_revive` 虽然挂了点击回调、也画在屏幕上，却不进
-     *   PopupAnim 的 `_targets`：
-     *     a) 不参与"按钮比底板晚一拍"的弹出 —— 重玩从 0.80 倍弹上来，复活一直停在 1.0 倍，
-     *        同一排两个按钮动作不一致；
-     *     b) 不参与 `setButtonsInteractable(false)` —— 弹出那 0.42s 里重玩点不动、复活点得动。
      *
      * 根因是**同一份按钮名单写了两处**（`bindButtons()` 一份、这里又手写一份），两份漂了。
      * 所以改成**从变体的子节点里扫**：谁挂着 cc.Button 谁就是按钮 —— 名单不存在了，

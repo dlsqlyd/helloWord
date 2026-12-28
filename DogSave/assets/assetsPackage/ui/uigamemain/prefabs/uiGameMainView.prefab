@@ -991,7 +991,7 @@
         "__id__": 1292
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 51
@@ -2242,7 +2242,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 362,
-      "y": -96,
+      "y": 0,
       "z": 0
     },
     "_lrot": {
@@ -10410,7 +10410,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -296,
+      "x": -222,
       "y": -257.82,
       "z": 0
     },
@@ -11046,7 +11046,7 @@
         "__id__": 744
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 750
@@ -11716,7 +11716,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -148,
+      "x": -74,
       "y": -256.78,
       "z": 0
     },
@@ -12369,7 +12369,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 148,
+      "x": 74,
       "y": -257.82,
       "z": 0
     },
@@ -13022,7 +13022,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 296,
+      "x": 222,
       "y": -257.82,
       "z": 0
     },
@@ -18080,17 +18080,11 @@
     "levelText": {
       "__id__": 26
     },
-    "timeText": {
-      "__id__": 46
-    },
     "settingBtn": {
       "__id__": 61
     },
     "resetBtn": {
       "__id__": 728
-    },
-    "addtimeBtn": {
-      "__id__": 754
     },
     "goldenHammerBtn": {
       "__id__": 780
@@ -18100,9 +18094,6 @@
     },
     "resetCountText": {
       "__id__": 721
-    },
-    "addtimeCountText": {
-      "__id__": 747
     },
     "goldenHammerCountText": {
       "__id__": 773

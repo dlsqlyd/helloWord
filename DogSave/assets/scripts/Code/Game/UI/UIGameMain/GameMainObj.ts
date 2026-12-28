@@ -4,11 +4,11 @@ import { CacheKeys } from "../../../Module/Const/CacheKeys";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { LangType } from "../../../Module/Const/LangType";
 import { LevelRules } from "../../LevelRules";
-import { native, sys, _decorator, Animation, AnimationClip, Button, Color, Component, director, find, Graphics, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
+import { _decorator, Animation, AnimationClip, Button, Color, Component, director, find, Graphics, instantiate, Prefab, Label, Layout, Node, ParticleSystem2D, Rect, Size, Sprite, SpriteFrame, Tween, tween, UIOpacity, UITransform, Vec3, Widget } from 'cc';
 import { $ } from '../../../../../../extensions/taowu-editor/source/panel';
 import { BattleMode, CrystalPair, GameDataManager, HolderSpot, ItemID, LevelConfig, LevelState, SlotFlag } from '../../GameDataManager';
 import { DogThief } from './DogThief';
-import { CountdownGlow } from './CountdownGlow';
+
 import { ChairNode } from './ChairNode';
 import { DogColor, DogNode, DogState, DogMoveAudio } from './DogNode';
 import { DoorNode, DoorState } from './DoorNode';
@@ -67,6 +67,8 @@ export class GameMainObj extends Component {
         const data = GameDataManager.instance;
         const main = data.gameMode === BattleMode.Main;
         this.guideGreen = main && data.curFightLevelId === 1;
+        this.blockedRoom = null;
+        this.blockedSeconds = 0;
         this.guideHelp = main && data.curFightLevelId === 2;
         this.clearKennelTip();
         this.guideKennel = main && data.curFightLevelId === 3;
@@ -97,9 +99,31 @@ export class GameMainObj extends Component {
         hand.setWorldPosition((a.x + b.x) / 2, (a.y + b.y) / 2, a.z);
     }
 
+    private blockedRoom: RoomNode = null;
+    private blockedSeconds = 0;
+
+    private updateBlockedGuide(dt: number): void {
+        const data = GameDataManager.instance;
+        const room = this.roomNodes.find(r => r.roomState === RoomState.Lock && r.adsBtn.node.activeInHierarchy);
+        if (!room || this._isHammering || this._isShuffling || !data.needsKennelUnlock()) {
+            this.blockedRoom = null;
+            this.blockedSeconds = 0;
+            return;
+        }
+        this.blockedSeconds += dt;
+        if (this.blockedSeconds < 0.6 || this.blockedRoom === room) return;
+        this.blockedRoom = room;
+        UIToast.showToast(I18NManager.instance?.isChinese
+            ? "没有可移动的狗狗了，看广告解锁狗窝吧！"
+            : "No moves left. Watch an ad to unlock a kennel!");
+    }
+
     private refreshGuide(): void {
         const data = GameDataManager.instance;
-        if (!data || data.levelState !== LevelState.Playing || this.itemHelp) return this.hideGuide();
+        if (!data || data.levelState !== LevelState.Playing || this.itemHelp || this.feedbackView.blocking ||
+            AdsManager.instance?.isFullScreenShowing) return this.hideGuide();
+        if (this.blockedRoom?.roomState === RoomState.Lock && data.isCanClick && !this._isHammering && !this._isShuffling)
+            return this.pointGuide(this.blockedRoom.adsBtn.node, true);
         // 赎金是持续提醒，不受首次引导、选中或其他狗飞行的影响。
         if (data.stolenDogs.length && this.ransom?.activeInHierarchy) return this.pointGuide(this.ransom, true);
         if (this._isHammering || this._isShuffling || !data.isCanClick) return this.hideGuide();
@@ -217,7 +241,7 @@ export class GameMainObj extends Component {
         this.ransom.active = !main || level > LevelRules.THIEF_AFTER;
 
         // 保持预制体的按钮顺序和中心间距，每次换关都从中线重新排布。
-        const buttons = [this.resetBtn.node, hammer, this.addtimeBtn.node, this.undoBtn.node, this.ransom]
+        const buttons = [this.resetBtn.node, hammer, this.undoBtn.node, this.ransom]
             .filter(node => node.active);
         const middle = (buttons.length - 1) / 2;
         buttons.forEach((node, index) => {
@@ -344,22 +368,11 @@ export class GameMainObj extends Component {
     @property(Label)
     public levelText: Label;
 
-    /**
-     * 顶部倒计时文案（预制体里的 `bg/TopNode/timeBg/time_txt`，设计态写死的是 "120秒"）。
-     *
-     * 这个 Label 在预制体里一直存在、也一直显示，但**从来没有任何代码写过它** ——
-     * 也就是说它显示的是一个和当前关卡无关的假数字。真正的倒计时在
-     * GameDataManager.curTime 里，这里只负责把它画出来（见 update / RefreshTimeText）。
-     */
-    @property(Label)
-    public timeText: Label;
     
     @property(Button)
     public settingBtn: Button;
     @property(Button)
     public resetBtn: Button;
-    @property(Button)
-    public addtimeBtn: Button;
 
     /** 第三个道具：金色锤子（预制体里的 `bg/bottomNode/golden_Button`） */
     @property(Button)
@@ -377,8 +390,6 @@ export class GameMainObj extends Component {
      */
     @property(Label)
     public resetCountText: Label;
-    @property(Label)
-    public addtimeCountText: Label;
     @property(Label)
     public goldenHammerCountText: Label;
     @property(Label)
@@ -398,8 +409,6 @@ export class GameMainObj extends Component {
 
     public UsingdDogs:DogNode[] = [];
 
-    /** 「+20 秒」一次加多少秒 */
-    private static readonly ADD_TIME_SECONDS: number = 20;
 
     // 以系统安全区宽度为基准。槽位按可见耳朵定位，忽略贴图两侧的透明边。
     private static readonly SHELF_GAP_RATIO = 0.091;
@@ -471,21 +480,16 @@ export class GameMainObj extends Component {
         const trayAnchorY = UIFit.gameToolsBottom(area.safeBottom) + 325;
         top.setPosition(centerX, area.headerY, 0);
         const back = top.getChildByName("Button").getComponent(UITransform);
-        const timer = top.getChildByName("timeBg");
         back.setContentSize(142, 144);
-        timer.getComponent(UITransform).setContentSize(230, 85);
         back.node.setPosition(area.left - centerX + back.width / 2, 0, 0);
-        timer.setPosition(area.right - centerX - timer.getComponent(UITransform).width / 2, 0, 0);
-        // 问号和计时器同级，避免跟着倒计时抖动。靠右避开下方的房子。
-        this.helpBtn.node.setPosition(timer.position.x + 72, -96, 0);
+        this.helpBtn.node.setPosition(area.right - centerX - back.width / 2, 0, 0);
         this.layoutItemHelp();
-        this.countdownGlow?.layout();
         // 活动名称较长，预留两端爪印的位置，避免和文字叠在一起。
         const title = top.getChildByName("levelBg").getComponent(UITransform);
         const event = GameDataManager.instance.gameMode !== BattleMode.Main;
         title.setContentSize(event ? 540 : 442, event ? 135 : 128);
-        // 活动关卡标题更宽，右上角标记要避开倒计时。
-        const tagX = Math.min(title.node.position.x + title.width * title.node.scale.x / 2 - 38, timer.position.x - 171);
+        // 活动关卡标题更宽，右上角标记要避开帮助按钮。
+        const tagX = Math.min(title.node.position.x + title.width * title.node.scale.x / 2 - 38, this.helpBtn.node.position.x - 90);
         top.getChildByName("HardTag").setPosition(tagX, title.node.position.y + title.height * title.node.scale.y / 2 - 14, 0);
         this.levelText.node.getComponent(UITransform).width = event ? 340 : 280;
         bottom.setPosition(centerX, trayAnchorY, 0);
@@ -666,7 +670,6 @@ export class GameMainObj extends Component {
         this.node.addChild(root);
         const card = root.getChildByName("card");
         const chinese = I18NManager.instance?.curLangType === LangType.Chinese;
-        const seconds = GameMainObj.ADD_TIME_SECONDS;
         const set = (name: string, zh: string, en?: string) => {
             const label = card.getChildByName(name).getComponent(Label);
             if (chinese) {
@@ -680,8 +683,6 @@ export class GameMainObj extends Component {
         set("title", "道具说明");
         set("shuffleTitle", "重排");
         set("shuffleDesc", "打乱椅子上的狗狗，寻找新的移动机会。");
-        set("timeTitle", "加时");
-        set("timeDesc", "为本关增加 " + seconds + " 秒。", "Add " + seconds + " seconds to the timer.");
         set("hammerTitle", "金锤");
         set("hammerDesc", "让抱着锤子的狗狗投出锤子，砸碎对应的冰晶。");
         set("thiefTitle", "偷狗贼");
@@ -747,11 +748,9 @@ export class GameMainObj extends Component {
 
     protected onDisable(): void {
         I18NManager.instance?.onLanguageChangeEvt?.unsubscribe(this.updatePendingChairText);
-        this.clearTimeBonusFx();
         this.feedbackView.close();
         this.clearKennelTip();
         this.hideGuide();
-        this.resetTimerWarning();
         this.resetThief();
         this.hideItemHelp();
         this.setDeliverySpeed(1);
@@ -766,7 +765,6 @@ export class GameMainObj extends Component {
     start() {
         this.hideItemHelp();
         this.setDeliverySpeed(1);
-        this.resetTimerWarning();
         const previous = GameDataManager.instance.gameMainObj;
         if (previous?.isValid && previous !== this) previous.feedbackView.hideIQ();
         GameDataManager.instance.gameMainObj = this;
@@ -887,8 +885,6 @@ export class GameMainObj extends Component {
         this.undoBtn.node.off(Button.EventType.CLICK, this.onUndoClick, this);
         this.undoBtn.node.on(Button.EventType.CLICK, this.onUndoClick, this);
 
-        this.addtimeBtn.node.off(Button.EventType.CLICK, this.onAddTimeClickEvent, this);
-        this.addtimeBtn.node.on(Button.EventType.CLICK, this.onAddTimeClickEvent, this);
 
         // 金色锤子按钮：老工程里没有这个节点时 `goldenHammerBtn` 是 null，
         // 这里用 `?.` 兜住 —— 少一个按钮不该让整个主界面报错（下面还有路径兜底）。
@@ -898,28 +894,10 @@ export class GameMainObj extends Component {
             this.goldenHammerBtn.node.on(Button.EventType.CLICK, this.onGoldenHammerClickEvent, this);
         }
 
-        // timeText 的 @property 绑定是新增的（预制体里的 "timeText" 字段）。
-        // 兜底：万一编辑器没把这条绑定读进来（或有人在编辑器里解绑了），按路径再找一次。
-        // 路径取自预制体的实际结构 bg/TopNode/timeBg/time_txt，名字唯一，
-        // 不踩"同名子节点只认第一个"的坑（结算弹窗那两个同名 bg 就是被这个坑过的）。
-        if (this.timeText == null)
-        {
-            let timeNode: Node = find("bg/TopNode/timeBg/time_txt", this.node);
-            if (timeNode != null) this.timeText = timeNode.getComponent(Label);
-        }
-
-        // 数量 Label 的兜底，同上。⚠️ 路径必须带上按钮名 ——
-        // 两个按钮下都叫 `count_txt`，只写 "count_txt" 会只认第一个（find 取首个匹配），
-        // 加时按钮就永远刷不到数字。
         if (this.resetCountText == null)
         {
             let n: Node = find("bg/bottomNode/reset_Button/count_txt", this.node);
             if (n != null) this.resetCountText = n.getComponent(Label);
-        }
-        if (this.addtimeCountText == null)
-        {
-            let n: Node = find("bg/bottomNode/add_Button/count_txt", this.node);
-            if (n != null) this.addtimeCountText = n.getComponent(Label);
         }
         // 金色锤子：按钮和数量都按路径兜底。按钮是**后加**的，老预制体里没有，
         // 所以绑定时它还是 null —— 在这里找到之后要补一次 on（先 off 保证不重复）。
@@ -946,17 +924,12 @@ export class GameMainObj extends Component {
         this.layoutItemBar();
         this.RefreshItemCount();
 
-        // 倒计时是"这一关"的状态，必须在**铺完盘之后**才启动。
-        // start() 每次换关都会被 GameDataManager.SetLevelCfgById 再调一遍，
-        // 所以这里同时也是"重开一关时把倒计时重置"的地方。
-        this.warningVibrated = false;
         GameDataManager.instance.StartLevel();
         const session = GameDataManager.instance;
         const { enabled, hard } = session.feedback;
         this.feedbackView.start(find("bg/TopNode", this.node), hard, enabled);
         if (enabled) this.feedbackView.showEntry(this.node, hard ? session.curLevelConfig.difficulty : 0,
             session.gameMode === BattleMode.Main ? LevelFeedback.streak : 0);
-        this.RefreshTimeText();
         // ⚠️ 必须在**铺完盘之后**：GenerateCrystalPairs 读的是 curLevelConfig.chairs[*].dogs，
         //    而 flags 数组是这里现建的（关卡表里没有这个字段，见 LevelChairData.flags）。
         //    放在 RefreshAllSlot 之前也不会崩，只是会在还没建好的 flags 上写标记。
@@ -1122,8 +1095,6 @@ export class GameMainObj extends Component {
             this.undoCountText.string = String(gdm.GetItemNum(ItemID.UndoItem));
         if (this.resetCountText != null)
             this.resetCountText.string = String(gdm.GetItemNum(ItemID.RefreshLevelItem));
-        if (this.addtimeCountText != null)
-            this.addtimeCountText.string = String(gdm.GetItemNum(ItemID.AddTimeItem));
         if (this.goldenHammerCountText != null)
             this.goldenHammerCountText.string = String(gdm.GetItemNum(ItemID.GoldenHammerItem));
     }
@@ -1179,7 +1150,7 @@ export class GameMainObj extends Component {
      * 「重排」按钮：把当前盘面的狗**打乱重排**，并播放交换动画。
      *
      * 流程刻意分成"先改数据、再播动画"（TODO 里的建议）：
-     *   1. `GameDataManager.ShuffleBoard()` 只置换颜色，不动位置 ⇒ 每根椅子的占位数量、
+     *   1. `GameDataManager.ShuffleBoard()` 连同水晶和炸弹一起置换 ⇒ 每根椅子的占位数量、
      *      颜色总数都不变，不会写出带空洞的非法盘面；
      *   2. 这里拿洗牌后的数据和 `ChairNode.sortDog[j].DogColor` 逐格比对，
      *      **只给真的变了颜色**的那些格播 `PlayShuffleSwap`；
@@ -1269,6 +1240,8 @@ export class GameMainObj extends Component {
         const cfgRef: LevelConfig = cfg;
         this.scheduleOnce(() => {
             if (gdm.curLevelConfig !== cfgRef) return;
+            this.RefreshCrystalOverlays();
+            this.refreshIdleDoors();
             this._isShuffling = false;
             gdm.isCanClick = true;
             // 洗牌途中可能刚好超时判负（FinishLevel 已把状态切走），那就别再起飞了
@@ -1276,91 +1249,6 @@ export class GameMainObj extends Component {
             // 重排后可能刚好凑满一根椅子 —— 交给统一的判定去起飞
             gdm.CheckDogFlyToCar();
         }, maxDelay + 0.36);
-    }
-
-    private flyingClock: Node = null;
-
-    private clearTimeBonusFx(): void {
-        if (this.flyingClock?.isValid) {
-            Tween.stopAllByTarget(this.flyingClock);
-            this.flyingClock.destroy();
-        }
-        this.flyingClock = null;
-        const text = this.timeText?.node.parent?.getChildByName("timeBonusText");
-        if (text) {
-            Tween.stopAllByTarget(text);
-            text.active = false;
-        }
-    }
-
-    public PlayTimeBonus(chairId: number, slot: number, seconds: number): void {
-        this.RefreshTimeText();
-        const bg = this.timeText?.node.parent;
-        const target = bg?.getChildByName("timeIcon");
-        const dog = this.GetDogNodeBySlot(chairId, slot);
-        const source = dog?.dogIcon.node.getChildByName("timeBonus");
-        const start = (source ?? dog?.node)?.worldPosition.clone();
-        dog?.setTimeBonus(false);
-        if (!target) return;
-
-        const arrive = () => {
-            if (GameDataManager.instance.curTime > GameMainObj.WARNING_SECONDS) this.PlayTimeAddAnim();
-            const text = bg.getChildByName("timeBonusText");
-            if (!text) return;
-            text.getComponent(Label).string = "+" + seconds + "s";
-            const opacity = text.getComponent(UIOpacity) || text.addComponent(UIOpacity);
-            opacity.opacity = 255;
-            text.active = true;
-            text.setPosition(10, 42, 0);
-            tween(text).to(0.22, {position: new Vec3(10, 78, 0)}, {easing: "backOut"})
-                .delay(0.38).to(0.32, {position: new Vec3(10, 105, 0)}, {
-                    onUpdate: (_, ratio) => { opacity.opacity = 255 * (1 - ratio); }
-                }).call(() => { text.active = false; }).start();
-        };
-        if (!start || !source) { arrive(); return; }
-        const clock = this.flyingClock = instantiate(source);
-        clock.parent = this.node;
-        clock.active = true;
-        clock.setWorldPosition(start);
-        const from = clock.position.clone();
-        const end = this.node.getComponent(UITransform).convertToNodeSpaceAR(target.worldPosition);
-        tween(clock).to(0.52, {scale: new Vec3(0.77, 0.77, 1)}, {
-            onUpdate: (_, t) => {
-                clock.setPosition(from.x + (end.x - from.x) * t,
-                    from.y + (end.y - from.y) * t + 360 * t * (1 - t), 0);
-                clock.angle = -18 * Math.sin(Math.PI * t);
-            }
-        }).call(() => {
-            clock.destroy();
-            this.flyingClock = null;
-            arrive();
-        }).start();
-    }
-
-    /**
-     * 「+20 秒」按钮。
-     *
-     * 只加时间、不动盘面。加完**立刻**刷新 Label —— `update()` 只在"整秒数变了"才写，
-     * 而从 47.6s 加到 67.6s 的下一秒 before=68/after=68 可能相等，那一帧就不写了。
-     * 动画照 TODO 的要求：先放大 → 左右摇晃 → 缩回原大小。
-     */
-    private onAddTimeClickEvent(button: Button){
-        if (SoundManager.instance != null) 
-            SoundManager.instance.playSound(SoundManager.SFX_CLICK);
-
-        const gdm: GameDataManager = GameDataManager.instance;
-        if (gdm == null || gdm.levelState != LevelState.Playing) return;
-        if (gdm.GetItemNum(ItemID.AddTimeItem) <= 0)
-        {
-            this.GrantItemByAd(ItemID.AddTimeItem, "item_addtime", () => this.onAddTimeClickEvent(null));
-            return;
-        }
-
-        gdm.curTime += GameMainObj.ADD_TIME_SECONDS;
-        this.RefreshTimeText();
-        if (gdm.curTime > GameMainObj.WARNING_SECONDS) this.PlayTimeAddAnim();
-        else this.resetTimerWarning();
-        this.ConsumeItem(ItemID.AddTimeItem);
     }
 
     /**
@@ -1459,51 +1347,6 @@ export class GameMainObj extends Component {
         }
     }
 
-    private static readonly WARNING_SECONDS = 30;
-    private countdownGlow: CountdownGlow = null;
-    private timerColor: Color = null;
-    private timerShake: Tween<Node> = null;
-    private warningElapsed = 0;
-    private warningVibrated = false;
-
-    private vibrateWarning(): void {
-        if (CacheManager.instance?.getInt(CacheKeys.Vibrate, 1) === 0) return;
-        try {
-            if (sys.isNative && sys.platform === sys.Platform.ANDROID) {
-                native.reflection.callStaticMethod("com/cocos/lib/CocosHelper", "vibrate", "(F)V", 0.18);
-            } else if (typeof navigator !== "undefined") {
-                navigator.vibrate?.(180);
-            }
-        } catch (error) {
-            console.warn("Countdown vibration unavailable", error);
-        }
-    }
-
-    public resetTimerWarning(): void {
-        this.countdownGlow?.hide();
-        this.timerShake?.stop();
-        this.timerShake = null;
-        this.warningElapsed = 0;
-        if (!this.timeText) return;
-        if (this.timerColor) this.timeText.color = this.timerColor.clone();
-        this.timeText.node.parent.angle = 0;
-    }
-
-    private PlayTimeAddAnim(repeat = false): void {
-        if (!this.timeText) return;
-        this.resetTimerWarning();
-        // 摇动整个背板，保留文字按语言适配后的缩放。
-        const bg = this.timeText.node.parent;
-        const shake = tween<Node>()
-            .to(0.06, { angle: 9 })
-            .to(0.08, { angle: -9 })
-            .to(0.08, { angle: 7 })
-            .to(0.08, { angle: -7 })
-            .to(0.06, { angle: 0 });
-        this.timerShake = repeat ? tween(bg).repeatForever(shake) : tween(bg).then(shake);
-        this.timerShake.start();
-    }
-
     /** 保留锁定和接狗中的房子，只修正空闲房子的失效目标。 */
     public refreshIdleDoors(): boolean {
         let changed = false;
@@ -1573,60 +1416,14 @@ export class GameMainObj extends Component {
     update(deltaTime: number) {
         const gdm = GameDataManager.instance;
         if (this.feedbackView.blocking || this.itemHelp || gdm?.levelState !== LevelState.Playing || AdsManager.instance?.isFullScreenShowing) {
-            if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
             return;
         }
 
-        // 只在"秒数真的变了"的时候写 Label —— 给 Label.string 赋值会触发重新排版，
-        // 每帧无脑写等于每帧重排一次文字。
-        // 顺带一提 deltaTime 是秒，和关卡表里的 time（秒）同一量纲。
-        let before: number = gdm.GetRemainSeconds();
         gdm.TickLevel(deltaTime);
-        if (gdm.levelState === LevelState.Playing) this.tickThief(deltaTime, gdm);
-        const seconds = gdm.GetRemainSeconds();
-        if (seconds > GameMainObj.WARNING_SECONDS) this.warningVibrated = false;
-        if (seconds !== before) {
-            this.RefreshTimeText();
-            if (seconds > GameMainObj.WARNING_SECONDS && seconds % 5 === 0) this.PlayTimeAddAnim();
+        if (gdm.levelState === LevelState.Playing) {
+            this.tickThief(deltaTime, gdm);
+            this.updateBlockedGuide(deltaTime);
         }
-        if (gdm.levelState !== LevelState.Playing || gdm.isFinalDelivery()) {
-            if (this.timerShake || this.warningElapsed) this.resetTimerWarning();
-        } else if (seconds > 0 && seconds <= GameMainObj.WARNING_SECONDS) {
-            if (!this.warningVibrated) {
-                this.warningVibrated = true;
-                this.vibrateWarning();
-            }
-            const urgent = gdm.curTime < 10;
-            if (urgent && !this.timerShake) this.PlayTimeAddAnim(true);
-            if (!urgent && this.timerShake) this.resetTimerWarning();
-            this.warningElapsed += deltaTime;
-            // 红光峰值和计时器变红同步，最后 10 秒从每秒一次加快到两次。
-            const phase = this.warningElapsed / (urgent ? 0.25 : 0.5);
-            if (this.timeText) this.timeText.color = Math.floor(phase) % 2 ? this.timerColor : Color.RED;
-            if (!this.countdownGlow) this.countdownGlow = new CountdownGlow(this.node);
-            this.countdownGlow.pulse(phase - 0.5, urgent);
-        } else if (this.warningElapsed) {
-            this.resetTimerWarning();
-        }
-    }
-
-    /**
-     * 把剩余秒数画到 time_txt 上。格式跟设计态一致："240秒"
-     *
-     * public 是给**复活**用的：`update()` 只在"秒数变了"的时候才写 Label，
-     * 而复活把 curTime 从 0 直接跳到 30 —— 下一帧 before=30、after=ceil(29.98)=30，
-     * 前后相等 ⇒ 那一帧不写。不显式补这一下，盘面已经能动了、倒计时还停在"0秒"。
-     */
-    public RefreshTimeText()
-    {
-        if (this.timeText == null) return;
-        if (!this.timerColor) this.timerColor = this.timeText.color.clone();
-        const secs = GameDataManager.instance.GetRemainSeconds();
-        const i18n = I18NManager.instance;
-        this.timeText.string = i18n != null
-            ? i18n.tf(I18NKey.Game_Time_Format, secs)
-            : `${secs}秒`;
-        GameMainObj.fitText(this.timeText, 44, 34, 1.2);
     }
 
     /**
@@ -1659,7 +1456,6 @@ export class GameMainObj extends Component {
      */
     public ApplyCrystalPairs(): void
     {
-        this.clearTimeBonusFx();
         const gdm: GameDataManager = GameDataManager.instance;
         if (gdm == null) return;
         const n: number = gdm.GenerateCrystalPairs();
@@ -1678,7 +1474,6 @@ export class GameMainObj extends Component {
         //    六只狗画好了，函数末尾这一次刷新才会把 `flag == Bomb -> dog.ShowBomb()`
         //    真正执行到。先刷后抽的话，数据上有炸弹、画面上却看不到。
         gdm.GenerateBomb();
-        gdm.GenerateTimeBonus();
         this.RefreshCrystalOverlays();
     }
 
@@ -1717,7 +1512,6 @@ export class GameMainObj extends Component {
                 // 炸弹：普通槽位上挂 5 帧循环动画；搬椅子/进窝由 flags 带着走
                 if (hasDog && flag == SlotFlag.Bomb) dog.ShowBomb();
                 else dog.HideBomb();
-                dog.setTimeBonus(hasDog && flag == SlotFlag.TimeBonus);
             }
         }
 
@@ -1732,8 +1526,6 @@ export class GameMainObj extends Component {
                 room.ShowHammer(hammerColor);
             }
             else room.HideHammer();
-            const clock = room.dogIcon.node.getChildByName("timeBonus");
-            if (clock) clock.active = room.sleepDogColor > DogColor.None && gdm.timeBonusInRoom === room.roomIndex;
         }
     }
 
@@ -2002,7 +1794,6 @@ export class GameMainObj extends Component {
         // 炸弹同样要复制：悬浮起来的那只是池子里的节点拷贝
         if (flag == SlotFlag.Bomb) animDog.ShowBomb();
         else animDog.HideBomb();
-        animDog.setTimeBonus(flag == SlotFlag.TimeBonus);
     }
 
     async PlayHoverUpByRoomId(roomId:number) 
@@ -2026,7 +1817,6 @@ export class GameMainObj extends Component {
         else freeDog.HideHammer();
         if (GameDataManager.instance.bombInRoom == roomId) freeDog.ShowBomb();
         else freeDog.HideBomb();
-        freeDog.setTimeBonus(GameDataManager.instance.timeBonusInRoom == roomId);
         DogMoveAudio.select();
         freeDog.PlayHoverUp();
         freeDog.DebugBorrowSnapshot('room' + roomId);

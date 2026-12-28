@@ -1,5 +1,5 @@
 import { EDITOR, PREVIEW, BUILD } from "cc/env";
-import { game, Button, EditBox, Label, Node, native, sys } from "cc";
+import { game, Button, EditBox, Label, Node, UITransform, native, sys } from "cc";
 import { UIBaseView, UIView } from "../../../Module/UI/UIBaseView";
 import { CacheManager } from "../../../Module/Player/CacheManager";
 import { UILayerNames } from "../../../Module/UI/UILayerNames";
@@ -56,7 +56,15 @@ export class UIGMView extends UIBaseView {
         click("grant", this.grant);
         click("unlockAlbum", this.unlockAlbum);
         click("clearCache", this.confirmClearCache);
-        for (const id of [ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem, ItemID.UndoItem])
+        const retired = child("menu/item2");
+        retired.active = false;
+        const pitch = child("menu/item1").position.y - retired.position.y;
+        this.menu.getComponent(UITransform).height -= pitch;
+        this.menu.setPosition(0, this.menu.position.y + pitch / 2);
+        child("menu/item1").setPosition(0, pitch);
+        child("menu/item3").setPosition(0, 0);
+        child("menu/item4").setPosition(0, -pitch);
+        for (const id of [ItemID.RefreshLevelItem, ItemID.GoldenHammerItem, ItemID.UndoItem])
             click("menu/item" + id, () => this.choose(id));
     }
 

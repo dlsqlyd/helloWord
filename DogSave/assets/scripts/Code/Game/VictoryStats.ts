@@ -21,8 +21,16 @@ export class WinRewards {
         const count = total < 10 ? total : total < 22 ? total - 10 : (total - 22) % 15;
         const key = "WinGiftPair";
         let pair = cache.getInt(key);
+        const ids = [1, 3, 4, 5];
+        // 旧礼包中只替换已下线的加时道具，保留另一件和原有进度。
+        if (Math.floor(pair / 10) === 2 || pair % 10 === 2) {
+            const other = pair % 10 === 2 ? Math.floor(pair / 10) : pair % 10;
+            const pool = ids.filter(id => id !== other);
+            const replacement = pool[Math.floor(Math.random() * pool.length)];
+            pair = pair % 10 === 2 ? other * 10 + replacement : replacement * 10 + other;
+            cache.setInt(key, pair);
+        }
         if (!pair) {
-            const ids = [1, 2, 3, 4, 5];
             const first = ids.splice(Math.floor(Math.random() * ids.length), 1)[0];
             pair = first * 10 + ids[Math.floor(Math.random() * ids.length)];
             cache.setInt(key, pair);

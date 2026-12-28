@@ -87,7 +87,6 @@ export enum SlotFlag
      * 和 Hammer 一样跟着狗搬椅子；被消除时由 CheckDogFlyToCar 摘掉并触发爆炸。
      */
     Bomb = 3,
-    TimeBonus = 4,
 }
 
 /** 一对「冰晶狗 + 抱锤子的狗」。颜色在两对之间保证互不相同。 */
@@ -121,7 +120,7 @@ export class HolderSpot
 /**
  * 一关的进行状态。
  *
- * 只有 `Playing` 期间才倒计时、才接受点击 —— 结算弹窗弹出来之后盘面必须冻住，
+ * 只有 `Playing` 期间才累计耗时、才接受点击 —— 结算弹窗弹出来之后盘面必须冻住，
  * 否则玩家还能继续搬狗，搬完又会触发一次过关判定（弹窗叠弹窗）。
  */
 export enum LevelState
@@ -132,7 +131,7 @@ export enum LevelState
     Playing,
     /** 已过关，等玩家选「下一关 / 重玩」 */
     Win,
-    /** 已超时，等玩家选「重玩」 */
+    /** 已失败，等玩家选「重玩」 */
     Lose,
 }
 
@@ -269,8 +268,6 @@ export class GameDataManager implements IManager {
 
 
     // ---------------------------------------------------------------- 关卡流程
-    /** 本关剩余秒数。归零算失败（关卡表的 time 字段，见 level_tools/level_rules.py） */
-    public curTime: number = 0;
     /** 本关状态。见 LevelState */
     public levelState: LevelState = LevelState.None;
     public gameMode:BattleMode = BattleMode.Main;
@@ -291,7 +288,6 @@ export class GameDataManager implements IManager {
 
     /** 炸弹狗进了哪号狗窝（1 基，0 = 不在窝里）。跟 hammerInRoom 同一套搬运动画语义。 */
     public bombInRoom: number = 0;
-    public timeBonusInRoom = 0;
 
     /**
      * 抱着锤子的狗被停进狗窝时，锤子跟着进窝。
@@ -345,7 +341,7 @@ export class GameDataManager implements IManager {
     }
 
     private static readonly ITEM_IDS = [
-        ItemID.RefreshLevelItem, ItemID.AddTimeItem, ItemID.GoldenHammerItem,
+        ItemID.RefreshLevelItem, ItemID.GoldenHammerItem,
         ItemID.UndoItem, ItemID.RansomItem
     ];
 
@@ -533,7 +529,7 @@ export class GameDataManager implements IManager {
     //
     // 一关的生命周期：
     //   GameMainObj.start() 铺完盘 -> StartLevel() -> 每帧 TickLevel()
-    //   -> 盘面清空(IsBoardClear) 或 倒计时归零 -> FinishLevel() -> 弹结算框
+    //   -> 盘面清空(IsBoardClear) -> FinishLevel() -> 弹结算框
     //   -> 玩家点按钮 -> OnResultButton() -> SetLevelCfgById() -> 回到 start()
     //
     // 过关判定为什么挂在 CheckDogFlyToCar 的"扫完没得飞"这一步：
@@ -541,7 +537,7 @@ export class GameDataManager implements IManager {
     //   整个级联走完的标志就是"这一轮扫下来没有任何椅子能起飞"。
     //   那一刻盘面若已全空，就是过关。不需要另开定时器去轮询。
 
-    /** 开一关：重置倒计时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
+    /** 开一关：重置耗时与选中态。GameMainObj.start() 里调（每次铺盘都会走一遍） */
     public readonly stolenDogs: DogColor[] = [];
 
     // 与玩家搬狗的取出方向一致。只允许偷最外侧且不带机关的狗。
@@ -600,7 +596,6 @@ export class GameDataManager implements IManager {
         this.clickEnabled = true;
         this.undoing = false;
         this.moveHistory.length = 0;
-        this.curTime = this.curLevelConfig != null ? this.curLevelConfig.time : 0;
         this.curSelectChairIdx = -1;
         this.curSelectRoomIdx = -1;
         this._levelHasDogs = !this.IsBoardClear();
@@ -681,7 +676,7 @@ export class GameDataManager implements IManager {
      * 场上**所有**还没敲碎的冰晶"挡住"的颜色合集（跨对累加）。
      *
      * 这些颜色的狗在冰晶碎掉之前搬不出来 ⇒ 门**不应该**等它们：
-     * 门等一个凑不出来的颜色，玩家只能干等倒计时归零。
+     * 门等一个凑不出来的颜色，玩家无法继续消除。
      * 同理，重排 / 加时这些道具也不该指望它们。
      */
     public GetAllBlockedColors(): Set<number>
@@ -922,7 +917,6 @@ export class GameDataManager implements IManager {
         this.crystalPairs = [];
         this.hammerInRoom.clear();
         this.bombInRoom = 0;
-        this.timeBonusInRoom = 0;
         let cfg: LevelConfig = this.curLevelConfig;
         if (cfg == null) return;
         for (let i = 0; i < cfg.chairs.length; i++)
@@ -1101,11 +1095,6 @@ export class GameDataManager implements IManager {
         return this.generateCarryItem(SlotFlag.Bomb, BOMB_MIN_LEVEL);
     }
 
-    public GenerateTimeBonus(): boolean
-    {
-        return this.generateCarryItem(SlotFlag.TimeBonus, LevelRules.TIME_BONUS_MIN_LEVEL);
-    }
-
     private generateCarryItem(item: SlotFlag, minLevel: number): boolean
     {
         if (this.curFightLevelId < minLevel) return false;
@@ -1223,15 +1212,8 @@ export class GameDataManager implements IManager {
                 this.FinishLevel(true);
             return;
         }
-        if (this.feedback.enabled) this.feedback.elapsed += Math.min(deltaTime, this.curTime);
-        this.curTime = Math.max(0, this.curTime - deltaTime);
-        if (!this.curTime) this.FinishLevel(false);
-    }
-
-    /** 剩余秒数（向上取整）。time_txt 显示的是 "240秒" 这种整数 */
-    public GetRemainSeconds(): number
-    {
-        return this.curTime > 0 ? Math.ceil(this.curTime) : 0;
+        // 配置时间仅作评分与纪录基准，超出后继续累计实际耗时。
+        this.feedback.elapsed += deltaTime;
     }
 
     /** 盘面是否已清空 —— 所有椅子上的狗都被卡车接走了 */
@@ -1250,66 +1232,74 @@ export class GameDataManager implements IManager {
         return true;
     }
 
-    /**
-     * 重排盘面：把**所有已占用槽位**上的颜色做一次全局洗牌（位置不动，只换颜色）。
-     *
-     * 只动数据，不碰界面 —— 界面那边（`GameMainObj.onResetClickEvent`）拿洗牌后的
-     * `curLevelConfig` 和 `ChairNode.sortDog[j].DogColor` 逐格比对，只给**真的变了**的
-     * 那些格播换色动画。
-     *
-     * 三条不变量：
-     *   1. **只置换已占用的槽位** ⇒ 每根椅子的占位数量不变、仍然是"从椅底往上连续"，
-     *      不会写出 `dogs[0] == 0` 这种带空洞的非法盘面（IsCanChange / ChangeChairDogColor
-     *      都假设没有空洞）。
-     *   2. **颜色总数不变** ⇒ 盘面不会凭空多出/少掉某个颜色，不会出现"这个颜色永远凑不满"。
-     *   3. 空位（`dogs[j] == 0`）保持 0，不参与洗牌。
-     *
-     * @returns 真的换掉了至少一格返回 true；盘面少于 2 格、或者洗完和原来完全一样
-     *          （例如整盘只有一种颜色）返回 false —— 调用方据此决定要不要播动画。
-     */
-    public ShuffleBoard(): boolean
-    {
-        if (this.levelState != LevelState.Playing) return false;
-        const cfg: LevelConfig = this.curLevelConfig;
-        if (cfg == null || cfg.chairs == null) return false;
+    /** 动画期间不判定卡局。搬动包括椅间、入窝和从窝回到空椅或同色末端。 */
+    public needsKennelUnlock(): boolean {
+        if (!this.isCanClick || this.refillingChairs.size || this.busyRoomIds.size || !this.curLevelConfig) return false;
+        const rooms = this.gameMainObj.roomNodes;
+        const chairs = this.curLevelConfig.chairs;
+        let movable = false;
+        for (let i = 0; i < chairs.length; i++) {
+            if (!chairs[i].isVisible) continue;
+            const top = this.GetTopDogSlot(i);
+            const dogs = chairs[i].dogs;
+            if (top < dogs.length - 1 && rooms.some(room => room.roomState === RoomState.Free &&
+                room.sleepDogColor > 0 && (top < 0 || dogs[top] === room.sleepDogColor))) return false;
+            if (top < 0 || this.IsSlotCrystal(i, top)) continue;
+            movable = true;
+            if (rooms.some(room => room.roomState === RoomState.Free && !room.sleepDogColor)) return false;
+            if (chairs.some((dest, j) => dest.isVisible && j !== i && this.IsCanChange(i, j))) return false;
+        }
+        return movable && !this.isFinalDelivery();
+    }
 
-        // 1) 收集所有占用槽位。
-        //    ⚠️ 带冰晶 / 锤子的格子**不参与**洗牌：冰晶狗本身不能动，颜色一变
-        //    "锤子该配哪只狗"就说不清了；锤子跟着狗的颜色走，换色等于换了把锤子。
-        const slots: { chair: number, slot: number, color: number }[] = [];
-        for (let i = 0; i < cfg.chairs.length; i++)
-        {
-            if (!cfg.chairs[i].isVisible) continue;
-            const dogs: number[] = cfg.chairs[i].dogs;
-            for (let j = 0; j < dogs.length; j++)
-            {
-                if (dogs[j] <= 0) continue;
-                if (this.GetSlotFlag(i, j) != SlotFlag.Normal) continue;
-                slots.push({ chair: i, slot: j, color: dogs[j] });
+    /** 仅重排可见椅子的已占位置。锤子固定，水晶和炸弹跟狗移动。 */
+    public ShuffleBoard(): boolean {
+        if (this.levelState !== LevelState.Playing || !this.curLevelConfig || !this.isCanClick ||
+            this.busyRoomIds.size || this.refillingChairs.size) return false;
+        const chairs = this.curLevelConfig.chairs;
+        const slots: {chair: number, slot: number, color: number, flag: SlotFlag, pair?: CrystalPair}[] = [];
+        const pairs = this.crystalPairs.filter(p => !p.broken);
+        const holders = new Set(pairs.map(p => p.holderColor));
+        for (let i = 0; i < chairs.length; i++) {
+            if (!chairs[i].isVisible) continue;
+            const dogs = chairs[i].dogs;
+            const end = this.GetTopDogSlot(i);
+            if (end >= 2 && dogs[end] === dogs[end - 1] && dogs[end] === dogs[end - 2]) continue;
+            for (let j = 0; j <= end; j++) {
+                const flag = this.GetSlotFlag(i, j);
+                if (!dogs[j] || flag === SlotFlag.Hammer) continue;
+                const pair = flag === SlotFlag.Crystal
+                    ? pairs.find(p => p.crystalChair === i && p.crystalSlot === j) : undefined;
+                if (flag === SlotFlag.Crystal && !pair) continue;
+                slots.push({chair: i, slot: j, color: dogs[j], flag, pair});
             }
         }
         if (slots.length < 2) return false;
-
-        // 2) Fisher-Yates 洗颜色序列
-        const colors: number[] = [];
-        for (let k = 0; k < slots.length; k++) colors.push(slots[k].color);
-        for (let k = colors.length - 1; k > 0; k--)
-        {
-            const r: number = Math.floor(Math.random() * (k + 1));
-            const t: number = colors[k];
-            colors[k] = colors[r];
-            colors[r] = t;
+        const shuffled = slots.slice();
+        const colors = chairs.map(c => c.dogs.slice());
+        // 先验证候选布局，避免水晶压住任意一把锤子所需的颜色。
+        for (let attempt = 0; attempt < 64; attempt++) {
+            for (let k = shuffled.length - 1; k > 0; k--) {
+                const j = Math.floor(Math.random() * (k + 1));
+                [shuffled[k], shuffled[j]] = [shuffled[j], shuffled[k]];
+            }
+            if (!slots.some((s, k) => s.color !== shuffled[k].color || s.flag !== shuffled[k].flag)) continue;
+            slots.forEach((s, k) => colors[s.chair][s.slot] = shuffled[k].color);
+            if (slots.some((s, k) => shuffled[k].pair &&
+                colors[s.chair].slice(0, s.slot).some(color => holders.has(color)))) continue;
+            slots.forEach((s, k) => {
+                const dog = shuffled[k];
+                chairs[s.chair].dogs[s.slot] = dog.color;
+                this.SetSlotFlag(s.chair, s.slot, dog.flag);
+                if (dog.pair) {
+                    dog.pair.crystalChair = s.chair;
+                    dog.pair.crystalSlot = s.slot;
+                }
+            });
+            this.moveHistory.length = 0;
+            return true;
         }
-
-        // 3) 写回；全同色时洗了等于没洗，报 false 让界面别白播一遍动画
-        let moved: boolean = false;
-        for (let k = 0; k < slots.length; k++)
-        {
-            if (slots[k].color != colors[k]) moved = true;
-            cfg.chairs[slots[k].chair].dogs[slots[k].slot] = colors[k];
-        }
-        if (moved) this.moveHistory.length = 0;
-        return moved;
+        return false;
     }
 
     /** 兼容只记录下一关的旧存档。 */
@@ -1326,19 +1316,24 @@ export class GameDataManager implements IManager {
         if (this.levelState != LevelState.Playing) return;
         this.isCanClick = true;
         this.gameMainObj?.setDeliverySpeed(1);
-        this.gameMainObj?.resetTimerWarning();
         this.levelState = isWin ? LevelState.Win : LevelState.Lose;
         if (isWin && this.gameMode == BattleMode.Main && this.curFightLevelId > this.mainClearedLevel)
         {
             if (this.gmLevel != null) this.gmCleared = this.curFightLevelId;
             else CacheManager.instance.setInt("MainClearedLevel", this.curFightLevelId);
         }
+        // 立即保存下次进入的关卡，当前关卡号留给结算、打点和下一关按钮。
+        if (isWin && this.gameMode === BattleMode.Main && this.gmLevel == null)
+        {
+            const next = Math.min(this.curFightLevelId + 1, this.datas.data.length);
+            if (next > this.mainLevel) CacheManager.instance.setInt("FightLevelId", next);
+        }
         // Firebase 关卡打点：仅主线模式过关上报；拼图 / 日历玩法不参与。
         if (isWin && this.gameMode == BattleMode.Main)
             FirebaseAnalytics.logLevelComplete(this.curFightLevelId);
 
         // 过关 / 失败音效。
-        // 挂在这里而不是 ShowResult 里：FinishLevel 是**所有**关卡出口（超时 / 清盘 /
+        // 挂在这里而不是 ShowResult 里：FinishLevel 是**所有**关卡出口（失败 / 清盘 /
         // 调试入口）的唯一汇合点，且函数开头已经做了 `levelState != Playing` 的早退
         // ⇒ 天然幂等，连点或重复回调都不会把音效叠两遍。
         // 先出声再弹窗：结算框有 0.2s 左右的弹出动画，声音跟着动画一起起才有反馈感。
@@ -1355,12 +1350,12 @@ export class GameDataManager implements IManager {
         // 只有 PlayEndHover / PlayEndHoverByRoomId 会还。而换关时 RefreshAllSlot 走的
         // DogNode.StopAnim() **不还**（它只停 one-shot / 拖尾 / 剪辑，见 DogNode.ts:480）——
         // 也就是说这个漏**不会自愈**。
-        // 于是：倒计时归零时玩家正选中一根椅子（狗悬在半空）⇒ 最多 6 只 AnimDog 漏掉，
+        // 于是：结束关卡时玩家正选中一根椅子（狗悬在半空）⇒ 最多 6 只 AnimDog 漏掉，
         // 它们 node.active 还是 true（GetUnusedAnimDog 打开过），下一关就变成骑在椅子上的
         // 幽灵狗；池子一共 12 只，**两次**就把悬浮功能整个搞停（GetUnusedAnimDog 会返回
         // null 并打日志，之后选中椅子不再有悬浮）。
         //
-        // 放在 FinishLevel 是因为**所有**关卡出口都汇到这里（超时 / 清盘 / 调试用的
+        // 放在 FinishLevel 是因为**所有**关卡出口都汇到这里（失败 / 清盘 / 调试用的
         // onClickEvent），所以这一处就够，不用在每个出口各写一遍。
         // 判据见 level_tools/verify_level_loop.py 第 15 项。
         if (this.gameMainObj != null)
@@ -1407,7 +1402,7 @@ export class GameDataManager implements IManager {
     // 所以规则极简：过关 -> 从还没解锁的碎片里随机挑一片 -> 写缓存。
     //
     // 为什么挂在 FinishLevel 而不是结算弹窗里：FinishLevel 是**所有**关卡出口
-    // （超时 / 清盘 / 调试入口）的唯一汇合点，而且开头就有 `levelState != Playing`
+    // （失败 / 清盘 / 调试入口）的唯一汇合点，而且开头就有 `levelState != Playing`
     // 的早退，天然幂等 —— 连点、重复回调都不会解锁两片。
 
     public getPuzzleState() {
@@ -1557,38 +1552,21 @@ export class GameDataManager implements IManager {
         this.SetLevelCfgById(isNext ? this.curFightLevelId + 1 : this.curFightLevelId);
     }
 
-    /** 复活一次补多少秒。纯平衡参数，随时可调（正式值等策划定） */
-    public static readonly REVIVE_EXTRA_SECONDS: number = 30;
-
     /** 打完第几关弹出「引导评价」。改这一行就能换关，不用翻 ShowResult */
     public static readonly RATE_POPUP_LEVEL = LevelRules.RATE_POPUP_LEVEL;
 
-    /**
-     * 复活：把**同一盘棋继续下去**，只补时间，不重铺。
-     *
-     * 和「重玩」是两条不同的路：
-     *   · 重玩 = `OnResultButton(false)` → `SetLevelCfgById(当前关)` → 重新铺盘（进度全丢）
-     *   · 复活 = 这一支 → 盘面原样保留，`levelState` 回到 Playing，倒计时重新给一段
-     * 原先是同一个函数（`onClickRevive` 直接调 `onResultButton(false)`），
-     * 玩家看到「复活」、拿到「重玩」—— 那是个**功能缺口**，不是动画问题。
-     *
-     * 只有 `Lose` 才允许复活：赢了没有"复活"这一说，而 `Playing` 期间这个弹窗根本不存在。
-     * 这个早退同时也是**幂等保护** —— 连点两下只补一次时间。
-     */
+    /** 复活沿用原盘与累计耗时。 */
     public ReviveLevel(): void
     {
         if (this.levelState != LevelState.Lose) return;
 
-        this.curTime = GameDataManager.REVIVE_EXTRA_SECONDS;
         this.levelState = LevelState.Playing;
 
         // 盘面**不重铺** ⇒ `_levelHasDogs` 不用动（它记的是"这一关开局有没有狗"，
         // 复活不改这个事实）。`FinishLevel` 里清掉的 curSelectChairIdx/curSelectRoomIdx
         // 也保持 -1：复活后没有选中任何东西，玩家要重新点。
         //
-        // 倒计时 Label 必须显式刷一次，理由见 GameMainObj.RefreshTimeText 的注释。
         if (this.gameMainObj != null) {
-            this.gameMainObj.RefreshTimeText();
             // 复活沿用原盘，立即校验房子并补扫满排。飞行中的批次由落地回调接续。
             if (!this.busyChairIds.size) this.CheckDogFlyToCar();
         }
@@ -1632,7 +1610,7 @@ export class GameDataManager implements IManager {
     // 只保存搬动涉及的位置。关卡时间、门、解锁状态和道具库存不回滚。
     private readonly moveHistory: {
         chairs: { id: number, dogs: number[], flags: number[] }[],
-        roomId: number, roomColor: DogColor, hammer: number, bombRoom: number, timeRoom: number
+        roomId: number, roomColor: DogColor, hammer: number, bombRoom: number
     }[] = [];
 
     // 广告结束后只允许自动撤销发起广告时的那一步。
@@ -1653,7 +1631,7 @@ export class GameDataManager implements IManager {
         });
         if (this.moveHistory.length >= 3) this.moveHistory.shift();
         this.moveHistory.push({
-            chairs, roomId, bombRoom: this.bombInRoom, timeRoom: this.timeBonusInRoom,
+            chairs, roomId, bombRoom: this.bombInRoom,
             roomColor: roomId ? this.gameMainObj.GetRoomNode(roomId).sleepDogColor : DogColor.None,
             hammer: this.hammerInRoom.get(roomId) || 0
         });
@@ -1682,7 +1660,6 @@ export class GameDataManager implements IManager {
                 if (step.hammer) this.hammerInRoom.set(step.roomId, step.hammer);
                 else this.hammerInRoom.delete(step.roomId);
                 this.bombInRoom = step.bombRoom;
-                this.timeBonusInRoom = step.timeRoom;
                 this.gameMainObj.GetRoomNode(step.roomId).CreateWithColor(step.roomColor);
             }
             this.gameMainObj.RefreshCrystalOverlays();
@@ -1713,11 +1690,6 @@ export class GameDataManager implements IManager {
                     {
                         this.SetSlotFlag(chairId, i, SlotFlag.Hammer);
                         this.hammerInRoom.delete(this.curSelectRoomIdx);
-                    }
-                    if (this.timeBonusInRoom == this.curSelectRoomIdx)
-                    {
-                        this.SetSlotFlag(chairId, i, SlotFlag.TimeBonus);
-                        this.timeBonusInRoom = 0;
                     }
                     // 炸弹狗从窝里搬回椅子：标记跟着狗一起回来
                     if (this.bombInRoom == this.curSelectRoomIdx)
@@ -1841,7 +1813,6 @@ export class GameDataManager implements IManager {
                         this.SetSlotFlag(fromChairId, topSlot, SlotFlag.Normal);
                         if (movedFlag == SlotFlag.Hammer)
                             this.hammerInRoom.set(roomId, movedColor);
-                        if (movedFlag == SlotFlag.TimeBonus) this.timeBonusInRoom = roomId;
                         if (movedFlag == SlotFlag.Bomb)
                             this.bombInRoom = roomId;
                     }
@@ -1923,14 +1894,6 @@ export class GameDataManager implements IManager {
                         if (pair != null) this.gameMainObj.PlayHammerBreakFromChair(i, hammerSlot);
                     }
                     // 同色消除里有炸弹狗 ⇒ 爆炸帧动画 + 喷花（必须在清 flags 之前摘标记）
-                    const clockSlot = chairData.flags?.indexOf(SlotFlag.TimeBonus) ?? -1;
-                    if (clockSlot >= 0)
-                    {
-                        // 先入账，避免飞行期间倒计时归零。
-                        const seconds = 10;
-                        this.curTime += seconds;
-                        this.gameMainObj.PlayTimeBonus(i, clockSlot, seconds);
-                    }
                     const bombSlot: number = this.GetBombSlot(i);
                     if (this.ConsumeBombAt(i))
                     {
