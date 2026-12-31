@@ -85,6 +85,8 @@ namespace Slot.Game
             points.Add(p);
         }
 
+        internal Vector3 CutCenter { get; private set; }
+
         internal bool Slice(Vector3 normal,float offset,out FruitSolid keep,out FruitSolid chip)
         {
             keep=new FruitSolid();
@@ -115,6 +117,7 @@ namespace Slot.Game
             Vector3 pivot=Vector3.zero;
             foreach (var p in rim) pivot+=p;
             pivot/=rim.Count;
+            keep.CutCenter=chip.CutCenter=pivot;
             Vector3 x=(rim[0]-pivot).normalized, y=Vector3.Cross(normal,x);
             float Angle(Vector3 p)=>Mathf.Atan2(Vector3.Dot(p-pivot,y),Vector3.Dot(p-pivot,x));
             rim.Sort((a,b)=>Angle(a).CompareTo(Angle(b)));

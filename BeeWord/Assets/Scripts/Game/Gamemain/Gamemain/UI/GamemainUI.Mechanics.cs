@@ -19,6 +19,7 @@ namespace Slot.Game
         float laneWidth=HalfWidth,bank;
         float grazeUntil,slowUntil,priorScale,ownedScale,lastBuzz=-10;
         int grazes;
+        DodgeChain chain;
         TextMeshProUGUI dodgeLabel,tipLabel;
 
         static Rigidbody MovingPart(Transform t)
@@ -75,6 +76,8 @@ namespace Slot.Game
         void SetupMechanics()
         {
             grazes=0;
+            chain=default;
+            dodgeLabel.alpha=0;
             grazeUntil=0;
             dodgeLabel.text="";
             bool spring=Level.Uses(BeltFeature.Spring);
@@ -125,7 +128,8 @@ namespace Slot.Game
         {
             grazes++;
             grazeUntil=Time.unscaledTime+.68f;
-            dodgeLabel.text="极限闪避  × "+grazes;
+            int reward=chain.Add(Time.time);
+            dodgeLabel.text="极限闪避   +"+reward+"    "+chain.Count+" 连击";
             Buzz();
             if(ownedScale>0 || Time.timeScale<=0 || Time.unscaledTime<slowUntil+.36f) return;
             priorScale=Time.timeScale;
@@ -145,6 +149,7 @@ namespace Slot.Game
         void TickDodge()
         {
             if(ownedScale>0 && Time.unscaledTime>=slowUntil) StopSlowMotion();
+            if(chain.Count>0 && Time.time>=chain.Until) chain.Break();
             float left=Mathf.Max(0,grazeUntil-Time.unscaledTime);
             dodgeLabel.alpha=Mathf.Clamp01(left*5);
             dodgeLabel.transform.localScale=Vector3.one*(1+.2f*Mathf.Clamp01((left-.49f)*6));

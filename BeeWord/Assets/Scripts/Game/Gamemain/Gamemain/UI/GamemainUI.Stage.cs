@@ -27,6 +27,19 @@ namespace Slot.Game
             return t;
         }
 
+        Material StagePaint(int tint,bool bright)
+        {
+            int key=bright?~tint:tint;
+            if (!paints.TryGetValue(key,out var mat))
+            {
+                mat=new Material(stageShader);
+                mat.SetColor("_Tint",Hex(tint));
+                mat.SetFloat("_Kind",bright?-2:-1);
+                paints.Add(key,mat);
+            }
+            return mat;
+        }
+
         Transform Shape(Transform parent,Vector3 at,Vector3 size,int tint,bool ball=false,bool bright=false,bool physical=false)
         {
             var obj=GameObject.CreatePrimitive(ball?PrimitiveType.Sphere:PrimitiveType.Cube);
@@ -36,14 +49,7 @@ namespace Slot.Game
             t.localScale=size;
             var col=obj.GetComponent<Collider>();
             if (!physical) { col.enabled=false; Destroy(col); }
-            int key=bright?~tint:tint;
-            if (!paints.TryGetValue(key,out var mat))
-            {
-                mat=new Material(stageShader);
-                mat.SetColor("_Tint",Hex(tint));
-                mat.SetFloat("_Kind",bright?-2:-1);
-                paints.Add(key,mat);
-            }
+            var mat=StagePaint(tint,bright);
             obj.GetComponent<Renderer>().sharedMaterial=mat;
             return t;
         }
@@ -93,10 +99,107 @@ namespace Slot.Game
             Shape(world,new Vector3(0,-1,9),new Vector3(14,.3f,37),0x151C30);
             Shape(world,new Vector3(0,4,29),new Vector3(18,18,.3f),0x38243D);
             Shape(world,new Vector3(0,4,28.6f),new Vector3(8,8,.24f),0xFF8B51,true,true);
+            finishStripe=Node("Finish stripe",deck.transform,Vector3.zero);
             for(int i=0;i<12;i++)
-                Shape(deck.transform,new Vector3(-2.31f+i*.42f,.012f,Finish),new Vector3(.39f,.01f,.22f),0xFFE291,false,true);
+                Shape(finishStripe,new Vector3(-2.31f+i*.42f,.012f,Finish),new Vector3(.39f,.01f,.22f),0xFFE291,false,true);
             BuildSprings();
             BuildNinja();
+            BuildCrest();
+        }
+
+        Transform scarf,scarfTip,elbow,forearm,secondSleeve,secondEdge;
+        Mesh waveMesh,arcMesh;
+        MeshRenderer arc;
+        readonly Vector3[] arcPoints=new Vector3[14];
+        int arcCount;
+
+        MeshRenderer LightMesh(Transform parent,Mesh mesh,int tint)
+        {
+            parent.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=parent.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial=StagePaint(tint,true);
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows=false;
+            return renderer;
+        }
+
+        static int[] StripIndices(int segments)
+        {
+            var indices=new int[segments*6];
+            for(int i=0;i<segments;i++)
+            {
+                int a=i*2,b=i*6;
+                indices[b]=a; indices[b+1]=a+1; indices[b+2]=a+2;
+                indices[b+3]=a+2; indices[b+4]=a+1; indices[b+5]=a+3;
+            }
+            return indices;
+        }
+
+        void BuildBladeLights()
+        {
+            // Keep the bright spine on the collision plane. The two side streaks trail behind it.
+            var points=new Vector3[34];
+            for(int i=0;i<=16;i++)
+            {
+                float u=i/8f-1, width=.055f*(1-u*u);
+                points[2*i]=new Vector3(-width,u*2.5f,0);
+                points[2*i+1]=new Vector3(width,u*2.5f,0);
+            }
+            waveMesh=new Mesh { name="Tapered blade",vertices=points,triangles=StripIndices(16) };
+            arcMesh=new Mesh { name="Sword sweep" };
+            arcMesh.MarkDynamic();
+            arcMesh.vertices=arcPoints;
+            arcMesh.triangles=StripIndices(6);
+            arc=LightMesh(Node("Sword sweep",world,Vector3.zero),arcMesh,0xFFFFFF);
+            arc.enabled=false;
+        }
+
+        void DrawWave(Transform root,int color)
+        {
+            LightMesh(root,waveMesh,color);
+            var spine=Node("White edge",root,new Vector3(0,0,-.012f));
+            spine.localScale=new Vector3(.34f,.99f,1);
+            LightMesh(spine,waveMesh,0xFFFFFF);
+            for(int sign=-1;sign<=1;sign+=2)
+            {
+                var wake=Node("Trailing streak",root,new Vector3(sign*.087f,sign*.36f,.19f));
+                wake.localScale=new Vector3(.17f,.62f,1);
+                wake.localRotation=Quaternion.Euler(sign*6,0,sign*1.6f);
+                LightMesh(wake,waveMesh,color);
+            }
+        }
+
+        Transform ActiveBlade=>Level.Boss && direction>0 ? secondEdge : blade;
+
+        void TraceSword()
+        {
+            var edge=ActiveBlade;
+            Vector3 tip=world.InverseTransformPoint(edge.TransformPoint(Vector3.up*.5f));
+            Vector3 inner=world.InverseTransformPoint(edge.TransformPoint(Vector3.up*.29f));
+            if(arcCount==0) arc.sharedMaterial=StagePaint(move.Color,true);
+            int count=Mathf.Min(6,arcCount);
+            for(int i=count;i>0;i--)
+            {
+                arcPoints[2*i]=arcPoints[2*i-2];
+                arcPoints[2*i+1]=Vector3.Lerp(arcPoints[2*i-1],arcPoints[2*i],i/6f);
+            }
+            arcPoints[0]=tip;
+            arcPoints[1]=inner;
+            for(int i=count+1;i<=6;i++)
+                arcPoints[2*i]=arcPoints[2*i+1]=arcPoints[2*count];
+            arcCount=count+1;
+            arcMesh.vertices=arcPoints;
+            arcMesh.RecalculateBounds();
+            arc.enabled=count>0;
+        }
+
+        static void FitSleeve(Transform part,Vector3 start,Vector3 end,float width)
+        {
+            Vector3 axis=end-start;
+            part.localPosition=(start+end)*.5f;
+            if(axis.sqrMagnitude>.00001f)
+                part.localRotation=Quaternion.FromToRotation(Vector3.up,axis.normalized);
+            part.localScale=new Vector3(width,axis.magnitude+.26f,width);
         }
 
         void BuildNinja()
@@ -108,16 +211,30 @@ namespace Slot.Game
             Shape(ninja,new Vector3(0,2.04f,-.82f),new Vector3(1.73f,.57f,.34f),0x100E20,true);
             Shape(ninja,new Vector3(0,2.47f,-.05f),new Vector3(2.29f,.31f,1.94f),red,true);
             Shape(ninja,new Vector3(0,1.14f,0),new Vector3(1.98f,.45f,1.64f),red,true);
-            Shape(ninja,new Vector3(-1.3f,1.32f,.37f),new Vector3(1.85f,.32f,.15f),red).localEulerAngles=new Vector3(0,0,-16);
+            BuildBladeLights();
+            scarf=Node("Scarf knot",ninja,new Vector3(-.71f,1.22f,.36f));
+            Shape(scarf,Vector3.left*.57f,new Vector3(1.23f,.33f,.15f),red,true);
+            scarfTip=Node("Scarf tip",scarf,Vector3.left*1.08f);
+            Shape(scarfTip,Vector3.left*.48f,new Vector3(1.12f,.25f,.12f),0xBD193B,true);
+            Shape(ninja,new Vector3(0,.22f,-.1f),new Vector3(2.16f,.33f,1.36f),0x372A47,true);
+            Shape(ninja,new Vector3(0,.24f,-.79f),new Vector3(.32f,.32f,.1f),gold).localEulerAngles=new Vector3(0,0,45);
             for(int s=-1;s<=1;s+=2)
             {
                 Shape(ninja,new Vector3(.41f*s,2.05f,-.999f),new Vector3(.47f,.12f,.052f),0xFFED92,true,true).localEulerAngles=new Vector3(0,0,s*16);
                 Shape(ninja,new Vector3(.59f*s,.64f,-.49f),new Vector3(.18f,1.73f,.18f),0x534562).localEulerAngles=new Vector3(0,0,s*40);
             }
             Shape(ninja,new Vector3(0,2.47f,-1),Vector3.one*.27f,gold).localEulerAngles=new Vector3(0,0,45);
-            Shape(ninja,new Vector3(-.94f,.51f,-.62f),new Vector3(.65f,1.31f,.72f),ink,true);
+            secondSleeve=Shape(ninja,Vector3.zero,Vector3.one,ink,true);
+            for(int side=-1;side<=1;side+=2)
+            {
+                var pad=Shape(ninja,new Vector3(side*.92f,.97f,-.32f),new Vector3(.74f,.55f,.85f),0x393954,true);
+                pad.localEulerAngles=new Vector3(0,0,-side*20);
+                Shape(ninja,new Vector3(side*.97f,.87f,-.36f),new Vector3(.76f,.11f,.86f),gold,true).localRotation=pad.localRotation;
+            }
             arm=Node("Shoulder",ninja,new Vector3(.77f,.89f,-.48f));
             sleeve=Shape(arm,Vector3.zero,Vector3.one,ink,true);
+            elbow=Shape(arm,Vector3.zero,Vector3.one*.49f,0x30334F,true);
+            forearm=Shape(arm,Vector3.zero,Vector3.one,0x3F405F,true);
             wrist=Node("Sword hand",arm,Vector3.zero);
             Shape(wrist,Vector3.zero,new Vector3(.16f,1.13f,.16f),0x721D36);
             Shape(wrist,Vector3.zero,Vector3.one*.57f,0x434361,true);

@@ -93,6 +93,7 @@ namespace Slot.Game
             f.paint.SetColor("_Tint",Hex(spec.Skin));
             f.paint.SetColor("_Pulp",Hex(spec.Pulp));
             f.paint.SetFloat("_Kind",index);
+            f.paint.SetVector("_Radii",spec.Radius*size);
             t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=f.paint;
             f.initial=f.solid.Volume;
             if (!display)
@@ -151,6 +152,10 @@ namespace Slot.Game
 
         void ResetRun()
         {
+            arcCount=0;
+            arc.enabled=false;
+            kick=0;
+            foreach(var drop in spray) if(drop.node) drop.node.gameObject.SetActive(false);
             StopSlowMotion();
             PositionDeck(0,true);
             foreach(var pad in pads) pad.gameObject.SetActive(false);
@@ -162,6 +167,8 @@ namespace Slot.Game
             if(landing) Destroy(landing.gameObject);
             landing=null;
             if(offhand) offhand.gameObject.SetActive(false);
+            crest.gameObject.SetActive(false);
+            finishStripe.gameObject.SetActive(true);
             dropTime=Level.DropEvery;
             dropNumber=0;
             steer=stride=0;
@@ -175,11 +182,18 @@ namespace Slot.Game
 
         void StartRun(int kind)
         {
+            if(daily && DailyCourse.DateId(System.DateTime.Now)!=course.Day)
+            {
+                Choose();
+                return;
+            }
             ResetRun();
+            StartChallenge();
             SetPanels(false,false);
             PrepareBoss();
             SetupMechanics();
-            cue.text="第 "+(levelIndex+1)+" 关   "+Level.Name;
+            SelectCrest();
+            if(story) cue.text="第 "+(levelIndex+1)+" 关   "+Level.Name;
             cue.color=Color.white;
             player=Spawn(kind,new Vector3(0,3.1f,0),false);
             InitMode();
@@ -187,8 +201,8 @@ namespace Slot.Game
             {
                 int lane=i%3;
                 float x=i<2?(i==0?-1.22f:1.22f):(lane-1)*1.47f;
-                var f=Spawn((kind+i+1)%Types.Length,new Vector3(x,Random.Range(2f,4f),i<2?.08f:1.35f+(i-2)/3*1.38f),false);
-                f.body.velocity=new Vector3(Random.Range(-1f,1f),0,0);
+                var f=Spawn((kind+i+1)%Types.Length,new Vector3(x,Roll(dropRoll,2f,4f),i<2?.08f:1.35f+(i-2)/3*1.38f),false);
+                f.body.velocity=new Vector3(Roll(dropRoll,-1f,1f),0,0);
             }
             crown=Node("Player marker",world,Vector3.zero);
             for(int i=-1;i<=1;i+=2)
@@ -201,27 +215,36 @@ namespace Slot.Game
         // Shoulder, grip and torso move together. Keep the release angle in the belt's XY plane.
         void Pose(Vector3 hand,float roll,float turn)
         {
-            ninja.localRotation=Quaternion.Euler(0,turn,0);
+            float load=Mathf.Abs(turn)/24f;
+            ninja.localRotation=Quaternion.Euler(-load*5,turn,-turn*.22f);
+            ninja.localPosition=new Vector3(turn*.008f,-load*.13f,Finish+3);
+            scarf.localRotation=Quaternion.Euler(0,turn*.63f,-15+7*Mathf.Sin(Time.time*5)-load*26);
+            scarfTip.localRotation=Quaternion.Euler(0,0,16*Mathf.Sin(Time.time*5-.9f)-turn*.7f);
+            Vector3 support=new Vector3(-.94f,.19f,-.79f);
             if(offhand && offhand.gameObject.activeSelf)
             {
                 bool left=direction>0;
-                offhand.rotation=Quaternion.Euler(0,0,left?roll:32);
-                offhand.localPosition=left?hand+Vector3.left*.86f:new Vector3(-1,.76f,-1.14f);
+                float blend=left && cutsLeft>0 ? Mathf.SmoothStep(0,1,Mathf.Min(
+                    strokeTime/Mathf.Max(.001f,windup),(windup+Strike+Recovery-strokeTime)/Recovery)) : 0;
+                offhand.rotation=Quaternion.Euler(0,0,Mathf.Lerp(32,roll,blend));
+                support=Vector3.Lerp(new Vector3(-1,.76f,-1.14f),hand+Vector3.left*.86f,blend);
+                offhand.localPosition=support;
                 if(left) { hand=Guard; roll=-28; }
             }
             wrist.localPosition=hand-arm.localPosition;
             wrist.rotation=Quaternion.Euler(0,0,roll);
+            FitSleeve(secondSleeve,new Vector3(-.82f,.94f,-.48f),support,.55f);
             Vector3 reach=wrist.localPosition;
-            sleeve.localPosition=reach*.5f;
-            sleeve.localRotation=Quaternion.FromToRotation(Vector3.up,reach.normalized);
-            sleeve.localScale=new Vector3(.57f,reach.magnitude+.31f,.57f);
+            elbow.localPosition=reach*.49f+new Vector3(.27f,-.32f-load*.13f,.04f);
+            FitSleeve(sleeve,Vector3.zero,elbow.localPosition,.56f);
+            FitSleeve(forearm,elbow.localPosition,reach,.47f);
         }
 
         float Tempo(Vector2 range)=>Mathf.Lerp(range.x,range.y,phase);
 
         void BeginStroke(bool first)
         {
-            if(!royale && levelIndex==0) direction=-1;
+            if(story && levelIndex==0) direction=-1;
             else if(first || style!=CutStyle.Parallel) direction=-direction;
             strokeTime=0;
             released=false;
@@ -233,8 +256,13 @@ namespace Slot.Game
             if(cutsLeft==0)
             {
                 wait-=dt;
-                if(wait>0) return;
-                phase=royale?ArenaPhase:Mathf.Clamp01(player.body.position.z/Finish);
+                if(wait>0) { Pose(Guard+Vector3.up*(.035f*Mathf.Sin(Time.time*4)),-28,0); return; }
+                phase=RunProgress;
+                if(Level.Boss && SlashChallenges.Phase(phase)>bossPhase)
+                {
+                    BossStage();
+                    return;
+                }
                 PrepareAttack();
                 BeginStroke(true);
             }
@@ -243,6 +271,11 @@ namespace Slot.Game
             float raisedRoll=-direction*26;
             switch(style)
             {
+                case CutStyle.Return: raised=new Vector3(.18f+direction,1.33f,-1.05f); raisedRoll=-direction*68; break;
+                case CutStyle.Gate: raised=new Vector3(.16f+direction*.82f,2.07f,-.94f); raisedRoll=-direction*21; break;
+                case CutStyle.Echo: raised=new Vector3(.2f+direction*.62f,.58f,-1.23f); raisedRoll=-direction*77; break;
+                case CutStyle.Fan: raised=new Vector3(.18f+direction*.98f,2.16f,-1.06f); raisedRoll=-direction*58; break;
+                case CutStyle.Barrage: raised=new Vector3(.26f+direction*.86f,.52f,-.92f); raisedRoll=-direction*71; break;
                 case CutStyle.Draw: raised=new Vector3(-.22f,.32f,-1.12f); raisedRoll=direction*87; break;
                 case CutStyle.Cross: raised.y=2.04f; raisedRoll=-direction*52; break;
                 case CutStyle.Parallel: raised.x=.28f+direction*.94f; raisedRoll=-direction*8; break;
@@ -261,13 +294,15 @@ namespace Slot.Game
             if(t<impact)
             {
                 float f=t/impact;
-                Pose(Vector3.Lerp(raised,contact,f*f),Mathf.Lerp(raisedRoll,tilt,f*f),-direction*20*(1-f*f));
+                Pose(Vector3.Lerp(raised,contact,f*f)+Vector3.back*(.92f*f*(1-f)),Mathf.Lerp(raisedRoll,tilt,f*f),-direction*20*(1-f*f));
+                TraceSword();
                 return;
             }
             if(!released)
             {
                 // Sample the exact key pose even when the render frame skipped the release time.
                 Pose(contact,tilt,0);
+                TraceSword();
                 EmitSlash();
                 released=true;
                 return;
@@ -276,8 +311,11 @@ namespace Slot.Game
             {
                 float f=(t-impact)/(1-impact);
                 Pose(Vector3.Lerp(contact,low,f),Mathf.Lerp(tilt,direction*106,f),direction*24*f);
+                TraceSword();
                 return;
             }
+            arc.enabled=false;
+            arcCount=0;
             float back=Mathf.SmoothStep(0,1,(strokeTime-windup-Strike)/Recovery);
             Pose(Vector3.Lerp(low,Guard,back),Mathf.Lerp(direction*106,-28,back),direction*24*(1-back));
             if(strokeTime<windup+Strike+Recovery) return;
@@ -286,13 +324,15 @@ namespace Slot.Game
             {
                 cue.text="";
                 wait=Tempo(restInterval)*Level.Rest;
+                if(endless) wait*=Mathf.Max(.55f,1-.06f*(tier-1));
+                if(Level.Boss) wait*=1-.11f*(bossPhase-1);
                 if(wave%5==0) wait+=.78f;
             }
         }
 
         void EmitSlash()
         {
-            Transform edge=Level.Boss && direction>0 ? offhand.GetChild(2) : blade;
+            Transform edge=ActiveBlade;
             Vector3 source=world.InverseTransformPoint(edge.position);
             Vector3 axis=world.InverseTransformDirection(edge.up);
             float distance=Mathf.Max(.1f,source.z-(royale && targetFruit!=null && targetFruit.body?targetFruit.body:player.body).position.z);
@@ -304,8 +344,7 @@ namespace Slot.Game
                 travel=distance,speed=Mathf.Max(1f,distance/duration-BeltRate) };
             s.light=Node("Diagonal cut",world,source);
             s.light.localRotation=Quaternion.Euler(0,0,-Mathf.Atan(s.slope)*Mathf.Rad2Deg);
-            Shape(s.light,Vector3.zero,new Vector3(.065f,5,.043f),move.Color,false,true);
-            Shape(s.light,new Vector3(0,0,-.028f),new Vector3(.027f,5,.026f),0xFFFFFF,false,true);
+            DrawWave(s.light,move.Color);
             s.warning=Shape(world,Vector3.zero,Vector3.one,0xFFAB56,false,true);
             PositionSlash(s);
             slashes.Add(s);
@@ -326,6 +365,71 @@ namespace Slot.Game
             s.warning.localRotation=Quaternion.AngleAxis(bank,Vector3.forward);
             s.warning.localScale=new Vector3(.044f,.012f,1.64f);
             s.warning.gameObject.SetActive(f>.7f);
+        }
+
+        struct Droplet
+        {
+            internal Transform node;
+            internal Vector3 velocity;
+            internal float life,diameter;
+        }
+        readonly Droplet[] spray=new Droplet[56];
+        readonly System.Random sprayRoll=new System.Random(1841);
+        int sprayIndex;
+        float kick;
+
+        void Spray(Fruit fruit,Vector3 point,Vector3 normal,float fraction)
+        {
+            bool hero=fruit==player;
+            float strength=Mathf.Sqrt(fraction*2);
+            if(hero) kick=.014f+.032f*strength;
+            int count=(hero?8:3)+(int)((hero?12:4)*strength);
+            Vector3 tangent=Vector3.Cross(Vector3.forward,normal);
+            int tint=Types[fruit.kind].Pulp;
+            for(int i=0;i<count;i++)
+            {
+                ref var drop=ref spray[sprayIndex];
+                sprayIndex=(sprayIndex+1)%spray.Length;
+                if(!drop.node)
+                    drop.node=Shape(world,Vector3.zero,Vector3.one,tint,true);
+                var renderer=drop.node.GetComponent<Renderer>();
+                renderer.sharedMaterial=StagePaint(tint,false);
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                drop.node.position=point;
+                drop.node.gameObject.SetActive(true);
+                drop.velocity=fruit.body.velocity*.36f+Vector3.up*Roll(sprayRoll,1,3.1f)
+                    +normal*Roll(sprayRoll,-2.6f,2.6f)+tangent*Roll(sprayRoll,-1,1)
+                    +Vector3.forward*Roll(sprayRoll,-1.9f,.8f);
+                drop.life=Roll(sprayRoll,.24f,.5f);
+                drop.diameter=Roll(sprayRoll,.038f,.095f)*(.55f+strength)*fruit.size;
+                drop.node.localScale=Vector3.one*drop.diameter;
+            }
+        }
+
+        void TickSpray(float dt)
+        {
+            if(kick>0)
+            {
+                lens.transform.localPosition+=new Vector3(Mathf.Sin(kick*270),Mathf.Cos(kick*210),0)*kick;
+                kick=Mathf.Max(0,kick-Time.unscaledDeltaTime*.37f);
+            }
+            for(int i=0;i<spray.Length;i++)
+            {
+                ref var drop=ref spray[i];
+                if(!drop.node || !drop.node.gameObject.activeSelf) continue;
+                drop.velocity.y-=13*dt;
+                drop.node.position+=drop.velocity*dt;
+                drop.life-=dt;
+                if(drop.life<=0 || drop.node.localPosition.y<.015f)
+                {
+                    drop.node.gameObject.SetActive(false);
+                    continue;
+                }
+                drop.node.localScale=new Vector3(1,1,1+.23f*drop.velocity.magnitude)
+                    *(drop.diameter*Mathf.Clamp01(drop.life*8));
+                if(drop.velocity.sqrMagnitude>.001f)
+                    drop.node.rotation=Quaternion.FromToRotation(Vector3.forward,drop.velocity);
+            }
         }
 
         void Cut(Fruit f,Slash s)
@@ -357,6 +461,7 @@ namespace Slot.Game
                 ShowSkill(f,"果汁爆发 · 加速 2 秒");
             }
             Vector3 old=f.solid.Center;
+            Spray(f,t.TransformPoint(chip.CutCenter-old),n,chip.Volume/f.solid.Volume);
             var piece=Node("Slice",world,t.localPosition+t.localRotation*(chip.Center-old));
             piece.localRotation=t.localRotation;
             var chipMesh=chip.Build();
@@ -370,9 +475,19 @@ namespace Slot.Game
             Destroy(piece.gameObject,1.1f); Destroy(mat,1.12f); Destroy(chipMesh,1.12f);
             f.body.position+=t.rotation*(keep.Center-old);
             f.solid=keep;
-            if(f.leaves) Destroy(f.leaves.gameObject);
+            if(f.leaves)
+            {
+                Vector3 stem=f.leaves.localPosition+old;
+                if((Vector3.Dot(local,stem)-d)*(Vector3.Dot(local,chip.Center)-d)>0)
+                {
+                    f.leaves.SetParent(piece,true);
+                    f.leaves.localPosition=stem-chip.Center;
+                    f.leaves=null;
+                }
+                else f.leaves.localPosition=stem-keep.Center;
+            }
             Apply(f);
-            if(f==player) { flash=.22f; grazeUntil=0; StopSlowMotion(); Buzz(); }
+            if(f==player) { flash=.22f; chain.Break(); grazeUntil=0; StopSlowMotion(); Buzz(); }
             if(f.Ratio<lossThreshold)
             {
                 if(f==player) EndRun(false);
@@ -391,7 +506,8 @@ namespace Slot.Game
             if(!playing) return;
             float dt=Time.fixedDeltaTime;
             stride+=BeltRate*dt;
-            PositionDeck(royale?ArenaPhase:Mathf.Clamp01(player.body.position.z/Finish),false);
+            TickChallenge(dt);
+            PositionDeck(endless?Mathf.Repeat(elapsed,30f)/30f:RunProgress,false);
             if (player.body.position.y < -2f) { EndRun(false); return; }
             for (int i=fruits.Count-1;i>=0;i--)
             {
@@ -404,7 +520,7 @@ namespace Slot.Game
                 float lateral=f==player?steer:RivalSteering(f,dt,acc);
                 Mobility(f,ref lateral,ref acc);
                 // 保留前后碰撞空间，逐渐把所有选手带到同一个对决区。
-                float forward=royale?Mathf.Clamp((Mathf.Min(9f,1.4f+stride)-b.position.z)*1.45f,-2.5f,2.5f):BeltRate;
+                float forward=(royale||endless)?Mathf.Clamp((Mathf.Min(9f,1.4f+stride)-b.position.z)*1.45f,-2.5f,2.5f):BeltRate;
                 float zAccel=b.worldCenterOfMass.y<.85f?12f:1.4f;
                 b.AddForce(new Vector3(Mathf.Clamp((lateral-v.x)*10,-acc,acc),0,
                     Mathf.Clamp((forward-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
@@ -426,7 +542,7 @@ namespace Slot.Game
             }
             if(!playing) return;
             if(royale) TickArena();
-            else if(player.body.position.z>=Finish) EndRun(true);
+            else if(!endless && player.body.position.z>=Finish) EndRun(true);
         }
 
         void Update()
@@ -434,7 +550,16 @@ namespace Slot.Game
             if(!world) return;
             float dt=Time.deltaTime;
             Follow(player==null?0:Mathf.Clamp(player.body.position.z,0,Finish));
-            if(!playing) { if(player==null) ArrangeChoices(); return; }
+            TickSpray(dt);
+            if(!playing)
+            {
+                if(player==null)
+                {
+                    if(daily && DailyCourse.DateId(System.DateTime.Now)!=course.Day) RefreshRoster();
+                    ArrangeChoices();
+                }
+                return;
+            }
             TickDodge();
             ReadSteering();
             UpdateDrops(dt);
@@ -457,6 +582,10 @@ namespace Slot.Game
             if(world) { ResetRun(); Destroy(world.gameObject); }
             if(lens) lens.targetTexture=null;
             if(screen){screen.Release(); Destroy(screen);}
+            if(cardSprite) Destroy(cardSprite);
+            if(cardTexture) Destroy(cardTexture);
+            if(waveMesh) Destroy(waveMesh);
+            if(arcMesh) Destroy(arcMesh);
             if(rubber) Destroy(rubber);
             foreach(var material in surfaces) if(material) Destroy(material);
             foreach(var mat in paints.Values) Destroy(mat);

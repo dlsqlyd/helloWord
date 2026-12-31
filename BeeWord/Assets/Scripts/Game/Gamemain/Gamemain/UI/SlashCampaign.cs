@@ -1,7 +1,7 @@
 namespace Slot.Game
 {
-    // 顺序对应招式表。组合按关卡距离循环，首领半程后改用第二套刀序。
-    internal enum CutStyle { Diagonal, Chain, Cross, Parallel, Draw }
+    // 顺序对应招式表。组合按关卡距离循环，首领在 33% 和 70% 换阶段。
+    internal enum CutStyle { Diagonal, Chain, Cross, Parallel, Draw, Fan, Barrage, Return, Gate, Echo }
 
     internal sealed class SwordMove
     {
@@ -37,7 +37,9 @@ namespace Slot.Game
     internal static class SlashCampaign
     {
         const CutStyle D=CutStyle.Diagonal, C=CutStyle.Chain, X=CutStyle.Cross,
-            P=CutStyle.Parallel, I=CutStyle.Draw;
+            P=CutStyle.Parallel, I=CutStyle.Draw, F=CutStyle.Fan, B=CutStyle.Barrage,
+            R=CutStyle.Return, G=CutStyle.Gate, E=CutStyle.Echo;
+        const BeltFeature S=BeltFeature.Spring, Q=BeltFeature.Squeeze, T=BeltFeature.Tilt;
 
         // 名称、刀数、蓄力秒、连刀间隔倍率、飞行时间倍率、预警色
         internal static readonly SwordMove[] Sword={
@@ -45,7 +47,12 @@ namespace Slot.Game
             new("追身连斩",2,.34f,1,1,0xFFAC45),
             new("十字斩",2,.53f,.80f,1.06f,0xFF5470),
             new("平行斩",3,.49f,.94f,1.08f,0x9F94FF),
-            new("居合斩",1,.82f,1,.52f,0xFFE65A)
+            new("居合斩",1,.82f,1,.52f,0xFFE65A),
+            new("双刀扇斩",4,.74f,.94f,.96f,0xFF763B),
+            new("疾风五连",5,.88f,.84f,.92f,0xFF4268),
+            new("回旋三斩",3,.65f,1.04f,1,0x4DFFE1),
+            new("合门四斩",4,.79f,.99f,1.04f,0xC2ABFF),
+            new("残影追击",3,.76f,1.07f,.93f,0xFF8FA0)
         };
 
         // 名称、目标秒数、开场对手数、补投间隔秒（0关闭）、对手上限、休息倍率、AI反应秒、刀序、巨瓜、首领
@@ -65,15 +72,28 @@ namespace Slot.Game
             new("摇摆厨房",33,4,5,7,1.3f,.22f,new[]{D,C,P},features:BeltFeature.Tilt),
             new("弹跳突围",38,4,4,7,1.18f,.19f,new[]{C,P,X,D},features:BeltFeature.Spring|BeltFeature.Squeeze),
             new("刀尖平衡",45,5,5,8,1.12f,.16f,new[]{X,D,I,C,P},boss:true,
-                features:BeltFeature.Spring|BeltFeature.Squeeze|BeltFeature.Tilt)
+                features:BeltFeature.Spring|BeltFeature.Squeeze|BeltFeature.Tilt),
+            new("折返练习",34,3,6,6,1.29f,.21f,new[]{R,D,C,R},features:S),
+            new("逆风回旋",37,4,5,7,1.21f,.19f,new[]{D,R,X,C},features:T),
+            new("巨瓜夹道",40,4,5,8,1.17f,.18f,new[]{P,R,D,I},true,false,Q),
+            new("踏空折返",42,5,4,8,1.12f,.17f,new[]{R,X,F,D},features:S|T),
+            new("碧风剑客",48,4,5,8,1.08f,.16f,new[]{R,C,D},false,true,S|T),
+            new("合门试炼",36,3,6,6,1.27f,.20f,new[]{G,D,P},features:Q),
+            new("倾斜双门",40,4,5,7,1.19f,.18f,new[]{G,C,X,R},features:T),
+            new("果雨围城",42,5,4,9,1.15f,.17f,new[]{F,D,G,I},true,false,S),
+            new("窄桥突围",45,4,5,7,1.11f,.16f,new[]{P,R,G,X},features:T|Q),
+            new("紫电守门人",52,4,5,8,1.06f,.15f,new[]{G,P,D},true,true,T|Q),
+            new("残影初现",38,3,6,6,1.24f,.19f,new[]{E,D,C},features:T),
+            new("弹道追踪",42,4,5,8,1.16f,.17f,new[]{E,R,P,I},features:S|Q),
+            new("乱刃果园",45,5,4,9,1.12f,.16f,new[]{B,D,E,G},true,false,S|T),
+            new("极限刀阵",48,5,5,8,1.09f,.15f,new[]{E,X,R,G,F,I},features:S|Q|T),
+            new("赤月影主",60,5,5,9,1.04f,.14f,new[]{E,R,G},true,true,S|Q|T)
         };
-        static readonly CutStyle[] Fury={I,X,C,P,X,I,C};
-
         internal static CutStyle Move(int level,int wave,float progress)
         {
             var stage=Levels[level];
-            var sequence=stage.Boss && progress>=.5f ? Fury : stage.Moves;
-            return sequence[wave%sequence.Length];
+            if(stage.Boss) return SlashChallenges.BossMove(level,SlashChallenges.Phase(progress),wave);
+            return stage.Moves[wave%stage.Moves.Length];
         }
 
         internal static int Stars(float ratio,bool won)=>!won?0:ratio>=.8f?3:ratio>=.5f?2:1;

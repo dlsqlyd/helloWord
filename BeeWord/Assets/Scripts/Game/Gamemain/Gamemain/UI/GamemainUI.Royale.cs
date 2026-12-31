@@ -15,14 +15,12 @@ namespace Slot.Game
         readonly float[] finalistRatios=new float[Types.Length];
         TextMeshProUGUI menuHint,passiveLabel;
         GameObject previousStage,followingStage;
-        Image storyTab,royaleTab;
-        bool royale;
         float arenaTime,noticeUntil;
         int earnedStars;
         Fruit targetFruit;
 
         float ArenaPhase=>Mathf.Clamp01(arenaTime/Arena.Seconds);
-        bool CanPick(int i)=>previewAllFruit || earnedStars>=SlashRoster.Traits[i].Stars;
+        bool CanPick(int i)=>daily?i==course.Fruit:previewAllFruit || earnedStars>=SlashRoster.Traits[i].Stars;
 
         int TotalStars()
         {
@@ -38,16 +36,14 @@ namespace Slot.Game
         void RefreshRoster()
         {
             earnedStars=TotalStars();
-            previousStage.SetActive(!royale);
-            followingStage.SetActive(!royale);
-            storyTab.color=Hex(royale?0x8197AE:0xFFCD72);
-            royaleTab.color=Hex(royale?0x8DE6D8:0x8197AE);
             menuHint.text="累计 "+earnedStars+" ★   /   "+(royale?"10 果对决，活到最后":"按每关最高星解锁水果");
+            RefreshModeMenu();
             for(int i=0;i<Types.Length;i++)
             {
                 var t=SlashRoster.Traits[i];
                 var label=fruitLabels[i];
                 string line=CanPick(i)?t.Caption:"还需 "+(t.Stars-earnedStars)+" ★ 解锁";
+                if(daily) line=CanPick(i)?"今日出战 · "+t.Caption:"非今日水果";
                 label.text=Types[i].Name+"  "+Types[i].Mass.ToString("0.##")+" kg"+
                     "\n<size=80%><color=#FFCD72>"+line+"</color></size>";
                 label.alpha=CanPick(i)?1:.72f;
@@ -59,6 +55,7 @@ namespace Slot.Game
         {
             if(!CanPick(i))
             {
+                if(daily) { menuHint.text="请选择今日水果 · "+Types[course.Fruit].Name; return; }
                 var t=SlashRoster.Traits[i];
                 menuHint.text=Types[i].Name+" · "+t.Caption+"   /   累计 "+t.Stars+" ★ 解锁";
                 return;
