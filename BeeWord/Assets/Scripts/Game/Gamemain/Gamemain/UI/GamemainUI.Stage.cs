@@ -54,6 +54,20 @@ namespace Slot.Game
             return t;
         }
 
+        // 背景花瓣只沿护栏外侧飘落，不挡刀口。
+        readonly Transform[] petals=new Transform[24];
+        void Atmosphere()
+        {
+            for(int i=0;i<petals.Length;i++)
+            {
+                var petal=petals[i];
+                float t=Time.time*(.77f+.06f*(i%5))+i*2.71f;
+                petal.localPosition=new Vector3((i%2==0?1:-1)*(3.65f+.77f*Mathf.Sin(t)),
+                    7-Mathf.Repeat(t,7.7f),Mathf.Repeat(i*7.37f,26)+.5f*Mathf.Cos(t));
+                petal.localRotation=Quaternion.Euler(t*78,t*53,t*95);
+            }
+        }
+
         void BuildStage()
         {
             world=Node("SlashFruit • Lantern works",null,Origin);
@@ -68,11 +82,11 @@ namespace Slot.Game
             rubber=new PhysicMaterial("Spring conveyor"){bounciness=.1f,staticFriction=.18f,dynamicFriction=.13f,
                 bounceCombine=PhysicMaterialCombine.Maximum};
             deck=MovingPart(Node("Tilting deck",world,Vector3.zero));
-            var belt=Shape(deck.transform,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x355660,false,false,true);
+            var belt=Shape(deck.transform,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x305669,false,false,true);
             belt.name="Conveyor";
             belt.GetComponent<Collider>().sharedMaterial=rubber;
             for(int j=0;j<38;j++)
-                ribs.Add(Shape(deck.transform,new Vector3(0,.003f,0),new Vector3(5.1f,.006f,.034f),0x192F40));
+                ribs.Add(Shape(deck.transform,new Vector3(0,.003f,0),new Vector3(5.1f,.006f,.034f),0x253F54));
             Node("Rear bumper",world,new Vector3(0,2,-2)).gameObject.AddComponent<BoxCollider>().size=
                 new Vector3(5.4f,6,.14f);
             for(int side=-1;side<=1;side+=2)
@@ -84,21 +98,33 @@ namespace Slot.Game
                 Shape(rail,new Vector3(0,.44f,0),new Vector3(.19f,.045f,29),0xFFB953,false,true);
                 var wall=Node("Side bumper",rail,new Vector3(0,3,0)).gameObject.AddComponent<BoxCollider>();
                 wall.size=new Vector3(.18f,7,29);
-                Shape(world,new Vector3(6*side,2,10),new Vector3(.3f,15,40),0x1D3040);
+                var wallPanel=Shape(world,new Vector3(6*side,3,10),new Vector3(.3f,22,40),0x293054);
+                wallPanel.GetComponent<Renderer>().sharedMaterial.SetFloat("_Kind",-4);
+                Shape(deck.transform,new Vector3(2.34f*side,.009f,10),new Vector3(.045f,.005f,29),0x57BCBC,false,true);
+                Shape(world,new Vector3(5.18f*side,5.3f,10),new Vector3(.65f,.35f,37),0x873239);
                 for(int j=-1;j<=8;j++)
                 {
                     float z=3.4f*j;
                     Shape(world,new Vector3(side*5.5f,2,z),new Vector3(.46f,14,.42f),0x602F30);
                     Shape(world,new Vector3(side*4.5f,4,z),new Vector3(.07f,4,.07f),0x36223B);
-                    Shape(world,new Vector3(side*4.5f,2.45f,z),new Vector3(.82f,1.18f,.82f),0xFF572C,true);
+                    Shape(world,new Vector3(side*4.5f,2.45f,z),new Vector3(.82f,1.18f,.82f),0xFF652A,true,true);
                     for(int k=-1;k<=1;k+=2)
                         Shape(world,new Vector3(side*4.5f,2.45f+k*.5f,z),new Vector3(.56f,.12f,.56f),0xFFBA49,false,true);
                     Shape(world,new Vector3(side*3,-.4f,z),new Vector3(.55f,.28f,.9f),0xC39057);
                 }
             }
             Shape(world,new Vector3(0,-1,9),new Vector3(14,.3f,37),0x151C30);
-            Shape(world,new Vector3(0,4,29),new Vector3(18,18,.3f),0x38243D);
-            Shape(world,new Vector3(0,4,28.6f),new Vector3(8,8,.24f),0xFF8B51,true,true);
+            var horizon=Shape(world,new Vector3(0,4,29),new Vector3(42,52,.3f),0x412342);
+            horizon.GetComponent<Renderer>().sharedMaterial.SetFloat("_Kind",-3);
+            for(int i=0;i<petals.Length;i++)
+                petals[i]=Shape(world,Vector3.zero,new Vector3(.14f,.065f,.036f),i%3==0?0xFFC491:0xFC8796,true,true);
+            Shape(world,new Vector3(0,7.2f,25),new Vector3(12,.44f,.72f),0xB63C32);
+            Shape(world,new Vector3(0,7.58f,25),new Vector3(12.6f,.34f,.96f),0x28203B);
+            Shape(world,new Vector3(0,6.12f,25),new Vector3(11,.27f,.48f),0xB63C32);
+            Shape(world,new Vector3(0,6.64f,24.6f),new Vector3(.84f,1.24f,.24f),0xF8A63F);
+            for(int side=-1;side<=1;side+=2)
+                Shape(world,new Vector3(4.4f*side,3.5f,25),new Vector3(.61f,7.5f,.63f),0xB63C32);
+            Shape(world,new Vector3(0,3.6f,28.6f),new Vector3(8,8,.24f),0xFFAC64,true,true);
             finishStripe=Node("Finish stripe",deck.transform,Vector3.zero);
             for(int i=0;i<12;i++)
                 Shape(finishStripe,new Vector3(-2.31f+i*.42f,.012f,Finish),new Vector3(.39f,.01f,.22f),0xFFE291,false,true);
@@ -211,6 +237,17 @@ namespace Slot.Game
             Shape(ninja,new Vector3(0,2.04f,-.82f),new Vector3(1.73f,.57f,.34f),0x100E20,true);
             Shape(ninja,new Vector3(0,2.47f,-.05f),new Vector3(2.29f,.31f,1.94f),red,true);
             Shape(ninja,new Vector3(0,1.14f,0),new Vector3(1.98f,.45f,1.64f),red,true);
+            Shape(ninja,new Vector3(0,1.68f,-.84f),new Vector3(1.63f,.56f,.39f),0x303453,true);
+            Shape(ninja,new Vector3(0,2.94f,.25f),new Vector3(.74f,.73f,.7f),ink,true);
+            Shape(ninja,new Vector3(0,3.07f,.25f),new Vector3(.76f,.12f,.72f),red,true);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Shape(ninja,new Vector3(.395f*side,2.06f,-1.034f),new Vector3(.08f,.106f,.025f),0x451934,true);
+                Shape(ninja,new Vector3(.52f*side,1.76f,-1.002f),new Vector3(.34f,.045f,.056f),0xFF6851,true)
+                    .localEulerAngles=new Vector3(0,0,side*24);
+                Shape(ninja,new Vector3(.57f*side,.59f,-.61f),new Vector3(.14f,1.38f,.096f),0x865877)
+                    .localEulerAngles=new Vector3(0,0,side*44);
+            }
             BuildBladeLights();
             scarf=Node("Scarf knot",ninja,new Vector3(-.71f,1.22f,.36f));
             Shape(scarf,Vector3.left*.57f,new Vector3(1.23f,.33f,.15f),red,true);
@@ -245,6 +282,7 @@ namespace Slot.Game
 
         void Follow(float z)
         {
+            if(playing) Atmosphere();
             float aspect=(float)Screen.width/Screen.height;
             if (!screen || Mathf.Abs(screen.width/(float)screen.height-aspect)>.005f)
             {

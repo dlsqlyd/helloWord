@@ -129,7 +129,7 @@ namespace Slot.Game
             grazes++;
             grazeUntil=Time.unscaledTime+.68f;
             int reward=chain.Add(Time.time);
-            dodgeLabel.text="极限闪避   +"+reward+"    "+chain.Count+" 连击";
+            dodgeLabel.text="极限擦边   +"+reward+"    "+chain.Count+" 连击";
             Buzz();
             if(ownedScale>0 || Time.timeScale<=0 || Time.unscaledTime<slowUntil+.36f) return;
             priorScale=Time.timeScale;

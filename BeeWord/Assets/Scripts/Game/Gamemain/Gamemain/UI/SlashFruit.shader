@@ -25,17 +25,33 @@ Shader "SlashFruit/Orchard"
     o.world=mul(unity_ObjectToWorld,v.vertex).xyz;
     o.p=v.vertex.xyz+_Origin.xyz;
     o.flesh=v.texcoord.x;
+    if(_Kind>=0 && o.flesh<.5)
+     o.normal=UnityObjectToWorldNormal(normalize(o.p/max(.001,_Radii.xyz*_Radii.xyz)));
     return o;
    }
    float4 frag(v2f i):SV_Target {
     float3 c=_Tint.rgb;
+    if (_Kind < -3.5) {
+     float2 cell=frac(i.world.zy*float2(1.47,1.12));
+     float grid=smoothstep(.025,.065,min(cell.x,cell.y));
+     float warmth=saturate(1-abs(i.world.y-2.6)*.36);
+     return float4(lerp(float3(.032,.025,.065),float3(.56,.15,.069),grid*warmth*warmth),1);
+    }
+    if (_Kind < -2.5) {
+     float h=saturate((i.world.y-1)*.079);
+     float3 sky=lerp(float3(.98,.21,.073),float3(.052,.035,.145),smoothstep(0,1,h));
+     return float4(sky,1);
+    }
     if (_Kind < -1.5) return float4(c,1);
     float3 p=i.p;
     if (_Kind>=0) {
      float a=atan2(p.z,p.x+.00001);
      if (_Kind<.5) c*=.52+.48*smoothstep(-.3,.3,sin(a*9+sin(p.y*16)*.43));
      else if (_Kind==6) c*=.8+.2*abs(sin(a*6+p.y*20)*cos(a*6-p.y*20));
-     else c*=.85+.15*sin(37*p.x+61*p.z)*cos(49*p.y);
+     else if (_Kind==5) c=lerp(c,float3(.52,.56,1),.26*saturate(p.y/_Radii.y+.6));
+     else if (_Kind==3 || _Kind==7 || _Kind==8)
+      c=lerp(c,float3(1,.60,.18),.42*smoothstep(.0,1.0,p.y/_Radii.y+.25*sin(a*3)));
+     else c*=.94+.06*sin(87*p.x+91*p.z)*cos(99*p.y);
      if(i.flesh>.5) {
       float3 q=p/max(_Radii.xyz,.001);
       float r=length(q);
@@ -69,7 +85,10 @@ Shader "SlashFruit/Orchard"
     float rim=pow(saturate(1-dot(n,v)),3);
     float spec=pow(saturate(dot(normalize(l+v),n)),28);
     c=c*(float3(.43,.46,.56)+.72*saturate(dot(l,n)))+float3(.085,.052,.027)*rim;
-    if (_Kind>=0) c+=.2*spec;
+    if (_Kind>=0) {
+     c+=.36*spec+float3(.32,.17,.08)*rim;
+     c+=.08*saturate(n.y+.2);
+    }
     return float4(c,1);
    }
    ENDCG

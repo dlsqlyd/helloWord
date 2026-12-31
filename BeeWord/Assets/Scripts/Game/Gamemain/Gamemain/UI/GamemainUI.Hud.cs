@@ -157,7 +157,7 @@ namespace Slot.Game
             hudFont=TMP_FontAsset.CreateFontAsset(typeface);
             viewport=Rect(transform,"Arena",.5f,.5f,1,1).gameObject.AddComponent<RawImage>();
             menu=Rect(transform,"Pick a fruit",.5f,.5f,1,1);
-            Panel(menu,0x091327,.23f,.5f,.5f,1,1);
+            Panel(menu,0x091327,.035f,.5f,.5f,1,1);
             Panel(menu,0x10182B,.98f,.5f,.912f,1,.176f);
             Label(menu,"SLASH  FRUIT",.5f,.956f,.8f,.043f,0xFFF1C4,48).fontStyle=FontStyles.Bold|FontStyles.Italic;
             Panel(menu,0xFF7549,1,.166f,.954f,.134f,.003f);
@@ -169,10 +169,14 @@ namespace Slot.Game
                 int index=i;
                 Vector2 p=ChoicePosition(i);
                 var spec=Types[i];
-                var plate=Card(menu,0x10233C,p.x,p.y-.047f,.425f,.058f);
+                var mat=Card(menu,0x213951,p.x,p.y-.005f,.418f,.122f);
+                mat.color=new Color(.24f,.48f,.62f,.11f);
+                var accent=Card(menu,spec.Skin,p.x,p.y-.017f,.175f,.009f);
+                var shade=accent.color;shade.a=.25f;accent.color=shade;
+                var plate=Card(menu,0x0C192E,p.x,p.y-.047f,.418f,.055f);
                 Card(plate.transform,spec.Skin,.045f,.5f,.026f,.57f);
                 fruitLabels[i]=Label(plate.transform,"",.51f,.5f,.93f,.94f,0xFFFFFF,32);
-                var area=Panel(menu,0,0,p.x,p.y,.445f,.14f);
+                var area=Panel(menu,0,0,p.x,p.y,.428f,.129f);
                 area.raycastTarget=true;
                 var button=area.gameObject.AddComponent<Button>();
                 button.targetGraphic=plate;
@@ -210,7 +214,12 @@ namespace Slot.Game
             Panel(results,0x050D1D,.69f,.5f,.5f,1,1);
             Card(results,0x263F59,.5f,.505f,.904f,.604f);
             Card(results,0x101F35,.5f,.505f,.894f,.598f);
-            resultMode=Label(results,"",.5f,.758f,.78f,.035f,0x83E7DB,32);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Panel(results,0x589494,.8f,.5f+side*.305f,.758f,.145f,.002f);
+                Card(results,0xFFBE5B,.5f+side*.218f,.758f,.014f,.007f).transform.localRotation=Quaternion.Euler(0,0,45);
+            }
+            resultMode=Label(results,"",.5f,.758f,.41f,.035f,0x83E7DB,32);
             verdict=Label(results,"",.5f,.691f,.82f,.081f,0xFFF2CF,74);
             award=Label(results,"",.5f,.618f,.80f,.057f,0xFFCB65,52);
             score=Label(results,"",.5f,.558f,.82f,.048f,0xE3F1FF,36);
@@ -247,6 +256,8 @@ namespace Slot.Game
 
         void SetPanels(bool choosing,bool finished)
         {
+            lens.farClipPlane=choosing?4.5f:65;
+            lens.backgroundColor=Hex(choosing?0x152942:0x302344);
             menu.gameObject.SetActive(choosing);
             results.gameObject.SetActive(finished);
             hud.gameObject.SetActive(!choosing && !finished);
@@ -270,8 +281,8 @@ namespace Slot.Game
             {
                 var t=fruits[i].mesh.transform;
                 var p=ChoicePosition(i);
-                t.position=lens.ViewportToWorldPoint(new Vector3(p.x,p.y+.019f,depth));
-                t.localScale=Vector3.one*(height*.039f/Types[i].Radius.y);
+                t.position=lens.ViewportToWorldPoint(new Vector3(p.x,p.y+.016f,depth));
+                t.localScale=Vector3.one*(height*.034f/Types[i].Radius.y);
                 t.rotation=lens.transform.rotation*Quaternion.Euler(-12,Time.time*31+37*i,10);
             }
         }
@@ -353,7 +364,13 @@ namespace Slot.Game
             }
             nextButton.SetActive(won && levelIndex+1<SlashCampaign.Levels.Length);
             verdict.text=won && levelIndex==SlashCampaign.Levels.Length-1?"终章通关！":won && Level.Boss?"首领击破！":won?"突破刀阵！":player.Ratio<lossThreshold?"果肉不足":"掉出传送带";
-            score.text=Types[player.kind].Name+"   剩余 "+(player.Ratio*100).ToString("0.0")+"%   极限闪避 "+grazes+" 次";
+            if(Training && !won && player.body.position.z>=Finish && player.Ratio>=lossThreshold)
+            {
+                verdict.text="还差 "+(RequiredDodges-dodges)+" 次主动闪避";
+                award.text="看准起手，横移躲开刀光";
+            }
+            score.text=Types[player.kind].Name+"   剩余 "+(player.Ratio*100).ToString("0.0")+"%   "+
+                (Training?"主动闪避 "+dodges+" 次   ":"")+"擦边 "+grazes+" 次";
         }
     }
 }

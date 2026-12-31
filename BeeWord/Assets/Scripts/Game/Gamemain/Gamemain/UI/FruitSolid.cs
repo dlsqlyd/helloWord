@@ -40,16 +40,16 @@ namespace Slot.Game
             var solid=new FruitSolid();
             Vector3 Point(int i,int j)
             {
-                float a=i*Mathf.PI/6, b=(j-4)*Mathf.PI/8;
+                float a=i*Mathf.PI/8, b=(j-4)*Mathf.PI/8;
                 if (j==0 || j==8) return Vector3.up*(j==0?-radii.y:radii.y);
                 return Vector3.Scale(radii,new Vector3(Mathf.Cos(a)*Mathf.Cos(b),Mathf.Sin(b),Mathf.Sin(a)*Mathf.Cos(b)));
             }
-            for (int i=0;i<12;i++)
+            for (int i=0;i<16;i++)
             for (int j=0;j<8;j++)
             {
                 var poly=new List<Vector3>{Point(i,j),Point(i,j+1)};
-                if (j<7) poly.Add(Point((i+1)%12,j+1));
-                if (j>0) poly.Add(Point((i+1)%12,j));
+                if (j<7) poly.Add(Point((i+1)%16,j+1));
+                if (j>0) poly.Add(Point((i+1)%16,j));
                 solid.Add(poly,false);
             }
             solid.Measure();

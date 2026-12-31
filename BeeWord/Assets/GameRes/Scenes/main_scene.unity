@@ -365,7 +365,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1068066444}
-  - component: {fileID: 1068066445}
   m_Layer: 0
   m_Name: drop_layer
   m_TagString: Untagged
@@ -388,19 +387,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1758350024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1068066445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1068066443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9df5d1124ce544043a658f5cc23c5a70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropItem: {fileID: 0}
 --- !u!1 &1121767717
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,7 +513,6 @@ GameObject:
   - component: {fileID: 1466809376}
   - component: {fileID: 1466809379}
   - component: {fileID: 1466809377}
-  - component: {fileID: 1466809380}
   m_Layer: 0
   m_Name: main_camera
   m_TagString: MainCamera
@@ -634,19 +619,6 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!114 &1466809380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1466809375}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2191975f8d43f4a8ab93b0de5ff6c78d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainBgSp: {fileID: 1422283048}
 --- !u!1 &1746307436
 GameObject:
   m_ObjectHideFlags: 0

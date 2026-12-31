@@ -56,6 +56,8 @@ namespace Slot.Game
         sealed class Slash
         {
             internal Transform light,warning;
+            internal bool moved;
+            internal float startX;
             internal float x,slope,z,speed,aim,travel;
             internal Vector3 source;
             internal readonly HashSet<Fruit> struck=new();
@@ -75,6 +77,16 @@ namespace Slot.Game
         const float Strike=.16f, Recovery=.075f;
         static readonly Vector3 Guard=new Vector3(.83f,.96f,-1.05f);
         bool playing;
+        bool Training=>story && levelIndex==0;
+        const int RequiredDodges=2;
+        int dodges;
+        float aimStart;
+        bool aimedMovement;
+        void TrainingHint()
+        {
+            tipLabel.text=dodges>=RequiredDodges?"闪避完成   ·   保住果肉到终点":
+                "出刀时左右移动躲开   "+dodges+" / "+RequiredDodges;
+        }
         public override void Init() { }
         public override void Refresh()
         {
@@ -112,10 +124,13 @@ namespace Slot.Game
             f.leaves=Node("Leaves",t,new Vector3(0,spec.Radius.y*.92f*size,0));
             if (index!=0 && index!=9)
             {
-                int count=index==6?7:2;
+                if(index!=5 && index!=6)
+                    Shape(f.leaves,new Vector3(0,.049f,0)*size,new Vector3(.045f,.165f,.045f)*size,0x724126)
+                        .localEulerAngles=new Vector3(0,0,14);
+                int count=index==6?9:2;
                 for(int j=0;j<count;j++)
                 {
-                    var leaf=Shape(f.leaves,Vector3.up*(index==6?.13f:.05f),new Vector3(.105f,index==6?.52f:.26f,.08f),0x50AB3E,true);
+                    var leaf=Shape(f.leaves,Vector3.up*(index==6?.13f:.05f),new Vector3(.13f,index==6?.54f:.27f,.058f)*size,j%2==0?0x82D53C:0x318837,true);
                     leaf.localRotation=Quaternion.Euler(0,360f*j/count,index==6?20+j*5:56);
                 }
             }
@@ -192,6 +207,8 @@ namespace Slot.Game
             SetPanels(false,false);
             PrepareBoss();
             SetupMechanics();
+            dodges=0;
+            if(Training) TrainingHint();
             SelectCrest();
             if(story) cue.text="第 "+(levelIndex+1)+" 关   "+Level.Name;
             cue.color=Color.white;
@@ -249,6 +266,7 @@ namespace Slot.Game
             strokeTime=0;
             released=false;
             Telegraph();
+            if(Training){aimStart=player.body.position.x;aimedMovement=false;}
         }
 
         void AnimateSword(float dt)
@@ -340,7 +358,7 @@ namespace Slot.Game
             // 十字斩分两次挥刀，首刀多飞一个连刀间隔，在玩家前进方向汇合。
             if(style==CutStyle.Cross && cutsLeft==2)
                 duration+=Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery)+Strike+Recovery;
-            var s=new Slash { source=source,z=source.z,aim=aim,slope=axis.x/axis.y,
+            var s=new Slash { startX=aimStart,moved=aimedMovement,source=source,z=source.z,aim=aim,slope=axis.x/axis.y,
                 travel=distance,speed=Mathf.Max(1f,distance/duration-BeltRate) };
             s.light=Node("Diagonal cut",world,source);
             s.light.localRotation=Quaternion.Euler(0,0,-Mathf.Atan(s.slope)*Mathf.Rad2Deg);
@@ -442,6 +460,12 @@ namespace Slot.Game
             float distance=f.solid.Clearance(local,d);
             if(distance>=0)
             {
+                if(Training && f==player && s.moved && Mathf.Abs(f.body.position.x-s.startX)>.32f)
+                {
+                    dodges++;
+                    TrainingHint();
+                    if(dodges<=RequiredDodges) ShowSkill(f,dodges==RequiredDodges?"闪避目标完成":"成功躲开！");
+                }
                 if(distance<=grazeDistance)
                 {
                     if(f==player) Graze();
@@ -505,6 +529,11 @@ namespace Slot.Game
         {
             if(!playing) return;
             float dt=Time.fixedDeltaTime;
+            if(Training && Mathf.Abs(steer)>.35f)
+            {
+                aimedMovement=true;
+                foreach(var slash in slashes) slash.moved=true;
+            }
             stride+=BeltRate*dt;
             TickChallenge(dt);
             PositionDeck(endless?Mathf.Repeat(elapsed,30f)/30f:RunProgress,false);
@@ -542,7 +571,7 @@ namespace Slot.Game
             }
             if(!playing) return;
             if(royale) TickArena();
-            else if(!endless && player.body.position.z>=Finish) EndRun(true);
+            else if(!endless && player.body.position.z>=Finish) EndRun(!Training || dodges>=RequiredDodges);
         }
 
         void Update()
