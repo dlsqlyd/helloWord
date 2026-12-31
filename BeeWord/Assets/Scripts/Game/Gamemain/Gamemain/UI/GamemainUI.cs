@@ -84,6 +84,8 @@ namespace Slot.Game
                     effects.spatialBlend=0;
                 }
                 columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf,e_colorGrid6Rtf};
+                alphaTargets.Clear();
+                focusDirty=true;
                 hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); roamTargets.Clear(); slots.Clear();
                 ClearChildren(e_boardRtf);
                 ClearChildren(e_beeRtf);
@@ -174,6 +176,7 @@ namespace Slot.Game
                 if (!slot.IsEmpty && wordIce.ContainsKey(slot.wordId) &&
                     round.Phase(slot.wordId)==TargetPhase.Collecting)
                     Thaw(slot.wordId);
+            RefreshFocus();
         }
 
         private void Update()
@@ -271,6 +274,8 @@ namespace Slot.Game
 
         private void MoveToSlot(GamemainGridObj view)
         {
+            ReleaseFocus(view);
+            focusDirty=true;
             var batch=view.ColorBatchData;
             if (view.orbit) view.orbit.Show(false,batch.batchId);
             var col=columns[batch.column-1];

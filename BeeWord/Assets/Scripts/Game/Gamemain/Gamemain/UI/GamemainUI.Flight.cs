@@ -174,6 +174,7 @@ namespace Slot.Game
                     if (elapsed>=BeeWordConst.HiveClearDuration)
                     {
                         if (!round.RemoveHive(hive)) { Destroy(image.gameObject); yield break; }
+                        ReleaseFocus(hives[hive.id]);
                         Destroy(hives[hive.id].gameObject);
                         hives.Remove(hive.id);
                         grids.Remove(hive.id);

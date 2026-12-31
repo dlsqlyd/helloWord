@@ -23,9 +23,32 @@ namespace Slot.Game
         public bool HasSelection => activeWords.Count != 0 || Completed > 0;
         private readonly bool[] seenColors = new bool[BeeColorRgb.Count];
 
-        private void SelectFirst(int id)
+        // 仅在可用颜色、遮挡或激活词发生变化时通知表现层重新计算。
+        public int TargetRevision { get; private set; }
+
+        private void ActivateWord(int id)
         {
             activeWords.Add(id);
+            TargetRevision++;
+        }
+
+        // 复用派蜂时的未认领列表。单词栏短暂刷新时仍保留原有提示。
+        public void GetCollectibleColors(bool[] colors)
+        {
+            Array.Clear(colors, 0, colors.Length);
+            foreach (int id in activeWords)
+                foreach (var hive in byWord[id])
+                {
+                    if (!hive.CanBeHarvested) continue;
+                    var lists = available[hive.id];
+                    for (int i=0; i<lists.Length; i++)
+                        if (lists[i] != null && lists[i].Count > 0) colors[i]=true;
+                }
+        }
+
+        private void SelectFirst(int id)
+        {
+            ActivateWord(id);
             ExpandTargets();
         }
 
@@ -56,7 +79,7 @@ namespace Slot.Game
         {
             if (id < 0 || PendingStarWord != id) return;
             PendingStarWord = -1;
-            if (Phase(id) == TargetPhase.Frozen) activeWords.Add(id);
+            if (Phase(id) == TargetPhase.Frozen) ActivateWord(id);
             ExpandTargets();
         }
 
@@ -102,7 +125,7 @@ namespace Slot.Game
                     PendingStarWord = slot.wordId;
                     break;
                 }
-                activeWords.Add(slot.wordId);
+                ActivateWord(slot.wordId);
             }
         }
         public int Completed { get; private set; }
@@ -249,6 +272,7 @@ namespace Slot.Game
             if (!target.Lock(bee.beeId)) throw new InvalidOperationException("重复认领蜂巢小格");
             cells[i] = cells[cells.Count - 1];
             cells.RemoveAt(cells.Count - 1);
+            if (cells.Count == 0) TargetRevision++;
             if (!HasSelection) SelectFirst(word);
             else if (cells.Count == 0) ExpandTargets();
             return bee.Launch(target.id);
@@ -327,6 +351,7 @@ namespace Slot.Game
         public bool RemoveHive(Hive hive)
         {
             if (!hive.MarkRemoved()) return false;
+            TargetRevision++;
             foreach (int id in hive.covers)
             {
                 var child = game.GetHive(id);
@@ -355,6 +380,7 @@ namespace Slot.Game
             if (id < 0 || !game.GetWord(id).MarkReplaced()) return false;
             finishedWords.Dequeue();
             activeWords.Remove(id);
+            TargetRevision++;
             Completed++;
             FillBar();
             if (finishedWords.Count == 0)

@@ -15,7 +15,11 @@ namespace Slot.Game
         private const float WordDimAlpha = .15f;
         private int pressedWord = -1;
         private int wordPointer;
-        private readonly Dictionary<CanvasGroup,float> dimmedGroups = new();
+        private const float InactiveHiveAlpha = .35f;
+        private readonly Dictionary<CanvasGroup,float> alphaTargets = new();
+        private bool tilesFocused;
+        private int shownRevision = -1;
+        private bool focusDirty = true;
         private readonly int[] wordColors = new int[BeeColorRgb.Count];
 
         // 与冰层使用相同的字距。整词共享一个命中区，跨字母移动不会取消长按。
@@ -66,11 +70,7 @@ namespace Slot.Game
             System.Array.Clear(wordColors,0,wordColors.Length);
             foreach (var pair in hives)
             {
-                if (game.GetLetter(pair.Key).targetWordId!=id)
-                {
-                    DimForWord(pair.Value);
-                    continue;
-                }
+                if (game.GetLetter(pair.Key).targetWordId!=id) continue;
                 // 含被遮挡的字母，按仍需采集的字形色和背景色匹配。
                 foreach (int cellId in pair.Value.HiveData.cellIds)
                 {
@@ -78,33 +78,69 @@ namespace Slot.Game
                     if (cell.state!=CellState.Collected) wordColors[(int)cell.color]++;
                 }
             }
-            DimUnmatchedTiles();
+            focusDirty=true;
         }
 
         private void UpdateWordHold(Cell cell)
         {
             if (pressedWord<0 || wordTimer!=null || game.GetLetter(cell.hiveId).targetWordId!=pressedWord) return;
-            if (--wordColors[(int)cell.color]==0) DimUnmatchedTiles();
+            if (--wordColors[(int)cell.color]==0) focusDirty=true;
         }
 
-        private void DimUnmatchedTiles()
+        // 长按单词优先于常态提示。色块按下时，蜂巢由 ShowPreview 单独控制。
+        private void RefreshFocus()
         {
-            // 当前列表露出两排半，并覆盖可能仍在上移动画中的下一排。
+            if (!focusDirty && shownRevision==round.TargetRevision) return;
+            focusDirty=false;
+            shownRevision=round.TargetRevision;
+            bool focused=pressedWord>=0 && wordTimer==null;
+            bool guide=round.HasSelection && !round.Complete;
+
+            if (!held || preview<0)
+            {
+                foreach (var pair in hives)
+                {
+                    int word=game.GetLetter(pair.Key).targetWordId;
+                    float alpha=1f;
+                    if (focused) alpha=word==pressedWord ? 1f : WordDimAlpha;
+                    else if (guide && pair.Value.HiveData.CanBeHarvested &&
+                        round.Phase(word)!=TargetPhase.Collecting) alpha=InactiveHiveAlpha;
+                    SetFocusAlpha(pair.Value,alpha,focused);
+                }
+            }
+
+            // 色块只在长按单词期间聚焦，结束时恢复一次。
+            if (!focused && !tilesFocused) return;
+            tilesFocused=focused;
             foreach (var column in columns)
                 for (int i=0;i<Mathf.Min(4,column.childCount);i++)
                 {
                     var tile=column.GetChild(i).GetComponent<GamemainGridObj>();
-                    if (tile && wordColors[(int)tile.ColorBatchData.color]==0) DimForWord(tile);
+                    if (!tile) continue;
+                    int color=(int)tile.ColorBatchData.color;
+                    float alpha=focused && wordColors[color]==0 ? WordDimAlpha : 1f;
+                    SetFocusAlpha(tile,alpha,focused);
                 }
         }
 
-        private void DimForWord(Component view)
+        private void SetFocusAlpha(Component view,float alpha,bool quick)
         {
             var group=view.GetComponent<CanvasGroup>();
+            if (!group && alpha==1f) return;
             if (!group) group=view.gameObject.AddComponent<CanvasGroup>();
-            if (dimmedGroups.ContainsKey(group)) return;
-            dimmedGroups.Add(group,group.alpha);
-            group.alpha=WordDimAlpha;
+            if (alphaTargets.TryGetValue(group,out var previous) && previous==alpha) return;
+            alphaTargets[group]=alpha;
+            group.DOKill();
+            float duration=quick ? .09f : alpha>group.alpha ? .3f : .2f;
+            group.DOFade(alpha,duration).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(view.gameObject);
+        }
+
+        private void ReleaseFocus(Component view)
+        {
+            var group=view.GetComponent<CanvasGroup>();
+            if (!group || !alphaTargets.Remove(group)) return;
+            group.DOKill();
+            group.alpha=1f;
         }
 
         private void EndWordHold()
@@ -112,9 +148,7 @@ namespace Slot.Game
             if (wordTimer!=null) StopCoroutine(wordTimer);
             wordTimer=null;
             pressedWord=-1;
-            foreach (var pair in dimmedGroups)
-                if (pair.Key) pair.Key.alpha=pair.Value;
-            dimmedGroups.Clear();
+            focusDirty=true;
         }
 
         private void BuildTargets(Dictionary<int,Vector3> previous)
@@ -163,9 +197,8 @@ namespace Slot.Game
                 var view=pair.Value;
                 bool lit=selected>=0 && game.GetLetter(pair.Key).targetWordId==selected &&
                     round.Accepts(view.HiveData,color);
-                var group=view.GetComponent<CanvasGroup>();
-                if (!group) group=view.gameObject.AddComponent<CanvasGroup>();
-                group.alpha=selected<0 || lit ? 1f : .53f;
+                if (selected>=0) SetFocusAlpha(view,lit ? 1f : .53f,true);
+                else focusDirty=true;
                 view.transform.localScale=Vector3.one*(lit?1.045f:1);
                 var edge=grids[pair.Key].transform.parent.GetComponent<Image>();
                 edge.color=lit ? new Color(1,.85f,.3f) : Color.white;
