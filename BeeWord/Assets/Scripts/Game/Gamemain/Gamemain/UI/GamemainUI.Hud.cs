@@ -330,6 +330,7 @@ namespace Slot.Game
         void EndRun(bool won)
         {
             if(!playing) return;
+            HideMarks();
             FinishScore();
             StopSlowMotion();
             playing=false;

@@ -1,16 +1,16 @@
 namespace Slot.Game
 {
     // 顺序对应招式表。组合按关卡距离循环，首领在 33% 和 70% 换阶段。
-    internal enum CutStyle { Diagonal, Chain, Cross, Parallel, Draw, Fan, Barrage, Return, Gate, Echo }
+    internal enum CutStyle { Diagonal, Chain, Cross, Parallel, Draw, Fan, Barrage, Return, Gate, Echo, Scissors, Fork, Sweep, Needle, MirrorSweep, MirrorNeedle }
 
     internal sealed class SwordMove
     {
         internal readonly string Name;
-        internal readonly int Count, Color;
+        internal readonly int Count, Color, Blades;
         internal readonly float Charge, Gap, Flight;
-        internal SwordMove(string name,int count,float charge,float gap,float flight,int color)
+        internal SwordMove(string name,int count,float charge,float gap,float flight,int color,int blades=1)
         {
-            Name=name; Count=count; Charge=charge; Gap=gap; Flight=flight; Color=color;
+            Name=name; Count=count; Blades=blades; Charge=charge; Gap=gap; Flight=flight; Color=color;
         }
     }
 
@@ -34,6 +34,38 @@ namespace Slot.Game
         }
     }
 
+    internal readonly struct BladePath
+    {
+        internal readonly float X,Slope;
+        internal BladePath(float x,float slope){ X=x; Slope=slope; }
+
+        // X 是刀面在果心参考高度 0.4 处的位置。方向在蓄力时锁定。
+        internal static BladePath Plan(CutStyle style,int i,float width,float target,int direction)
+        {
+            float sign=i==0?-1:1;
+            float side=System.Math.Abs(target)>.12f?(target>0?1:-1):direction;
+            // 以传送带中线为镜轴，同时反转刀面横坐标和斜率。
+            if(style==CutStyle.MirrorSweep || style==CutStyle.MirrorNeedle) side=-side;
+            switch(style)
+            {
+                case CutStyle.Scissors:
+                    return new BladePath(target+sign*.19f,-sign*.49f);
+                case CutStyle.Fork:
+                    return new BladePath(sign*(.96f+.38f*(width-1.55f)),sign*.36f);
+                case CutStyle.MirrorSweep:
+                case CutStyle.Sweep:
+                    return new BladePath(side*(.36f+(width-.69f)*i*.5f),-side*.32f);
+                case CutStyle.MirrorNeedle:
+                case CutStyle.Needle:
+                    // 两刀压住指定半场，远端第三刀隔出内侧通道。
+                    if(i==0) return new BladePath(-side*(width-.10f),-side*.23f);
+                    if(i==1) return new BladePath(side*.35f,side*.30f);
+                    return new BladePath(side*(width-.21f),-side*.37f);
+                default: throw new System.ArgumentOutOfRangeException(nameof(style));
+            }
+        }
+    }
+
     internal static class SlashCampaign
     {
         const CutStyle D=CutStyle.Diagonal, C=CutStyle.Chain, X=CutStyle.Cross,
@@ -52,7 +84,14 @@ namespace Slot.Game
             new("疾风五连",5,.88f,.84f,.92f,0xFF4268),
             new("回旋三斩",3,.65f,1.04f,1,0x4DFFE1),
             new("合门四斩",4,.79f,.99f,1.04f,0xC2ABFF),
-            new("残影追击",3,.76f,1.07f,.93f,0xFF8FA0)
+            new("残影追击",3,.76f,1.07f,.93f,0xFF8FA0),
+            // Count 是挥刀次数，Blades 是一次出手产生的独立刀面数量。
+            new("剪影双刃",1,.85f,1,1.09f,0xFF7189,2),
+            new("双翼封边",1,.82f,1,1.04f,0x50F1D1,2),
+            new("三线横扫",1,1.04f,1,1.13f,0xFF993E,3),
+            new("三刃穿针",1,1.12f,1,1.09f,0xD69AFF,3),
+            new("反向横扫",1,1.04f,1,1.13f,0xFFCC52,3),
+            new("镜像穿针",1,1.12f,1,1.09f,0x80BCFF,3)
         };
 
         // 名称、目标秒数、开场对手数、补投间隔秒（0关闭）、对手上限、休息倍率、AI反应秒、刀序、巨瓜、首领
@@ -73,20 +112,20 @@ namespace Slot.Game
             new("弹跳突围",38,4,4,7,1.18f,.19f,new[]{C,P,X,D},features:BeltFeature.Spring|BeltFeature.Squeeze),
             new("刀尖平衡",45,5,5,8,1.12f,.16f,new[]{X,D,I,C,P},boss:true,
                 features:BeltFeature.Spring|BeltFeature.Squeeze|BeltFeature.Tilt),
-            new("折返练习",34,3,6,6,1.29f,.21f,new[]{R,D,C,R},features:S),
-            new("逆风回旋",37,4,5,7,1.21f,.19f,new[]{D,R,X,C},features:T),
+            new("折返练习",34,3,6,6,1.29f,.21f,new[]{CutStyle.Scissors,R,D,C},features:S),
+            new("逆风回旋",37,4,5,7,1.21f,.19f,new[]{D,R,CutStyle.Scissors,C},features:T),
             new("巨瓜夹道",40,4,5,8,1.17f,.18f,new[]{P,R,D,I},true,false,Q),
             new("踏空折返",42,5,4,8,1.12f,.17f,new[]{R,X,F,D},features:S|T),
             new("碧风剑客",48,4,5,8,1.08f,.16f,new[]{R,C,D},false,true,S|T),
-            new("合门试炼",36,3,6,6,1.27f,.20f,new[]{G,D,P},features:Q),
-            new("倾斜双门",40,4,5,7,1.19f,.18f,new[]{G,C,X,R},features:T),
-            new("果雨围城",42,5,4,9,1.15f,.17f,new[]{F,D,G,I},true,false,S),
-            new("窄桥突围",45,4,5,7,1.11f,.16f,new[]{P,R,G,X},features:T|Q),
+            new("合门试炼",36,3,6,6,1.27f,.20f,new[]{CutStyle.Fork,G,D,P},features:Q),
+            new("倾斜双门",40,4,5,7,1.19f,.18f,new[]{G,C,CutStyle.Fork,R},features:T),
+            new("果雨围城",42,5,4,9,1.15f,.17f,new[]{CutStyle.Sweep,F,D,G,I},true,false,S),
+            new("窄桥突围",45,4,5,7,1.11f,.16f,new[]{P,R,CutStyle.MirrorSweep,X},features:T|Q),
             new("紫电守门人",52,4,5,8,1.06f,.15f,new[]{G,P,D},true,true,T|Q),
             new("残影初现",38,3,6,6,1.24f,.19f,new[]{E,D,C},features:T),
-            new("弹道追踪",42,4,5,8,1.16f,.17f,new[]{E,R,P,I},features:S|Q),
-            new("乱刃果园",45,5,4,9,1.12f,.16f,new[]{B,D,E,G},true,false,S|T),
-            new("极限刀阵",48,5,5,8,1.09f,.15f,new[]{E,X,R,G,F,I},features:S|Q|T),
+            new("弹道追踪",42,4,5,8,1.16f,.17f,new[]{CutStyle.Needle,E,R,P,I},features:S|Q),
+            new("乱刃果园",45,5,4,9,1.12f,.16f,new[]{B,CutStyle.Sweep,E,CutStyle.MirrorNeedle,G},true,false,S|T),
+            new("极限刀阵",48,5,5,8,1.09f,.15f,new[]{CutStyle.Needle,X,CutStyle.Fork,G,CutStyle.Sweep,I,CutStyle.MirrorNeedle,CutStyle.MirrorSweep},features:S|Q|T),
             new("赤月影主",60,5,5,9,1.04f,.14f,new[]{E,R,G},true,true,S|Q|T)
         };
         internal static CutStyle Move(int level,int wave,float progress)

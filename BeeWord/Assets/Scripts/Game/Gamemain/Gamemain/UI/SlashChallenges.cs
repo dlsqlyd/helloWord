@@ -49,6 +49,12 @@ namespace Slot.Game
         internal static int Tier(float seconds)=>1+(int)(seconds/30f);
         internal static CutStyle EndlessMove(int tier,int wave)
         {
+            if(tier>=4 && wave%6==2)
+            {
+                if(tier>=8 && wave%12==8) return wave%24==8?CutStyle.Needle:CutStyle.MirrorNeedle;
+                if(tier>=6 && wave%12==2) return wave%24==2?CutStyle.Sweep:CutStyle.MirrorSweep;
+                return wave%12==2?CutStyle.Scissors:CutStyle.Fork;
+            }
             if(tier>=5 && wave%5==4) return tier>=7 && wave%10==9 ? B : F;
             return Survival.Moves[wave%(tier==1?4:tier==2?8:Survival.Moves.Length)];
         }
@@ -61,13 +67,13 @@ namespace Slot.Game
             new[]{P,X,I,C}, new[]{B,P,C,I}, new[]{F,I,B,X,P}
         };
         static readonly CutStyle[][] Wind={
-            new[]{R,C,D}, new[]{R,X,F,C}, new[]{R,I,F,R,B}
+            new[]{R,C,D}, new[]{CutStyle.Scissors,R,X,F,C}, new[]{R,I,F,R,B}
         };
         static readonly CutStyle[][] Gatekeeper={
-            new[]{G,P,D}, new[]{G,R,X,P}, new[]{G,B,I,G,F}
+            new[]{G,P,D}, new[]{CutStyle.Fork,G,R,X,P}, new[]{CutStyle.Sweep,B,CutStyle.MirrorSweep,I,G,F}
         };
         static readonly CutStyle[][] Eclipse={
-            new[]{E,R,G}, new[]{E,X,F,G,I}, new[]{E,B,G,R,F,I}
+            new[]{CutStyle.Scissors,E,R,G}, new[]{CutStyle.Sweep,E,X,CutStyle.Fork,I}, new[]{CutStyle.Needle,B,CutStyle.MirrorNeedle,G,CutStyle.Sweep,F,CutStyle.MirrorSweep,I}
         };
         internal static CutStyle BossMove(int level,int phase,int wave)
         {

@@ -135,6 +135,28 @@ namespace Slot.Game
             wave++;
         }
 
+        readonly BladePath[] volley=new BladePath[3];
+        readonly Transform[] marks=new Transform[3];
+
+        void HideMarks()
+        {
+            foreach(var mark in marks) if(mark) mark.gameObject.SetActive(false);
+        }
+
+        void PreviewVolley()
+        {
+            float gradient=Mathf.Tan(bank*Mathf.Deg2Rad);
+            for(int i=0;i<move.Blades;i++)
+            {
+                var path=volley[i];
+                float x=(path.X-.4f*path.Slope)/(1-gradient*path.Slope);
+                var mark=marks[i];
+                mark.localPosition=new Vector3(x,x*gradient+.025f,player.body.position.z+.78f);
+                mark.localRotation=Quaternion.AngleAxis(bank,Vector3.forward);
+                mark.localScale=new Vector3(.09f+.035f*Mathf.Sin(18*strokeTime),.012f,3.2f);
+            }
+        }
+
         void Telegraph()
         {
             int cut=move.Count-cutsLeft;
@@ -173,7 +195,18 @@ namespace Slot.Game
                 if(cut==2) windup=.46f;
             }
             aim=Mathf.Clamp(aim,-2.29f,2.29f);
-            cue.text=move.Name+(move.Count>1?"   "+(cut+1)+" / "+move.Count:"");
+            if(move.Blades>1)
+            {
+                for(int i=0;i<move.Blades;i++)
+                {
+                    volley[i]=BladePath.Plan(style,i,laneWidth,patternX,direction);
+                    if(!marks[i]) marks[i]=Shape(world,Vector3.zero,Vector3.one,move.Color,false,true);
+                    marks[i].GetComponent<Renderer>().sharedMaterial=StagePaint(move.Color,true);
+                    marks[i].gameObject.SetActive(true);
+                }
+                tilt=-Mathf.Atan(volley[0].Slope)*Mathf.Rad2Deg;
+            }
+            cue.text=move.Name+(move.Blades>1?"   ×"+move.Blades:"")+(move.Count>1?"   "+(cut+1)+" / "+move.Count:"");
             cue.color=Hex(move.Color);
         }
 

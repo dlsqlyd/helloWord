@@ -169,6 +169,7 @@ namespace Slot.Game
         {
             arcCount=0;
             arc.enabled=false;
+            HideMarks();
             kick=0;
             foreach(var drop in spray) if(drop.node) drop.node.gameObject.SetActive(false);
             StopSlowMotion();
@@ -285,10 +286,20 @@ namespace Slot.Game
                 BeginStroke(true);
             }
             strokeTime+=dt;
+            if(move.Blades>1 && !released) PreviewVolley();
             Vector3 raised=new Vector3(.35f+direction*.77f,1.61f,-1.02f);
             float raisedRoll=-direction*26;
             switch(style)
             {
+                case CutStyle.Scissors:
+                case CutStyle.Fork:
+                case CutStyle.MirrorSweep:
+                case CutStyle.MirrorNeedle:
+                case CutStyle.Sweep:
+                case CutStyle.Needle:
+                    raised=new Vector3(.2f+Mathf.Sign(tilt)*.89f,2.08f,-1.14f);
+                    raisedRoll=-Mathf.Sign(tilt)*68;
+                    break;
                 case CutStyle.Return: raised=new Vector3(.18f+direction,1.33f,-1.05f); raisedRoll=-direction*68; break;
                 case CutStyle.Gate: raised=new Vector3(.16f+direction*.82f,2.07f,-.94f); raisedRoll=-direction*21; break;
                 case CutStyle.Echo: raised=new Vector3(.2f+direction*.62f,.58f,-1.23f); raisedRoll=-direction*77; break;
@@ -358,8 +369,19 @@ namespace Slot.Game
             // 十字斩分两次挥刀，首刀多飞一个连刀间隔，在玩家前进方向汇合。
             if(style==CutStyle.Cross && cutsLeft==2)
                 duration+=Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery)+Strike+Recovery;
-            var s=new Slash { startX=aimStart,moved=aimedMovement,source=source,z=source.z,aim=aim,slope=axis.x/axis.y,
-                travel=distance,speed=Mathf.Max(1f,distance/duration-BeltRate) };
+            HideMarks();
+            float speed=Mathf.Max(1f,distance/duration-BeltRate);
+            for(int i=0;i<move.Blades;i++)
+            {
+                var path=move.Blades==1?new BladePath(aim,axis.x/axis.y):volley[i];
+                LaunchBlade(source,distance,speed,path);
+            }
+        }
+
+        void LaunchBlade(Vector3 source,float distance,float speed,BladePath path)
+        {
+            var s=new Slash { startX=aimStart,moved=aimedMovement,source=source,z=source.z,aim=path.X,slope=path.Slope,
+                travel=distance,speed=speed };
             s.light=Node("Diagonal cut",world,source);
             s.light.localRotation=Quaternion.Euler(0,0,-Mathf.Atan(s.slope)*Mathf.Rad2Deg);
             DrawWave(s.light,move.Color);
