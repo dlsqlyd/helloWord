@@ -46,7 +46,8 @@ namespace Slot.Game
             internal Material paint;
             internal FruitSolid solid;
             internal Transform shadow,leaves;
-            internal float initial;
+            internal float initial,think,destination,size;
+            internal int usedPads;
             internal float Ratio=>solid.Volume/initial;
         }
         sealed class Slash
@@ -80,11 +81,11 @@ namespace Slot.Game
             Choose();
         }
 
-        Fruit Spawn(int index,Vector3 at,bool display)
+        Fruit Spawn(int index,Vector3 at,bool display,float size=1)
         {
             var t=Node(Types[index].Name,world,at);
             var spec=Types[index];
-            var f=new Fruit {kind=index,solid=FruitSolid.Create(spec.Radius),mesh=t.gameObject.AddComponent<MeshFilter>(),
+            var f=new Fruit {kind=index,size=size,solid=FruitSolid.Create(spec.Radius*size),mesh=t.gameObject.AddComponent<MeshFilter>(),
                 paint=new Material(stageShader)};
             f.paint.SetColor("_Tint",Hex(spec.Skin));
             f.paint.SetColor("_Pulp",Hex(spec.Pulp));
@@ -95,14 +96,16 @@ namespace Slot.Game
             {
                 f.hull=t.gameObject.AddComponent<MeshCollider>();
                 f.hull.convex=true;
+                f.hull.sharedMaterial=PhysicsFor(index);
+                f.destination=at.x;
                 f.body=t.gameObject.AddComponent<Rigidbody>();
                 f.body.interpolation=RigidbodyInterpolation.Interpolate;
                 f.body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;
                 f.body.angularDrag=1.3f;
-                f.shadow=Shape(world,Vector3.zero,Vector3.one,0x162B3A,true);
+                f.shadow=Shape(deck.transform,Vector3.zero,Vector3.one,0x162B3A,true);
             }
             Apply(f);
-            f.leaves=Node("Leaves",t,new Vector3(0,spec.Radius.y*.92f,0));
+            f.leaves=Node("Leaves",t,new Vector3(0,spec.Radius.y*.92f*size,0));
             if (index!=0 && index!=9)
             {
                 int count=index==6?7:2;
@@ -122,11 +125,11 @@ namespace Slot.Game
             var mesh=f.solid.Build();
             f.mesh.sharedMesh=mesh;
             Vector3 c=f.solid.Center;
-            f.paint.SetVector("_Origin",new Vector4(c.x,c.y,c.z,Types[f.kind].Radius.x));
+            f.paint.SetVector("_Origin",new Vector4(c.x,c.y,c.z,Types[f.kind].Radius.x*f.size));
             if (f.body)
             {
                 f.hull.sharedMesh=mesh;
-                f.body.mass=Types[f.kind].Mass*f.Ratio;
+                f.body.mass=Types[f.kind].Mass*f.Ratio*f.size*f.size*f.size;
                 f.body.ResetCenterOfMass();
                 f.body.ResetInertiaTensor();
             }
@@ -145,11 +148,19 @@ namespace Slot.Game
 
         void ResetRun()
         {
+            StopSlowMotion();
+            PositionDeck(0,true);
+            foreach(var pad in pads) pad.gameObject.SetActive(false);
             playing=false;
             while(fruits.Count>0) Discard(fruits[fruits.Count-1]);
             foreach(var s in slashes) DestroySlash(s);
             slashes.Clear();
             if(crown) Destroy(crown.gameObject);
+            if(landing) Destroy(landing.gameObject);
+            landing=null;
+            if(offhand) offhand.gameObject.SetActive(false);
+            dropTime=Level.DropEvery;
+            dropNumber=0;
             steer=stride=0;
             wave=0;
             cutsLeft=0;
@@ -162,8 +173,12 @@ namespace Slot.Game
         {
             ResetRun();
             SetPanels(false,false);
+            PrepareBoss();
+            SetupMechanics();
+            cue.text="第 "+(levelIndex+1)+" 关   "+Level.Name;
+            cue.color=Color.white;
             player=Spawn(kind,new Vector3(0,3.1f,0),false);
-            for(int i=0;i<8;i++)
+            for(int i=0;i<Level.Rivals;i++)
             {
                 int lane=i%3;
                 float x=i<2?(i==0?-1.22f:1.22f):(lane-1)*1.47f;
@@ -182,6 +197,13 @@ namespace Slot.Game
         void Pose(Vector3 hand,float roll,float turn)
         {
             ninja.localRotation=Quaternion.Euler(0,turn,0);
+            if(offhand && offhand.gameObject.activeSelf)
+            {
+                bool left=direction>0;
+                offhand.rotation=Quaternion.Euler(0,0,left?roll:32);
+                offhand.localPosition=left?hand+Vector3.left*.86f:new Vector3(-1,.76f,-1.14f);
+                if(left) { hand=Guard; roll=-28; }
+            }
             wrist.localPosition=hand-arm.localPosition;
             wrist.rotation=Quaternion.Euler(0,0,roll);
             Vector3 reach=wrist.localPosition;
@@ -194,16 +216,11 @@ namespace Slot.Game
 
         void BeginStroke(bool first)
         {
-            direction=-direction;
+            if(levelIndex==0) direction=-1;
+            else if(first || style!=CutStyle.Parallel) direction=-direction;
             strokeTime=0;
             released=false;
-            float minTilt=Mathf.Clamp(angleRange.x,22,62);
-            tilt=direction*Random.Range(minTilt,Mathf.Clamp(angleRange.y,minTilt,62));
-            windup=first ? Mathf.Lerp(.33f,.19f,phase) :
-                Mathf.Max(.08f,Tempo(comboInterval)-Strike-Recovery);
-            // Lock the aim before the swing. Follow-up cuts cover nearby lanes without tracking mid-flight.
-            float x=player.body.worldCenterOfMass.x-Origin.x;
-            aim=Mathf.Clamp(x+(first?0:direction*.36f),-2.12f,2.12f);
+            Telegraph();
         }
 
         void AnimateSword(float dt)
@@ -213,26 +230,33 @@ namespace Slot.Game
                 wait-=dt;
                 if(wait>0) return;
                 phase=Mathf.Clamp01(player.body.position.z/Finish);
-                cutsLeft=phase<.2f?1:phase<.52f?2:wave%3==0?4:3;
-                wave++;
+                PrepareAttack();
                 BeginStroke(true);
             }
             strokeTime+=dt;
             Vector3 raised=new Vector3(.35f+direction*.77f,1.61f,-1.02f);
+            float raisedRoll=-direction*26;
+            switch(style)
+            {
+                case CutStyle.Draw: raised=new Vector3(-.22f,.32f,-1.12f); raisedRoll=direction*87; break;
+                case CutStyle.Cross: raised.y=2.04f; raisedRoll=-direction*52; break;
+                case CutStyle.Parallel: raised.x=.28f+direction*.94f; raisedRoll=-direction*8; break;
+                case CutStyle.Chain: raised.y=1.24f; raisedRoll=-direction*43; break;
+            }
             Vector3 contact=new Vector3(.24f,1.04f,-1.32f);
             Vector3 low=new Vector3(.24f-direction*.75f,.38f,-1.16f);
             float t=(strokeTime-windup)/Strike;
             if(t<0)
             {
                 float f=Mathf.SmoothStep(0,1,strokeTime/windup);
-                Pose(Vector3.Lerp(Guard,raised,f),Mathf.Lerp(-28,-direction*26,f),-direction*20*f);
+                Pose(Vector3.Lerp(Guard,raised,f),Mathf.Lerp(-28,raisedRoll,f),-direction*20*f);
                 return;
             }
             const float impact=.54f;
             if(t<impact)
             {
                 float f=t/impact;
-                Pose(Vector3.Lerp(raised,contact,f*f),Mathf.Lerp(-direction*26,tilt,f*f),-direction*20*(1-f*f));
+                Pose(Vector3.Lerp(raised,contact,f*f),Mathf.Lerp(raisedRoll,tilt,f*f),-direction*20*(1-f*f));
                 return;
             }
             if(!released)
@@ -253,26 +277,36 @@ namespace Slot.Game
             Pose(Vector3.Lerp(low,Guard,back),Mathf.Lerp(direction*106,-28,back),direction*24*(1-back));
             if(strokeTime<windup+Strike+Recovery) return;
             if(--cutsLeft>0) BeginStroke(false);
-            else wait=Tempo(restInterval);
+            else
+            {
+                cue.text="";
+                wait=Tempo(restInterval)*Level.Rest;
+                if(wave%5==0) wait+=.78f;
+            }
         }
 
         void EmitSlash()
         {
-            Vector3 source=world.InverseTransformPoint(blade.position);
-            Vector3 axis=world.InverseTransformDirection(blade.up);
+            Transform edge=Level.Boss && direction>0 ? offhand.GetChild(2) : blade;
+            Vector3 source=world.InverseTransformPoint(edge.position);
+            Vector3 axis=world.InverseTransformDirection(edge.up);
             float distance=Mathf.Max(.1f,source.z-player.body.position.z);
+            float duration=Mathf.Max(.18f,Tempo(bladeFlight)*move.Flight);
+            // 十字斩分两次挥刀，首刀多飞一个连刀间隔，在玩家前进方向汇合。
+            if(style==CutStyle.Cross && cutsLeft==2)
+                duration+=Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery)+Strike+Recovery;
             var s=new Slash { source=source,z=source.z,aim=aim,slope=axis.x/axis.y,
-                travel=distance,speed=distance/Mathf.Max(.2f,Tempo(bladeFlight)) };
+                travel=distance,speed=Mathf.Max(1f,distance/duration-BeltRate) };
             s.light=Node("Diagonal cut",world,source);
             s.light.localRotation=Quaternion.Euler(0,0,-Mathf.Atan(s.slope)*Mathf.Rad2Deg);
-            Shape(s.light,Vector3.zero,new Vector3(.065f,5,.043f),0x60DFFF,false,true);
+            Shape(s.light,Vector3.zero,new Vector3(.065f,5,.043f),move.Color,false,true);
             Shape(s.light,new Vector3(0,0,-.028f),new Vector3(.027f,5,.026f),0xFFFFFF,false,true);
             s.warning=Shape(world,Vector3.zero,Vector3.one,0xFFAB56,false,true);
             PositionSlash(s);
             slashes.Add(s);
         }
 
-        static void PositionSlash(Slash s)
+        void PositionSlash(Slash s)
         {
             // Extend out of the blade, then hold a stable cutting plane through the dodge zone.
             float f=Mathf.SmoothStep(0,1,(s.source.z-s.z)/(.42f*s.travel));
@@ -281,7 +315,10 @@ namespace Slot.Game
             s.light.localPosition=center;
             s.light.localScale=new Vector3(1,Mathf.Lerp(.54f,1.25f,f),1);
             s.x=center.x-(center.y-.4f)*s.slope;
-            s.warning.localPosition=new Vector3(s.x-.4f*s.slope,.024f,s.z-.82f);
+            float gradient=Mathf.Tan(bank*Mathf.Deg2Rad);
+            float groundX=(s.x-.4f*s.slope)/(1-gradient*s.slope);
+            s.warning.localPosition=new Vector3(groundX,.024f+groundX*gradient,s.z-.82f);
+            s.warning.localRotation=Quaternion.AngleAxis(bank,Vector3.forward);
             s.warning.localScale=new Vector3(.044f,.012f,1.64f);
             s.warning.gameObject.SetActive(f>.7f);
         }
@@ -293,6 +330,12 @@ namespace Slot.Game
             Vector3 point=Origin+new Vector3(s.x,.4f,0);
             Vector3 local=t.InverseTransformDirection(n);
             float d=Vector3.Dot(local,t.InverseTransformPoint(point)+f.solid.Center);
+            float distance=f.solid.Clearance(local,d);
+            if(distance>=0)
+            {
+                if(f==player && distance<=grazeDistance) Graze();
+                return;
+            }
             if(!f.solid.Slice(local,d,out var keep,out var chip)) return;
             Vector3 old=f.solid.Center;
             var piece=Node("Slice",world,t.localPosition+t.localRotation*(chip.Center-old));
@@ -300,7 +343,7 @@ namespace Slot.Game
             var chipMesh=chip.Build();
             piece.gameObject.AddComponent<MeshFilter>().sharedMesh=chipMesh;
             var mat=new Material(f.paint);
-            mat.SetVector("_Origin",new Vector4(chip.Center.x,chip.Center.y,chip.Center.z,Types[f.kind].Radius.x));
+            mat.SetVector("_Origin",new Vector4(chip.Center.x,chip.Center.y,chip.Center.z,Types[f.kind].Radius.x*f.size));
             piece.gameObject.AddComponent<MeshRenderer>().sharedMaterial=mat;
             var rb=piece.gameObject.AddComponent<Rigidbody>();
             rb.velocity=f.body.velocity+Vector3.up*2.4f+n*Mathf.Sign(Vector3.Dot(local,chip.Center)-d)*3;
@@ -310,7 +353,7 @@ namespace Slot.Game
             f.solid=keep;
             if(f.leaves) Destroy(f.leaves.gameObject);
             Apply(f);
-            if(f==player) flash=.22f;
+            if(f==player) { flash=.22f; grazeUntil=0; StopSlowMotion(); Buzz(); }
             if(f.Ratio<lossThreshold)
             {
                 if(f==player) EndRun(false);
@@ -328,19 +371,21 @@ namespace Slot.Game
         {
             if(!playing) return;
             float dt=Time.fixedDeltaTime;
-            stride+=beltSpeed*dt;
+            stride+=BeltRate*dt;
+            PositionDeck(Mathf.Clamp01(player.body.position.z/Finish),false);
             if (player.body.position.y < -2f) { EndRun(false); return; }
             for (int i=fruits.Count-1;i>=0;i--)
             {
                 var f=fruits[i];
                 var b=f.body;
-                if (f!=player && b.position.z>Finish+.65f) { Discard(f); continue; }
+                if (f!=player && (b.position.z>Finish+.65f || b.position.y < -2f || b.position.z < player.body.position.z-3.8f)) { Discard(f); continue; }
+                Spring(f);
                 var v=b.velocity;
-                float lateral=f==player?steer:Mathf.Sin(stride*2.1f+f.kind)*.64f;
-                float acc=(f==player?34:4)/Mathf.Sqrt(b.mass+.25f);
+                float acc=(f==player?34:19)*Handling[f.kind].z/Mathf.Sqrt(b.mass+.25f);
+                float lateral=f==player?steer:RivalSteering(f,dt,acc);
                 float zAccel=b.worldCenterOfMass.y<.85f?12f:1.4f;
                 b.AddForce(new Vector3(Mathf.Clamp((lateral-v.x)*10,-acc,acc),0,
-                    Mathf.Clamp((beltSpeed-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
+                    Mathf.Clamp((BeltRate-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
             }
             // Sweep over the whole physics step, including very thin remnants.
             for(int i=slashes.Count-1;i>=0 && playing;i--)
@@ -366,12 +411,14 @@ namespace Slot.Game
             float dt=Time.deltaTime;
             Follow(player==null?0:Mathf.Clamp(player.body.position.z,0,Finish));
             if(!playing) { if(player==null) ArrangeChoices(); return; }
+            TickDodge();
             ReadSteering();
+            UpdateDrops(dt);
             AnimateSword(dt);
             foreach(var f in fruits)
             {
                 var c=f.hull.bounds;
-                var p=f.mesh.transform.localPosition;
+                var p=deck.transform.InverseTransformPoint(f.mesh.transform.position);
                 f.shadow.localPosition=new Vector3(p.x,.015f,p.z);
                 f.shadow.localScale=new Vector3(c.size.x*.94f,.009f,c.size.z*.9f);
             }
@@ -379,7 +426,7 @@ namespace Slot.Game
             UpdateHud();
         }
 
-        void OnDisable(){ if(world) world.gameObject.SetActive(false); }
+        void OnDisable(){ StopSlowMotion(); if(world) world.gameObject.SetActive(false); }
         void OnEnable(){ if(world) world.gameObject.SetActive(true); }
         void OnDestroy()
         {
@@ -387,6 +434,7 @@ namespace Slot.Game
             if(lens) lens.targetTexture=null;
             if(screen){screen.Release(); Destroy(screen);}
             if(rubber) Destroy(rubber);
+            foreach(var material in surfaces) if(material) Destroy(material);
             foreach(var mat in paints.Values) Destroy(mat);
             if(hudFont){Destroy(hudFont.material);foreach(var atlas in hudFont.atlasTextures) Destroy(atlas);Destroy(hudFont);}
         }

@@ -59,21 +59,24 @@ namespace Slot.Game
             lens.depth=-10;
             lens.cullingMask=1;
             lens.allowHDR=false;
-            rubber=new PhysicMaterial("Spring conveyor"){bounciness=bounce,staticFriction=.18f,dynamicFriction=.13f,
+            rubber=new PhysicMaterial("Spring conveyor"){bounciness=.1f,staticFriction=.18f,dynamicFriction=.13f,
                 bounceCombine=PhysicMaterialCombine.Maximum};
-            var belt=Shape(world,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x355660,false,false,true);
+            deck=MovingPart(Node("Tilting deck",world,Vector3.zero));
+            var belt=Shape(deck.transform,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x355660,false,false,true);
             belt.name="Conveyor";
             belt.GetComponent<Collider>().sharedMaterial=rubber;
             for(int j=0;j<38;j++)
-                ribs.Add(Shape(world,new Vector3(0,.003f,0),new Vector3(5.1f,.006f,.034f),0x192F40));
+                ribs.Add(Shape(deck.transform,new Vector3(0,.003f,0),new Vector3(5.1f,.006f,.034f),0x192F40));
             Node("Rear bumper",world,new Vector3(0,2,-2)).gameObject.AddComponent<BoxCollider>().size=
                 new Vector3(5.4f,6,.14f);
             for(int side=-1;side<=1;side+=2)
             {
                 float x=side*(HalfWidth+.09f);
-                Shape(world,new Vector3(x,.18f,10),new Vector3(.18f,.5f,29),0xA44821);
-                Shape(world,new Vector3(x,.44f,10),new Vector3(.19f,.045f,29),0xFFB953,false,true);
-                var wall=Node("Side bumper",world,new Vector3(x,3,10)).gameObject.AddComponent<BoxCollider>();
+                var rail=Node("Moving guard",world,new Vector3(x,0,10));
+                rails[(side+1)/2]=MovingPart(rail);
+                Shape(rail,new Vector3(0,.18f,0),new Vector3(.18f,.5f,29),0xA44821);
+                Shape(rail,new Vector3(0,.44f,0),new Vector3(.19f,.045f,29),0xFFB953,false,true);
+                var wall=Node("Side bumper",rail,new Vector3(0,3,0)).gameObject.AddComponent<BoxCollider>();
                 wall.size=new Vector3(.18f,7,29);
                 Shape(world,new Vector3(6*side,2,10),new Vector3(.3f,15,40),0x1D3040);
                 for(int j=-1;j<=8;j++)
@@ -91,7 +94,8 @@ namespace Slot.Game
             Shape(world,new Vector3(0,4,29),new Vector3(18,18,.3f),0x38243D);
             Shape(world,new Vector3(0,4,28.6f),new Vector3(8,8,.24f),0xFF8B51,true,true);
             for(int i=0;i<12;i++)
-                Shape(world,new Vector3(-2.31f+i*.42f,.012f,Finish),new Vector3(.39f,.01f,.22f),0xFFE291,false,true);
+                Shape(deck.transform,new Vector3(-2.31f+i*.42f,.012f,Finish),new Vector3(.39f,.01f,.22f),0xFFE291,false,true);
+            BuildSprings();
             BuildNinja();
         }
 

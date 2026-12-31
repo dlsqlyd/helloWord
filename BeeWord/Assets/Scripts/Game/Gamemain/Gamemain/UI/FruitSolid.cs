@@ -13,6 +13,20 @@ namespace Slot.Game
         }
 
         readonly List<Face> faces = new();
+        // 在当前切割后的凸体上沿单位法线求支撑区间。负值表示刀面穿过果肉。
+        internal float Clearance(Vector3 normal,float offset)
+        {
+            float min=float.PositiveInfinity, max=float.NegativeInfinity;
+            foreach(var face in faces)
+                foreach(var point in face.points)
+                {
+                    float projection=Vector3.Dot(normal,point);
+                    min=Mathf.Min(min,projection);
+                    max=Mathf.Max(max,projection);
+                }
+            return Mathf.Max(min-offset,offset-max);
+        }
+
         internal float Volume { get; private set; }
         internal Vector3 Center { get; private set; }
 

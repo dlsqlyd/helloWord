@@ -7,6 +7,17 @@ namespace Slot.Game
     public partial class GamemainUI
     {
         RawImage viewport;
+        TextMeshProUGUI cue,stageLabel,award;
+        GameObject nextButton;
+        string RecordKey=>"SlashFruit.Best."+(levelIndex+1);
+
+        void SelectStage(int step)
+        {
+            levelIndex=(levelIndex+step+SlashCampaign.Levels.Length)%SlashCampaign.Levels.Length;
+            int best=PlayerPrefs.GetInt(RecordKey,0);
+            stageLabel.text=$"第 {levelIndex+1} 关  {Level.Name}   /   {Level.Seconds} 秒"+
+                (best>0?"   最佳 "+(best/10f).ToString("0.0")+"%":"");
+        }
         TMP_FontAsset hudFont;
         RectTransform menu,hud,results;
         TextMeshProUGUI percent,meters,verdict,score;
@@ -48,7 +59,7 @@ namespace Slot.Game
             return label;
         }
 
-        void ActionButton(Transform parent,string caption,float x,float y,float width,int color,UnityEngine.Events.UnityAction action)
+        GameObject ActionButton(Transform parent,string caption,float x,float y,float width,int color,UnityEngine.Events.UnityAction action)
         {
             var panel=Panel(parent,color,1,x,y,width,.075f);
             panel.raycastTarget=true;
@@ -56,6 +67,7 @@ namespace Slot.Game
             btn.targetGraphic=panel;
             btn.onClick.AddListener(action);
             Label(panel.transform,caption,.5f,.5f,.9f,.72f,0x172237,44);
+            return panel.gameObject;
         }
         static Vector2 ChoicePosition(int i)=>new Vector2(.255f+.49f*(i%2),.735f-.147f*(i/2));
 
@@ -81,22 +93,34 @@ namespace Slot.Game
                 button.targetGraphic=plate;
                 button.onClick.AddListener(()=>StartRun(index));
             }
+            ActionButton(menu,"上关",.115f,.066f,.19f,0xFFCD72,()=>SelectStage(-1));
+            ActionButton(menu,"下关",.885f,.066f,.19f,0xFFCD72,()=>SelectStage(1));
+            stageLabel=Label(menu,"",.5f,.066f,.56f,.054f,0xFFFFFF,32);
             hud=Rect(transform,"Run",.5f,.5f,1,1);
             Panel(hud,0x0A1429,.84f,.5f,.923f,1,.078f);
             percent=Label(hud,"",.22f,.925f,.4f,.056f,0xFFDF69);
             meters=Label(hud,"",.75f,.925f,.46f,.044f,0xFFFFFF,42);
+            cue=Label(hud,"",.5f,.84f,.85f,.05f,0xFFFFFF,45);
             var track=Panel(hud,0x2A4356,.95f,.5f,.882f,.94f,.008f);
             distanceFill=Panel(track.transform,0xFFAA38,1,.5f,.5f,1,1);
             distanceFill.rectTransform.pivot=new Vector2(0,.5f);
             var tip=Panel(hud,0x0A1429,.75f,.5f,.074f,.92f,.059f);
-            Label(tip.transform,"左右拖动躲开刀光   /   保住果肉",.5f,.5f,.95f,.8f,0xFFFFFF,34);
+            dodgeLabel=Label(hud,"",.5f,.765f,.82f,.054f,0xFFDA71,46);
+            tipLabel=Label(tip.transform,"左右拖动躲开刀光   /   保住果肉",.5f,.5f,.95f,.8f,0xFFFFFF,34);
             hit=Panel(hud,0xFF392A,0,.5f,.5f,1,1);
             results=Rect(transform,"Finish",.5f,.5f,1,1);
-            Panel(results,0x0B1226,.91f,.5f,.52f,.89f,.38f);
-            verdict=Label(results,"",.5f,.628f,.8f,.08f,0xFFCB65,74);
+            Panel(results,0x0B1226,.91f,.5f,.50f,.89f,.51f);
+            verdict=Label(results,"",.5f,.681f,.8f,.08f,0xFFCB65,74);
+            award=Label(results,"",.5f,.6f,.82f,.063f,0xFFCB65,56);
             score=Label(results,"",.5f,.523f,.82f,.076f,0xFFFFFF,41);
             ActionButton(results,"再来一次",.303f,.414f,.35f,0xFFB638,()=>StartRun(player.kind));
             ActionButton(results,"换水果",.699f,.414f,.35f,0x8DE6D8,Choose);
+            nextButton=ActionButton(results,"下一关",.5f,.318f,.745f,0xFFCE67,()=>
+            {
+                int choice=player.kind;
+                SelectStage(1);
+                StartRun(choice);
+            });
         }
 
         void SetPanels(bool choosing,bool finished)
@@ -110,6 +134,7 @@ namespace Slot.Game
         void Choose()
         {
             ResetRun();
+            SelectStage(0);
             SetPanels(true,false);
             Follow(0);
             for(int i=0;i<Types.Length;i++) Spawn(i,Vector3.zero,true);
@@ -157,6 +182,7 @@ namespace Slot.Game
 
         void EndRun(bool won)
         {
+            StopSlowMotion();
             playing=false;
             foreach(var f in fruits)
             {
@@ -165,8 +191,20 @@ namespace Slot.Game
             }
             foreach(var s in slashes) {s.light.gameObject.SetActive(false);s.warning.gameObject.SetActive(false);}
             SetPanels(false,true);
-            verdict.text=won?"突破刀阵！":player.Ratio<lossThreshold?"果肉不足":"掉出传送带";
-            score.text=Types[player.kind].Name+"   /   剩余 "+(player.Ratio*100).ToString("0.0")+"%";
+            int stars=SlashCampaign.Stars(player.Ratio,won);
+            award.text=won?(player.Ratio>=1?"完美无伤   ":"")+new string('★',stars):"第 "+(levelIndex+1)+" 关";
+            if(won)
+            {
+                int value=Mathf.RoundToInt(player.Ratio*1000);
+                if(value>PlayerPrefs.GetInt(RecordKey,0))
+                {
+                    PlayerPrefs.SetInt(RecordKey,value);
+                    PlayerPrefs.Save();
+                }
+            }
+            nextButton.SetActive(won && levelIndex+1<SlashCampaign.Levels.Length);
+            verdict.text=won && Level.Boss?"首领击破！":won?"突破刀阵！":player.Ratio<lossThreshold?"果肉不足":"掉出传送带";
+            score.text=Types[player.kind].Name+"   剩余 "+(player.Ratio*100).ToString("0.0")+"%   极限闪避 "+grazes+" 次";
         }
     }
 }
