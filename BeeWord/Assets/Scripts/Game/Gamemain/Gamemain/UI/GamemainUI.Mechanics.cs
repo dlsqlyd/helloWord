@@ -55,6 +55,11 @@ namespace Slot.Game
             float squeeze=Level.Uses(BeltFeature.Squeeze)?
                 envelope*Mathf.SmoothStep(0,1,(.5f-.5f*Mathf.Cos(progress*6*Mathf.PI)) * 1.3f):0;
             laneWidth=Mathf.Lerp(HalfWidth,narrowHalfWidth,squeeze);
+            if(royale)
+            {
+                laneWidth=Mathf.Lerp(HalfWidth,1.25f,Mathf.SmoothStep(0,1,progress));
+                if(immediate) laneWidth=HalfWidth;
+            }
             var rotation=Quaternion.AngleAxis(bank,Vector3.forward);
             if(immediate) deck.rotation=rotation;
             else deck.MoveRotation(rotation);

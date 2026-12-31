@@ -5,8 +5,8 @@ namespace Slot.Game
     public partial class GamemainUI
     {
         int levelIndex, dropNumber;
-        SlashLevel Level=>SlashCampaign.Levels[levelIndex];
-        float BeltRate=>beltSpeed/.58f*Finish/Level.Seconds;
+        SlashLevel Level=>royale?Arena:SlashCampaign.Levels[levelIndex];
+        float BeltRate=>royale?.65f:beltSpeed/.58f*Finish/Level.Seconds;
         CutStyle style;
         SwordMove move;
         float patternX,patternAngle,dropTime,dropX;
@@ -27,7 +27,7 @@ namespace Slot.Game
             Vector3 tuning=Handling[kind];
             return surfaces[kind]=new PhysicMaterial(Types[kind].Name)
             {
-                bounciness=Mathf.Clamp(bounce*tuning.x,0,.93f),
+                bounciness=Mathf.Clamp(bounce*tuning.x+(SlashRoster.Traits[kind].Skill==FruitSkill.Bounce?.055f:0),0,.98f),
                 staticFriction=tuning.y+.04f, dynamicFriction=tuning.y,
                 bounceCombine=PhysicMaterialCombine.Maximum
             };
@@ -112,14 +112,24 @@ namespace Slot.Game
 
         void PrepareAttack()
         {
-            style=SlashCampaign.Move(levelIndex,wave,phase);
+            if(royale)
+            {
+                int pool=phase<.2f?2:phase<.45f?4:Arena.Moves.Length;
+                style=Arena.Moves[wave%pool];
+                targetFruit=fruits[Random.Range(0,fruits.Count)];
+            }
+            else
+            {
+                style=SlashCampaign.Move(levelIndex,wave,phase);
+                targetFruit=player;
+            }
             move=SlashCampaign.Sword[(int)style];
             cutsLeft=move.Count;
-            patternX=Mathf.Clamp(player.body.worldCenterOfMass.x-Origin.x,-1.85f,1.85f);
+            patternX=Mathf.Clamp(targetFruit.body.worldCenterOfMass.x-Origin.x,-1.85f,1.85f);
             if(style==CutStyle.Parallel) patternX=Mathf.Clamp(patternX,-1.1f,1.1f);
             float minTilt=Mathf.Clamp(angleRange.x,22,62);
             patternAngle=Random.Range(minTilt,Mathf.Clamp(angleRange.y,minTilt,62));
-            if(levelIndex==0) patternAngle=36;
+            if(!royale && levelIndex==0) patternAngle=36;
             wave++;
         }
 
@@ -130,7 +140,7 @@ namespace Slot.Game
             windup=cut==0 ? move.Charge*Mathf.Lerp(1.12f,.87f,phase) :
                 Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery);
             aim=patternX;
-            if(style==CutStyle.Chain && cut>0) aim=player.body.worldCenterOfMass.x-Origin.x;
+            if(style==CutStyle.Chain && cut>0 && targetFruit.body) aim=targetFruit.body.worldCenterOfMass.x-Origin.x;
             if(style==CutStyle.Parallel) aim+=(cut-1)*1.18f;
             aim=Mathf.Clamp(aim,-2.29f,2.29f);
             cue.text=move.Name+(move.Count>1?"   "+(cut+1)+" / "+move.Count:"");

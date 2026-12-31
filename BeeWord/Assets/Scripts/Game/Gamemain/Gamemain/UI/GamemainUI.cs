@@ -48,6 +48,9 @@ namespace Slot.Game
             internal Transform shadow,leaves;
             internal float initial,think,destination,size;
             internal int usedPads;
+            internal FruitSkill Skill=>SlashRoster.Traits[kind].Skill;
+            internal bool usedGuard;
+            internal float boostUntil;
             internal float Ratio=>solid.Volume/initial;
         }
         sealed class Slash
@@ -129,7 +132,7 @@ namespace Slot.Game
             if (f.body)
             {
                 f.hull.sharedMesh=mesh;
-                f.body.mass=Types[f.kind].Mass*f.Ratio*f.size*f.size*f.size;
+                f.body.mass=Types[f.kind].Mass*f.Ratio*f.size*f.size*f.size*(f.Skill==FruitSkill.Heavy?1.4f:1);
                 f.body.ResetCenterOfMass();
                 f.body.ResetInertiaTensor();
             }
@@ -166,6 +169,7 @@ namespace Slot.Game
             cutsLeft=0;
             direction=1;
             Pose(Guard,-28,0);
+            targetFruit=null;
             player=null;
         }
 
@@ -178,6 +182,7 @@ namespace Slot.Game
             cue.text="第 "+(levelIndex+1)+" 关   "+Level.Name;
             cue.color=Color.white;
             player=Spawn(kind,new Vector3(0,3.1f,0),false);
+            InitMode();
             for(int i=0;i<Level.Rivals;i++)
             {
                 int lane=i%3;
@@ -216,7 +221,7 @@ namespace Slot.Game
 
         void BeginStroke(bool first)
         {
-            if(levelIndex==0) direction=-1;
+            if(!royale && levelIndex==0) direction=-1;
             else if(first || style!=CutStyle.Parallel) direction=-direction;
             strokeTime=0;
             released=false;
@@ -229,7 +234,7 @@ namespace Slot.Game
             {
                 wait-=dt;
                 if(wait>0) return;
-                phase=Mathf.Clamp01(player.body.position.z/Finish);
+                phase=royale?ArenaPhase:Mathf.Clamp01(player.body.position.z/Finish);
                 PrepareAttack();
                 BeginStroke(true);
             }
@@ -290,7 +295,7 @@ namespace Slot.Game
             Transform edge=Level.Boss && direction>0 ? offhand.GetChild(2) : blade;
             Vector3 source=world.InverseTransformPoint(edge.position);
             Vector3 axis=world.InverseTransformDirection(edge.up);
-            float distance=Mathf.Max(.1f,source.z-player.body.position.z);
+            float distance=Mathf.Max(.1f,source.z-(royale && targetFruit!=null && targetFruit.body?targetFruit.body:player.body).position.z);
             float duration=Mathf.Max(.18f,Tempo(bladeFlight)*move.Flight);
             // 十字斩分两次挥刀，首刀多飞一个连刀间隔，在玩家前进方向汇合。
             if(style==CutStyle.Cross && cutsLeft==2)
@@ -333,10 +338,24 @@ namespace Slot.Game
             float distance=f.solid.Clearance(local,d);
             if(distance>=0)
             {
-                if(f==player && distance<=grazeDistance) Graze();
+                if(distance<=grazeDistance)
+                {
+                    if(f==player) Graze();
+                    if(f.Skill==FruitSkill.Focus)
+                    {
+                        f.boostUntil=Time.time+3;
+                        ShowSkill(f,"极限闪避 · 加速 3 秒");
+                    }
+                }
                 return;
             }
             if(!f.solid.Slice(local,d,out var keep,out var chip)) return;
+            if(GuardCut(f,keep,chip)) return;
+            if(f.Skill==FruitSkill.Boost)
+            {
+                f.boostUntil=Time.time+2;
+                ShowSkill(f,"果汁爆发 · 加速 2 秒");
+            }
             Vector3 old=f.solid.Center;
             var piece=Node("Slice",world,t.localPosition+t.localRotation*(chip.Center-old));
             piece.localRotation=t.localRotation;
@@ -372,20 +391,23 @@ namespace Slot.Game
             if(!playing) return;
             float dt=Time.fixedDeltaTime;
             stride+=BeltRate*dt;
-            PositionDeck(Mathf.Clamp01(player.body.position.z/Finish),false);
+            PositionDeck(royale?ArenaPhase:Mathf.Clamp01(player.body.position.z/Finish),false);
             if (player.body.position.y < -2f) { EndRun(false); return; }
             for (int i=fruits.Count-1;i>=0;i--)
             {
                 var f=fruits[i];
                 var b=f.body;
-                if (f!=player && (b.position.z>Finish+.65f || b.position.y < -2f || b.position.z < player.body.position.z-3.8f)) { Discard(f); continue; }
+                if (f!=player && (b.position.y < -2f || (!royale && (b.position.z>Finish+.65f || b.position.z < player.body.position.z-3.8f)))) { Discard(f); continue; }
                 Spring(f);
                 var v=b.velocity;
                 float acc=(f==player?34:19)*Handling[f.kind].z/Mathf.Sqrt(b.mass+.25f);
                 float lateral=f==player?steer:RivalSteering(f,dt,acc);
+                Mobility(f,ref lateral,ref acc);
+                // 保留前后碰撞空间，逐渐把所有选手带到同一个对决区。
+                float forward=royale?Mathf.Clamp((Mathf.Min(9f,1.4f+stride)-b.position.z)*1.45f,-2.5f,2.5f):BeltRate;
                 float zAccel=b.worldCenterOfMass.y<.85f?12f:1.4f;
                 b.AddForce(new Vector3(Mathf.Clamp((lateral-v.x)*10,-acc,acc),0,
-                    Mathf.Clamp((BeltRate-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
+                    Mathf.Clamp((forward-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
             }
             // Sweep over the whole physics step, including very thin remnants.
             for(int i=slashes.Count-1;i>=0 && playing;i--)
@@ -400,9 +422,11 @@ namespace Slot.Game
                     float z=f.body.worldCenterOfMass.z;
                     if(z<=prev+.15f && z>=s.z && s.struck.Add(f)) Cut(f,s);
                 }
-                if(s.z<player.body.position.z-3) { DestroySlash(s); slashes.RemoveAt(i); }
+                if(s.z<(royale?Mathf.Min(9f,1.4f+stride)-5:player.body.position.z-3)) { DestroySlash(s); slashes.RemoveAt(i); }
             }
-            if(playing && player.body.position.z>=Finish) EndRun(true);
+            if(!playing) return;
+            if(royale) TickArena();
+            else if(player.body.position.z>=Finish) EndRun(true);
         }
 
         void Update()
