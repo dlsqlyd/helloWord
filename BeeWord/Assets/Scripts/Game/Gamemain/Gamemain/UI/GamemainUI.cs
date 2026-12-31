@@ -74,7 +74,11 @@ namespace Slot.Game
         float steer,wait,strokeTime,windup,tilt,aim,phase;
         int wave,cutsLeft,direction;
         bool released;
-        const float Strike=.16f, Recovery=.075f;
+        const float SwingSpeedMultiplier=2f, RivalTargetChance=.30f;
+        const float BaseStrike=.16f, BaseRecovery=.075f, BaseComboPause=.08f;
+        const float Strike=BaseStrike/SwingSpeedMultiplier;
+        float CooldownScale=>SlashChallenges.CooldownScale(phase);
+        float Recovery=>BaseRecovery*CooldownScale;
         static readonly Vector3 Guard=new Vector3(.83f,.96f,-1.05f);
         bool playing;
         bool Training=>story && levelIndex==0;
@@ -188,6 +192,7 @@ namespace Slot.Game
             dropTime=Level.DropEvery;
             dropNumber=0;
             steer=stride=0;
+            phase=0;
             wave=0;
             cutsLeft=0;
             direction=1;
@@ -225,7 +230,7 @@ namespace Slot.Game
             crown=Node("Player marker",world,Vector3.zero);
             for(int i=-1;i<=1;i+=2)
                 Shape(crown,new Vector3(i*.085f,0,0),new Vector3(.24f,.075f,.08f),0xFFFF73,false,true).localEulerAngles=new Vector3(0,0,36*i);
-            wait=1.1f;
+            wait=1.1f*CooldownScale;
             playing=true;
             UpdateHud();
         }
@@ -358,6 +363,7 @@ namespace Slot.Game
                 if(Level.Boss) wait*=1-.11f*(bossPhase-1);
                 wait=Mathf.Max(.22f,wait);
                 if(wave%5==0) wait+=Mathf.Lerp(.68f,.12f,phase);
+                wait*=CooldownScale;
             }
         }
 
@@ -366,11 +372,12 @@ namespace Slot.Game
             Transform edge=ActiveBlade;
             Vector3 source=world.InverseTransformPoint(edge.position);
             Vector3 axis=world.InverseTransformDirection(edge.up);
-            float distance=Mathf.Max(.1f,source.z-(royale && targetFruit!=null && targetFruit.body?targetFruit.body:player.body).position.z);
+            if(HasTarget) targetZ=targetFruit.body.position.z;
+            float distance=Mathf.Max(.1f,source.z-targetZ);
             float duration=Mathf.Max(.18f,Tempo(bladeFlight)*move.Flight);
-            // 十字斩分两次挥刀，首刀多飞一个连刀间隔，在玩家前进方向汇合。
+            // 首刀多飞一个实际连刀间隔，与第二刀在目标处汇合。
             if(style==CutStyle.Cross && cutsLeft==2)
-                duration+=Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery)+Strike+Recovery;
+                duration+=ComboWindup+Strike+Recovery;
             HideMarks();
             float speed=Mathf.Max(1f,distance/duration-BeltRate);
             for(int i=0;i<move.Blades;i++)

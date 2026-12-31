@@ -51,6 +51,10 @@ namespace Slot.Game
         internal static float Pressure(float seconds,int duration,bool endless)=>
             endless?seconds/(seconds+90f):Math.Min(1f,seconds/duration);
 
+        // 在原有各关卡 CD 的基础上提速，最后 20% 保持两倍节奏。
+        internal static float CooldownScale(float pressure)=>
+            1f/(1.2f+.8f*Math.Min(1f,Math.Max(0f,pressure)/.8f));
+
         internal static float ComplexChance(float p,int level,bool boss,bool survival)
         {
             if(boss) return .45f+.50f*p;

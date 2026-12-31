@@ -13,7 +13,7 @@ namespace Slot.Game
         bool story=>mode==SlashMode.Story;
         int CourseIndex=>daily?course.Level:levelIndex;
         DailyCourse course;
-        System.Random angleRoll,dropRoll,aiRoll,attackRoll;
+        System.Random angleRoll,dropRoll,aiRoll,attackRoll,targetRoll;
         const string SurvivalKey="SlashFruit.Endless.Deciseconds";
         const string DailyKey="SlashFruit.Daily.";
         float elapsed;
@@ -76,6 +76,7 @@ namespace Slot.Game
             dropRoll=new System.Random(seed+1);
             aiRoll=new System.Random(seed+2);
             attackRoll=new System.Random(seed+3);
+            targetRoll=new System.Random(seed+4);
             introWave=SlashChallenges.IntroWave(CourseIndex,endless,royale,attackRoll);
             finishStripe.gameObject.SetActive(!endless && !royale);
             retire.SetActive(endless);
@@ -121,7 +122,7 @@ namespace Slot.Game
             int next=SlashChallenges.Phase(phase);
             if(next==bossPhase) return;
             bossPhase=next;
-            wait=.72f;
+            wait=.72f*CooldownScale;
             cue.text=next==1?"双刀出鞘":next==2?"变招 · 连环刀阵":"终式 · 疾风乱舞";
             int variant=BossVariant;
             if(variant!=0)

@@ -110,10 +110,31 @@ namespace Slot.Game
             return Mathf.Clamp((fruit.destination-p.x)*8,-4.3f,4.3f);
         }
 
+        // 每组只抽一次。多刀共享目标，目标被切掉时沿用上次锁定的位置。
+        Fruit SelectAttackTarget()
+        {
+            if(fruits.Count<2 || targetRoll.NextDouble()>=RivalTargetChance) return player;
+            int count=0;
+            Fruit chosen=player;
+            foreach(var f in fruits)
+            {
+                if(f==player || !f.body || f.body.position.y < -2f) continue;
+                if(targetRoll.Next(++count)==0) chosen=f;
+            }
+            return chosen;
+        }
+
+        float targetZ;
+        bool HasTarget=>targetFruit!=null && targetFruit.body && targetFruit.body.gameObject.activeSelf;
+        // 以原始连刀周期计算 CD，挥刀提速不重复压缩间隔。
+        float ComboWindup=>Mathf.Max(BaseComboPause+BaseStrike+BaseRecovery,
+            Tempo(comboInterval)*move.Gap)*CooldownScale-Strike-Recovery;
+
         void PrepareAttack()
         {
             style=SlashChallenges.PickMove(Level,CourseIndex,endless,royale,tier,bossPhase,wave,phase,style,attackRoll,introWave);
-            targetFruit=royale?fruits[Random.Range(0,fruits.Count)]:player;
+            targetFruit=SelectAttackTarget();
+            targetZ=targetFruit.body.position.z;
             move=SlashCampaign.Sword[(int)style];
             cutsLeft=move.Count;
             patternX=Mathf.Clamp(targetFruit.body.worldCenterOfMass.x-Origin.x,-1.85f,1.85f);
@@ -151,9 +172,9 @@ namespace Slot.Game
             int cut=move.Count-cutsLeft;
             tilt=direction*patternAngle;
             windup=cut==0 ? move.Charge*Mathf.Lerp(1.12f,.87f,phase) :
-                Mathf.Max(.08f,Tempo(comboInterval)*move.Gap-Strike-Recovery);
+                ComboWindup;
             aim=patternX;
-            if(style==CutStyle.Chain && cut>0 && targetFruit.body) aim=targetFruit.body.worldCenterOfMass.x-Origin.x;
+            if(style==CutStyle.Chain && cut>0 && HasTarget) aim=targetFruit.body.worldCenterOfMass.x-Origin.x;
             if(style==CutStyle.Parallel) aim+=(cut-1)*1.18f;
             if(style==CutStyle.Fan)
             {
@@ -179,9 +200,9 @@ namespace Slot.Game
             }
             if(style==CutStyle.Echo)
             {
-                aim=cut==2?player.body.worldCenterOfMass.x-Origin.x:patternX;
+                aim=cut==2 && HasTarget?targetFruit.body.worldCenterOfMass.x-Origin.x:patternX;
                 tilt=direction*(cut==2?47:32);
-                if(cut==2) windup=.46f;
+                if(cut==2) windup=.46f*CooldownScale;
             }
             aim=Mathf.Clamp(aim,-2.29f,2.29f);
             if(move.Blades>1)
