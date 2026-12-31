@@ -635,6 +635,8 @@ namespace Slot.Game
             if(screen){screen.Release(); Destroy(screen);}
             if(cardSprite) Destroy(cardSprite);
             if(cardTexture) Destroy(cardTexture);
+            if(stageBox) Destroy(stageBox);
+            if(stageBall) Destroy(stageBall);
             if(waveMesh) Destroy(waveMesh);
             if(arcMesh) Destroy(arcMesh);
             if(rubber) Destroy(rubber);

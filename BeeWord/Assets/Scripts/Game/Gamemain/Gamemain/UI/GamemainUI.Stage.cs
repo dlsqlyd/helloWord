@@ -40,17 +40,48 @@ namespace Slot.Game
             return mat;
         }
 
-        Transform Shape(Transform parent,Vector3 at,Vector3 size,int tint,bool ball=false,bool bright=false,bool physical=false)
+        Mesh stageBox,stageBall;
+
+        // 装饰物只共享渲染网格，不通过 CreatePrimitive 隐式创建物理组件。
+        static Mesh BuildStageBox()
         {
-            var obj=GameObject.CreatePrimitive(ball?PrimitiveType.Sphere:PrimitiveType.Cube);
-            var t=obj.transform;
-            t.SetParent(parent,false);
-            t.localPosition=at;
+            var vertices=new Vector3[24];
+            var indices=new int[36];
+            var faces=new[]{Vector3.forward,Vector3.back,Vector3.right,Vector3.left,Vector3.up,Vector3.down};
+            for(int i=0;i<faces.Length;i++)
+            {
+                var n=faces[i];
+                var u=n.y==0?Vector3.up:Vector3.right;
+                var v=Vector3.Cross(n,u);
+                int k=i*4,j=i*6;
+                vertices[k]=(n-u-v)*.5f;
+                vertices[k+1]=(n+u-v)*.5f;
+                vertices[k+2]=(n+u+v)*.5f;
+                vertices[k+3]=(n-u+v)*.5f;
+                indices[j]=k; indices[j+1]=k+1; indices[j+2]=k+2;
+                indices[j+3]=k; indices[j+4]=k+2; indices[j+5]=k+3;
+            }
+            var mesh=new Mesh {name="Stage box",vertices=vertices,triangles=indices};
+            mesh.RecalculateNormals();
+            return mesh;
+        }
+
+        static Mesh BuildStageBall()
+        {
+            var mesh=FruitSolid.Create(Vector3.one*.5f).Build();
+            mesh.name="Stage sphere";
+            var normals=mesh.vertices;
+            for(int i=0;i<normals.Length;i++) normals[i]=normals[i].normalized;
+            mesh.normals=normals;
+            return mesh;
+        }
+
+        Transform Shape(Transform parent,Vector3 at,Vector3 size,int tint,bool ball=false,bool bright=false)
+        {
+            var t=Node(ball?"Sphere":"Cube",parent,at);
             t.localScale=size;
-            var col=obj.GetComponent<Collider>();
-            if (!physical) { col.enabled=false; Destroy(col); }
-            var mat=StagePaint(tint,bright);
-            obj.GetComponent<Renderer>().sharedMaterial=mat;
+            t.gameObject.AddComponent<MeshFilter>().sharedMesh=ball?stageBall:stageBox;
+            t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=StagePaint(tint,bright);
             return t;
         }
 
@@ -70,6 +101,8 @@ namespace Slot.Game
 
         void BuildStage()
         {
+            stageBox=BuildStageBox();
+            stageBall=BuildStageBall();
             world=Node("SlashFruit • Lantern works",null,Origin);
             lens=Node("Follow",world,Vector3.zero).gameObject.AddComponent<Camera>();
             lens.clearFlags=CameraClearFlags.SolidColor;
@@ -82,9 +115,9 @@ namespace Slot.Game
             rubber=new PhysicMaterial("Spring conveyor"){bounciness=.1f,staticFriction=.18f,dynamicFriction=.13f,
                 bounceCombine=PhysicMaterialCombine.Maximum};
             deck=MovingPart(Node("Tilting deck",world,Vector3.zero));
-            var belt=Shape(deck.transform,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x305669,false,false,true);
+            var belt=Shape(deck.transform,new Vector3(0,-.22f,10),new Vector3(5.4f,.44f,29),0x305669);
             belt.name="Conveyor";
-            belt.GetComponent<Collider>().sharedMaterial=rubber;
+            belt.gameObject.AddComponent<BoxCollider>().sharedMaterial=rubber;
             for(int j=0;j<38;j++)
                 ribs.Add(Shape(deck.transform,new Vector3(0,.003f,0),new Vector3(5.1f,.006f,.034f),0x253F54));
             Node("Rear bumper",world,new Vector3(0,2,-2)).gameObject.AddComponent<BoxCollider>().size=

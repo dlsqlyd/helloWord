@@ -23,7 +23,7 @@ namespace Slot.EditorTools
         private const string Keyalias = "jokergame";
         private const string KeystorePass = "jokergame";
         private const string KeyaliasPass = "jokergame";
-        private const string PackageName = "com.jokergame.beeword.android";
+        private const string PackageName = "com.jokergame.slashfruit.android";
 
         private const string ManifestAssetPath = "Assets/Plugins/Android/AndroidManifest.xml";
         private const string StatusFile = "Temp/BeeWordAndroidBuild.status.txt";
@@ -134,6 +134,7 @@ namespace Slot.EditorTools
             WriteStatus("配置 jokergame 证书与构建参数 ...");
             if (!File.Exists(KeystorePath)) throw new Exception("找不到证书文件: " + KeystorePath);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, PackageName);
+            PlayerSettings.productName = "slashfruit";
             PlayerSettings.Android.useCustomKeystore = true;
             PlayerSettings.Android.keystoreName = KeystorePath;
             PlayerSettings.Android.keystorePass = KeystorePass;
@@ -183,7 +184,7 @@ namespace Slot.EditorTools
                 if (scenes.Length == 0) throw new Exception("没有启用的场景");
                 var outDir = Path.Combine(ProjectRoot, "Build/Android");
                 Directory.CreateDirectory(outDir);
-                var apkPath = Path.Combine(outDir, $"BeeWord_{PlayerSettings.bundleVersion}.apk");
+                var apkPath = Path.Combine(outDir, $"Slashfruit_{PlayerSettings.bundleVersion}.apk");
                 if (File.Exists(apkPath)) File.Delete(apkPath);
 
                 WriteStatus("开始 BuildPlayer -> " + apkPath);
