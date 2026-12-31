@@ -1,332 +1,394 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
 using SP.Framework;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Slot.Game
 {
-    public partial class GamemainUI : GamemainUIBase
+    public partial class GamemainUI : BaseUI
     {
-        [SerializeField] private RectTransform leftEntrance;
-        [SerializeField] private RectTransform rightEntrance;
-        [SerializeField, Min(1)] private int hoverLimit = BeeRound.InitialHoverLimit;
-        [SerializeField, Min(.02f)] private float launchInterval = .075f;
-        private int refreshVersion;
-        private BeeRound round;
-        private BeeWordGameData game;
-        private readonly Dictionary<int,GamemainHiveObj> hives = new();
-        private readonly Dictionary<int,HiveGridGraphic> grids = new();
-        private readonly Dictionary<int,GamemainLetterObj> letters = new();
-        private readonly Dictionary<int,GamemainGridObj> tiles = new();
-        private readonly Dictionary<int,GamemainBeeObj> airborne = new();
-        private readonly Dictionary<int,GamemainSlotObj> slots = new();
-        private RectTransform[] columns;
-        private AudioSource effects;
-        private float tilePressedAt;
-        private GamemainGridObj held;
-        private readonly List<int> choices = new();
-        private int preview = -1;
-        private float nextLaunch, nextIdle;
-        private bool rebuilding;
-        private int shownAir = -1;
-        public event Action LevelCompleted;
+        [SerializeField] Shader stageShader;
+        [SerializeField] Font typeface;
+        [SerializeField,Min(.1f)] float beltSpeed=.58f;
+        [SerializeField,Range(0,.95f)] float bounce=.79f;
+        [SerializeField,Range(.01f,.5f)] float lossThreshold=.1f;
+        public override bool PlayEffectOnOpen=>false;
+        public override bool PlaySound=>false;
 
-        private static void ClearChildren(Transform parent)
+        readonly struct Variety
         {
-            for (int i=parent.childCount-1;i>=0;i--)
+            internal readonly string Name;
+            internal readonly int Skin,Pulp;
+            internal readonly float Mass;
+            internal readonly Vector3 Radius;
+            internal Variety(string name,int skin,int pulp,float kg,float x,float y,float z)
             {
-                var child=parent.GetChild(i);
-                child.gameObject.SetActive(false);
-                child.SetParent(null,false);
-                Destroy(child.gameObject);
+                Name=name; Skin=skin; Pulp=pulp; Mass=kg; Radius=new Vector3(x,y,z);
             }
         }
-
-        private int boardScreenWidth, boardScreenHeight;
-
-        private void FitBoard()
+        static readonly Variety[] Types={
+            new("西瓜",0x53CA4C,0xFF3448,3.2f,.53f,.49f,.54f),
+            new("橘子",0xFF8612,0xFFD34D,1,.38f,.34f,.38f),
+            new("柠檬",0xFFE42C,0xFFF2AC,.78f,.32f,.4f,.32f),
+            new("苹果",0xF62F41,0xFFF4DA,1.3f,.39f,.4f,.39f),
+            new("青柠",0x9AE427,0xE2FF85,.67f,.31f,.32f,.31f),
+            new("蓝莓",0x5966DB,0xB7CCFC,.48f,.27f,.27f,.27f),
+            new("菠萝",0xFFAD19,0xFFE478,2.2f,.4f,.57f,.4f),
+            new("水蜜桃",0xFF91A5,0xFFDBAA,1.2f,.4f,.38f,.4f),
+            new("李子",0x992577,0xED5C60,.87f,.33f,.37f,.33f),
+            new("椰子",0xA35B34,0xFFF8EC,2.6f,.46f,.5f,.46f)
+        };
+        sealed class Fruit
         {
-            int width = Screen.width, height = Screen.height;
-            if (!e_boardRtf || width <= 0 || height <= 0) return;
-            if (width == boardScreenWidth && height == boardScreenHeight) return;
-            boardScreenWidth = width;
-            boardScreenHeight = height;
-            const float designAspect = 1920f / 1080f;
-            float scale = Mathf.Max(1f, (float)height / width / designAspect - 0f);
-            e_boardRtf.localScale = new Vector3(scale, scale, 1f);
+            internal int kind;
+            internal Rigidbody body;
+            internal MeshCollider hull;
+            internal MeshFilter mesh;
+            internal Material paint;
+            internal FruitSolid solid;
+            internal Transform shadow,leaves;
+            internal float initial;
+            internal float Ratio=>solid.Volume/initial;
+        }
+        sealed class Slash
+        {
+            internal Transform light,warning;
+            internal float x,slope,z,speed,aim,travel;
+            internal Vector3 source;
+            internal readonly HashSet<Fruit> struck=new();
+        }
+        readonly List<Fruit> fruits=new();
+        readonly List<Slash> slashes=new();
+        Fruit player;
+        Transform crown;
+        [Header("Ninja • seconds (start / finish)")]
+        [SerializeField] Vector2 bladeFlight=new Vector2(.64f,.36f);
+        [SerializeField] Vector2 comboInterval=new Vector2(.55f,.37f);
+        [SerializeField] Vector2 restInterval=new Vector2(.95f,.54f);
+        [SerializeField] Vector2 angleRange=new Vector2(34f,55f);
+        float steer,wait,strokeTime,windup,tilt,aim,phase;
+        int wave,cutsLeft,direction;
+        bool released;
+        const float Strike=.16f, Recovery=.075f;
+        static readonly Vector3 Guard=new Vector3(.83f,.96f,-1.05f);
+        bool playing;
+        public override void Init() { }
+        public override void Refresh()
+        {
+            if(world) return;
+            BuildStage();
+            BuildHud();
+            Choose();
         }
 
-        public override async void Refresh()
+        Fruit Spawn(int index,Vector3 at,bool display)
         {
-            FitBoard();
-            int request=++refreshVersion;
-            rebuilding=true;
-            CancelPreview();
-            var manager=BeeGameManager.Instance;
-            if (manager.Ready == null || manager.Ready.IsFaulted || manager.Ready.IsCanceled)
-                manager.ParseLevelJson(manager.levelData?.levelId ?? 1);
-            var loading=manager.Ready;
-            try
+            var t=Node(Types[index].Name,world,at);
+            var spec=Types[index];
+            var f=new Fruit {kind=index,solid=FruitSolid.Create(spec.Radius),mesh=t.gameObject.AddComponent<MeshFilter>(),
+                paint=new Material(stageShader)};
+            f.paint.SetColor("_Tint",Hex(spec.Skin));
+            f.paint.SetColor("_Pulp",Hex(spec.Pulp));
+            f.paint.SetFloat("_Kind",index);
+            t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=f.paint;
+            f.initial=f.solid.Volume;
+            if (!display)
             {
-                await loading;
-                if (!this || request!=refreshVersion || loading!=manager.Ready) return;
-                StopAllCoroutines();
-                game=manager.levelData;
-                round=manager.Round;
-                round.BaseLimit=Mathf.Max(1,hoverLimit);
-                if (!effects)
-                {
-                    effects=gameObject.AddComponent<AudioSource>();
-                    effects.playOnAwake=false;
-                    effects.spatialBlend=0;
-                }
-                columns=new[]{e_colorGrid1Rtf,e_colorGrid2Rtf,e_colorGrid3Rtf,e_colorGrid4Rtf,e_colorGrid5Rtf,e_colorGrid6Rtf};
-                hives.Clear(); grids.Clear(); letters.Clear(); tiles.Clear(); airborne.Clear(); roamTargets.Clear(); slots.Clear();
-                ClearChildren(e_boardRtf);
-                ClearChildren(e_beeRtf);
-                ClearChildren(e_letterRtf);
-                ClearChildren(e_trayGo.transform);
-                foreach (var col in columns) ClearChildren(col);
-                e_beeRtf.SetAsLastSibling();
-                manager.CreateHive(e_boardRtf);
-                foreach (var view in e_boardRtf.GetComponentsInChildren<GamemainHiveObj>())
-                {
-                    hives.Add(view.HiveData.id,view);
-                    grids.Add(view.HiveData.id,view.GetComponentInChildren<HiveGridGraphic>());
-                }
-                BuildTargets(null);
-                SetupProgress();
-                manager.CreateSlot(e_trayGo.transform);
-                foreach (var slot in e_trayGo.GetComponentsInChildren<GamemainSlotObj>())
-                {
-                    slots.Add(slot.BeeSlotData.slotIndex,slot);
-                    var tile=slot.gridRoot.GetComponentInChildren<GamemainGridObj>();
-                    if (tile) tiles.Add(tile.ColorBatchData.batchId,tile);
-                }
-                for(int i=0;i<columns.Length;i++)
-                {
-                    manager.CreateGrid(columns[i],i+1);
-                    foreach (var tile in columns[i].GetComponentsInChildren<GamemainGridObj>())
-                    {
-                        tiles.Add(tile.ColorBatchData.batchId,tile);
-                        tile.eBtn.AddTouchEventListener((type,x,y)=>Touch(tile,type,x,y));
-                    }
-                }
-                SetupRewardButtons();
-                manager.CreateBee(e_beeRtf);
-                shownAir=-1;
-                RefreshCount();
-                StartCoroutine(ResumeRound(request));
+                f.hull=t.gameObject.AddComponent<MeshCollider>();
+                f.hull.convex=true;
+                f.body=t.gameObject.AddComponent<Rigidbody>();
+                f.body.interpolation=RigidbodyInterpolation.Interpolate;
+                f.body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;
+                f.body.angularDrag=1.3f;
+                f.shadow=Shape(world,Vector3.zero,Vector3.one,0x162B3A,true);
             }
-            catch (Exception e) { Debug.LogException(e); }
-        }
-
-        private IEnumerator ResumeRound(int request)
-        {
-            yield return null;
-            if (request!=refreshVersion) yield break;
-            foreach (var view in e_beeRtf.GetComponentsInChildren<GamemainBeeObj>())
+            Apply(f);
+            f.leaves=Node("Leaves",t,new Vector3(0,spec.Radius.y*.92f,0));
+            if (index!=0 && index!=9)
             {
-                var b=view.BeeData;
-                airborne[b.beeId]=view;
-                view.transform.localScale=Vector3.one*.61f;
-                view.PlayAction("fly");
-                if (b.IsDone) FlyHome(view);
-                else if (b.state==BeeState.Spinning) Roam(view);
-                else if (b.state==BeeState.Harvesting) StartCoroutine(Collect(view));
-                else if (b.state==BeeState.Flying)
+                int count=index==6?7:2;
+                for(int j=0;j<count;j++)
                 {
-                    view.transform.position=slots[b.slotIndex].beeRoot.position;
-                    FlyBee(view);
+                    var leaf=Shape(f.leaves,Vector3.up*(index==6?.13f:.05f),new Vector3(.105f,index==6?.52f:.26f,.08f),0x50AB3E,true);
+                    leaf.localRotation=Quaternion.Euler(0,360f*j/count,index==6?20+j*5:56);
                 }
             }
-            foreach (var h in game.hives)
-            {
-                if (h.state==HiveState.Clearing) StartCoroutine(ClearHive(h));
-                else if (h.state==HiveState.Removed && game.GetLetter(h.id).state==LetterState.Flying)
-                    StartCoroutine(Deliver(h, e_boardRtf.TransformPoint(CellCenter(h))));
-            }
-            if (game.wordBar.isRefreshing) StartCoroutine(ReplaceWord());
-            rebuilding=false;
+            fruits.Add(f);
+            return f;
         }
 
-        private Vector3 CellCenter(Hive hive)
+        void Apply(Fruit f)
         {
-            var cell=game.GetCell(hive.cellIds[hive.cellIds.Length/2]);
-            return new Vector3(cell.posX,cell.posY);
+            var old=f.mesh.sharedMesh;
+            var mesh=f.solid.Build();
+            f.mesh.sharedMesh=mesh;
+            Vector3 c=f.solid.Center;
+            f.paint.SetVector("_Origin",new Vector4(c.x,c.y,c.z,Types[f.kind].Radius.x));
+            if (f.body)
+            {
+                f.hull.sharedMesh=mesh;
+                f.body.mass=Types[f.kind].Mass*f.Ratio;
+                f.body.ResetCenterOfMass();
+                f.body.ResetInertiaTensor();
+            }
+            if(old) Destroy(old);
         }
 
-        private void RefreshCount()
+        void Discard(Fruit f)
         {
-            if (shownAir==round.Airborne) return;
-            shownAir=round.Airborne;
-            e_countTxt.text=$"{shownAir}/{round.Limit}";
+            f.mesh.gameObject.SetActive(false);
+            Destroy(f.mesh.sharedMesh);
+            Destroy(f.paint);
+            Destroy(f.mesh.gameObject);
+            if(f.shadow) Destroy(f.shadow.gameObject);
+            fruits.Remove(f);
         }
 
-        private void LateUpdate()
+        void ResetRun()
         {
-            if (rebuilding || round==null || round!=BeeGameManager.Instance.Round) return;
-            UpdateProgress();
-            foreach (var slot in game.wordBar.slots)
-                if (!slot.IsEmpty && wordIce.ContainsKey(slot.wordId) &&
-                    round.Phase(slot.wordId)==TargetPhase.Collecting)
-                    Thaw(slot.wordId);
+            playing=false;
+            while(fruits.Count>0) Discard(fruits[fruits.Count-1]);
+            foreach(var s in slashes) DestroySlash(s);
+            slashes.Clear();
+            if(crown) Destroy(crown.gameObject);
+            steer=stride=0;
+            wave=0;
+            cutsLeft=0;
+            direction=1;
+            Pose(Guard,-28,0);
+            player=null;
         }
 
-        private void Update()
+        void StartRun(int kind)
         {
-            FitBoard();
-            if (round==null || rebuilding || round!=BeeGameManager.Instance.Round) return;
-            if (round.BaseLimit!=Mathf.Max(1,hoverLimit))
+            ResetRun();
+            SetPanels(false,false);
+            player=Spawn(kind,new Vector3(0,3.1f,0),false);
+            for(int i=0;i<8;i++)
             {
-                round.BaseLimit=Mathf.Max(1,hoverLimit);
-                shownAir=-1;
+                int lane=i%3;
+                float x=i<2?(i==0?-1.22f:1.22f):(lane-1)*1.47f;
+                var f=Spawn((kind+i+1)%Types.Length,new Vector3(x,Random.Range(2f,4f),i<2?.08f:1.35f+(i-2)/3*1.38f),false);
+                f.body.velocity=new Vector3(Random.Range(-1f,1f),0,0);
             }
-            RefreshCount();
-            ResumeStoppedFlights();
-            if ((held && !round.HasSelection) || round.Complete || Time.time<nextLaunch) return;
-            // 空中蜂重新锁定不消耗起飞间隔，满员时也可同时转向不同小格。
-            foreach (var flying in airborne.Values)
-            {
-                if (!flying || !round.Claim(flying.BeeData)) continue;
-                FlyBee(flying);
-            }
-            var bee=round.Dispatch(Time.time>=nextIdle);
-            nextLaunch=Time.time+(bee==null ? .06f : launchInterval);
-            if (bee==null) return;
-            if (!airborne.TryGetValue(bee.beeId,out var view))
-            {
-                var slot=slots[bee.slotIndex];
-                var tile=slot.gridRoot.GetComponentInChildren<GamemainGridObj>();
-                var batch=tile.ColorBatchData;
-                tile.e_numberTxt.text=batch.count.ToString();
-                if (batch.count==0)
-                {
-                    tiles.Remove(batch.batchId);
-                    tile.gameObject.SetActive(false);
-                    Destroy(tile.gameObject);
-                }
-                view=BeeGameManager.Instance.Spawn<GamemainBeeObj>("bee",e_beeRtf);
-                view.BeeData=bee;
-                view.PlayAction("takeoff",1.3f);
-                airborne.Add(bee.beeId,view);
-                view.transform.position=slot.beeRoot.position;
-                view.transform.localScale=Vector3.one*.24f;
-                view.transform.DOScale(.61f,.18f).SetEase(Ease.OutBack).SetLink(view.gameObject);
-            }
-            if (bee.state==BeeState.Spinning)
-            {
-                nextIdle=Time.time+.38f;
-                Roam(view);
-            }
-            else FlyBee(view);
-            RefreshCount();
+            crown=Node("Player marker",world,Vector3.zero);
+            for(int i=-1;i<=1;i+=2)
+                Shape(crown,new Vector3(i*.085f,0,0),new Vector3(.24f,.075f,.08f),0xFFFF73,false,true).localEulerAngles=new Vector3(0,0,36*i);
+            wait=1.1f;
+            playing=true;
+            UpdateHud();
         }
 
-        private void Touch(GamemainGridObj tile, UITouchEventType type, float x, float y)
+        // Shoulder, grip and torso move together. Keep the release angle in the belt's XY plane.
+        void Pose(Vector3 hand,float roll,float turn)
         {
-            if (rebuilding || round==null || round.Complete || game.wordBar.isRefreshing) return;
-            var batch=tile.ColorBatchData;
-            if (type==UITouchEventType.Down)
+            ninja.localRotation=Quaternion.Euler(0,turn,0);
+            wrist.localPosition=hand-arm.localPosition;
+            wrist.rotation=Quaternion.Euler(0,0,roll);
+            Vector3 reach=wrist.localPosition;
+            sleeve.localPosition=reach*.5f;
+            sleeve.localRotation=Quaternion.FromToRotation(Vector3.up,reach.normalized);
+            sleeve.localScale=new Vector3(.57f,reach.magnitude+.31f,.57f);
+        }
+
+        float Tempo(Vector2 range)=>Mathf.Lerp(range.x,range.y,phase);
+
+        void BeginStroke(bool first)
+        {
+            direction=-direction;
+            strokeTime=0;
+            released=false;
+            float minTilt=Mathf.Clamp(angleRange.x,22,62);
+            tilt=direction*Random.Range(minTilt,Mathf.Clamp(angleRange.y,minTilt,62));
+            windup=first ? Mathf.Lerp(.33f,.19f,phase) :
+                Mathf.Max(.08f,Tempo(comboInterval)-Strike-Recovery);
+            // Lock the aim before the swing. Follow-up cuts cover nearby lanes without tracking mid-flight.
+            float x=player.body.worldCenterOfMass.x-Origin.x;
+            aim=Mathf.Clamp(x+(first?0:direction*.36f),-2.12f,2.12f);
+        }
+
+        void AnimateSword(float dt)
+        {
+            if(cutsLeft==0)
             {
-                if (pressedWord>=0 || held || !batch.CanPress || game.slotQueue.IsFull) return;
-                held=tile;
-                tilePressedAt=Time.unscaledTime;
-                round.Choices(batch.color,choices);
+                wait-=dt;
+                if(wait>0) return;
+                phase=Mathf.Clamp01(player.body.position.z/Finish);
+                cutsLeft=phase<.2f?1:phase<.52f?2:wave%3==0?4:3;
+                wave++;
+                BeginStroke(true);
             }
-            if (held!=tile) return;
-            if (type==UITouchEventType.Down || type==UITouchEventType.Drag)
+            strokeTime+=dt;
+            Vector3 raised=new Vector3(.35f+direction*.77f,1.61f,-1.02f);
+            Vector3 contact=new Vector3(.24f,1.04f,-1.32f);
+            Vector3 low=new Vector3(.24f-direction*.75f,.38f,-1.16f);
+            float t=(strokeTime-windup)/Strike;
+            if(t<0)
             {
-                var rect=(RectTransform)tile.transform;
-                var canvas=tile.e_bgImg.canvas;
-                var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(rect,new Vector2(x,y),camera,out var local);
-                float fraction=Mathf.InverseLerp(rect.rect.xMin,rect.rect.xMax,local.x);
-                int selected=choices.Count==0?-1:choices[Mathf.Min((int)(fraction*choices.Count),choices.Count-1)];
-                if (type==UITouchEventType.Down || selected!=preview)
-                {
-                    preview=selected;
-                    ShowPreview(batch.color,preview);
-                }
+                float f=Mathf.SmoothStep(0,1,strokeTime/windup);
+                Pose(Vector3.Lerp(Guard,raised,f),Mathf.Lerp(-28,-direction*26,f),-direction*20*f);
                 return;
             }
-            int choice=preview;
-            CancelPreview();
-            if (type!=UITouchEventType.UpInside || Time.unscaledTime-tilePressedAt>=WordHoldSeconds) return;
-            if (!round.Commit(batch,choice)) return;
-            MoveToSlot(tile);
+            const float impact=.54f;
+            if(t<impact)
+            {
+                float f=t/impact;
+                Pose(Vector3.Lerp(raised,contact,f*f),Mathf.Lerp(-direction*26,tilt,f*f),-direction*20*(1-f*f));
+                return;
+            }
+            if(!released)
+            {
+                // Sample the exact key pose even when the render frame skipped the release time.
+                Pose(contact,tilt,0);
+                EmitSlash();
+                released=true;
+                return;
+            }
+            if(t<1)
+            {
+                float f=(t-impact)/(1-impact);
+                Pose(Vector3.Lerp(contact,low,f),Mathf.Lerp(tilt,direction*106,f),direction*24*f);
+                return;
+            }
+            float back=Mathf.SmoothStep(0,1,(strokeTime-windup-Strike)/Recovery);
+            Pose(Vector3.Lerp(low,Guard,back),Mathf.Lerp(direction*106,-28,back),direction*24*(1-back));
+            if(strokeTime<windup+Strike+Recovery) return;
+            if(--cutsLeft>0) BeginStroke(false);
+            else wait=Tempo(restInterval);
         }
 
-        private void CancelPreview()
+        void EmitSlash()
         {
-            EndWordHold();
-            if (held) ShowPreview(held.ColorBatchData.color,-1);
-            held=null;
-            preview=-1;
-            choices.Clear();
+            Vector3 source=world.InverseTransformPoint(blade.position);
+            Vector3 axis=world.InverseTransformDirection(blade.up);
+            float distance=Mathf.Max(.1f,source.z-player.body.position.z);
+            var s=new Slash { source=source,z=source.z,aim=aim,slope=axis.x/axis.y,
+                travel=distance,speed=distance/Mathf.Max(.2f,Tempo(bladeFlight)) };
+            s.light=Node("Diagonal cut",world,source);
+            s.light.localRotation=Quaternion.Euler(0,0,-Mathf.Atan(s.slope)*Mathf.Rad2Deg);
+            Shape(s.light,Vector3.zero,new Vector3(.065f,5,.043f),0x60DFFF,false,true);
+            Shape(s.light,new Vector3(0,0,-.028f),new Vector3(.027f,5,.026f),0xFFFFFF,false,true);
+            s.warning=Shape(world,Vector3.zero,Vector3.one,0xFFAB56,false,true);
+            PositionSlash(s);
+            slashes.Add(s);
         }
 
-        private void MoveToSlot(GamemainGridObj view)
+        static void PositionSlash(Slash s)
         {
-            var batch=view.ColorBatchData;
-            if (view.orbit) view.orbit.Show(false,batch.batchId);
-            var col=columns[batch.column-1];
-            var slot=slots[batch.slotIndex];
-            view.eBtn.enabled=false;
-            view.e_bgImg.raycastTarget=false;
-            var rect=(RectTransform)view.transform;
-            rect.SetParent(e_beeRtf,true);
-            var end=e_beeRtf.InverseTransformPoint(slot.gridRoot.position);
-            var request=refreshVersion;
-            var seq=DOTween.Sequence().SetLink(view.gameObject,LinkBehaviour.KillOnDisable);
-            seq.Append(rect.DOLocalMove(end,.24f).SetEase(Ease.OutCubic));
-            seq.Join(rect.DOScale(.76f*e_trayGo.transform.localScale.x,.24f));
-            seq.OnComplete(() =>
+            // Extend out of the blade, then hold a stable cutting plane through the dodge zone.
+            float f=Mathf.SmoothStep(0,1,(s.source.z-s.z)/(.42f*s.travel));
+            Vector3 center=Vector3.Lerp(s.source,new Vector3(s.aim+.95f*s.slope,1.35f,0),f);
+            center.z=s.z;
+            s.light.localPosition=center;
+            s.light.localScale=new Vector3(1,Mathf.Lerp(.54f,1.25f,f),1);
+            s.x=center.x-(center.y-.4f)*s.slope;
+            s.warning.localPosition=new Vector3(s.x-.4f*s.slope,.024f,s.z-.82f);
+            s.warning.localScale=new Vector3(.044f,.012f,1.64f);
+            s.warning.gameObject.SetActive(f>.7f);
+        }
+
+        void Cut(Fruit f,Slash s)
+        {
+            var t=f.mesh.transform;
+            Vector3 n=new Vector3(1,-s.slope,0).normalized;
+            Vector3 point=Origin+new Vector3(s.x,.4f,0);
+            Vector3 local=t.InverseTransformDirection(n);
+            float d=Vector3.Dot(local,t.InverseTransformPoint(point)+f.solid.Center);
+            if(!f.solid.Slice(local,d,out var keep,out var chip)) return;
+            Vector3 old=f.solid.Center;
+            var piece=Node("Slice",world,t.localPosition+t.localRotation*(chip.Center-old));
+            piece.localRotation=t.localRotation;
+            var chipMesh=chip.Build();
+            piece.gameObject.AddComponent<MeshFilter>().sharedMesh=chipMesh;
+            var mat=new Material(f.paint);
+            mat.SetVector("_Origin",new Vector4(chip.Center.x,chip.Center.y,chip.Center.z,Types[f.kind].Radius.x));
+            piece.gameObject.AddComponent<MeshRenderer>().sharedMaterial=mat;
+            var rb=piece.gameObject.AddComponent<Rigidbody>();
+            rb.velocity=f.body.velocity+Vector3.up*2.4f+n*Mathf.Sign(Vector3.Dot(local,chip.Center)-d)*3;
+            rb.angularVelocity=Random.onUnitSphere*9;
+            Destroy(piece.gameObject,1.1f); Destroy(mat,1.12f); Destroy(chipMesh,1.12f);
+            f.body.position+=t.rotation*(keep.Center-old);
+            f.solid=keep;
+            if(f.leaves) Destroy(f.leaves.gameObject);
+            Apply(f);
+            if(f==player) flash=.22f;
+            if(f.Ratio<lossThreshold)
             {
-                if (!this || request!=refreshVersion || !slot || !view) return;
-                rect.SetParent(slot.gridRoot,false);
-                rect.localScale=Vector3.one*.76f;
-                rect.localPosition=Vector3.zero;
-                game.slotQueue.MarkReady(batch.slotIndex);
-            });
-            // 布局组管理根节点，子图承担上移，避免布局系统覆盖动画坐标。
-            LayoutRebuilder.ForceRebuildLayoutImmediate(col);
-            for (int i=0;i<Mathf.Min(4,col.childCount);i++)
-            {
-                var next=col.GetChild(i).GetComponent<GamemainGridObj>();
-                next.eBtn.enabled=i==0;
-                next.e_bgImg.raycastTarget=i==0;
-                SlideUp(next.e_bgImg.rectTransform,rect.rect.height);
-                SlideUp(next.e_numberTxt.rectTransform,rect.rect.height);
+                if(f==player) EndRun(false);
+                else Discard(f);
             }
         }
 
-        private static void SlideUp(RectTransform content,float height)
+        void DestroySlash(Slash s)
         {
-            content.DOKill(true);
-            content.localPosition+=Vector3.down*height;
-            content.DOLocalMoveY(content.localPosition.y+height,.17f).SetEase(Ease.OutQuad).SetLink(content.gameObject);
+            Destroy(s.light.gameObject);
+            Destroy(s.warning.gameObject);
         }
 
-        private void OnApplicationFocus(bool focused)
+        void FixedUpdate()
         {
-            if (!focused) CancelPreview();
+            if(!playing) return;
+            float dt=Time.fixedDeltaTime;
+            stride+=beltSpeed*dt;
+            if (player.body.position.y < -2f) { EndRun(false); return; }
+            for (int i=fruits.Count-1;i>=0;i--)
+            {
+                var f=fruits[i];
+                var b=f.body;
+                if (f!=player && b.position.z>Finish+.65f) { Discard(f); continue; }
+                var v=b.velocity;
+                float lateral=f==player?steer:Mathf.Sin(stride*2.1f+f.kind)*.64f;
+                float acc=(f==player?34:4)/Mathf.Sqrt(b.mass+.25f);
+                float zAccel=b.worldCenterOfMass.y<.85f?12f:1.4f;
+                b.AddForce(new Vector3(Mathf.Clamp((lateral-v.x)*10,-acc,acc),0,
+                    Mathf.Clamp((beltSpeed-v.z)*zAccel,-9,9)),ForceMode.Acceleration);
+            }
+            // Sweep over the whole physics step, including very thin remnants.
+            for(int i=slashes.Count-1;i>=0 && playing;i--)
+            {
+                var s=slashes[i];
+                float prev=s.z;
+                s.z-=s.speed*dt;
+                PositionSlash(s);
+                for(int j=fruits.Count-1;j>=0 && playing;j--)
+                {
+                    var f=fruits[j];
+                    float z=f.body.worldCenterOfMass.z;
+                    if(z<=prev+.15f && z>=s.z && s.struck.Add(f)) Cut(f,s);
+                }
+                if(s.z<player.body.position.z-3) { DestroySlash(s); slashes.RemoveAt(i); }
+            }
+            if(playing && player.body.position.z>=Finish) EndRun(true);
         }
 
-        private void OnDisable()
+        void Update()
         {
-            ++refreshVersion;
-            rebuilding=true;
-            CancelPreview();
-            StopAllCoroutines();
+            if(!world) return;
+            float dt=Time.deltaTime;
+            Follow(player==null?0:Mathf.Clamp(player.body.position.z,0,Finish));
+            if(!playing) { if(player==null) ArrangeChoices(); return; }
+            ReadSteering();
+            AnimateSword(dt);
+            foreach(var f in fruits)
+            {
+                var c=f.hull.bounds;
+                var p=f.mesh.transform.localPosition;
+                f.shadow.localPosition=new Vector3(p.x,.015f,p.z);
+                f.shadow.localScale=new Vector3(c.size.x*.94f,.009f,c.size.z*.9f);
+            }
+            crown.localPosition=player.mesh.transform.localPosition+Vector3.up*(player.hull.bounds.extents.y+.32f);
+            UpdateHud();
         }
 
-        private void OnEnable()
+        void OnDisable(){ if(world) world.gameObject.SetActive(false); }
+        void OnEnable(){ if(world) world.gameObject.SetActive(true); }
+        void OnDestroy()
         {
-            if (round!=null && rebuilding) Refresh();
+            if(world) { ResetRun(); Destroy(world.gameObject); }
+            if(lens) lens.targetTexture=null;
+            if(screen){screen.Release(); Destroy(screen);}
+            if(rubber) Destroy(rubber);
+            foreach(var mat in paints.Values) Destroy(mat);
+            if(hudFont){Destroy(hudFont.material);foreach(var atlas in hudFont.atlasTextures) Destroy(atlas);Destroy(hudFont);}
         }
     }
 }

@@ -1,0 +1,172 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+namespace Slot.Game
+{
+    public partial class GamemainUI
+    {
+        RawImage viewport;
+        TMP_FontAsset hudFont;
+        RectTransform menu,hud,results;
+        TextMeshProUGUI percent,meters,verdict,score;
+        Image distanceFill,hit;
+        float flash,dragStart,fruitStart;
+        bool dragging;
+
+        RectTransform Rect(Transform parent,string title,float x,float y,float w,float h)
+        {
+            var obj=new GameObject(title,typeof(RectTransform));
+            obj.layer=gameObject.layer;
+            var r=(RectTransform)obj.transform;
+            r.SetParent(parent,false);
+            var at=new Vector2(x,y);
+            var extent=new Vector2(w,h)*.5f;
+            r.anchorMin=at-extent; r.anchorMax=at+extent;
+            r.offsetMin=r.offsetMax=Vector2.zero;
+            return r;
+        }
+        Image Panel(Transform parent,int tint,float opacity,float x,float y,float w,float h)
+        {
+            var img=Rect(parent,"Panel",x,y,w,h).gameObject.AddComponent<Image>();
+            var c=Hex(tint);
+            c.a=opacity;
+            img.color=c; img.raycastTarget=false;
+            return img;
+        }
+        TextMeshProUGUI Label(Transform parent,string caption,float x,float y,float w,float h,int tint,int max=58)
+        {
+            var label=Rect(parent,"Label",x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();
+            label.font=hudFont;
+            label.alignment=TextAlignmentOptions.Center;
+            label.enableAutoSizing=true;
+            label.fontSizeMin=8;label.fontSizeMax=max;
+            label.enableWordWrapping=false;
+            label.color=Hex(tint);
+            label.text=caption;
+            label.raycastTarget=false;
+            return label;
+        }
+
+        void ActionButton(Transform parent,string caption,float x,float y,float width,int color,UnityEngine.Events.UnityAction action)
+        {
+            var panel=Panel(parent,color,1,x,y,width,.075f);
+            panel.raycastTarget=true;
+            var btn=panel.gameObject.AddComponent<Button>();
+            btn.targetGraphic=panel;
+            btn.onClick.AddListener(action);
+            Label(panel.transform,caption,.5f,.5f,.9f,.72f,0x172237,44);
+        }
+        static Vector2 ChoicePosition(int i)=>new Vector2(.255f+.49f*(i%2),.735f-.147f*(i/2));
+
+        void BuildHud()
+        {
+            hudFont=TMP_FontAsset.CreateFontAsset(typeface);
+            viewport=Rect(transform,"Arena",.5f,.5f,1,1).gameObject.AddComponent<RawImage>();
+            menu=Rect(transform,"Pick a fruit",.5f,.5f,1,1);
+            Panel(menu,0x10182B,.92f,.5f,.884f,1,.139f);
+            Label(menu,"SLASH <color=#FFBA40>FRUIT</color>",.5f,.91f,.91f,.069f,0xFFFFFF,86);
+            Label(menu,"选择水果  /  越重越难被挤开",.5f,.846f,.92f,.038f,0xFFDA91,33);
+            for(int i=0;i<Types.Length;i++)
+            {
+                int index=i;
+                Vector2 p=ChoicePosition(i);
+                var spec=Types[i];
+                var plate=Panel(menu,0x0A1429,.94f,p.x,p.y-.052f,.425f,.049f);
+                Panel(plate.transform,spec.Skin,1,.015f,.5f,.03f,1);
+                Label(plate.transform,spec.Name+"   <color=#FFCC70>"+spec.Mass.ToString("0.##")+" kg</color>",.5f,.5f,.92f,.84f,0xFFFFFF,34);
+                var area=Panel(menu,0,0,p.x,p.y,.445f,.14f);
+                area.raycastTarget=true;
+                var button=area.gameObject.AddComponent<Button>();
+                button.targetGraphic=plate;
+                button.onClick.AddListener(()=>StartRun(index));
+            }
+            hud=Rect(transform,"Run",.5f,.5f,1,1);
+            Panel(hud,0x0A1429,.84f,.5f,.923f,1,.078f);
+            percent=Label(hud,"",.22f,.925f,.4f,.056f,0xFFDF69);
+            meters=Label(hud,"",.75f,.925f,.46f,.044f,0xFFFFFF,42);
+            var track=Panel(hud,0x2A4356,.95f,.5f,.882f,.94f,.008f);
+            distanceFill=Panel(track.transform,0xFFAA38,1,.5f,.5f,1,1);
+            distanceFill.rectTransform.pivot=new Vector2(0,.5f);
+            var tip=Panel(hud,0x0A1429,.75f,.5f,.074f,.92f,.059f);
+            Label(tip.transform,"左右拖动躲开刀光   /   保住果肉",.5f,.5f,.95f,.8f,0xFFFFFF,34);
+            hit=Panel(hud,0xFF392A,0,.5f,.5f,1,1);
+            results=Rect(transform,"Finish",.5f,.5f,1,1);
+            Panel(results,0x0B1226,.91f,.5f,.52f,.89f,.38f);
+            verdict=Label(results,"",.5f,.628f,.8f,.08f,0xFFCB65,74);
+            score=Label(results,"",.5f,.523f,.82f,.076f,0xFFFFFF,41);
+            ActionButton(results,"再来一次",.303f,.414f,.35f,0xFFB638,()=>StartRun(player.kind));
+            ActionButton(results,"换水果",.699f,.414f,.35f,0x8DE6D8,Choose);
+        }
+
+        void SetPanels(bool choosing,bool finished)
+        {
+            menu.gameObject.SetActive(choosing);
+            results.gameObject.SetActive(finished);
+            hud.gameObject.SetActive(!choosing && !finished);
+            flash=0; dragging=false;
+        }
+
+        void Choose()
+        {
+            ResetRun();
+            SetPanels(true,false);
+            Follow(0);
+            for(int i=0;i<Types.Length;i++) Spawn(i,Vector3.zero,true);
+            ArrangeChoices();
+        }
+        void ArrangeChoices()
+        {
+            float depth=3;
+            float height=2*depth*Mathf.Tan(lens.fieldOfView*.5f*Mathf.Deg2Rad);
+            for(int i=0;i<fruits.Count;i++)
+            {
+                var t=fruits[i].mesh.transform;
+                var p=ChoicePosition(i);
+                t.position=lens.ViewportToWorldPoint(new Vector3(p.x,p.y+.019f,depth));
+                t.localScale=Vector3.one*(height*.039f/Types[i].Radius.y);
+                t.rotation=lens.transform.rotation*Quaternion.Euler(-12,Time.time*31+37*i,10);
+            }
+        }
+
+        void ReadSteering()
+        {
+            float axis=(Input.GetKey(KeyCode.RightArrow)||Input.GetKey(KeyCode.D)?1:0)
+                -(Input.GetKey(KeyCode.LeftArrow)||Input.GetKey(KeyCode.A)?1:0);
+            bool touch=Input.touchCount>0;
+            if(touch || Input.GetMouseButton(0))
+            {
+                float x=touch?Input.GetTouch(0).position.x:Input.mousePosition.x;
+                if(!dragging) { dragging=true; dragStart=x; fruitStart=player.body.position.x; }
+                float width=2*Vector3.Dot(player.body.position-lens.transform.position,lens.transform.forward)*Mathf.Tan(lens.fieldOfView*.5f*Mathf.Deg2Rad)*lens.aspect;
+                float delta=fruitStart+(x-dragStart)*width/Screen.width-player.body.position.x;
+                steer=Mathf.Clamp(delta*12,-5.8f,5.8f);
+            }
+            else { dragging=false; steer=axis*5.8f; }
+        }
+
+        void UpdateHud()
+        {
+            float z=Mathf.Clamp(player.body.position.z,0,Finish);
+            percent.text="剩余 "+(player.Ratio*100).ToString("0.0")+"%";
+            meters.text="距忍者 "+(Finish-z).ToString("0.0")+" m";
+            distanceFill.rectTransform.anchorMax=new Vector2(z/Finish,1);
+            flash=Mathf.Max(0,flash-Time.deltaTime);
+            hit.color=new Color(1,.18f,.08f,flash);
+        }
+
+        void EndRun(bool won)
+        {
+            playing=false;
+            foreach(var f in fruits)
+            {
+                f.body.collisionDetectionMode=CollisionDetectionMode.Discrete;
+                f.body.isKinematic=true;
+            }
+            foreach(var s in slashes) {s.light.gameObject.SetActive(false);s.warning.gameObject.SetActive(false);}
+            SetPanels(false,true);
+            verdict.text=won?"突破刀阵！":player.Ratio<lossThreshold?"果肉不足":"掉出传送带";
+            score.text=Types[player.kind].Name+"   /   剩余 "+(player.Ratio*100).ToString("0.0")+"%";
+        }
+    }
+}

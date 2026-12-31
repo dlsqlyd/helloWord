@@ -8,8 +8,6 @@ namespace Slot.Game
     public sealed partial class AdsController
     {
         public static AdsController Instance { get; } = new AdsController();
-        public const string HoverPlacement = "bee_hover_plus_10";
-        public const string SlotPlacement = "bee_slot_plus_1";
         public bool IsShowing { get; private set; }
         // 真机 SDK 初始化时注册。在主线程回调，完整观看传 true，取消或失败传 false。
         public Action<string,Action<bool>> RewardProvider { get; set; }
@@ -35,7 +33,7 @@ namespace Slot.Game
                 }
 #if UNITY_EDITOR
                 // 与旧模板一致，仅编辑器模拟完整观看。
-                Debug.Log("[BeeWord] 模拟观看激励视频 "+buttonId);
+                Debug.Log("[Ads] 模拟观看激励视频 "+buttonId);
                 Finish(true);
 #else
                 // Finish(false);
@@ -53,7 +51,7 @@ namespace Slot.Game
         private static void Unavailable()
         {
             if (ManagerCenter.UiMgr.toastUI) ManagerCenter.UiMgr.ShowToast("广告暂不可用，请稍后再试");
-            else Debug.LogWarning("[BeeWord] 广告暂不可用");
+            else Debug.LogWarning("[Ads] 广告暂不可用");
         }
     }
 }
