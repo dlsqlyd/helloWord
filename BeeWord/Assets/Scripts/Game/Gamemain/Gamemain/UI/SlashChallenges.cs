@@ -47,16 +47,57 @@ namespace Slot.Game
             new[]{D,D,C,D,C,X,P,C,I,D,P,X},true,false,BeltFeature.Squeeze|BeltFeature.Tilt);
 
         internal static int Tier(float seconds)=>1+(int)(seconds/30f);
-        internal static CutStyle EndlessMove(int tier,int wave)
+        // 有限模式按目标时长推进，无尽模式逐渐逼近上限，不受碰撞后退影响。
+        internal static float Pressure(float seconds,int duration,bool endless)=>
+            endless?seconds/(seconds+90f):Math.Min(1f,seconds/duration);
+
+        internal static float ComplexChance(float p,int level,bool boss,bool survival)
         {
-            if(tier>=4 && wave%6==2)
+            if(boss) return .45f+.50f*p;
+            if(survival) return .18f+.76f*p;
+            float difficulty=Math.Min(1f,level/26f);
+            return .06f+.25f*difficulty+(.50f+.12f*difficulty)*p;
+        }
+
+        static readonly CutStyle[] EndlessPool={
+            C,X,P,I,CutStyle.Scissors,CutStyle.Fork,F,CutStyle.Sweep,CutStyle.MirrorSweep,
+            B,CutStyle.Needle,CutStyle.MirrorNeedle
+        };
+
+        static float Weight(CutStyle candidate,CutStyle previous,float p)
+        {
+            if(candidate==D) return 0;
+            var attack=SlashCampaign.Sword[(int)candidate];
+            int rank=Math.Max(attack.Count-2,attack.Blades-1);
+            float weight=rank>0?.45f+1.55f*p:1;
+            return candidate==previous?weight*.25f:weight;
+        }
+
+        // 每局只抽一次，零基轮次 2~4。前两轮练习移动，最迟第五轮必出。
+        internal const int IntroLevels=3;
+        internal static int IntroWave(int level,bool endless,bool royale,Random random)=>
+            !endless && !royale && level<IntroLevels ? random.Next(2,5) : -1;
+
+        internal static CutStyle PickMove(SlashLevel stage,int level,bool endless,bool royale,
+            int tier,int bossPhase,int wave,float p,CutStyle previous,Random random,int introWave)
+        {
+            if(introWave>=0)
             {
-                if(tier>=8 && wave%12==8) return wave%24==8?CutStyle.Needle:CutStyle.MirrorNeedle;
-                if(tier>=6 && wave%12==2) return wave%24==2?CutStyle.Sweep:CutStyle.MirrorSweep;
-                return wave%12==2?CutStyle.Scissors:CutStyle.Fork;
+                if(wave!=introWave) return D;
             }
-            if(tier>=5 && wave%5==4) return tier>=7 && wave%10==9 ? B : F;
-            return Survival.Moves[wave%(tier==1?4:tier==2?8:Survival.Moves.Length)];
+            else if(random.NextDouble()>=ComplexChance(p,level,stage.Boss,endless||royale)) return D;
+            var pool=endless?EndlessPool:stage.Boss?BossPool(level,bossPhase):stage.Moves;
+            int count=endless?(tier==1?1:tier==2?3:tier==3?4:tier==4?6:tier==5?7:
+                tier==6?9:tier==7?10:pool.Length):pool.Length;
+            float total=0;
+            for(int i=0;i<count;i++) total+=Weight(pool[i],previous,p);
+            double roll=random.NextDouble()*total;
+            for(int i=0;i<count;i++)
+            {
+                roll-=Weight(pool[i],previous,p);
+                if(roll<0) return pool[i];
+            }
+            return C;
         }
 
         internal static int Phase(float progress)=>progress<.33f?1:progress<.70f?2:3;
@@ -75,10 +116,7 @@ namespace Slot.Game
         static readonly CutStyle[][] Eclipse={
             new[]{CutStyle.Scissors,E,R,G}, new[]{CutStyle.Sweep,E,X,CutStyle.Fork,I}, new[]{CutStyle.Needle,B,CutStyle.MirrorNeedle,G,CutStyle.Sweep,F,CutStyle.MirrorSweep,I}
         };
-        internal static CutStyle BossMove(int level,int phase,int wave)
-        {
-            var pattern=(level==9?Twins:level==14?Storm:level==19?Wind:level==24?Gatekeeper:Eclipse)[phase-1];
-            return pattern[wave%pattern.Length];
-        }
+        static CutStyle[] BossPool(int level,int phase)=>
+            (level==9?Twins:level==14?Storm:level==19?Wind:level==24?Gatekeeper:Eclipse)[phase-1];
     }
 }

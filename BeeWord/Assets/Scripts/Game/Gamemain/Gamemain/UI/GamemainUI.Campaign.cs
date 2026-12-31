@@ -112,26 +112,15 @@ namespace Slot.Game
 
         void PrepareAttack()
         {
-            if(royale)
-            {
-                int pool=phase<.2f?2:phase<.45f?4:Arena.Moves.Length;
-                style=Arena.Moves[wave%pool];
-                targetFruit=fruits[Random.Range(0,fruits.Count)];
-            }
-            else
-            {
-                style=endless?SlashChallenges.EndlessMove(tier,wave):
-                    Level.Boss?SlashChallenges.BossMove(CourseIndex,bossPhase,phaseWave++):
-                    SlashCampaign.Move(CourseIndex,wave,phase);
-                targetFruit=player;
-            }
+            style=SlashChallenges.PickMove(Level,CourseIndex,endless,royale,tier,bossPhase,wave,phase,style,attackRoll,introWave);
+            targetFruit=royale?fruits[Random.Range(0,fruits.Count)]:player;
             move=SlashCampaign.Sword[(int)style];
             cutsLeft=move.Count;
             patternX=Mathf.Clamp(targetFruit.body.worldCenterOfMass.x-Origin.x,-1.85f,1.85f);
             if(style==CutStyle.Parallel) patternX=Mathf.Clamp(patternX,-1.1f,1.1f);
             float minTilt=Mathf.Clamp(angleRange.x,22,62);
             patternAngle=Roll(angleRoll,minTilt,Mathf.Clamp(angleRange.y,minTilt,62));
-            if(story && levelIndex==0) patternAngle=36;
+            if(Training) patternAngle=36;
             wave++;
         }
 

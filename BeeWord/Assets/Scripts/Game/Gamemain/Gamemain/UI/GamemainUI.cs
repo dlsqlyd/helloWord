@@ -276,7 +276,8 @@ namespace Slot.Game
             {
                 wait-=dt;
                 if(wait>0) { Pose(Guard+Vector3.up*(.035f*Mathf.Sin(Time.time*4)),-28,0); return; }
-                phase=RunProgress;
+                // 整组招式共用出手时的节奏，避免十字斩的两刀错开。
+                phase=SlashChallenges.Pressure(elapsed,Level.Seconds,endless);
                 if(Level.Boss && SlashChallenges.Phase(phase)>bossPhase)
                 {
                     BossStage();
@@ -352,10 +353,11 @@ namespace Slot.Game
             else
             {
                 cue.text="";
-                wait=Tempo(restInterval)*Level.Rest;
+                wait=Tempo(restInterval)*Level.Rest*Mathf.Lerp(1,.69f,phase);
                 if(endless) wait*=Mathf.Max(.55f,1-.06f*(tier-1));
                 if(Level.Boss) wait*=1-.11f*(bossPhase-1);
-                if(wave%5==0) wait+=.78f;
+                wait=Mathf.Max(.22f,wait);
+                if(wave%5==0) wait+=Mathf.Lerp(.68f,.12f,phase);
             }
         }
 

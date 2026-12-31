@@ -1,6 +1,6 @@
 namespace Slot.Game
 {
-    // 顺序对应招式表。组合按关卡距离循环，首领在 33% 和 70% 换阶段。
+    // 顺序对应招式表。组合按本局时间加权抽取，首领在 33% 和 70% 换阶段。
     internal enum CutStyle { Diagonal, Chain, Cross, Parallel, Draw, Fan, Barrage, Return, Gate, Echo, Scissors, Fork, Sweep, Needle, MirrorSweep, MirrorNeedle }
 
     internal sealed class SwordMove
@@ -94,11 +94,11 @@ namespace Slot.Game
             new("镜像穿针",1,1.12f,1,1.09f,0x80BCFF,3)
         };
 
-        // 名称、目标秒数、开场对手数、补投间隔秒（0关闭）、对手上限、休息倍率、AI反应秒、刀序、巨瓜、首领
+        // 名称、目标秒数、开场对手数、补投间隔秒（0关闭）、对手上限、休息倍率、AI反应秒、候选招式、巨瓜、首领
         internal static readonly SlashLevel[] Levels={
-            new("初见刀光",20,2,0,2,1.65f,.32f,new[]{D}),
-            new("左右开弓",25,3,0,3,1.36f,.30f,new[]{D,D,D}),
-            new("争夺落点",25,6,0,6,1.28f,.27f,new[]{D}),
+            new("初见刀光",20,2,0,2,1.65f,.32f,new[]{D,C}),
+            new("左右开弓",25,3,0,3,1.36f,.30f,new[]{D,CutStyle.Scissors}),
+            new("争夺落点",25,6,0,6,1.28f,.27f,new[]{D,CutStyle.Sweep}),
             new("二连击",30,5,0,5,1.26f,.25f,new[]{C,D,D}),
             new("交叉锋线",35,6,0,6,1.14f,.22f,new[]{X,D,C,D}),
             new("水果雨",30,3,4,8,1.38f,.23f,new[]{D,C,D}),
@@ -128,13 +128,6 @@ namespace Slot.Game
             new("极限刀阵",48,5,5,8,1.09f,.15f,new[]{CutStyle.Needle,X,CutStyle.Fork,G,CutStyle.Sweep,I,CutStyle.MirrorNeedle,CutStyle.MirrorSweep},features:S|Q|T),
             new("赤月影主",60,5,5,9,1.04f,.14f,new[]{E,R,G},true,true,S|Q|T)
         };
-        internal static CutStyle Move(int level,int wave,float progress)
-        {
-            var stage=Levels[level];
-            if(stage.Boss) return SlashChallenges.BossMove(level,SlashChallenges.Phase(progress),wave);
-            return stage.Moves[wave%stage.Moves.Length];
-        }
-
         internal static int Stars(float ratio,bool won)=>!won?0:ratio>=.8f?3:ratio>=.5f?2:1;
     }
 }

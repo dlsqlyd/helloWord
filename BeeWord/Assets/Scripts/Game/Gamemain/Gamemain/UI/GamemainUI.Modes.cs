@@ -13,12 +13,12 @@ namespace Slot.Game
         bool story=>mode==SlashMode.Story;
         int CourseIndex=>daily?course.Level:levelIndex;
         DailyCourse course;
-        System.Random angleRoll,dropRoll,aiRoll;
+        System.Random angleRoll,dropRoll,aiRoll,attackRoll;
         const string SurvivalKey="SlashFruit.Endless.Deciseconds";
         const string DailyKey="SlashFruit.Daily.";
         float elapsed;
         int tier=>SlashChallenges.Tier(elapsed);
-        int bossPhase,phaseWave;
+        int bossPhase,introWave;
         int lastTier;
         TextMeshProUGUI modeLabel;
         Transform finishStripe,crest;
@@ -68,12 +68,15 @@ namespace Slot.Game
         void StartChallenge()
         {
             elapsed=0;
-            bossPhase=phaseWave=0;
+            bossPhase=0;
+            style=CutStyle.Diagonal;
             lastTier=1;
             int seed=daily?course.Day:Random.Range(1,100000000);
             angleRoll=new System.Random(seed);
             dropRoll=new System.Random(seed+1);
             aiRoll=new System.Random(seed+2);
+            attackRoll=new System.Random(seed+3);
+            introWave=SlashChallenges.IntroWave(CourseIndex,endless,royale,attackRoll);
             finishStripe.gameObject.SetActive(!endless && !royale);
             retire.SetActive(endless);
             modeLabel.text="";
@@ -90,9 +93,9 @@ namespace Slot.Game
 
         void TickChallenge(float dt)
         {
+            elapsed+=dt;
             if(endless)
             {
-                elapsed+=dt;
                 if(tier!=lastTier)
                 {
                     lastTier=tier;
@@ -118,7 +121,6 @@ namespace Slot.Game
             int next=SlashChallenges.Phase(phase);
             if(next==bossPhase) return;
             bossPhase=next;
-            phaseWave=0;
             wait=.72f;
             cue.text=next==1?"双刀出鞘":next==2?"变招 · 连环刀阵":"终式 · 疾风乱舞";
             int variant=BossVariant;
